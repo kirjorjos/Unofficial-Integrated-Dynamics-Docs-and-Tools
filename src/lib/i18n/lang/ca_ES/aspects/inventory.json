@@ -1,0 +1,588 @@
+{
+  "aspect": {
+    "inventory": {
+      "BOOLEAN_APPLICABLE": {
+        "displayName": {
+          "rawString": "{isInventory}",
+          "tokens": {
+            "isInventory": "isInventory"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "És un inventari",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si l'objectiu té un inventari",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "isInventory",
+            "inventoryApplicable",
+            "inventory_applicable",
+            "is_inventory"
+          ],
+          "entries": {
+            "isInventory": {
+              "rawString": "{isInventory}",
+              "tokens": {
+                "isInventory": "isInventory"
+              },
+              "method": "machine"
+            },
+            "inventoryApplicable": {
+              "rawString": "{inventoryApplicable}",
+              "tokens": {
+                "inventoryApplicable": "inventoryApplicable"
+              },
+              "method": "machine"
+            },
+            "inventory_applicable": {
+              "rawString": "{inventory_applicable}",
+              "tokens": {
+                "inventory_applicable": "inventory_applicable"
+              },
+              "method": "machine"
+            },
+            "is_inventory": {
+              "rawString": "{is_inventory}",
+              "tokens": {
+                "is_inventory": "is_inventory"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_EMPTY": {
+        "displayName": {
+          "rawString": "{inventoryEmpty}",
+          "tokens": {
+            "inventoryEmpty": "inventoryEmpty"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Inventari buit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si totes les ranures estan buides",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["inventoryEmpty", "inventory_empty", "empty", "isEmpty"],
+          "entries": {
+            "inventoryEmpty": {
+              "rawString": "{inventoryEmpty}",
+              "tokens": {
+                "inventoryEmpty": "inventoryEmpty"
+              },
+              "method": "machine"
+            },
+            "inventory_empty": {
+              "rawString": "{inventory_empty}",
+              "tokens": {
+                "inventory_empty": "inventory_empty"
+              },
+              "method": "machine"
+            },
+            "empty": {
+              "rawString": "buit",
+              "tokens": {},
+              "method": "machine"
+            },
+            "isEmpty": {
+              "rawString": "{isEmpty}",
+              "tokens": {
+                "isEmpty": "isEmpty"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_FULL": {
+        "displayName": {
+          "rawString": "{inventoryFull}",
+          "tokens": {
+            "inventoryFull": "inventoryFull"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Inventari ple",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si totes les ranures tenen almenys un objecte",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["inventoryFull", "inventory_full", "full", "isFull"],
+          "entries": {
+            "inventoryFull": {
+              "rawString": "{inventoryFull}",
+              "tokens": {
+                "inventoryFull": "inventoryFull"
+              },
+              "method": "machine"
+            },
+            "inventory_full": {
+              "rawString": "{inventory_full}",
+              "tokens": {
+                "inventory_full": "inventory_full"
+              },
+              "method": "machine"
+            },
+            "full": {
+              "rawString": "ple",
+              "tokens": {},
+              "method": "machine"
+            },
+            "isFull": {
+              "rawString": "{isFull}",
+              "tokens": {
+                "isFull": "isFull"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONEMPTY": {
+        "displayName": {
+          "rawString": "{inventoryNotEmpty}",
+          "tokens": {
+            "inventoryNotEmpty": "inventoryNotEmpty"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Inventari no buit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si hi ha almenys un objecte",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "inventoryNotEmpty",
+            "inventory_not_empty",
+            "nonEmpty",
+            "hasItems"
+          ],
+          "entries": {
+            "inventoryNotEmpty": {
+              "rawString": "{inventoryNotEmpty}",
+              "tokens": {
+                "inventoryNotEmpty": "inventoryNotEmpty"
+              },
+              "method": "machine"
+            },
+            "inventory_not_empty": {
+              "rawString": "{inventory_not_empty}",
+              "tokens": {
+                "inventory_not_empty": "inventory_not_empty"
+              },
+              "method": "machine"
+            },
+            "nonEmpty": {
+              "rawString": "{nonEmpty}",
+              "tokens": {
+                "nonEmpty": "nonEmpty"
+              },
+              "method": "machine"
+            },
+            "hasItems": {
+              "rawString": "{hasItems}",
+              "tokens": {
+                "hasItems": "hasItems"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_FILLRATIO": {
+        "displayName": {
+          "rawString": "{fillRatio}",
+          "tokens": {
+            "fillRatio": "fillRatio"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Ràtio d'ompliment",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "El nombre de ranures no buides dividit pel nombre total de ranures",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "fillRatio",
+            "fill_ratio",
+            "inventoryFillRatio",
+            "inventory_fill_ratio"
+          ],
+          "entries": {
+            "fillRatio": {
+              "rawString": "{fillRatio}",
+              "tokens": {
+                "fillRatio": "fillRatio"
+              },
+              "method": "machine"
+            },
+            "fill_ratio": {
+              "rawString": "{fill_ratio}",
+              "tokens": {
+                "fill_ratio": "fill_ratio"
+              },
+              "method": "machine"
+            },
+            "inventoryFillRatio": {
+              "rawString": "{inventoryFillRatio}",
+              "tokens": {
+                "inventoryFillRatio": "inventoryFillRatio"
+              },
+              "method": "machine"
+            },
+            "inventory_fill_ratio": {
+              "rawString": "{inventory_fill_ratio}",
+              "tokens": {
+                "inventory_fill_ratio": "inventory_fill_ratio"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_COUNT": {
+        "displayName": {
+          "rawString": "{inventoryCount}",
+          "tokens": {
+            "inventoryCount": "inventoryCount"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Recompte d'inventari",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Obteniu la quantitat total d'objectes",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["inventoryCount", "inventory_count", "count", "itemCount"],
+          "entries": {
+            "inventoryCount": {
+              "rawString": "{inventoryCount}",
+              "tokens": {
+                "inventoryCount": "inventoryCount"
+              },
+              "method": "machine"
+            },
+            "inventory_count": {
+              "rawString": "{inventory_count}",
+              "tokens": {
+                "inventory_count": "inventory_count"
+              },
+              "method": "machine"
+            },
+            "count": {
+              "rawString": "recompte",
+              "tokens": {},
+              "method": "machine"
+            },
+            "itemCount": {
+              "rawString": "{itemCount}",
+              "tokens": {
+                "itemCount": "itemCount"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_SLOTS": {
+        "displayName": {
+          "rawString": "slots",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Ranures",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "El nombre de ranures de l'inventari",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["slots", "inventorySlots", "inventory_slots", "slotCount"],
+          "entries": {
+            "slots": {
+              "rawString": "slots",
+              "tokens": {},
+              "method": "machine"
+            },
+            "inventorySlots": {
+              "rawString": "{inventorySlots}",
+              "tokens": {
+                "inventorySlots": "inventorySlots"
+              },
+              "method": "machine"
+            },
+            "inventory_slots": {
+              "rawString": "{inventory_slots}",
+              "tokens": {
+                "inventory_slots": "inventory_slots"
+              },
+              "method": "machine"
+            },
+            "slotCount": {
+              "rawString": "{slotCount}",
+              "tokens": {
+                "slotCount": "slotCount"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_SLOTSFILLED": {
+        "displayName": {
+          "rawString": "{slotsFilled}",
+          "tokens": {
+            "slotsFilled": "slotsFilled"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Ranures omplertes",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "El nombre de ranures que tenen un objecte",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "slotsFilled",
+            "slots_filled",
+            "filledSlots",
+            "filled_slots"
+          ],
+          "entries": {
+            "slotsFilled": {
+              "rawString": "{slotsFilled}",
+              "tokens": {
+                "slotsFilled": "slotsFilled"
+              },
+              "method": "machine"
+            },
+            "slots_filled": {
+              "rawString": "{slots_filled}",
+              "tokens": {
+                "slots_filled": "slots_filled"
+              },
+              "method": "machine"
+            },
+            "filledSlots": {
+              "rawString": "{filledSlots}",
+              "tokens": {
+                "filledSlots": "filledSlots"
+              },
+              "method": "machine"
+            },
+            "filled_slots": {
+              "rawString": "{filled_slots}",
+              "tokens": {
+                "filled_slots": "filled_slots"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_ITEMSTACKS": {
+        "displayName": {
+          "rawString": "objectes",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Objectes",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Obté una llista dels objectes de l'inventari",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "items",
+            "itemStacks",
+            "inventoryItems",
+            "inventory_items",
+            "itemstacks",
+            "item_stacks"
+          ],
+          "entries": {
+            "items": {
+              "rawString": "items",
+              "tokens": {},
+              "method": "machine"
+            },
+            "itemStacks": {
+              "rawString": "{itemStacks}",
+              "tokens": {
+                "itemStacks": "itemStacks"
+              },
+              "method": "machine"
+            },
+            "inventoryItems": {
+              "rawString": "{inventoryItems}",
+              "tokens": {
+                "inventoryItems": "inventoryItems"
+              },
+              "method": "machine"
+            },
+            "inventory_items": {
+              "rawString": "{inventory_items}",
+              "tokens": {
+                "inventory_items": "inventory_items"
+              },
+              "method": "machine"
+            },
+            "itemstacks": {
+              "rawString": "itemstacks",
+              "tokens": {},
+              "method": "machine"
+            },
+            "item_stacks": {
+              "rawString": "{item_stacks}",
+              "tokens": {
+                "item_stacks": "item_stacks"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "OBJECT_ITEM_STACK_SLOT": {
+        "displayName": {
+          "rawString": "{slotItem}",
+          "tokens": {
+            "slotItem": "slotItem"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Objecte de la ranura",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "slotItem",
+            "slot_item",
+            "itemStackSlot",
+            "item_stack_slot",
+            "inventorySlotItem",
+            "inventory_slot_item"
+          ],
+          "entries": {
+            "slotItem": {
+              "rawString": "{slotItem}",
+              "tokens": {
+                "slotItem": "slotItem"
+              },
+              "method": "machine"
+            },
+            "slot_item": {
+              "rawString": "{slot_item}",
+              "tokens": {
+                "slot_item": "slot_item"
+              },
+              "method": "machine"
+            },
+            "itemStackSlot": {
+              "rawString": "{itemStackSlot}",
+              "tokens": {
+                "itemStackSlot": "itemStackSlot"
+              },
+              "method": "machine"
+            },
+            "item_stack_slot": {
+              "rawString": "{item_stack_slot}",
+              "tokens": {
+                "item_stack_slot": "item_stack_slot"
+              },
+              "method": "machine"
+            },
+            "inventorySlotItem": {
+              "rawString": "{inventorySlotItem}",
+              "tokens": {
+                "inventorySlotItem": "inventorySlotItem"
+              },
+              "method": "machine"
+            },
+            "inventory_slot_item": {
+              "rawString": "{inventory_slot_item}",
+              "tokens": {
+                "inventory_slot_item": "inventory_slot_item"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "slotid": {
+            "displayName": {
+              "rawString": "{ID} de ranura",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      }
+    }
+  }
+}

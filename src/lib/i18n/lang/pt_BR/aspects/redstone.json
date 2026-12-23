@@ -1,0 +1,166 @@
+{
+  "aspect": {
+    "redstone": {
+      "BOOLEAN_CLOCK": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Clock de Redstone",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Pulsa com um comprimento e intervalo configuráveis.",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["redstoneClock", "redstone_clock", "clock"],
+          "entries": {
+            "redstoneClock": null,
+            "redstone_clock": null,
+            "clock": null
+          }
+        },
+        "settings": {
+          "interval": {
+            "displayName": {
+              "rawString": "Intervalo do Pulso",
+              "tokens": {},
+              "method": "upstream"
+            }
+          },
+          "length": {
+            "displayName": {
+              "rawString": "Duração do Pulso",
+              "tokens": {},
+              "method": "upstream"
+            }
+          },
+          "offset": {
+            "displayName": {
+              "rawString": "Deslocamento de Tempo do Pulso",
+              "tokens": {},
+              "method": "upstream"
+            }
+          }
+        }
+      },
+      "BOOLEAN_HIGH": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Redstone Alto",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Se o nível de redstone está no máximo",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["redstoneHigh", "redstone_high", "high", "isRedstoneHigh"],
+          "entries": {
+            "redstoneHigh": null,
+            "redstone_high": null,
+            "high": null,
+            "isRedstoneHigh": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_LOW": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Redstone Baixo",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Se não há nível de redstone",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["redstoneLow", "redstone_low", "low", "isRedstoneLow"],
+          "entries": {
+            "redstoneLow": null,
+            "redstone_low": null,
+            "low": null,
+            "isRedstoneLow": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONLOW": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": {
+          "rawString": "Se há um nível de redstone",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "redstone",
+            "redstoneNonLow",
+            "redstone_signal",
+            "hasRedstone"
+          ],
+          "entries": {
+            "redstone": null,
+            "redstoneNonLow": null,
+            "redstone_signal": null,
+            "hasRedstone": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_COMPARATOR": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Comparador",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Obtém o valor do comparador",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["comparator", "redstoneComparator", "redstone_comparator"],
+          "entries": {
+            "comparator": null,
+            "redstoneComparator": null,
+            "redstone_comparator": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_VALUE": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": {
+          "rawString": "Obtém o nível exato de redstone",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "redstoneValue",
+            "redstoneLevel",
+            "redstone_level",
+            "signalStrength"
+          ],
+          "entries": {
+            "redstoneValue": null,
+            "redstoneLevel": null,
+            "redstone_level": null,
+            "signalStrength": null
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { Operator } from "lib/IntegratedDynamicsClasses/operators/Operator";
@@ -96,7 +97,10 @@ export const parseNumericLiteral = (
     const asDouble = canonicalDoubleString(Number(big.toString()));
     if (asDouble === undefined) {
       throw new StructuralParseError(
-        `Numeric literal ${token} is too large to be represented as a Double`
+        localize(
+          "message.error.parser.numeric-literal-s-is-too-large-to-be-represented-as-",
+          token
+        )
       );
     }
     return { type: "Double", value: asDouble };
@@ -105,7 +109,10 @@ export const parseNumericLiteral = (
     const asDouble = canonicalDoubleString(Number(token));
     if (asDouble === undefined) {
       throw new StructuralParseError(
-        `Numeric literal ${token} is too large to be represented as a Double`
+        localize(
+          "message.error.parser.numeric-literal-s-is-too-large-to-be-represented-as-",
+          token
+        )
       );
     }
     return { type: "Double", value: asDouble };
@@ -374,7 +381,12 @@ export const buildVariableValueByIdOperator = (
       const id = Number((n as any)?.valueOf?.());
       const step = steps.find((s) => s.variableId === id);
       if (!step?.node) {
-        throw new iError(`Variable with id ${id} is not in the network`);
+        throw new iError(
+          localize(
+            "message.error.parser.variable-with-id-s-is-not-in-the-network",
+            id
+          )
+        );
       }
       return ASTtoOperator(step.node);
     },

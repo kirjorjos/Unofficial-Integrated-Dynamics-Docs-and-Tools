@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import {
   Operator,
   OperatorSerializationRegistry,
@@ -50,12 +51,18 @@ export class FlipOperator<
     tag: Tag<IntegratedValue>
   ): FlipOperator<IntegratedValue, IntegratedValue> {
     if (!(tag instanceof CompoundTag)) {
-      throw new Error("Could not deserialize flip operator: not a CompoundTag");
+      throw new Error(
+        localize(
+          "message.error.values.could-not-deserialize-flip-operator-not-a-compoundta"
+        )
+      );
     }
     const compound = tag as CompoundTag;
     const flipNode = compound.get(new iString("flip"));
     if (!(flipNode instanceof CompoundTag)) {
-      throw new Error("Flip node missing or not a CompoundTag");
+      throw new Error(
+        localize("message.error.values.flip-node-missing-or-not-a-compoundtag")
+      );
     }
 
     const opNode = flipNode.get(new iString("op"));

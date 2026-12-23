@@ -1,0 +1,395 @@
+{
+  "message": {
+    "warning": {
+      "__name": {
+        "rawString": "advertiment",
+        "tokens": {},
+        "method": "machine"
+      },
+      "parser": {
+        "the-part-id-s-is-used-by-two-parts-and-parts-share-o": {
+          "rawString": "L'{ID#1} de peça {format_s} és utilitzat per dues peces, i les peces comparteixen un sol espai d'{ID#2}, així que només se'n pot col·locar una",
+          "tokens": {
+            "ID#1": "ID",
+            "ID#2": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-s-has-no-value-to-materialize-so-it-was-written-as": {
+          "rawString": "{format_s#1} {format_s#2}: no té cap valor a materialitzar, per la qual cosa s'ha escrit com a targeta d'aspecte",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-is-claimed-by-both-a-s-and-a-s-the-first-one-": {
+          "rawString": "La peça {format_s#1} és reclamada tant per un {format_s#2} com per un {format_s#3}; s'ha mantingut la primera",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-a-reader-whose-part-this-tool-cannot-emit-so-no": {
+          "rawString": "{format_s#1} és un lector la peça del qual aquesta eina no pot emetre, de manera que no s'ha escrit cap ordre de peça per a {format_s#2}; la targeta encara llegeix la peça {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "the-settings-of-the-aspect-s-of-part-s-were-given-tw": {
+          "rawString": "Els paràmetres de l'aspecte {format_s#1} de la peça {format_s#2} s'han donat dues vegades; s'han mantingut els primers",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-tag-did-not-decode-to-an-operator": {
+          "rawString": "L'etiqueta d'operador no s'ha pogut descodificar en un operador",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-decode-operator-s": {
+          "rawString": "No s'ha pogut descodificar l'operador: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-value-is-not-a-compound": {
+          "rawString": "El valor {format_s} no és un compost",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-decode-a-s-value-s": {
+          "rawString": "No s'ha pogut descodificar un valor {format_s#1}: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "infinite-lazy-list-values-cannot-be-rendered-the-lis": {
+          "rawString": "Els valors de llista infinita (grapa) no es poden representar, s'omet la llista",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-decode-a-list-proxy-s": {
+          "rawString": "No s'ha pogut descodificar un intermediari de llista: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-part-id-s-is-not-a-number-so-a-new-part-id-was-c": {
+          "rawString": "L'{ID#1} de peça \"{format_s}\" no és un nombre, així que se li ha triat un nou {ID#2} de peça",
+          "tokens": {
+            "ID#1": "ID",
+            "ID#2": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-reader-setting-s-is-not-a-number-or-a-boolean-so": {
+          "rawString": "El paràmetre del lector \"{format_s}\" no és un nombre ni un booleà, de manera que la peça s'ha deixat amb el valor predeterminat",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-part-setting-s-is-null-which-has-no-nbt-spelling": {
+          "rawString": "El paràmetre de peça \"{format_s}\" és nul, el qual no té cap representació {NBT}, així que s'ha omès",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-part-this-tool-can-emit-as-an-item-so-its": {
+          "rawString": "{format_s} no és una peça que aquesta eina pugui emetre com a {ItemStack}, així que s'han omès les seves targetes",
+          "tokens": {
+            "ItemStack": "ItemStack",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-id-s-is-held-by-s-so-it-was-not-given-as-an-ite": {
+          "rawString": "La targeta _id:{format_s#1} la té {format_s#2}, per la qual cosa no s'ha donat com un {ItemStack} propi",
+          "tokens": {
+            "ItemStack": "ItemStack",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-serializer-s-has-no-payload": {
+          "rawString": "El serialitzador d'operadors \"{format_s}\" no té cap càrrega útil",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-serializer-s-has-no-operators": {
+          "rawString": "El serialitzador d'operadors \"{format_s}\" no té operadors",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unsupported-operator-serializer-s-the-operator-is-le": {
+          "rawString": "Serialitzador d'operadors no compatible \"{format_s}\", s'omet l'operador",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-aspect-card-has-no-aspect-or-part": {
+          "rawString": "{format_s}: la targeta d'aspecte no té cap aspecte ni peça",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-s-is-not-an-aspect-this-tool-knows": {
+          "rawString": "{format_s#1}: \"{format_s#2}\" no és un aspecte que aquesta eina conegui",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-reads-aspect-s-from-part-s-which-is-not-in-the-pas": {
+          "rawString": "{format_s#1}: llegeix l'aspecte \"{format_s#2}\" de la peça {format_s#3}, la qual no es troba a la memòria intermèdia",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "s-part-s-is-a-s-which-does-not-read-aspects": {
+          "rawString": "{format_s#1}: la peça {format_s#2} és un {format_s#3}, el qual no llegeix aspectes",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "s-delay-parts-are-approximated-with-the-identity-ope": {
+          "rawString": "{format_s}: les peces de retard s'aproximen amb l'operador d'identitat",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-an-operator-card-needs-both-operatorname-and-varia": {
+          "rawString": "{format_s}: una targeta d'operador necessita tant {operatorName} com {variableIds}",
+          "tokens": {
+            "operatorName": "operatorName",
+            "variableIds": "variableIds",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-operator-application-could-not-be-decoded": {
+          "rawString": "{format_s}: l'aplicació d'operadors no s'ha pogut descodificar",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-a-valuetype-card-needs-both-typename-and-value": {
+          "rawString": "{format_s}: una targeta de tipus de valor necessita tant {typeName} com value",
+          "tokens": {
+            "typeName": "typeName",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-has-no-facade-this-tool-knows-s": {
+          "rawString": "{format_s#1}: no té cap façana que aquesta eina conegui{format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-has-no-cached-value-to-materialize-so-its-applicat": {
+          "rawString": "{format_s}: no té cap valor a cau a materialitzar, per la qual cosa s'ha mantingut la seva aplicació",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-s-is-an-interface-part-which-is-never-emitted": {
+          "rawString": "La peça {format_s#1} ({format_s#2}) és una peça d'interfície, la qual mai s'emet; les seves targetes surten per si soles",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-is-of-a-family-this-tool-cannot-emit-it-was-l": {
+          "rawString": "La peça {format_s} és d'una família que aquesta eina no pot emetre; s'ha omès",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-s-reads-part-s-which-is-not-in-the-paste-so-no-": {
+          "rawString": "La targeta {format_s#1} llegeix la peça {format_s#2}, la qual no es troba a la memòria intermèdia, així que no s'ha emès cap ordre de peça",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-s-is-in-the-paste-but-no-emitted-card-reads-i": {
+          "rawString": "La peça {format_s#1} ({format_s#2}) és a la memòria intermèdia però cap targeta emesa la llegeix; s'ha omès",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-a-stored-history-value-has-no-type-so-it-was-left-": {
+          "rawString": "{format_s}: un valor d'historial emmagatzemat no té tipus, així que s'ha omès",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-input-card-is-missing-so-its-stored-history-is": {
+          "rawString": "{format_s}: manca la targeta d'entrada, de manera que el seu historial emmagatzemat es mostra com una llista plana",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-first-was-kept": {
+          "rawString": "{format_s}. S'ha mantingut el primer",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-duplicate-s-collapsed-onto-an-identical-definition": {
+          "rawString": "{format_s#1} {format_s#2} duplicats s'han plegat sobre una definició idèntica",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "the-pasted-cards-refer-to-each-other-in-a-cycle-so-t": {
+          "rawString": "Les targetes enganxades fan referència les unes a les altres en un cicle, per la qual cosa es mantenen en l'ordre de la memòria intermèdia",
+          "tokens": {},
+          "method": "machine"
+        },
+        "blob-s-not-valid-snbt-s": {
+          "rawString": "Blob {format_s#1}: {SNBT} no vàlid ({format_s#2})",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "blob-s-not-a-setblock-give-data-get-or-compound-inpu": {
+          "rawString": "Blob {format_s}: no és un /setblock, /give, data get o entrada composta",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "blob-s-no-variable-cards-or-parts-were-found-in-it": {
+          "rawString": "Blob {format_s}: no s'hi ha trobat cap targeta de variable ni peça",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-refers-to-variable-s-which-is-not-in-the-paste": {
+          "rawString": "{format_s#1} fa referència a la variable {format_s#2}, la qual no es troba a la memòria intermèdia",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "label-prefix": {
+          "rawString": "{format_s#1}: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        }
+      },
+      "expanded": {
+        "variable-s-is-already-used-as-an-operator-on-line-s-": {
+          "rawString": "La variable \"{format_s#1}\" ja s'utilitza com a operador a la línia {format_s#2}; s'ha descartat la definició.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-s-shadows-the-operator-s-output-will-use-s-": {
+          "rawString": "La variable \"{format_s#1}\" oculta l'operador {format_s#2}. La sortida utilitzarà \"{format_s#3}\" per a l'operador.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-s-was-defined-twice-the-first-definition-wa": {
+          "rawString": "La variable \"{format_s}\" s'ha definit dues vegades; s'ha mantingut la primera definició i s'ha descartat la posterior.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-s-is-still-used-as-an-operator-s-time-s-s": {
+          "rawString": "La variable \"{format_s#1}\" encara s'utilitza com a operador {format_s#2} cop{format_s#3}{format_s#4}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          },
+          "method": "machine"
+        }
+      },
+      "snbt": {
+        "blob-s-this-command-has-no-nbt-to-format": {
+          "rawString": "Blob {format_s}: aquesta ordre no té cap {NBT} per formatar",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "blob-s-not-valid-snbt-s": {
+          "rawString": "Blob {format_s#1}: {SNBT} no vàlid ({format_s#2})",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

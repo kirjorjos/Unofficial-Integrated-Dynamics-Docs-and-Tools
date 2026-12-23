@@ -12,36 +12,9 @@ export class OPERATOR_OBJECT_ENTITY_FLUIDS extends BaseOperator<
   static override internalName =
     "integrateddynamics:entity_entityfluids" as const;
   static override numericID = 175;
-  static override nicknames = [
-    "entityEntityfluids",
-    "entityfluids",
-    "entityFluids",
-    "EntityFluids",
-    "entity_entityfluids",
-    "entity_fluids",
-  ];
   static override symbol = "entity_fluids";
   static override interactName = "entityFluids";
   static override operatorName = "entityfluids" as const;
-  static override displayName = "Entity Fluids" as const;
-  static override fullDisplayName = "Entity Entity Fluids" as const;
-  static override stringDisplayNames = [
-    "entity fluids",
-    "entity Fluids",
-    "Entity fluids",
-    "Entity Fluids",
-    "entity entity fluids",
-    "entity entity Fluids",
-    "entity Entity fluids",
-    "entity Entity Fluids",
-    "Entity entity fluids",
-    "Entity entity Fluids",
-    "Entity Entity fluids",
-    "Entity Entity Fluids",
-  ];
-  static override signatureNames = ["Entity", "Fluids"];
-  static override tooltipInfo =
-    "The fluids that are contained within this entity." as const;
 
   static override kind = "entity" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

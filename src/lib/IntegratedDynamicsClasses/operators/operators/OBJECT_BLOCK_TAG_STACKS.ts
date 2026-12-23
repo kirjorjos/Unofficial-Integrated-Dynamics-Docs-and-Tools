@@ -13,48 +13,9 @@ export class OPERATOR_OBJECT_BLOCK_TAG_STACKS extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:string_blocktag" as const;
   static override numericID = 298;
-  static override nicknames = [
-    "blocktag",
-    "blockTagStacks",
-    "BlockTagStacks",
-    "stringBlocksByTag",
-    "stringBlocktag",
-    "block_tag_stacks",
-    "string_blocks_by_tag",
-    "string_blocktag",
-  ];
   static override symbol = "block_tag_values";
   static override interactName = "stringBlocksByTag";
   static override operatorName = "blocktag" as const;
-  static override displayName = "Block Tag Values" as const;
-  static override fullDisplayName = "String Block Tag Values" as const;
-  static override stringDisplayNames = [
-    "string block tag values",
-    "string block tag Values",
-    "string block Tag values",
-    "string block Tag Values",
-    "string Block tag values",
-    "string Block tag Values",
-    "string Block Tag values",
-    "string Block Tag Values",
-    "String block tag values",
-    "String block tag Values",
-    "String block Tag values",
-    "String block Tag Values",
-    "String Block tag values",
-    "String Block tag Values",
-    "String Block Tag values",
-    "String Block Tag Values",
-    "block tag values",
-    "block tag Values",
-    "block Tag values",
-    "block Tag Values",
-    "Block tag values",
-    "Block tag Values",
-    "Block Tag values",
-    "Block Tag Values",
-  ];
-  static override signatureNames = ["Tag", "Blocks"];
 
   static override kind = "string" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

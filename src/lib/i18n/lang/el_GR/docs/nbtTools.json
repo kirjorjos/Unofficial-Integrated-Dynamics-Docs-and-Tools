@@ -1,0 +1,706 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "Η διαδρομή αυτής της επιλογής, που αντικαθίσταται πριν από την επικύρωση: το $a γίνεται .{stats.health}.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "Συγκρίνει την τιμή σε αυτό το σημείο με έναν αριθμό: 1b όταν ισχύει, αλλιώς 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "Συγκρίνει την τιμή με ένα string literal: 1b όταν είναι ίση, αλλιώς 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "Πλήθος στοιχείων της λίστας ή του compound σε αυτό το σημείο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "Διατηρεί μόνο τα θυγατρικά στοιχεία που ταιριάζουν με την εσωτερική έκφραση.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "Ο κόμβος που ελέγχει το γύρω φίλτρο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "Τι κάνει αυτό το εργαλείο",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Επικολλήστε ένα {SNBT} blob, επιθεωρήστε το ως μορφοποιημένο δέντρο, κάντε κλικ στο κλειδί που σας ενδιαφέρει, ονομάστε μία ή περισσότερες επιλογές και διαβάστε ακριβώς το string διαδρομής {NBT} που αναμένουν οι τελεστές διαδρομής.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Το {nbtPathMatchFirst} δέχεται μια ακριβή διαδρομή που χτίζεται από μία επώνυμη επιλογή.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Το {nbtPathMatchAll} δέχεται μια ελάχιστη ακριβή διαδρομή που χτίζεται σε διάφορες επώνυμες επιλογές.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Το {nbtPathTest} δέχεται μια επικυρωμένη διαδρομή δοκιμής. Παρέχεται ένα πρότυπο λογικής για τη διευκόλυνση της σύνθεσης.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "Είσοδος {SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Το {SNBT} είναι η μορφή κειμένου του {NBT}.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Οποιαδήποτε μορφή δίνει το παιχνίδι θα πρέπει να είναι έγκυρη είσοδος. Εάν διαπιστώσετε ότι κάποια δεν λειτουργεί, ανοίξτε ένα issue στο <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">{GitHub} issue tracker</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Με περισσότερα από ένα blobs, χρησιμοποιήστε τον επιλογέα Blob· το πρώτο blob είναι ενεργό από προεπιλογή.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Ένα blob που δεν μπορεί να αναλυθεί παραλείπεται με μια προειδοποίηση κάτω από την είσοδο, επιτρέποντας στα άλλα blobs να φορτώσουν κανονικά.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "Η επικόλληση αποθηκεύεται στο {URL} (?nbt=…) και αποκαθιστάται κατά την επαναφόρτωση. Η εκκαθάριση της εισόδου αφαιρεί την παράμετρο.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "η καταχώριση ονόματος μέσα στα stats",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Ένα σκέτο compound.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "το όνομα εμφάνισης του item",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Κείμενο εντολής.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "Το δέντρο και η επιλογή",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Το δέντρο μορφοποιεί το blob παρόμοια με το {JSON.stringify}(value, null, 2) για ευκολία στην πνευματική ανάλυση. Τα κενά containers γράφονται {}. Τα suffixes τύπων διατηρούνται: 1b, 5s, 1L, 1.5f, 1.0d, strings σε εισαγωγικά και [B;…], [{I};…] και [L;…].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Το δέντρο είναι μόνο για ανάγνωση: κάνοντας κλικ σε μια γραμμή την επιλέγετε και εμφανίζεται η διαδρομή της στην Επιλογή.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Τα arrays τύπων Byte, int και long εμφανίζονται ως ένα literal· τα στοιχεία τους δεν είναι προσπελάσιμα.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Επιλέξτε μια τιμή ή ένα κλειδί για προσθήκη, δώστε του ένα όνομα και πατήστε Προσθήκη για να προστεθεί στη λίστα επιλογών. Τα ονόματα πρέπει να είναι μοναδικά.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Τα επώνυμα στοιχεία μπορούν να μετονομαστούν εντός γραμμής ή να αφαιρεθούν.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "ένα θυγατρικό compound",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "ένα στοιχείο λίστας",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "ένα κλειδί που χρειάζεται εισαγωγικά",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "Σύνταξη διαδρομής",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Μια διαδρομή είναι μια αλυσίδα τμημάτων. Το $ είναι η ρίζα και μπορεί να παραλειφθεί όταν η διαδρομή ξεκινά από εκεί.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Τα τμήματα συντίθενται από αριστερά προς τα δεξιά: .{stats.health}, .Inventory[0].Count, .stats[health,name] και .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Τα &amp;&amp;, ||, ! και οι παρενθέσεις ομαδοποίησης δεν υποστηρίζονται.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Τα arrays αντιμετωπίζονται ως σύνολο· τα στοιχεία τους δεν είναι μεμονωμένα προσπελάσιμα.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Σύνταξη",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Ταιριάζει",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "η ρίζα του blob",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "ένα σύνθετο θυγατρικό στοιχείο με απλό όνομα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "ένα σύνθετο θυγατρικό στοιχείο με οποιοδήποτε όνομα (τα εισαγωγικά και οι ανάποδες κάθετοι διαφεύγουν)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "το στοιχείο της λίστας στον δείκτη n",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "ένα τμήμα λίστας· το [{start_end_step}] προσθέτει ένα βήμα",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "διάφορα ονόματα ή δείκτες αδελφών στοιχείων",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "ο αριθμός των καταχωρήσεων σε μια λίστα ή σύνθετη δομή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* ή .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "κάθε θυγατρικό στοιχείο",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "το γονικό στοιχείο",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "ο τρέχων κόμβος εντός ενός φίλτρου",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "τα θυγατρικά στοιχεία για τα οποία ισχύει η εσωτερική έκφραση",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "αριθμητική σύγκριση",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "ισότητα συμβολοσειράς",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "Οι τρεις τελεστές",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Η σελίδα παράγει μόνο τη μερική εφαρμογή: τον τελεστή και τη συμβολοσειρά διαδρομής του. Βεβαιωθείτε ότι επιλέξατε τον τελεστή πριν από την αντιγραφή.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Κάθε παράδειγμα παρακάτω ορίζει τον δικό του τελεστή όταν γίνεται κλικ σε αυτό.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Κλήση",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Υπογραφή",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Επιστρέφει",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Χρησιμοποιήστε το όταν",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "true όταν η διαδρομή ταιριάζει με οτιδήποτε, false διαφορετικά",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "χρειάζεστε μια συνθήκη",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "ο πρώτος κόμβος που ταιριάζει",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "χρειάζεστε μία τιμή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "όλοι οι κόμβοι που ταιριάζουν",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "χρειάζεστε πολλές τιμές, συμπεριλαμβανομένης μιας ελαχιστοποιημένης επιλογής αδελφών στοιχείων",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: επιλέγει επίσης και ονομάζει τον κόμβο selection1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: μια στατική αναφορά, δομημένη από δύο επώνυμες επιλογές",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "Πρότυπα λογικής",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Τα πρότυπα λογικής εφαρμόζονται μόνο στο {nbtPathTest}. Το $name αντικαθistται από τη διαδρομή μιας επώνυμης επιλογής, και ένα πρότυπο χωρίς $name είναι απλώς μια διαδρομή. Ένα μη έγκυρο πρότυπο εμφανίζει ένα σφάλμα εντός γραμμής, διατηρεί την τελευταία έγκυρη προεπισκόπηση στην οθόνη και απενεργοποιεί την Αντιγραφή λογικής.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Οι τελεστές &amp;&amp;, ||, ! και οι παρενθέσεις ομαδοποίησης δεν αποτελούν μέρος της γραμματικής.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Οι μορφές $name εμφανίζονται στον παρακάτω πίνακα.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "Έξοδοι και κοινή χρήση",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Η αντιγραφή διαδρομής αντιγράφει τη συμβολοσειρά για χρήση εντός του παιχνιδιού.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Η αντιγραφή λογικής αντιγράφει μια αναπαράσταση της εφαρμογής της συμβολοσειράς διαδρομής/δοκιμής στον τελεστή.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Το άνοιγμα στον μετατροπέα ανοίγει τη σελίδα Μετατροπείς με μια πλήρη αλυσίδα στον εφαρμοσμένο τελεστή {NBT} που επιλέχθηκε.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "Τα πρότυπα αποδέχονται ένα κυριολεκτικό διαδρομής ή σύμβολα κρατήσης <code>$name</code>·",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "δείτε τα πρότυπα λογικής",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "στον παραπάνω οδηγό.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

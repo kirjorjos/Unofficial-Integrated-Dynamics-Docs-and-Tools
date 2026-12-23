@@ -280,6 +280,7 @@ describe("inventoryReaderDerivation", () => {
 
     const slotOneReader = {
       typeName: "InventoryReader",
+      shortName: "inventory",
       aspects: {
         OBJECT_ITEM_STACK_SLOT: {
           ...(InventoryReader.aspects[

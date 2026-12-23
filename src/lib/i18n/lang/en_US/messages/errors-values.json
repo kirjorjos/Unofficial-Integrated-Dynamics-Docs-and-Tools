@@ -1,0 +1,575 @@
+{
+  "message": {
+    "error": {
+      "values": {
+        "getstrengthvsblock-method-not-implemented": {
+          "rawString": "{getStrengthVsBlock} method not implemented",
+          "tokens": {
+            "getStrengthVsBlock": "getStrengthVsBlock"
+          }
+        },
+        "canharvestblock-method-not-implemented": {
+          "rawString": "{canHarvestBlock} method not implemented",
+          "tokens": {
+            "canHarvestBlock": "canHarvestBlock"
+          }
+        },
+        "block-is-not-a-block": {
+          "rawString": "block is not a Block",
+          "tokens": {}
+        },
+        "matchcontexts-from-inbtpathexpression-ts-should-not-": {
+          "rawString": "{matchContexts} from {INbtPathExpression.ts} should not have been called!",
+          "tokens": {
+            "matchContexts": "matchContexts",
+            "INbtPathExpression.ts": "INbtPathExpression.ts"
+          }
+        },
+        "this-nbt-path-expression-has-no-navigation-keys": {
+          "rawString": "This {NBT} Path expression has no navigation keys.",
+          "tokens": {
+            "NBT": "NBT"
+          }
+        },
+        "keys-length-s-is-not-the-same-as-values-s": {
+          "rawString": "Keys (length {format_s#1}) is not the same as values ({format_s#2})",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "failed-to-parse-expression-at-pos-s-s": {
+          "rawString": "Failed to parse expression at pos '{format_s#1}': {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "nbtpathexpressionparsehandlerunion-expression-asnavi": {
+          "rawString": "{NbtPathExpressionParseHandlerUnion.Expression}#{asNavigation} is not implemented for lists",
+          "tokens": {
+            "NbtPathExpressionParseHandlerUnion.Expression": "NbtPathExpressionParseHandlerUnion.Expression",
+            "asNavigation": "asNavigation"
+          }
+        },
+        "unsupported-value-type-in-properties-s-value-s": {
+          "rawString": "Unsupported value type in Properties: {format_s#1} (value: {format_s#2})",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "cannot-serialize-value-of-type-s": {
+          "rawString": "Cannot serialize value of type {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "cannot-deserialize-value-of-type-s": {
+          "rawString": "Cannot deserialize value of type {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "cannot-get-type-name-for-value-of-type-s": {
+          "rawString": "Cannot get type name for value of type {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "index-out-of-bounds": {
+          "rawString": "Index out of bounds",
+          "tokens": {}
+        },
+        "concat-proxy-has-no-lists": {
+          "rawString": "Concat proxy has no lists",
+          "tokens": {}
+        },
+        "cannot-materialize-infinite-list": {
+          "rawString": "Cannot materialize infinite list",
+          "tokens": {}
+        },
+        "cannot-call-some-on-infinite-list": {
+          "rawString": "Cannot call some on infinite list",
+          "tokens": {}
+        },
+        "cannot-call-every-on-infinite-list": {
+          "rawString": "Cannot call every on infinite list",
+          "tokens": {}
+        },
+        "not-implemented": {
+          "rawString": "Not implemented",
+          "tokens": {}
+        },
+        "cannot-filter-infinite-list": {
+          "rawString": "Cannot filter infinite list",
+          "tokens": {}
+        },
+        "cannot-call-includes-on-infinite-list": {
+          "rawString": "Cannot call includes on infinite list",
+          "tokens": {}
+        },
+        "append-not-supported-on-mapped-proxy": {
+          "rawString": "Append not supported on Mapped proxy",
+          "tokens": {}
+        },
+        "concat-not-supported-on-mapped-proxy": {
+          "rawString": "Concat not supported on Mapped proxy",
+          "tokens": {}
+        },
+        "cannot-deserialize-lazybuilt-not-a-compoundtag": {
+          "rawString": "Cannot deserialize lazybuilt: not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "cannot-deserialize-mapped-not-a-compoundtag": {
+          "rawString": "Cannot deserialize mapped: not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "no-serialization-factory-exists-for-the-list-proxy-t": {
+          "rawString": "No serialization factory exists for the list proxy type name '{format_s}'.",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "could-not-deserialize-list-proxy-not-a-compoundtag": {
+          "rawString": "Could not deserialize list proxy: not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "proxyname-missing-or-not-a-string": {
+          "rawString": "{proxyName} missing or not a string",
+          "tokens": {
+            "proxyName": "proxyName"
+          }
+        },
+        "no-deserialization-factory-exists-for-the-list-proxy": {
+          "rawString": "No deserialization factory exists for the list proxy type name '{format_s}'.",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "could-not-deserialize-operator-not-a-compoundtag": {
+          "rawString": "Could not deserialize operator: not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "operatorname-missing-or-not-a-string": {
+          "rawString": "{operatorName} missing or not a string",
+          "tokens": {
+            "operatorName": "operatorName"
+          }
+        },
+        "operator-s-not-found": {
+          "rawString": "Operator {format_s} not found",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "operator-s-does-not-implement-serializenbt": {
+          "rawString": "Operator {format_s} does not implement {serializeNBT}",
+          "tokens": {
+            "serializeNBT": "serializeNBT",
+            "format_s": "%s"
+          }
+        },
+        "could-not-determine-operator-type-from-nbt": {
+          "rawString": "Could not determine operator type from {NBT}",
+          "tokens": {
+            "NBT": "NBT"
+          }
+        },
+        "cannot-curry-operator-with-null-undefined-argument": {
+          "rawString": "Cannot curry operator with null/undefined argument",
+          "tokens": {}
+        },
+        "unexpected-type-during-curried-evaluation-s": {
+          "rawString": "Unexpected type during curried evaluation: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "could-not-deserialize-curried-operator-not-a-compoun": {
+          "rawString": "Could not deserialize curried operator: not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "curry-node-missing-or-not-a-compoundtag": {
+          "rawString": "Curry node missing or not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "curried-operator-values-missing-or-not-a-list": {
+          "rawString": "Curried operator values missing or not a list",
+          "tokens": {}
+        },
+        "could-not-deserialize-flip-operator-not-a-compoundta": {
+          "rawString": "Could not deserialize flip operator: not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "flip-node-missing-or-not-a-compoundtag": {
+          "rawString": "Flip node missing or not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "operator-expected-s-args-got-s": {
+          "rawString": "Operator expected {format_s#1} args, got {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "evaluation-reached-a-non-operator-before-exhausting-": {
+          "rawString": "Evaluation reached a non-operator before exhausting arguments",
+          "tokens": {}
+        },
+        "cannot-apply-operator-to-null-undefined": {
+          "rawString": "Cannot apply operator to null/undefined",
+          "tokens": {}
+        },
+        "tried-to-apply-operator-to-it-s-self": {
+          "rawString": "Tried to apply operator to it's self",
+          "tokens": {}
+        },
+        "type-mismatch-s": {
+          "rawString": "Type mismatch: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "tried-to-pipe-an-operator-into-it-s-self": {
+          "rawString": "Tried to pipe an operator into it's self",
+          "tokens": {}
+        },
+        "could-not-deserialize-pipe2-operator-not-a-compoundt": {
+          "rawString": "Could not deserialize pipe2 operator: not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "pipe2-node-missing-or-not-a-compoundtag": {
+          "rawString": "Pipe2 node missing or not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "could-not-deserialize-pipe-operator-not-a-compoundta": {
+          "rawString": "Could not deserialize pipe operator: not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "pipe-node-missing-or-not-a-compoundtag": {
+          "rawString": "Pipe node missing or not a {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          }
+        },
+        "division-by-zero": {
+          "rawString": "Division by zero",
+          "tokens": {}
+        },
+        "modulus-by-zero": {
+          "rawString": "Modulus by zero",
+          "tokens": {}
+        },
+        "can-t-add-s-to-s": {
+          "rawString": "Can't add {format_s#1} to {format_s#2}[]",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "equals-multiset-not-supported-for-infinite-lists": {
+          "rawString": "Equals Multiset not supported for infinite lists.",
+          "tokens": {}
+        },
+        "equals-set-not-supported-for-infinite-lists": {
+          "rawString": "Equals Set not supported for infinite lists.",
+          "tokens": {}
+        },
+        "head-called-on-an-empty-list": {
+          "rawString": "Head called on an empty list",
+          "tokens": {}
+        },
+        "invalid-slice-range-s-s-for-list-of-length-s": {
+          "rawString": "Invalid slice range: [{format_s#1}, {format_s#2}) for list of length {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          }
+        },
+        "tail-called-on-an-empty-list": {
+          "rawString": "tail called on an empty list",
+          "tokens": {}
+        },
+        "s-is-not-a-boolean-in-s": {
+          "rawString": "{format_s#1} is not a boolean in {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-is-not-a-compound-in-s": {
+          "rawString": "{format_s#1} is not a Compound in {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-is-not-a-double-in-s": {
+          "rawString": "{format_s#1} is not a double in {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-is-not-an-integer-in-s": {
+          "rawString": "{format_s#1} is not an integer in {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-is-not-a-list-of-byte-in-s": {
+          "rawString": "{format_s#1} is not a list of byte in {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-is-not-a-list-of-int-in-s": {
+          "rawString": "{format_s#1} is not a list of int in {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-is-not-a-list-of-long-in-s": {
+          "rawString": "{format_s#1} is not a list of long in {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-is-not-a-list-of-nbt-in-s": {
+          "rawString": "{format_s#1} is not a list of {NBT} in {format_s#2}",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-is-not-a-long-in-s": {
+          "rawString": "{format_s#1} is not a long in {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-is-not-a-string-in-s": {
+          "rawString": "{format_s#1} is not a string in {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "invalid-path-s": {
+          "rawString": "Invalid path: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "entity-is-not-an-item-frame": {
+          "rawString": "Entity is not an item frame.",
+          "tokens": {}
+        },
+        "operator-expected-1-arg-got-s": {
+          "rawString": "Operator expected 1 arg, got {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "applyn-requires-all-arguments-to-be-defined-and-non-": {
+          "rawString": "applyn requires all arguments to be defined and non-null.",
+          "tokens": {}
+        },
+        "apply-n-got-too-big-a-list": {
+          "rawString": "{apply_n} got too big a list",
+          "tokens": {
+            "apply_n": "apply_n"
+          }
+        },
+        "no-operator-found-s": {
+          "rawString": "No operator found: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "pipe-expected-2-args-got-s": {
+          "rawString": "Pipe expected 2 args, got {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "can-t-pipe-a-non-operator": {
+          "rawString": "Can't pipe a non-operator",
+          "tokens": {}
+        },
+        "pipe2-expected-3-args-got-s": {
+          "rawString": "Pipe2 expected 3 args, got {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "can-t-pipe2-a-non-operator": {
+          "rawString": "Can't pipe2 a non-operator",
+          "tokens": {}
+        },
+        "could-not-parse-double-from-s-s": {
+          "rawString": "Could not parse double from \"{format_s#1}\": {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "could-not-parse-integer-from-s-s": {
+          "rawString": "Could not parse integer from \"{format_s#1}\": {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "could-not-parse-long-from-s-s": {
+          "rawString": "Could not parse long from \"{format_s#1}\": {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "could-not-parse-nbt-from-s-s": {
+          "rawString": "Could not parse nbt from \"{format_s#1}\": {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "error-s": {
+          "rawString": "Error: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "stringjoin-expects-a-list-of-strings": {
+          "rawString": "{stringJoin} expects a list of strings",
+          "tokens": {
+            "stringJoin": "stringJoin"
+          }
+        },
+        "group-index-cannot-be-negative-got-s": {
+          "rawString": "Group index cannot be negative, got {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "no-match-found-for-group-index-s-in-regex-s-on-strin": {
+          "rawString": "No match found for group index {format_s#1} in regex \"{format_s#2}\" on string \"{format_s#3}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          }
+        },
+        "index-s-not-found-in-regex-s": {
+          "rawString": "Index {format_s#1} not found in regex {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "invalid-replacement-group-reference": {
+          "rawString": "Invalid replacement group reference",
+          "tokens": {}
+        },
+        "s-does-not-support-an-overridden-simulatedvalue": {
+          "rawString": "{format_s} does not support an overridden {simulatedValue}.",
+          "tokens": {
+            "simulatedValue": "simulatedValue",
+            "format_s": "%s"
+          }
+        },
+        "expected-output-type-s-got-simulatedoutput-type-s": {
+          "rawString": "Expected output type {format_s#1}, got {simulatedOutput} type {format_s#2}",
+          "tokens": {
+            "simulatedOutput": "simulatedOutput",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "index-out-of-bounds-s": {
+          "rawString": "Index out of bounds: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "some-not-supported-on-infinite-list": {
+          "rawString": "Some not supported on infinite list",
+          "tokens": {}
+        },
+        "every-not-supported-on-infinite-list": {
+          "rawString": "Every not supported on infinite list",
+          "tokens": {}
+        },
+        "filter-not-supported-on-infinite-list": {
+          "rawString": "Filter not supported on infinite list",
+          "tokens": {}
+        },
+        "includes-not-supported-on-an-infinite-list": {
+          "rawString": "Includes not supported on an Infinite List",
+          "tokens": {}
+        },
+        "value-of-not-supported-for-infinite-list": {
+          "rawString": "Value of not supported for Infinite List",
+          "tokens": {}
+        },
+        "zero-length-string": {
+          "rawString": "Zero length string",
+          "tokens": {}
+        },
+        "invalid-number-format-for-string-s": {
+          "rawString": "Invalid number format for string \"{format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "invalid-number-format": {
+          "rawString": "Invalid number format",
+          "tokens": {}
+        },
+        "value-s-is-out-of-range-for-a-32-bit-integer": {
+          "rawString": "Value \"{format_s}\" is out of range for a 32-bit integer",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "value-s-is-out-of-range-for-a-64-bit-long": {
+          "rawString": "Value \"{format_s}\" is out of range for a 64-bit long",
+          "tokens": {
+            "format_s": "%s"
+          }
+        }
+      }
+    }
+  }
+}

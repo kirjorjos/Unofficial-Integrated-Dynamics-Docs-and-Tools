@@ -1,0 +1,796 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "That selection's path, substituted in before validation: $a becomes .{stats.health}.",
+            "tokens": {
+              "stats.health": "stats.health"
+            }
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "Compares the value at that point to a number: 1b when it holds, else 0b.",
+            "tokens": {}
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "Compares the value to a string literal: 1b when equal, else 0b.",
+            "tokens": {}
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "Entry count of the list or compound at that point.",
+            "tokens": {}
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "Keeps only the children the inner expression matches.",
+            "tokens": {}
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "The node the surrounding filter is checking.",
+            "tokens": {}
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "What this tool does",
+          "tokens": {}
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Paste an {SNBT} blob, inspect it as a formatted tree, click the key you care about, name one or more selections, and read the exact {NBT} path string the path operators expect.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            }
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "{nbtPathMatchFirst} takes an exact path built from one named selection.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            }
+          },
+          "1": {
+            "rawString": "{nbtPathMatchAll} takes a minimal exact path built across several named selections.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            }
+          },
+          "2": {
+            "rawString": "{nbtPathTest} takes a validated test path. A logic template is provided to assist in assembling.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            }
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "{SNBT} input",
+          "tokens": {
+            "SNBT": "SNBT"
+          }
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} is the text form of {NBT}.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            }
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Any format the game gives should be valid input. If you find one doesn't work, please open an issue on the <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">{GitHub} issue tracker</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            }
+          },
+          "1": {
+            "rawString": "With more than one blob, use the Blob selector; the first blob is active by default.",
+            "tokens": {}
+          },
+          "2": {
+            "rawString": "A blob that cannot be parsed is skipped with a warning under the input, allowing the other blobs to still load.",
+            "tokens": {}
+          },
+          "3": {
+            "rawString": "The paste is stored in the {URL} (?nbt=…) and restored on reload. Clearing the input removes the parameter.",
+            "tokens": {
+              "URL": "URL"
+            }
+          }
+        },
+        "samples": {
+          "0": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "{stats:{health:20,name:\"Steve\"}}"
+              }
+            },
+            "examples": {
+              "0": {
+                "code": {
+                  "rawString": "{literal}",
+                  "tokens": {
+                    "literal": ".stats.name"
+                  }
+                },
+                "operator": {
+                  "rawString": "{literal}",
+                  "tokens": {
+                    "literal": "test"
+                  }
+                },
+                "note": {
+                  "rawString": "the name entry inside stats",
+                  "tokens": {}
+                }
+              }
+            },
+            "note": {
+              "rawString": "A bare compound.",
+              "tokens": {}
+            }
+          },
+          "1": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "/give @p minecraft:stone{display:{Name:'\"Stone\"'}}"
+              }
+            },
+            "examples": {
+              "0": {
+                "code": {
+                  "rawString": "{literal}",
+                  "tokens": {
+                    "literal": ".display.Name"
+                  }
+                },
+                "operator": {
+                  "rawString": "{literal}",
+                  "tokens": {
+                    "literal": "test"
+                  }
+                },
+                "note": {
+                  "rawString": "the display name of the item",
+                  "tokens": {}
+                }
+              }
+            },
+            "note": {
+              "rawString": "Command text.",
+              "tokens": {}
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "The tree and selection",
+          "tokens": {}
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "The tree formats the blob similar to {JSON.stringify}(value, null, 2) for ease of mental parsing. Empty containers are written {}. Type suffixes are preserved: 1b, 5s, 1L, 1.5f, 1.0d, quoted strings, and [B;…], [{I};…] and [L;…].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            }
+          },
+          "1": {
+            "rawString": "The tree is read-only: clicking a row selects it and shows its path under Selection.",
+            "tokens": {}
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Byte, int and long arrays are shown as one literal; their elements are not addressable.",
+            "tokens": {}
+          },
+          "1": {
+            "rawString": "Select a value or key to add, give it a name, and press Add to add to the selection list. Names must be unique.",
+            "tokens": {}
+          },
+          "2": {
+            "rawString": "Named entries can be renamed inline or removed.",
+            "tokens": {}
+          }
+        },
+        "examples": {
+          "0": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".stats.health"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            },
+            "note": {
+              "rawString": "a compound child",
+              "tokens": {}
+            }
+          },
+          "1": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".Inventory[0].Count"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            },
+            "note": {
+              "rawString": "a list element",
+              "tokens": {}
+            }
+          },
+          "2": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "[\"my key\"]"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            },
+            "note": {
+              "rawString": "a key that needs quotes",
+              "tokens": {}
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "Path syntax",
+          "tokens": {}
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "A path is a chain of segments. $ is the root and may be left out when the path starts there.",
+            "tokens": {}
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Segments compose left to right: .{stats.health}, .Inventory[0].Count, .stats[health,name] and .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            }
+          },
+          "1": {
+            "rawString": "&amp;&amp;, ||, ! and grouping parentheses are not supported.",
+            "tokens": {}
+          },
+          "2": {
+            "rawString": "Arrays are addressed as a whole; their elements are not individually addressable.",
+            "tokens": {}
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Syntax",
+              "tokens": {}
+            },
+            "1": {
+              "rawString": "Matches",
+              "tokens": {}
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "$",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "the root of the blob",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "a compound child with a plain name",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "a compound child with any name (quotes and backslashes escaped)",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "the list element at index n",
+                "tokens": {}
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                }
+              },
+              "1": {
+                "rawString": "a list slice; [{start_end_step}] adds a step",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                }
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "several sibling names or indices",
+                "tokens": {}
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "the number of entries in a list or compound",
+                "tokens": {}
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* or .*",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "every child",
+                "tokens": {}
+              }
+            },
+            "8": {
+              "0": {
+                "rawString": "..",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "the parent",
+                "tokens": {}
+              }
+            },
+            "9": {
+              "0": {
+                "rawString": "@",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "the current node inside a filter",
+                "tokens": {}
+              }
+            },
+            "10": {
+              "0": {
+                "rawString": "[?(…)]",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "the children for which the inner expression holds",
+                "tokens": {}
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "numeric comparison",
+                "tokens": {}
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {}
+              },
+              "1": {
+                "rawString": "string equality",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".stats.health"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            }
+          },
+          "1": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".Inventory[0:2]"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            }
+          },
+          "2": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".stats[health,name]"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            }
+          },
+          "3": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".Inventory[?(@.Count > 10)]"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            }
+          },
+          "4": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".stats.health > 5"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            }
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "The three operators",
+          "tokens": {}
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "The page generates only the partial application: the operator and its path string. Make sure you pick the operator before copying.",
+            "tokens": {}
+          },
+          "1": {
+            "rawString": "Each example below sets its own operator when it is clicked.",
+            "tokens": {}
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Call",
+              "tokens": {}
+            },
+            "1": {
+              "rawString": "Signature",
+              "tokens": {}
+            },
+            "2": {
+              "rawString": "Returns",
+              "tokens": {}
+            },
+            "3": {
+              "rawString": "Use it when",
+              "tokens": {}
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                }
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              },
+              "2": {
+                "rawString": "true when the path matches anything, false otherwise",
+                "tokens": {}
+              },
+              "3": {
+                "rawString": "you need a condition",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                }
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                }
+              },
+              "2": {
+                "rawString": "the first matching node",
+                "tokens": {}
+              },
+              "3": {
+                "rawString": "you need one value",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                }
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                }
+              },
+              "2": {
+                "rawString": "all matching nodes",
+                "tokens": {}
+              },
+              "3": {
+                "rawString": "you need several values, including a minimized sibling selection",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".stats.health > 5"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            },
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              }
+            }
+          },
+          "1": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".stats.health"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "matchFirst"
+              }
+            },
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: also selects and names the node selection1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              }
+            }
+          },
+          "2": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".stats[health,name]"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "matchAll"
+              }
+            },
+            "note": {
+              "rawString": "{nbtPathMatchAll}: a static reference, built from two named selections",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              }
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "Logic templates",
+          "tokens": {}
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Logic templates only apply to {nbtPathTest}. $name is replaced by the path of a named selection, and a template with no $name is just a path. An invalid template shows an inline error, keeps the last valid preview on screen, and disables Copy logic.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            }
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;, ||, ! and grouping parentheses are not part of the grammar.",
+            "tokens": {}
+          },
+          "1": {
+            "rawString": "The $name forms are shown in the table below.",
+            "tokens": {}
+          }
+        },
+        "examples": {
+          "0": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".stats.health > 5"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            }
+          },
+          "1": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".stats.health == \"full\""
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            }
+          },
+          "2": {
+            "code": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": ".stats.health.length"
+              }
+            },
+            "operator": {
+              "rawString": "{literal}",
+              "tokens": {
+                "literal": "test"
+              }
+            }
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "Outputs and sharing",
+          "tokens": {}
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Copy path copies the string to use in-game.",
+            "tokens": {}
+          },
+          "1": {
+            "rawString": "Copy logic copies a representation of applying the path/test string to the operator.",
+            "tokens": {}
+          },
+          "2": {
+            "rawString": "Open in transformer opens the Transformers page with a full chain to the applied {NBT} operator chosen.",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "Templates accept a path literal or <code>$name</code> placeholders;",
+          "tokens": {}
+        },
+        "templateLink": {
+          "rawString": "see Logic templates",
+          "tokens": {}
+        },
+        "templateAfter": {
+          "rawString": "in the guide above.",
+          "tokens": {}
+        }
+      }
+    }
+  }
+}

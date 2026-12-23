@@ -11,26 +11,9 @@ export class OPERATOR_LIST_INTERSECTION extends BaseOperator<
   static override internalName =
     "integrateddynamics:list_intersection" as const;
   static override numericID = 278;
-  static override nicknames = [
-    "intersection",
-    "listIntersection",
-    "list_intersection",
-    "∩",
-  ];
   static override symbol = "∩";
   static override interactName = "listIntersection";
   static override operatorName = "intersection" as const;
-  static override displayName = "Intersection" as const;
-  static override fullDisplayName = "List Intersection" as const;
-  static override stringDisplayNames = [
-    "intersection",
-    "Intersection",
-    "list intersection",
-    "list Intersection",
-    "List intersection",
-    "List Intersection",
-  ];
-  static override signatureNames = ["List1", "List2", "Intersection"];
 
   static override kind = "list" as const;
   static override renderPattern = "INFIX" as const;

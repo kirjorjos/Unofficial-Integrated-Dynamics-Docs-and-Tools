@@ -1,0 +1,389 @@
+{
+  "message": {
+    "warning": {
+      "__name": {
+        "rawString": "waarskuwing",
+        "tokens": {},
+        "method": "machine"
+      },
+      "parser": {
+        "the-part-id-s-is-used-by-two-parts-and-parts-share-o": {
+          "rawString": "Die onderdeel-id {format_s} word deur twee onderdelen gebruik, en onderdelen deel een id-spasie, dus kan slegs een daarvan geplaas word",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-s-has-no-value-to-materialize-so-it-was-written-as": {
+          "rawString": "{format_s#1} {format_s#2}: het geen waarde om te materialiseer nie, dus is dit as 'n aspektekaart geskryf",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-is-claimed-by-both-a-s-and-a-s-the-first-one-": {
+          "rawString": "Onderdeel {format_s#1} word deur sowel 'n {format_s#2} as 'n {format_s#3} opgeëis; die eerste een is behou",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-a-reader-whose-part-this-tool-cannot-emit-so-no": {
+          "rawString": "{format_s#1} is 'n leser wie se onderdeel hierdie gereedskap nie kan uitstuur nie, dus is geen onderdeelopdrag vir {format_s#2} geskryf nie; die kaart lees steeds onderdeel {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "the-settings-of-the-aspect-s-of-part-s-were-given-tw": {
+          "rawString": "Die instellings van die aspek {format_s#1} van onderdeel {format_s#2} is twee keer gegee; die bevoorregte is behou",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-tag-did-not-decode-to-an-operator": {
+          "rawString": "Operatortag het nie na 'n operator gedekodeer nie",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-decode-operator-s": {
+          "rawString": "Kon nie operator dekodeer nie: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-value-is-not-a-compound": {
+          "rawString": "{format_s}-waarde is nie 'n samestelling nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-decode-a-s-value-s": {
+          "rawString": "Kon nie 'n {format_s#1}-waarde dekodeer nie: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "infinite-lazy-list-values-cannot-be-rendered-the-lis": {
+          "rawString": "Ewige (lui) lyswaardes kan nie gerender word nie, die lys word weggelaat",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-decode-a-list-proxy-s": {
+          "rawString": "Kon nie 'n lysinstaanwaarde dekodeer nie: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-part-id-s-is-not-a-number-so-a-new-part-id-was-c": {
+          "rawString": "Die onderdeel-id \"{format_s}\" is nie 'n syfer nie, dus is 'n nuwe onderdeel-id daarvoor gekies",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-reader-setting-s-is-not-a-number-or-a-boolean-so": {
+          "rawString": "Die leserinstelling \"{format_s}\" is nie 'n syfer of 'n boolewaarde nie, dus is die onderdeel met die verstek gelaat",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-part-setting-s-is-null-which-has-no-nbt-spelling": {
+          "rawString": "Die onderdeelinstelling \"{format_s}\" is null, wat geen {NBT}-spelling het nie, dus is dit weggelaat",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-part-this-tool-can-emit-as-an-item-so-its": {
+          "rawString": "{format_s} is nie 'n onderdeel wat hierdie gereedskap as 'n item kan uitstuur nie, dus is sy kaarte weggelaat",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-id-s-is-held-by-s-so-it-was-not-given-as-an-ite": {
+          "rawString": "Kaart _id:{format_s#1} word deur {format_s#2} gehou, dus is dit nie as 'n eie item gegee nie",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-serializer-s-has-no-payload": {
+          "rawString": "Operatorserialiseerder \"{format_s}\" het geen vrag nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-serializer-s-has-no-operators": {
+          "rawString": "Operatorserialiseerder \"{format_s}\" het geen operators nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unsupported-operator-serializer-s-the-operator-is-le": {
+          "rawString": "Ondersteunde operatorserialiseerder \"{format_s}\" nie, die operator word weggelaat",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-aspect-card-has-no-aspect-or-part": {
+          "rawString": "{format_s}: die aspektekaart het geen aspek of onderdeel nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-s-is-not-an-aspect-this-tool-knows": {
+          "rawString": "{format_s#1}: \"{format_s#2}\" is nie 'n aspek wat hierdie gereedskap ken nie",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-reads-aspect-s-from-part-s-which-is-not-in-the-pas": {
+          "rawString": "{format_s#1}: lees aspek \"{format_s#2}\" van onderdeel {format_s#3}, wat nie in die plakstuk is nie",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "s-part-s-is-a-s-which-does-not-read-aspects": {
+          "rawString": "{format_s#1}: onderdeel {format_s#2} is 'n {format_s#3}, wat nie aspekte lees nie",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "s-delay-parts-are-approximated-with-the-identity-ope": {
+          "rawString": "{format_s}: vertragingsonderdelen word benader met die identiteitsoperator",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-an-operator-card-needs-both-operatorname-and-varia": {
+          "rawString": "{format_s}: 'n operatorkaart benodig sowel {operatorName} as {variableIds}",
+          "tokens": {
+            "operatorName": "operatorName",
+            "variableIds": "variableIds",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-operator-application-could-not-be-decoded": {
+          "rawString": "{format_s}: die operatortoepassing kon nie gedekodeer word nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-a-valuetype-card-needs-both-typename-and-value": {
+          "rawString": "{format_s}: 'n waardetipekaart benodig sowel {typeName} as value",
+          "tokens": {
+            "typeName": "typeName",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-has-no-facade-this-tool-knows-s": {
+          "rawString": "{format_s#1}: het geen fasade wat hierdie gereedskap ken nie{format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-has-no-cached-value-to-materialize-so-its-applicat": {
+          "rawString": "{format_s}: het geen gekaste waarde om te materialiseer nie, dus is sy toepassing behou",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-s-is-an-interface-part-which-is-never-emitted": {
+          "rawString": "Onderdeel {format_s#1} ({format_s#2}) is 'n koppelvlakonderdeel wat nooit uitgestuur word nie; sy kaarte kom vanself te voorskyn",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-is-of-a-family-this-tool-cannot-emit-it-was-l": {
+          "rawString": "Onderdeel {format_s} is van 'n familie wat hierdie gereedskap nie kan uitstuur nie; dit is weggelaat",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-s-reads-part-s-which-is-not-in-the-paste-so-no-": {
+          "rawString": "Kaart {format_s#1} lees onderdeel {format_s#2}, wat nie in die plakstuk is nie, dus is geen onderdeelopdrag uitgestuur nie",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-s-is-in-the-paste-but-no-emitted-card-reads-i": {
+          "rawString": "Onderdeel {format_s#1} ({format_s#2}) is in die plakstuk maar geen uitgestuurde kaart lees dit nie; dit is weggelaat",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-a-stored-history-value-has-no-type-so-it-was-left-": {
+          "rawString": "{format_s}: 'n gestoor geskiedeniswaarde het geen tipe nie, dus is dit weggelaat",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-input-card-is-missing-so-its-stored-history-is": {
+          "rawString": "{format_s}: die invoerkaart ontbreek, dus word sy gestoor geskiedenis as 'n plain lys gewys",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-first-was-kept": {
+          "rawString": "{format_s}. Die eerste is behou",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-duplicate-s-collapsed-onto-an-identical-definition": {
+          "rawString": "{format_s#1} duplikaat {format_s#2} op 'n identiese definisie ineengestort",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "the-pasted-cards-refer-to-each-other-in-a-cycle-so-t": {
+          "rawString": "Die geplakte kaarte verwys na mekaar in 'n kringloop, dus word hulle in die plakstuk se volgorde gelaat",
+          "tokens": {},
+          "method": "machine"
+        },
+        "blob-s-not-valid-snbt-s": {
+          "rawString": "Blob {format_s#1}: nie geldige {SNBT} nie ({format_s#2})",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "blob-s-not-a-setblock-give-data-get-or-compound-inpu": {
+          "rawString": "Blob {format_s}: nie 'n /setblock, /give, data get of samestellingsinvoer nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "blob-s-no-variable-cards-or-parts-were-found-in-it": {
+          "rawString": "Blob {format_s}: geen veranderlikekaarte of onderdelen is daarin gevind nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-refers-to-variable-s-which-is-not-in-the-paste": {
+          "rawString": "{format_s#1} verwys na veranderlike {format_s#2}, wat nie in die plakstuk is nie",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "label-prefix": {
+          "rawString": "{format_s#1}: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        }
+      },
+      "expanded": {
+        "variable-s-is-already-used-as-an-operator-on-line-s-": {
+          "rawString": "Veranderlike \"{format_s#1}\" word reeds as 'n operator op reël {format_s#2} gebruik; die definisie is laat vaar.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-s-shadows-the-operator-s-output-will-use-s-": {
+          "rawString": "Veranderlike \"{format_s#1}\" skadu die operator {format_s#2}. Uitvoer sal \"{format_s#3}\" vir die operator gebruik.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-s-was-defined-twice-the-first-definition-wa": {
+          "rawString": "Veranderlike \"{format_s}\" is twee keer gedefinieer; die eerste definisie is behou en die latere een is laat vaar.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-s-is-still-used-as-an-operator-s-time-s-s": {
+          "rawString": "Veranderlike \"{format_s#1}\" word steeds as 'n operator {format_s#2} keer{format_s#3}{format_s#4} gebruik.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          },
+          "method": "machine"
+        }
+      },
+      "snbt": {
+        "blob-s-this-command-has-no-nbt-to-format": {
+          "rawString": "Blob {format_s}: hierdie opdrag het geen {NBT} om te formateer nie",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "blob-s-not-valid-snbt-s": {
+          "rawString": "Blob {format_s#1}: nie geldige {SNBT} nie ({format_s#2})",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

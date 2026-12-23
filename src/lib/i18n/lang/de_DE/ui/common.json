@@ -1,0 +1,467 @@
+{
+  "ui": {
+    "common": {
+      "resetLayout": {
+        "rawString": "Layout zurücksetzen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "clear": {
+        "rawString": "Leeren",
+        "tokens": {},
+        "method": "machine"
+      },
+      "visual": {
+        "apply": {
+          "rawString": "Anwenden",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe": {
+          "rawString": "Rohr",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe2": {
+          "rawString": "Rohr 2",
+          "tokens": {},
+          "method": "machine"
+        },
+        "flip": {
+          "rawString": "Umkehren",
+          "tokens": {},
+          "method": "machine"
+        },
+        "list": {
+          "rawString": "Liste",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variable": {
+          "rawString": "Variable",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableCard": {
+          "rawString": "Variablenkarte",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "proxy": {
+          "rawString": "Proxy",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delayer": {
+          "rawString": "Verzögerer",
+          "tokens": {},
+          "method": "machine"
+        },
+        "materializer": {
+          "rawString": "Materialisierer",
+          "tokens": {},
+          "method": "machine"
+        },
+        "labeller": {
+          "rawString": "Etikettierer",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "ticksPerOperation": {
+          "rawString": "Ticks/Operation",
+          "tokens": {},
+          "method": "machine"
+        },
+        "capacity": {
+          "rawString": "Kapazität",
+          "tokens": {},
+          "method": "machine"
+        },
+        "any": {
+          "rawString": "Beliebig",
+          "tokens": {},
+          "method": "machine"
+        },
+        "named": {
+          "rawString": "Benannt",
+          "tokens": {},
+          "method": "machine"
+        },
+        "uniquelyNamed": {
+          "rawString": "Eindeutig benannt",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableIdLine": {
+          "rawString": "{color_e}{color_o#1}Variablen-{ID}: {color_r}{color_o#2}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o#1": "§o",
+            "color_r": "§r",
+            "color_o#2": "§o",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "typeLine": {
+          "rawString": "{color_e}Typ: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "valueLine": {
+          "rawString": "{color_e}{color_o}Wert: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o": "§o",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operatorLine": {
+          "rawString": "{color_e}Operator: {color_r}{format_s#1} ({format_s#2})",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "categoryLine": {
+          "rawString": "{color_e}Kategorie: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "outputTypeLine": {
+          "rawString": "{color_e}Ausgabetyp: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variableIdsLine": {
+          "rawString": "{color_e}Variablen-IDs: {color_r}{color_o}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "color_o": "§o",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "aspectLine": {
+          "rawString": "{color_e}Aspekt: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "partIdLine": {
+          "rawString": "{color_e}Teil-{ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "proxyIdLine": {
+          "rawString": "{color_e}Proxy-{ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "signatureLine": {
+          "rawString": "{color_e}Signatur: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "inputTypeLine": {
+          "rawString": "{color_e}Eingabetyp {format_s#1}: {color_r}{format_s#2}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInputLine": {
+          "rawString": "{color_e}Erwarteter Typ: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLine": {
+          "rawString": "{color_e}Erwartete Ausgabe: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedTypeLinePlain": {
+          "rawString": "{color_e}Erwarteter Typ: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLinePlain": {
+          "rawString": "{color_e}Erwartete Ausgabe: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInput": {
+          "rawString": "Erwartete Eingabe",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expectedOutput": {
+          "rawString": "Erwartete Ausgabe",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "add": {
+        "rawString": "Hinzufügen",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "remove": {
+        "rawString": "Entfernen",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "none": {
+        "rawString": "Keine(r)",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "search": {
+        "rawString": "Suchen...",
+        "tokens": {},
+        "method": "machine"
+      },
+      "selectPage": {
+        "rawString": "Seite auswählen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "settings": {
+        "rawString": "Einstellungen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "signature": {
+        "rawString": "Signatur",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyOutput": {
+        "rawString": "Ausgabe kopieren",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyPath": {
+        "rawString": "Pfad kopieren",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyLogic": {
+        "rawString": "Logik kopieren",
+        "tokens": {},
+        "method": "machine"
+      },
+      "openInTransformer": {
+        "rawString": "Im Transformator öffnen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expandAll": {
+        "rawString": "Alle ausklappen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapseAll": {
+        "rawString": "Alle einklappen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expand": {
+        "rawString": "Ausklappen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapse": {
+        "rawString": "Einklappen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "detected": {
+        "rawString": "Erkannt: {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "step": {
+        "rawString": "Schritt {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "move": {
+        "rawString": "Verschieben",
+        "tokens": {},
+        "method": "machine"
+      },
+      "dragTile": {
+        "rawString": "Ziehen, um Kachel neu anzuordnen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "options": {
+        "error": {
+          "rawString": "Fehler",
+          "tokens": {},
+          "method": "machine"
+        },
+        "warn": {
+          "rawString": "Warnung",
+          "tokens": {},
+          "method": "machine"
+        },
+        "hardError": {
+          "rawString": "Schwacher Fehler",
+          "tokens": {},
+          "method": "machine"
+        },
+        "varId": {
+          "rawString": "Var-{ID}",
+          "tokens": {
+            "ID": "ID"
+          },
+          "method": "machine"
+        }
+      },
+      "tree": {
+        "entryCount": {
+          "one": {
+            "rawString": "{format_s} Eintrag",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "{format_s} Einträge",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        },
+        "elementCount": {
+          "one": {
+            "rawString": "{format_s} Element",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "{format_s} Elemente",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "status": {
+        "copiedPath": {
+          "rawString": "Pfad kopiert.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedLogic": {
+          "rawString": "Logik kopiert.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedOutput": {
+          "rawString": "Ausgabe kopiert.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "detected": {
+          "rawString": "{format_s#1} erkannt. Ausgabe als {format_s#2}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "loadedState": {
+          "rawString": "Zustand aus {URL} geladen.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        },
+        "loadedOutput": {
+          "rawString": "Ausgabe aus {URL} geladen.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        }
+      },
+      "confirm": {
+        "replaceInput": {
+          "rawString": "Die aktuelle Eingabe durch dieses Beispiel ersetzen?",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expandLarge": {
+          "rawString": "Dieses Blob ist sehr groß; das vollständige Aufklappen kann langsam sein. Fortfahren?",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

@@ -7,37 +7,9 @@ import { Entity } from "lib/IntegratedDynamicsClasses/Entity";
 export class OPERATOR_ENTITY_ITEM extends BaseOperator<Entity, Item> {
   static override internalName = "integrateddynamics:entity_item" as const;
   static override numericID = 30;
-  static override nicknames = [
-    "entityItem",
-    "entityItemstack",
-    "entityItemStack",
-    "EntityItemstack",
-    "item",
-    "entity_item",
-    "entity_item_stack",
-    "entity_itemstack",
-  ];
   static override symbol = "item";
   static override interactName = "entityItem";
   static override operatorName = "item" as const;
-  static override displayName = "Item" as const;
-  static override fullDisplayName = "Entity Item" as const;
-  static override stringDisplayNames = [
-    "entity item",
-    "entity Item",
-    "Entity item",
-    "Entity Item",
-    "entity itemstack",
-    "entity Itemstack",
-    "entity itemStack",
-    "entity ItemStack",
-    "Entity itemstack",
-    "Entity Itemstack",
-    "Entity itemStack",
-    "Entity ItemStack",
-  ];
-  static override signatureNames = ["Entity", "Item"];
-  static override tooltipInfo = "The item from the item entity" as const;
 
   static override kind = "entity" as const;
   static override renderPattern = "SUFFIX_1" as const;

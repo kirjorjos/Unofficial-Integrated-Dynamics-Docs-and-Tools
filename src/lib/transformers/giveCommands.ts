@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { ByteTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/ByteTag";
 import { CompoundTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/CompoundTag";
 import { IntArrayTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/IntArrayTag";
@@ -150,7 +151,10 @@ const materializedCardTag = (
   if (card.typeName === undefined || !card.cached || !(cached instanceof Tag)) {
     const label = card.id === undefined ? "A card" : `Card _id:${card.id}`;
     warnings.push(
-      `${label}: has no cached value to materialize, so its application was kept`
+      localize(
+        "message.warning.parser.s-has-no-cached-value-to-materialize-so-its-applicat",
+        label
+      )
     );
     return cardTag(card, remap);
   }
@@ -299,7 +303,11 @@ export const inputToGiveCommands = (
   const partCommand = (part: ParsedPart): string | null => {
     if (isInterfacePart(part)) {
       warnings.push(
-        `Part ${part.partId ?? "(no id)"} (${partTypeOf(part)}) is an interface part, which is never emitted; its cards come out on their own`
+        localize(
+          "message.warning.parser.part-s-s-is-an-interface-part-which-is-never-emitted",
+          part.partId ?? "(no id)",
+          partTypeOf(part)
+        )
       );
       return null;
     }
@@ -308,7 +316,10 @@ export const inputToGiveCommands = (
       (part.partType === undefined ? undefined : getPartItemId(part.partType));
     if (itemId === undefined) {
       warnings.push(
-        `Part ${part.partId ?? "(no id)"} is of a family this tool cannot emit; it was left out`
+        localize(
+          "message.warning.parser.part-s-is-of-a-family-this-tool-cannot-emit-it-was-l",
+          part.partId ?? "(no id)"
+        )
       );
       return null;
     }
@@ -333,7 +344,11 @@ export const inputToGiveCommands = (
       if (part !== undefined) emitPart(part);
       else {
         warnings.push(
-          `Card ${card.id ?? "(no id)"} reads part ${partId}, which is not in the paste, so no part command was emitted`
+          localize(
+            "message.warning.parser.card-s-reads-part-s-which-is-not-in-the-paste-so-no-",
+            card.id ?? "(no id)",
+            partId
+          )
         );
       }
     }
@@ -349,9 +364,11 @@ export const inputToGiveCommands = (
       );
       if (!read && part.cards.length === 0) {
         warnings.push(
-          `Part ${part.partId ?? "(no id)"} (${
+          localize(
+            "message.warning.parser.part-s-s-is-in-the-paste-but-no-emitted-card-reads-i",
+            part.partId ?? "(no id)",
             part.partType ?? "unknown type"
-          }) is in the paste but no emitted card reads it; it was left out`
+          )
         );
       }
     }

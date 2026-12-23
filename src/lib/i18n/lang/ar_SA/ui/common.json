@@ -1,0 +1,465 @@
+{
+  "ui": {
+    "common": {
+      "resetLayout": {
+        "rawString": "إعادة ضبط التخطيط",
+        "tokens": {},
+        "method": "machine"
+      },
+      "clear": {
+        "rawString": "مسح",
+        "tokens": {},
+        "method": "machine"
+      },
+      "visual": {
+        "apply": {
+          "rawString": "تطبيق",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe": {
+          "rawString": "أنبوب",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe2": {
+          "rawString": "أنبوب 2",
+          "tokens": {},
+          "method": "machine"
+        },
+        "flip": {
+          "rawString": "قلب",
+          "tokens": {},
+          "method": "machine"
+        },
+        "list": {
+          "rawString": "قائمة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variable": {
+          "rawString": "متغير",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableCard": {
+          "rawString": "Variable Card",
+          "tokens": {},
+          "method": "machine"
+        },
+        "proxy": {
+          "rawString": "وكيل",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delayer": {
+          "rawString": "مؤخر",
+          "tokens": {},
+          "method": "machine"
+        },
+        "materializer": {
+          "rawString": "مجسم",
+          "tokens": {},
+          "method": "machine"
+        },
+        "labeller": {
+          "rawString": "موسم",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ticksPerOperation": {
+          "rawString": "نقرات/عملية",
+          "tokens": {},
+          "method": "machine"
+        },
+        "capacity": {
+          "rawString": "السعة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "any": {
+          "rawString": "أي",
+          "tokens": {},
+          "method": "machine"
+        },
+        "named": {
+          "rawString": "مسمى",
+          "tokens": {},
+          "method": "machine"
+        },
+        "uniquelyNamed": {
+          "rawString": "مسمى بشكل فريد",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableIdLine": {
+          "rawString": "{color_e}{color_o#1}Variable {ID}: {color_r}{color_o#2}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o#1": "§o",
+            "color_r": "§r",
+            "color_o#2": "§o",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "typeLine": {
+          "rawString": "{color_e}Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "valueLine": {
+          "rawString": "{color_e}{color_o}Value: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o": "§o",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operatorLine": {
+          "rawString": "{color_e}Operator: {color_r}{format_s#1} ({format_s#2})",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "categoryLine": {
+          "rawString": "{color_e}Category: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "outputTypeLine": {
+          "rawString": "{color_e}Output Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variableIdsLine": {
+          "rawString": "{color_e}Variable IDs: {color_r}{color_o}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "color_o": "§o",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "aspectLine": {
+          "rawString": "{color_e}Aspect: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "partIdLine": {
+          "rawString": "{color_e}Part {ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "proxyIdLine": {
+          "rawString": "{color_e}Proxy {ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "signatureLine": {
+          "rawString": "{color_e}Signature: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "inputTypeLine": {
+          "rawString": "{color_e}Input Type {format_s#1}: {color_r}{format_s#2}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInputLine": {
+          "rawString": "{color_e}Expected Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLine": {
+          "rawString": "{color_e}Expected Output: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedTypeLinePlain": {
+          "rawString": "{color_e}Expected Type: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLinePlain": {
+          "rawString": "{color_e}Expected Output: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInput": {
+          "rawString": "الإدخال المتوقع",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expectedOutput": {
+          "rawString": "الإخراج المتوقع",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "add": {
+        "rawString": "إضافة",
+        "tokens": {},
+        "method": "machine"
+      },
+      "remove": {
+        "rawString": "إزالة",
+        "tokens": {},
+        "method": "machine"
+      },
+      "none": {
+        "rawString": "لاشيء",
+        "tokens": {},
+        "method": "machine"
+      },
+      "search": {
+        "rawString": "بحث...",
+        "tokens": {},
+        "method": "machine"
+      },
+      "selectPage": {
+        "rawString": "اختر صفحة",
+        "tokens": {},
+        "method": "machine"
+      },
+      "settings": {
+        "rawString": "الإعدادات",
+        "tokens": {},
+        "method": "machine"
+      },
+      "signature": {
+        "rawString": "التوقيع",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyOutput": {
+        "rawString": "نسخ الإخراج",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyPath": {
+        "rawString": "نسخ المسار",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyLogic": {
+        "rawString": "نسخ المنطق",
+        "tokens": {},
+        "method": "machine"
+      },
+      "openInTransformer": {
+        "rawString": "فتح في المحول",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expandAll": {
+        "rawString": "توسيع الكل",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapseAll": {
+        "rawString": "طي الكل",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expand": {
+        "rawString": "توسيع",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapse": {
+        "rawString": "طي",
+        "tokens": {},
+        "method": "machine"
+      },
+      "detected": {
+        "rawString": "تم اكتشاف: {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "step": {
+        "rawString": "الخطوة {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "move": {
+        "rawString": "نقل",
+        "tokens": {},
+        "method": "machine"
+      },
+      "dragTile": {
+        "rawString": "اسحب لإعادة ترتيب البلاطة",
+        "tokens": {},
+        "method": "machine"
+      },
+      "options": {
+        "error": {
+          "rawString": "خطأ",
+          "tokens": {},
+          "method": "machine"
+        },
+        "warn": {
+          "rawString": "تحذير",
+          "tokens": {},
+          "method": "machine"
+        },
+        "hardError": {
+          "rawString": "خطأ فادح",
+          "tokens": {},
+          "method": "machine"
+        },
+        "varId": {
+          "rawString": "معرف المتغير",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "tree": {
+        "entryCount": {
+          "one": {
+            "rawString": "إدخال {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "إدخالات {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        },
+        "elementCount": {
+          "one": {
+            "rawString": "عنصر {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "عناصر {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "status": {
+        "copiedPath": {
+          "rawString": "تم نسخ المسار.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedLogic": {
+          "rawString": "تم نسخ المنطق.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedOutput": {
+          "rawString": "تم نسخ الناتج.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "detected": {
+          "rawString": "تم اكتشاف {format_s#1}. يتم الإخراج كـ {format_s#2}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "loadedState": {
+          "rawString": "تم تحميل الحالة من عنوان {URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        },
+        "loadedOutput": {
+          "rawString": "تم تحميل الناتج من عنوان {URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        }
+      },
+      "confirm": {
+        "replaceInput": {
+          "rawString": "استبدال الإدخال الحالي بهذا المثال؟",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expandLarge": {
+          "rawString": "هذا العنصر كبير جداً؛ قد يكون توسيع كل شيء بطيئاً. هل تريد المتابعة؟",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

@@ -10,36 +10,9 @@ export class OPERATOR_OBJECT_ENTITY_MOUNTED extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:entity_mounted" as const;
   static override numericID = 34;
-  static override nicknames = [
-    "entityMounted",
-    "EntityMounted",
-    "entitysMounted",
-    "mounted",
-    "entity_mounted",
-    "entitys_mounted",
-  ];
   static override symbol = "mounted";
   static override interactName = "entityMounted";
   static override operatorName = "mounted" as const;
-  static override displayName = "Mounted Entities" as const;
-  static override fullDisplayName = "Entity Mounted Entities" as const;
-  static override stringDisplayNames = [
-    "mounted entities",
-    "mounted Entities",
-    "Mounted entities",
-    "Mounted Entities",
-    "entity mounted entities",
-    "entity mounted Entities",
-    "entity Mounted entities",
-    "entity Mounted Entities",
-    "Entity mounted entities",
-    "Entity mounted Entities",
-    "Entity Mounted entities",
-    "Entity Mounted Entities",
-  ];
-  static override signatureNames = ["Entity", "Mounted"];
-  static override tooltipInfo =
-    "The entities that are currently mounted on the given entity." as const;
 
   static override kind = "entity" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

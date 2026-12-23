@@ -1,0 +1,280 @@
+{
+  "aspect": {
+    "inventory": {
+      "BOOLEAN_APPLICABLE": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Est un inventaire",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Si la cible possède un inventaire",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "isInventory",
+            "inventoryApplicable",
+            "inventory_applicable",
+            "is_inventory"
+          ],
+          "entries": {
+            "isInventory": null,
+            "inventoryApplicable": null,
+            "inventory_applicable": null,
+            "is_inventory": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_EMPTY": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Inventaire vide",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Si tous les emplacements sont vides",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["inventoryEmpty", "inventory_empty", "empty", "isEmpty"],
+          "entries": {
+            "inventoryEmpty": null,
+            "inventory_empty": null,
+            "empty": null,
+            "isEmpty": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_FULL": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Inventaire plein",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Si tous les emplacements contiennent au moins un objet",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["inventoryFull", "inventory_full", "full", "isFull"],
+          "entries": {
+            "inventoryFull": null,
+            "inventory_full": null,
+            "full": null,
+            "isFull": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONEMPTY": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Inventaire non vide",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "S'il y a au moins un objet",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "inventoryNotEmpty",
+            "inventory_not_empty",
+            "nonEmpty",
+            "hasItems"
+          ],
+          "entries": {
+            "inventoryNotEmpty": null,
+            "inventory_not_empty": null,
+            "nonEmpty": null,
+            "hasItems": null
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_FILLRATIO": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Taux de remplissage",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Le nombre d'emplacements non vides divisé par le nombre total d'emplacements",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "fillRatio",
+            "fill_ratio",
+            "inventoryFillRatio",
+            "inventory_fill_ratio"
+          ],
+          "entries": {
+            "fillRatio": null,
+            "fill_ratio": null,
+            "inventoryFillRatio": null,
+            "inventory_fill_ratio": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_COUNT": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Nombre d'objets de l'inventaire",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Obtient la quantité totale d'objets",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["inventoryCount", "inventory_count", "count", "itemCount"],
+          "entries": {
+            "inventoryCount": null,
+            "inventory_count": null,
+            "count": null,
+            "itemCount": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_SLOTS": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Emplacements",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Le nombre d'emplacements dans l'inventaire",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["slots", "inventorySlots", "inventory_slots", "slotCount"],
+          "entries": {
+            "slots": null,
+            "inventorySlots": null,
+            "inventory_slots": null,
+            "slotCount": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_SLOTSFILLED": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Emplacements remplis",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Le nombre d'emplacements contenant un objet",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "slotsFilled",
+            "slots_filled",
+            "filledSlots",
+            "filled_slots"
+          ],
+          "entries": {
+            "slotsFilled": null,
+            "slots_filled": null,
+            "filledSlots": null,
+            "filled_slots": null
+          }
+        },
+        "settings": {}
+      },
+      "LIST_ITEMSTACKS": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Objets",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "Obtient une liste des objets dans l'inventaire",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "items",
+            "itemStacks",
+            "inventoryItems",
+            "inventory_items",
+            "itemstacks",
+            "item_stacks"
+          ],
+          "entries": {
+            "items": null,
+            "itemStacks": null,
+            "inventoryItems": null,
+            "inventory_items": null,
+            "itemstacks": null,
+            "item_stacks": null
+          }
+        },
+        "settings": {}
+      },
+      "OBJECT_ITEM_STACK_SLOT": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "Objet de l'emplacement",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "slotItem",
+            "slot_item",
+            "itemStackSlot",
+            "item_stack_slot",
+            "inventorySlotItem",
+            "inventory_slot_item"
+          ],
+          "entries": {
+            "slotItem": null,
+            "slot_item": null,
+            "itemStackSlot": null,
+            "item_stack_slot": null,
+            "inventorySlotItem": null,
+            "inventory_slot_item": null
+          }
+        },
+        "settings": {
+          "slotid": {
+            "displayName": {
+              "rawString": "{ID} de l'emplacement",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "upstream"
+            }
+          }
+        }
+      }
+    }
+  }
+}

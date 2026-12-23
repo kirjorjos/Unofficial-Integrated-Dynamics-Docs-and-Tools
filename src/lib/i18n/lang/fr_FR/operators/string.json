@@ -1,0 +1,1176 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "string": {
+          "name": {
+            "rawString": "Chaîne",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "Chaîne {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "string": {
+        "blocktag": {
+          "displayName": {
+            "rawString": "Valeurs des tags du bloc",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "blocktag",
+              "blockTagStacks",
+              "BlockTagStacks",
+              "stringBlocksByTag",
+              "stringBlocktag",
+              "block_tag_stacks",
+              "string_blocks_by_tag",
+              "string_blocktag"
+            ],
+            "entries": {
+              "blocktag": null,
+              "blockTagStacks": null,
+              "BlockTagStacks": null,
+              "stringBlocksByTag": null,
+              "stringBlocktag": null,
+              "block_tag_stacks": null,
+              "string_blocks_by_tag": null,
+              "string_blocktag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string block tag values",
+              "block tag values",
+              "valeurs des tags du bloc"
+            ],
+            "entries": {
+              "string block tag values": null,
+              "block tag values": null,
+              "valeurs des tags du bloc": {
+                "rawString": "valeurs des tags du bloc",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Blocks"],
+            "entries": {
+              "Tag": null,
+              "Blocks": null
+            }
+          }
+        },
+        "concat": {
+          "displayName": {
+            "rawString": "Concaténer",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Concatène les deux chaînes données en une seule",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "stringConcat",
+              "stringConcatenate",
+              "string_concat",
+              "string_concatenate"
+            ],
+            "entries": {
+              "stringConcat": null,
+              "stringConcatenate": null,
+              "string_concat": null,
+              "string_concatenate": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string concat"],
+            "entries": {
+              "string concat": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Prefix", "Suffix", "Combined"],
+            "entries": {
+              "Prefix": null,
+              "Suffix": null,
+              "Combined": null
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "La chaîne contient",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Si la sous-chaîne donnée est contenue dans la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["scontains", "stringContains", "string_contains"],
+            "entries": {
+              "scontains": null,
+              "stringContains": null,
+              "string_contains": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string contains",
+              "la chaîne contient",
+              "string string contains"
+            ],
+            "entries": {
+              "string contains": null,
+              "la chaîne contient": {
+                "rawString": "la chaîne contient",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string string contains": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Result"],
+            "entries": {
+              "Needle": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "contains_regex": {
+          "displayName": {
+            "rawString": "Contient une expression régulière",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Si l'expression régulière donnée correspond à une sous-chaîne quelconque de la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "containsRegex",
+              "stringContainsRegex",
+              "stringContains_regex",
+              "contains_regex",
+              "string_contains_regex"
+            ],
+            "entries": {
+              "containsRegex": null,
+              "stringContainsRegex": null,
+              "stringContains_regex": null,
+              "contains_regex": null,
+              "string_contains_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "contains regex",
+              "contient une expression régulière",
+              "string contains regex"
+            ],
+            "entries": {
+              "contains regex": null,
+              "contient une expression régulière": {
+                "rawString": "contient une expression régulière",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string contains regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "ends_with": {
+          "displayName": {
+            "rawString": "Se termine par",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Si la chaîne donnée correspond à la fin de la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "endsWith",
+              "stringEndsWith",
+              "ends_with",
+              "string_ends_with"
+            ],
+            "entries": {
+              "endsWith": null,
+              "stringEndsWith": null,
+              "ends_with": null,
+              "string_ends_with": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["ends with", "se termine par", "string ends with"],
+            "entries": {
+              "ends with": null,
+              "se termine par": {
+                "rawString": "se termine par",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string ends with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ending", "Haystack", "Matches"],
+            "entries": {
+              "Ending": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "fluidtag": {
+          "displayName": {
+            "rawString": "Valeurs d'étiquette de fluide",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidStackTagStacks",
+              "FluidstackTagStacks",
+              "fluidTagStacks",
+              "stringFluidsByTag",
+              "fluid_stack_tag_stacks",
+              "fluid_tag_stacks",
+              "fluidstack_tag_stacks",
+              "string_fluids_by_tag",
+              "string_fluidtag"
+            ],
+            "entries": {
+              "fluidStackTagStacks": null,
+              "FluidstackTagStacks": null,
+              "fluidTagStacks": null,
+              "stringFluidsByTag": null,
+              "fluid_stack_tag_stacks": null,
+              "fluid_tag_stacks": null,
+              "fluidstack_tag_stacks": null,
+              "string_fluids_by_tag": null,
+              "string_fluidtag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid tag values",
+              "valeurs d'étiquette de fluide",
+              "fluidstack tag values",
+              "string fluid tag values",
+              "string fluidstack tag values"
+            ],
+            "entries": {
+              "fluid tag values": null,
+              "valeurs d'étiquette de fluide": {
+                "rawString": "valeurs d'étiquette de fluide",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "fluidstack tag values": null,
+              "string fluid tag values": null,
+              "string fluidstack tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Fluids"],
+            "entries": {
+              "Tag": null,
+              "Fluids": {
+                "rawString": "Fluides",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "index_of": {
+          "displayName": {
+            "rawString": "Index de",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Obtient l'index de la première occurrence d'une sous-chaîne correspondant au terme recherché dans la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "indexOf",
+              "stringIndexOf",
+              "index_of",
+              "string_index_of"
+            ],
+            "entries": {
+              "indexOf": null,
+              "stringIndexOf": null,
+              "index_of": null,
+              "string_index_of": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["index of", "index de", "string index of"],
+            "entries": {
+              "index of": null,
+              "index de": {
+                "rawString": "index de",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string index of": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Index"],
+            "entries": {
+              "Needle": null,
+              "Haystack": null,
+              "Index": null
+            }
+          }
+        },
+        "index_of_regex": {
+          "displayName": {
+            "rawString": "Index de l'expression régulière",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Obtient l'index de la première occurrence d'une sous-chaîne correspondant au motif dans la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "indexOfRegex",
+              "stringIndexOfRegex",
+              "index_of_regex",
+              "string_index_of_regex"
+            ],
+            "entries": {
+              "indexOfRegex": null,
+              "stringIndexOfRegex": null,
+              "index_of_regex": null,
+              "string_index_of_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "index of regex",
+              "index de l'expression régulière",
+              "string index of regex"
+            ],
+            "entries": {
+              "index of regex": null,
+              "index de l'expression régulière": {
+                "rawString": "index de l'expression régulière",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string index of regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Index"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Index": null
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "Longueur",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "La longueur de la chaîne donnée",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["stringLength", "string_length", "strlen"],
+            "entries": {
+              "stringLength": null,
+              "string_length": null,
+              "strlen": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string length"],
+            "entries": {
+              "string length": null
+            }
+          },
+          "signatureNames": {
+            "order": ["String", "Length"],
+            "entries": {
+              "String": null,
+              "Length": {
+                "rawString": "Longueur",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "matches_regex": {
+          "displayName": {
+            "rawString": "Correspond à une expression régulière",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Si l'expression régulière donnée correspond à la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "matchesRegex",
+              "stringMatchesRegex",
+              "stringMatches_regex",
+              "matches_regex",
+              "string_matches_regex"
+            ],
+            "entries": {
+              "matchesRegex": null,
+              "stringMatchesRegex": null,
+              "stringMatches_regex": null,
+              "matches_regex": null,
+              "string_matches_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "matches regex",
+              "correspond à une expression régulière",
+              "string matches regex"
+            ],
+            "entries": {
+              "matches regex": null,
+              "correspond à une expression régulière": {
+                "rawString": "correspond à une expression régulière",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string matches regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "name": {
+          "displayName": {
+            "rawString": "Convertir en chaîne",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Obtient la chaîne ou le nom d'un objet nommé, ou le convertit en chaîne",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "name",
+              "namedName",
+              "stringName",
+              "toString",
+              "named_name",
+              "string_name",
+              "to_string"
+            ],
+            "entries": {
+              "name": null,
+              "namedName": null,
+              "stringName": null,
+              "toString": null,
+              "named_name": null,
+              "string_name": null,
+              "to_string": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["to string", "convertir en chaîne", "string to string"],
+            "entries": {
+              "to string": null,
+              "convertir en chaîne": {
+                "rawString": "convertir en chaîne",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string to string": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Name"],
+            "entries": {
+              "Named": {
+                "rawString": "Nommé",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Name": null
+            }
+          }
+        },
+        "regex_group": {
+          "displayName": {
+            "rawString": "Groupe d'expression régulière",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Recherche l'expression régulière donnée et renvoie, dans cette correspondance, le groupe à l'index donné, dans la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexGroup",
+              "stringRegexGroup",
+              "regex_group",
+              "string_regex_group"
+            ],
+            "entries": {
+              "regexGroup": null,
+              "stringRegexGroup": null,
+              "regex_group": null,
+              "string_regex_group": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "regex group",
+              "groupe d'expression régulière",
+              "string regex group"
+            ],
+            "entries": {
+              "regex group": null,
+              "groupe d'expression régulière": {
+                "rawString": "groupe d'expression régulière",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex group": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captured"],
+            "entries": {
+              "Pattern": null,
+              "Index": null,
+              "Haystack": null,
+              "Captured": null
+            }
+          }
+        },
+        "regex_groups": {
+          "displayName": {
+            "rawString": "Groupes d'expression régulière",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Recherche l'expression régulière donnée et renvoie, dans cette correspondance, une liste de tous ses groupes, dans la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexGroups",
+              "stringRegexGroups",
+              "regex_groups",
+              "string_regex_groups"
+            ],
+            "entries": {
+              "regexGroups": null,
+              "stringRegexGroups": null,
+              "regex_groups": null,
+              "string_regex_groups": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "regex groups",
+              "groupes d'expression régulière",
+              "string regex groups"
+            ],
+            "entries": {
+              "regex groups": null,
+              "groupes d'expression régulière": {
+                "rawString": "groupes d'expression régulière",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex groups": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Captures": null
+            }
+          }
+        },
+        "regex_scan": {
+          "displayName": {
+            "rawString": "Balayage d'expression régulière",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Recherche toutes les correspondances de l'expression régulière donnée et renvoie le groupe à l'index donné, dans la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexScan",
+              "stringRegexScan",
+              "regex_scan",
+              "string_regex_scan"
+            ],
+            "entries": {
+              "regexScan": null,
+              "stringRegexScan": null,
+              "regex_scan": null,
+              "string_regex_scan": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "regex scan",
+              "balayage d'expression régulière",
+              "string regex scan"
+            ],
+            "entries": {
+              "regex scan": null,
+              "balayage d'expression régulière": {
+                "rawString": "balayage d'expression régulière",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex scan": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": null,
+              "Index": null,
+              "Haystack": null,
+              "Captures": null
+            }
+          }
+        },
+        "replace": {
+          "displayName": {
+            "rawString": "Remplacer",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Trouve toutes les occurrences du terme recherché et les remplace par la chaîne donnée, dans la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["replace", "stringReplace", "string_replace"],
+            "entries": {
+              "replace": null,
+              "stringReplace": null,
+              "string_replace": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["replace", "remplacer", "string replace"],
+            "entries": {
+              "replace": null,
+              "remplacer": {
+                "rawString": "remplacer",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string replace": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Needle": null,
+              "Replacement": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "replace_regex": {
+          "displayName": {
+            "rawString": "Remplacer par expression régulière",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Trouve toutes les correspondances du motif recherché et les remplace par la chaîne donnée, dans la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "replaceRegex",
+              "stringReplaceRegex",
+              "replace_regex",
+              "string_replace_regex"
+            ],
+            "entries": {
+              "replaceRegex": null,
+              "stringReplaceRegex": null,
+              "replace_regex": null,
+              "string_replace_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "replace regex",
+              "remplacer par expression régulière",
+              "string replace regex"
+            ],
+            "entries": {
+              "replace regex": null,
+              "remplacer par expression régulière": {
+                "rawString": "remplacer par expression régulière",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string replace regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Pattern": null,
+              "Replacement": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "split_on": {
+          "displayName": {
+            "rawString": "Diviser sur",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Obtient une liste de morceaux de la chaîne donnée, divisée selon le délimiteur (littéral) donné.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "splitOn",
+              "stringSplitOn",
+              "split_on",
+              "string_split_on"
+            ],
+            "entries": {
+              "splitOn": null,
+              "stringSplitOn": null,
+              "split_on": null,
+              "string_split_on": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["split on", "diviser sur", "string split on"],
+            "entries": {
+              "split on": null,
+              "diviser sur": {
+                "rawString": "diviser sur",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string split on": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Delimiter", "Haystack", "Elements"],
+            "entries": {
+              "Delimiter": null,
+              "Haystack": null,
+              "Elements": {
+                "rawString": "Éléments",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "split_on_regex": {
+          "displayName": {
+            "rawString": "Diviser selon une expression régulière",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Obtient une liste de morceaux de la chaîne donnée, divisée selon l'expression régulière donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "splitOnRegex",
+              "stringSplitOnRegex",
+              "split_on_regex",
+              "string_split_on_regex"
+            ],
+            "entries": {
+              "splitOnRegex": null,
+              "stringSplitOnRegex": null,
+              "split_on_regex": null,
+              "string_split_on_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "split on regex",
+              "diviser selon une expression régulière",
+              "string split on regex"
+            ],
+            "entries": {
+              "split on regex": null,
+              "diviser selon une expression régulière": {
+                "rawString": "diviser selon une expression régulière",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string split on regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Parts"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Parts": {
+                "rawString": "Pièces",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "starts_with": {
+          "displayName": {
+            "rawString": "Commence par",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Si la sous-chaîne donnée correspond au début de la chaîne donnée.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "startsWith",
+              "stringStartsWith",
+              "starts_with",
+              "string_starts_with"
+            ],
+            "entries": {
+              "startsWith": null,
+              "stringStartsWith": null,
+              "starts_with": null,
+              "string_starts_with": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["starts with", "commence par", "string starts with"],
+            "entries": {
+              "starts with": null,
+              "commence par": {
+                "rawString": "commence par",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string starts with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Beginning", "Haystack", "Matches"],
+            "entries": {
+              "Beginning": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "string_error": {
+          "displayName": {
+            "rawString": "Erreur",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "error",
+              "stringError",
+              "stringStringError",
+              "string_error",
+              "string_string_error"
+            ],
+            "entries": {
+              "error": null,
+              "stringError": null,
+              "stringStringError": null,
+              "string_error": null,
+              "string_string_error": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["error", "erreur", "string error"],
+            "entries": {
+              "error": null,
+              "erreur": {
+                "rawString": "erreur",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string error": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Message", "Error"],
+            "entries": {
+              "Message": null,
+              "Error": {
+                "rawString": "Erreur",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "substring": {
+          "displayName": {
+            "rawString": "Sous-chaîne",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Obtient une sous-chaîne de la chaîne donnée, de l'index de début (inclus) à l'index de fin (exclu).",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "integerSubstring",
+              "stringSubstring",
+              "substring",
+              "integer_substring",
+              "string_substring"
+            ],
+            "entries": {
+              "integerSubstring": null,
+              "stringSubstring": null,
+              "substring": null,
+              "integer_substring": null,
+              "string_substring": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["substring", "sous-chaîne", "string substring"],
+            "entries": {
+              "substring": null,
+              "sous-chaîne": {
+                "rawString": "sous-chaîne",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string substring": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "End", "String", "Substring"],
+            "entries": {
+              "Start": null,
+              "End": null,
+              "String": null,
+              "Substring": {
+                "rawString": "Sous-chaîne",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": {
+            "rawString": "Valeurs des tags de l'objet",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "ItemstackTags",
+              "itemstackTagVal",
+              "itemstackTagValues",
+              "stringTag",
+              "itemstack_tag_val",
+              "itemstack_tag_values",
+              "string_tag"
+            ],
+            "entries": {
+              "ItemstackTags": null,
+              "itemstackTagVal": null,
+              "itemstackTagValues": null,
+              "stringTag": null,
+              "itemstack_tag_val": null,
+              "itemstack_tag_values": null,
+              "string_tag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string item tag values",
+              "string itemstack tag values",
+              "item tag values",
+              "valeurs des tags de l'objet",
+              "itemstack tag values"
+            ],
+            "entries": {
+              "string item tag values": null,
+              "string itemstack tag values": null,
+              "item tag values": null,
+              "valeurs des tags de l'objet": {
+                "rawString": "valeurs des tags de l'objet",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Items"],
+            "entries": {
+              "Tag": null,
+              "Items": {
+                "rawString": "Objets",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "unique_name": {
+          "displayName": {
+            "rawString": "Nom unique",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Obtient le nom unique d'un objet",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "stringUniqueName",
+              "uname",
+              "uniquelynamedUniquename",
+              "uniquely_namedUniqueName",
+              "uniqueName",
+              "string_unique_name",
+              "unique_name",
+              "uniquely_named_unique_name"
+            ],
+            "entries": {
+              "stringUniqueName": null,
+              "uname": null,
+              "uniquelynamedUniquename": null,
+              "uniquely_namedUniqueName": null,
+              "uniqueName": null,
+              "string_unique_name": null,
+              "unique_name": null,
+              "uniquely_named_unique_name": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["unique name", "nom unique", "string unique name"],
+            "entries": {
+              "unique name": null,
+              "nom unique": {
+                "rawString": "nom unique",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string unique name": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Unique Name"],
+            "entries": {
+              "Named": {
+                "rawString": "Nommé",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Unique Name": {
+                "rawString": "Nom unique",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

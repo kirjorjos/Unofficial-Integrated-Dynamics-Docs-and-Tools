@@ -1,0 +1,174 @@
+{
+  "aspect": {
+    "redstone": {
+      "BOOLEAN_CLOCK": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "레드스톤 시계",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "구성가능한 길이와 간격으로 펄스함.",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["redstoneClock", "redstone_clock", "clock"],
+          "entries": {
+            "redstoneClock": null,
+            "redstone_clock": null,
+            "clock": null
+          }
+        },
+        "settings": {
+          "interval": {
+            "displayName": {
+              "rawString": "펄스 간격",
+              "tokens": {},
+              "method": "upstream"
+            }
+          },
+          "length": {
+            "displayName": {
+              "rawString": "펄스 길이",
+              "tokens": {},
+              "method": "upstream"
+            }
+          },
+          "offset": {
+            "displayName": {
+              "rawString": "펄스 시간 오프셋",
+              "tokens": {},
+              "method": "upstream"
+            }
+          }
+        }
+      },
+      "BOOLEAN_HIGH": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "레드스톤 신호 높음",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "레드스톤 신호의 세기가 최대인가",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["redstoneHigh", "redstone_high", "high", "isRedstoneHigh"],
+          "entries": {
+            "redstoneHigh": null,
+            "redstone_high": null,
+            "high": null,
+            "isRedstoneHigh": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_LOW": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "레드스톤 신호 없음",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "레드스톤 신호가 없는가",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["redstoneLow", "redstone_low", "low", "isRedstoneLow"],
+          "entries": {
+            "redstoneLow": null,
+            "redstone_low": null,
+            "low": null,
+            "isRedstoneLow": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONLOW": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "레드스톤 신호 있음",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "레드스톤 신호가 있는가",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "redstone",
+            "redstoneNonLow",
+            "redstone_signal",
+            "hasRedstone"
+          ],
+          "entries": {
+            "redstone": null,
+            "redstoneNonLow": null,
+            "redstone_signal": null,
+            "hasRedstone": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_COMPARATOR": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "비교기",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "비교기의 값",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["comparator", "redstoneComparator", "redstone_comparator"],
+          "entries": {
+            "comparator": null,
+            "redstoneComparator": null,
+            "redstone_comparator": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_VALUE": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "레드스톤 신호 세기",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "정확한 레드스톤 신호의 세기",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "redstoneValue",
+            "redstoneLevel",
+            "redstone_level",
+            "signalStrength"
+          ],
+          "entries": {
+            "redstoneValue": null,
+            "redstoneLevel": null,
+            "redstone_level": null,
+            "signalStrength": null
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}

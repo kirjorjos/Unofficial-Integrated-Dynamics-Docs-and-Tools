@@ -13,28 +13,9 @@ export class OPERATOR_OPERATOR_DISJUNCTION extends BaseOperator<
   static override internalName =
     "integrateddynamics:operator_disjunction" as const;
   static override numericID = 98;
-  static override nicknames = [
-    "disjunction",
-    "operatorDisjunction",
-    "operator_disjunction",
-    ".||.",
-  ];
   static override symbol = ".||.";
   static override interactName = "operatorDisjunction";
   static override operatorName = "disjunction" as const;
-  static override displayName = "Disjunction" as const;
-  static override fullDisplayName = "Operator Disjunction" as const;
-  static override stringDisplayNames = [
-    "disjunction",
-    "Disjunction",
-    "operator disjunction",
-    "operator Disjunction",
-    "Operator disjunction",
-    "Operator Disjunction",
-  ];
-  static override signatureNames = ["Operator1", "Operator2", "Disjunction"];
-  static override tooltipInfo =
-    "Takes the disjunction of two predicates." as const;
 
   static override kind = "operator" as const;
   static override renderPattern = "INFIX" as const;

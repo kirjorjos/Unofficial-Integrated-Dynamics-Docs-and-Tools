@@ -1,0 +1,573 @@
+{
+  "ui": {
+    "transformers": {
+      "title": {
+        "rawString": "トランスフォーマー",
+        "tokens": {},
+        "method": "machine"
+      },
+      "subtitle": {
+        "rawString": "自動検出された入力形式から選択された出力形式へ変換します。",
+        "tokens": {},
+        "method": "machine"
+      },
+      "input": {
+        "rawString": "入力",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "inputAria": {
+        "rawString": "トランスフォーマー入力",
+        "tokens": {},
+        "method": "machine"
+      },
+      "outputFormat": {
+        "rawString": "出力形式",
+        "tokens": {},
+        "method": "machine"
+      },
+      "transform": {
+        "rawString": "変換",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputReference": {
+        "rawString": "入力リファレンス",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputSyntaxAria": {
+        "rawString": "入力構文リファレンス",
+        "tokens": {},
+        "method": "machine"
+      },
+      "formats": {
+        "condensed": {
+          "rawString": "省略形",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded": {
+          "rawString": "展開形",
+          "tokens": {},
+          "method": "machine"
+        },
+        "codeline": {
+          "rawString": "コード行",
+          "tokens": {},
+          "method": "machine"
+        },
+        "compressed": {
+          "rawString": "圧縮",
+          "tokens": {},
+          "method": "machine"
+        },
+        "snbt": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "visual": {
+          "rawString": "ビジュアル",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "label": {
+            "rawString": "初期変数 {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "初期変数 {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "label": {
+            "rawString": "実体化",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "実体化",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "label": {
+            "rawString": "ラベラー",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "aria": {
+            "rawString": "ラベラー",
+            "tokens": {},
+            "method": "upstream"
+          }
+        },
+        "targetTick": {
+          "label": {
+            "rawString": "ターゲットティック",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "ターゲットティック",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "label": {
+            "rawString": "出力形状",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "出力形状",
+            "tokens": {},
+            "method": "machine"
+          },
+          "cards": {
+            "rawString": "変数カード",
+            "tokens": {},
+            "method": "machine"
+          },
+          "varstore": {
+            "rawString": "変数ストア",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "label": {
+            "rawString": "レイアウト",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "レイアウト",
+            "tokens": {},
+            "method": "machine"
+          },
+          "minimize": {
+            "rawString": "1 行",
+            "tokens": {},
+            "method": "machine"
+          },
+          "readable": {
+            "rawString": "読みやすい形式",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "label": {
+            "rawString": "インデント",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "インデント",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "label": {
+            "rawString": "エンティティ {UUID} シード",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "エンティティ {UUID} シード",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "label": {
+            "rawString": "変数 {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "変数 {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "remap": {
+            "rawString": "初期 {ID} から付け直す",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "preserve": {
+            "rawString": "貼り付けた {ID} を維持する",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "label": {
+            "rawString": "不足しているパーツ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "不足しているパーツ",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "label": {
+            "rawString": "重複の競合",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "重複の競合",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warn": {
+            "rawString": "最初のものを維持して警告する",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "label": {
+            "rawString": "シグネチャの深さ (-1 = 無制限)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "シグネチャの深さ",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "label": {
+            "rawString": "演算子の深さラベル",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "演算子の深さラベル",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "label": {
+            "rawString": "矢印グリフ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "矢印グリフ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "unicode": {
+            "rawString": "→ (unicode)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ascii": {
+            "rawString": "-> (ascii)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "label": {
+            "rawString": "シグネチャ行",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "シグネチャ行",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ownLine": {
+            "rawString": "独立した行",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inline": {
+            "rawString": "インライン",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "label": {
+            "rawString": "インラインの署名配置",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "インラインの署名配置",
+            "tokens": {},
+            "method": "machine"
+          },
+          "after": {
+            "rawString": "定義の後",
+            "tokens": {},
+            "method": "machine"
+          },
+          "before": {
+            "rawString": "定義の前",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "label": {
+            "rawString": "ステートメントのレイアウト",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "ステートメントのレイアウト",
+            "tokens": {},
+            "method": "machine"
+          },
+          "sameLine": {
+            "rawString": "同じ行",
+            "tokens": {},
+            "method": "machine"
+          },
+          "newline": {
+            "rawString": "1行に1つ",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "label": {
+            "rawString": "参照スタイル",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "参照スタイル",
+            "tokens": {},
+            "method": "machine"
+          },
+          "refs": {
+            "rawString": "@refs",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "label": {
+            "rawString": "展開された参照形式",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "展開された参照形式",
+            "tokens": {},
+            "method": "machine"
+          },
+          "name": {
+            "rawString": "@name",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "label": {
+            "rawString": "折り返しとスクロール",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "折り返しとスクロール",
+            "tokens": {},
+            "method": "machine"
+          },
+          "scroll": {
+            "rawString": "スクロール",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "wrap": {
+            "rawString": "折り返し",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "label": {
+            "rawString": "コメントを保持",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "コメントを保持",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "label": {
+            "rawString": "Variable(\"name\") ラッパー",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "変数ラッパー",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "label": {
+            "rawString": "ラムダ引数の簡略表記",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "ラムダ引数の簡略表記",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "label": {
+            "rawString": "ラムダ展開の手順",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "ラムダ展開の手順",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "label": {
+            "rawString": "重複する名前",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "重複する名前",
+            "tokens": {},
+            "method": "machine"
+          },
+          "allow": {
+            "rawString": "許可 + 警告",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "label": {
+            "rawString": "演算子のシャドウイング",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "演算子のシャドウイング",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warnRename": {
+            "rawString": "警告 + リネーム",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "label": {
+            "rawString": "ロジックのハードニング",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "ロジックのハードニング",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inGame": {
+            "rawString": "ゲーム内 (左辺)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "full": {
+            "rawString": "完全 (右辺)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "label": {
+            "rawString": "演算子ラッパーを隠す",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "演算子ラッパーを隠す",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "label": {
+            "rawString": "解決 (表示面)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "表示面を解決",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "label": {
+            "rawString": "ソース名優先",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "ソース名優先",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

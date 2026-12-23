@@ -1,12 +1,15 @@
+import { localize } from "lib/i18n/messages";
 import { blockRegistry } from "lib/IntegratedDynamicsClasses/registries/blockRegistry";
 import { entityRegistry } from "lib/IntegratedDynamicsClasses/registries/entityRegistry";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import type { AspectStatic } from "lib/IntegratedDynamicsClasses/readers/AspectBase";
+import { getAspectStrings } from "lib/i18n/aspects";
 
 type TargetNodeType = "Block" | "Entity" | "Fluid" | "Item";
 
 type ReaderClassLike = {
   typeName: string;
+  shortName: string;
   aspects: Record<string, AspectStatic>;
 };
 
@@ -166,7 +169,7 @@ export const resolveReaderSimulatedValue = (
   const aspect = readerClass.aspects[aspectKey];
   if (aspect?.signature && aspect.signature.length > 0) {
     return error(
-      `${aspect.fullDisplayName} does not support an overridden simulatedValue.`
+      `${getAspectStrings(readerClass.shortName, aspectKey).fullDisplayName} does not support an overridden simulatedValue.`
     );
   }
   const expected = aspect?.outputType ?? "Any";
@@ -536,7 +539,10 @@ export const assertReaderSimulatedOutputType = (
   const aspect = readerClass.aspects[aspectKey];
   if (aspect?.signature && aspect.signature.length > 0) {
     throw new Error(
-      `${aspect.fullDisplayName} does not support an overridden simulatedValue.`
+      localize(
+        "message.error.values.s-does-not-support-an-overridden-simulatedvalue",
+        getAspectStrings(readerClass.shortName, aspectKey).fullDisplayName
+      )
     );
   }
   const expected = aspect?.outputType ?? "Any";
@@ -545,7 +551,11 @@ export const assertReaderSimulatedOutputType = (
   const targetTypes = READER_TARGET_TYPES[readerClass.typeName];
   if (target && targetTypes?.includes(target.type)) return;
   throw new Error(
-    `Expected output type ${expected}, got simulatedOutput type ${simulatedOutput.type}`
+    localize(
+      "message.error.values.expected-output-type-s-got-simulatedoutput-type-s",
+      expected,
+      simulatedOutput.type
+    )
   );
 };
 

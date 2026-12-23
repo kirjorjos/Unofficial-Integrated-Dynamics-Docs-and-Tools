@@ -10,33 +10,9 @@ export class OPERATOR_INGREDIENTS_ITEMS extends BaseOperator<
   static override internalName =
     "integrateddynamics:ingredients_items" as const;
   static override numericID = 150;
-  static override nicknames = [
-    "Ingr.items",
-    "ingredientsItems",
-    "items",
-    "ingredients_items",
-  ];
   static override symbol = "Ingr.items";
   static override interactName = "ingredientsItems";
   static override operatorName = "items" as const;
-  static override displayName = "Ingredient items" as const;
-  static override fullDisplayName = "Ingredients Ingredient items" as const;
-  static override stringDisplayNames = [
-    "ingredient items",
-    "ingredient Items",
-    "Ingredient items",
-    "Ingredient Items",
-    "ingredients ingredient items",
-    "ingredients ingredient Items",
-    "ingredients Ingredient items",
-    "ingredients Ingredient Items",
-    "Ingredients ingredient items",
-    "Ingredients ingredient Items",
-    "Ingredients Ingredient items",
-    "Ingredients Ingredient Items",
-  ];
-  static override signatureNames = ["Ingredients", "Items"];
-  static override tooltipInfo = "The list of items" as const;
 
   static override kind = "ingredients" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

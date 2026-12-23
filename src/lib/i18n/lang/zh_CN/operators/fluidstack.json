@@ -1,0 +1,1331 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "fluidstack": {
+          "name": null,
+          "basename": {
+            "rawString": "流体{format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "fluidstack": {
+        "amount": {
+          "displayName": {
+            "rawString": "总量",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "流体总量(mb)",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "amount",
+              "fluidAmount",
+              "fluidstackAmount",
+              "fluidStackAmount",
+              "FluidstackAmount",
+              "fluid_amount",
+              "fluid_stack_amount",
+              "fluidstack_amount"
+            ],
+            "entries": {
+              "amount": null,
+              "fluidAmount": null,
+              "fluidstackAmount": null,
+              "fluidStackAmount": null,
+              "FluidstackAmount": null,
+              "fluid_amount": null,
+              "fluid_stack_amount": null,
+              "fluidstack_amount": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid amount", "fluidstack amount", "amount", "总量"],
+            "entries": {
+              "fluid amount": null,
+              "fluidstack amount": null,
+              "amount": null,
+              "总量": {
+                "rawString": "总量",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Amount"],
+            "entries": {
+              "Fluid": null,
+              "Amount": {
+                "rawString": "总量",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "block": {
+          "displayName": {
+            "rawString": "方块",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "流体对应方块",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "fluidBlock",
+              "fluidstackBlock",
+              "fluidStackBlock",
+              "FluidstackBlock",
+              "fluid_block",
+              "fluid_stack_block",
+              "fluidstack_block"
+            ],
+            "entries": {
+              "fluidBlock": null,
+              "fluidstackBlock": null,
+              "fluidStackBlock": null,
+              "FluidstackBlock": null,
+              "fluid_block": null,
+              "fluid_stack_block": null,
+              "fluidstack_block": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid block", "fluidstack block"],
+            "entries": {
+              "fluid block": null,
+              "fluidstack block": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Block"],
+            "entries": {
+              "Fluid": null,
+              "Block": null
+            }
+          }
+        },
+        "bucket": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "bucket",
+              "fluidBucket",
+              "fluidstackBucket",
+              "fluidStackBucket",
+              "FluidstackBucket",
+              "fluid_bucket",
+              "fluid_stack_bucket",
+              "fluidstack_bucket"
+            ],
+            "entries": {
+              "bucket": null,
+              "fluidBucket": null,
+              "fluidstackBucket": null,
+              "fluidStackBucket": null,
+              "FluidstackBucket": null,
+              "fluid_bucket": null,
+              "fluid_stack_bucket": null,
+              "fluidstack_bucket": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid bucket", "fluidstack bucket", "bucket"],
+            "entries": {
+              "fluid bucket": null,
+              "fluidstack bucket": null,
+              "bucket": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Bucket"],
+            "entries": {
+              "Fluid": null,
+              "Bucket": null
+            }
+          }
+        },
+        "density": {
+          "displayName": {
+            "rawString": "密度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "流体密度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "density",
+              "fluidDensity",
+              "fluidstackDensity",
+              "fluidStackDensity",
+              "FluidstackDensity",
+              "fluid_density",
+              "fluid_stack_density",
+              "fluidstack_density"
+            ],
+            "entries": {
+              "density": null,
+              "fluidDensity": null,
+              "fluidstackDensity": null,
+              "fluidStackDensity": null,
+              "FluidstackDensity": null,
+              "fluid_density": null,
+              "fluid_stack_density": null,
+              "fluidstack_density": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid density", "fluidstack density", "density", "密度"],
+            "entries": {
+              "fluid density": null,
+              "fluidstack density": null,
+              "density": null,
+              "密度": {
+                "rawString": "密度",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Density"],
+            "entries": {
+              "Fluid": null,
+              "Density": {
+                "rawString": "密度",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "fluidbyname": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidbyname",
+              "fluidByName",
+              "fluidstackByName",
+              "FluidstackByName",
+              "fluidstackFluidbyname",
+              "stringFluidByName",
+              "fluid_by_name",
+              "fluidstack_by_name",
+              "fluidstack_fluidbyname",
+              "string_fluid_by_name"
+            ],
+            "entries": {
+              "fluidbyname": null,
+              "fluidByName": null,
+              "fluidstackByName": null,
+              "FluidstackByName": null,
+              "fluidstackFluidbyname": null,
+              "stringFluidByName": null,
+              "fluid_by_name": null,
+              "fluidstack_by_name": null,
+              "fluidstack_fluidbyname": null,
+              "string_fluid_by_name": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid by name",
+              "fluid fluidstack by name",
+              "fluidstack fluid by name",
+              "fluidstack fluidstack by name",
+              "fluid by name",
+              "fluidstack by name"
+            ],
+            "entries": {
+              "fluid fluid by name": null,
+              "fluid fluidstack by name": null,
+              "fluidstack fluid by name": null,
+              "fluidstack fluidstack by name": null,
+              "fluid by name": null,
+              "fluidstack by name": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid ID", "Fluid"],
+            "entries": {
+              "Fluid ID": null,
+              "Fluid": null
+            }
+          }
+        },
+        "fluidstack_datakeys": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidDataKeys",
+              "fluidNBTKeys",
+              "fluidstackDatakeys",
+              "fluidstackDataKeys",
+              "fluidStackDataKeys",
+              "FluidstackDataKeys",
+              "fluidstackFluidstackDatakeys",
+              "fluidstackNBTKeys",
+              "fluidStackNBTKeys",
+              "fluid_data_keys",
+              "fluid_n_b_t_keys",
+              "fluid_NBT_keys",
+              "fluid_stack_data_keys",
+              "fluid_stack_n_b_t_keys",
+              "fluid_stack_NBT_keys",
+              "fluidstack_data_keys",
+              "fluidstack_datakeys",
+              "fluidstack_n_b_t_keys",
+              "fluidstack_NBT_keys",
+              "fluidstackFluidstack_datakeys"
+            ],
+            "entries": {
+              "fluidDataKeys": null,
+              "fluidNBTKeys": null,
+              "fluidstackDatakeys": null,
+              "fluidstackDataKeys": null,
+              "fluidStackDataKeys": null,
+              "FluidstackDataKeys": null,
+              "fluidstackFluidstackDatakeys": null,
+              "fluidstackNBTKeys": null,
+              "fluidStackNBTKeys": null,
+              "fluid_data_keys": null,
+              "fluid_n_b_t_keys": null,
+              "fluid_NBT_keys": null,
+              "fluid_stack_data_keys": null,
+              "fluid_stack_n_b_t_keys": null,
+              "fluid_stack_NBT_keys": null,
+              "fluidstack_data_keys": null,
+              "fluidstack_datakeys": null,
+              "fluidstack_n_b_t_keys": null,
+              "fluidstack_NBT_keys": null,
+              "fluidstackFluidstack_datakeys": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid data keys",
+              "fluid fluidstack data keys",
+              "fluidstack fluid data keys",
+              "fluidstack fluidstack data keys",
+              "fluid data keys",
+              "fluidstack data keys"
+            ],
+            "entries": {
+              "fluid fluid data keys": null,
+              "fluid fluidstack data keys": null,
+              "fluidstack fluid data keys": null,
+              "fluidstack fluidstack data keys": null,
+              "fluid data keys": null,
+              "fluidstack data keys": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Keys"],
+            "entries": {
+              "Fluid": null,
+              "Keys": null
+            }
+          }
+        },
+        "fluidstack_datavalue": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidDataValue",
+              "fluidNBTValue",
+              "fluidstackDatavalue",
+              "fluidstackDataValue",
+              "fluidStackDataValue",
+              "FluidstackDataValue",
+              "fluidstackFluidstackDatavalue",
+              "fluidStackNBTValue",
+              "fluid_data_value",
+              "fluid_n_b_t_value",
+              "fluid_NBT_value",
+              "fluid_stack_data_value",
+              "fluid_stack_n_b_t_value",
+              "fluid_stack_NBT_value",
+              "fluidstack_data_value",
+              "fluidstack_datavalue",
+              "fluidstack_NBT_value",
+              "fluidstackFluidstack_datavalue"
+            ],
+            "entries": {
+              "fluidDataValue": null,
+              "fluidNBTValue": null,
+              "fluidstackDatavalue": null,
+              "fluidstackDataValue": null,
+              "fluidStackDataValue": null,
+              "FluidstackDataValue": null,
+              "fluidstackFluidstackDatavalue": null,
+              "fluidStackNBTValue": null,
+              "fluid_data_value": null,
+              "fluid_n_b_t_value": null,
+              "fluid_NBT_value": null,
+              "fluid_stack_data_value": null,
+              "fluid_stack_n_b_t_value": null,
+              "fluid_stack_NBT_value": null,
+              "fluidstack_data_value": null,
+              "fluidstack_datavalue": null,
+              "fluidstack_NBT_value": null,
+              "fluidstackFluidstack_datavalue": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid data value",
+              "fluid fluidstack data value",
+              "fluidstack fluid data value",
+              "fluidstack fluidstack data value",
+              "fluid data value",
+              "fluidstack data value"
+            ],
+            "entries": {
+              "fluid fluid data value": null,
+              "fluid fluidstack data value": null,
+              "fluidstack fluid data value": null,
+              "fluidstack fluidstack data value": null,
+              "fluid data value": null,
+              "fluidstack data value": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Key", "NBT"],
+            "entries": {
+              "Fluid": null,
+              "Key": null,
+              "NBT": {
+                "rawString": "{NBT}标签",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "fluidstack_withdata": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackFluidstackWithdata",
+              "fluidstackWithdata",
+              "fluidstackWithData",
+              "fluidStackWithData",
+              "FluidstackWithData",
+              "fluid_stack_with_data",
+              "fluidstack_with_data",
+              "fluidstack_withdata",
+              "fluidstackFluidstack_withdata"
+            ],
+            "entries": {
+              "fluidstackFluidstackWithdata": null,
+              "fluidstackWithdata": null,
+              "fluidstackWithData": null,
+              "fluidStackWithData": null,
+              "FluidstackWithData": null,
+              "fluid_stack_with_data": null,
+              "fluidstack_with_data": null,
+              "fluidstack_withdata": null,
+              "fluidstackFluidstack_withdata": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid with data",
+              "fluid fluidstack with data",
+              "fluidstack fluid with data",
+              "fluidstack fluidstack with data",
+              "fluid with data",
+              "fluidstack with data"
+            ],
+            "entries": {
+              "fluid fluid with data": null,
+              "fluid fluidstack with data": null,
+              "fluidstack fluid with data": null,
+              "fluidstack fluidstack with data": null,
+              "fluid with data": null,
+              "fluidstack with data": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Key", "NBT", "Result"],
+            "entries": {
+              "Fluid": null,
+              "Key": null,
+              "NBT": {
+                "rawString": "{NBT}标签",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "fluidwithtag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackFluidwithtag",
+              "fluidstackWithNBT",
+              "fluidStackWithNbt",
+              "fluidStackWithNBT",
+              "fluidWithNBT",
+              "fluidwithtag",
+              "fluid_stack_with_n_b_t",
+              "fluid_stack_with_nbt",
+              "fluid_with_n_b_t",
+              "fluidstack_fluidwithtag",
+              "fluidstack_with_n_b_t"
+            ],
+            "entries": {
+              "fluidstackFluidwithtag": null,
+              "fluidstackWithNBT": null,
+              "fluidStackWithNbt": null,
+              "fluidStackWithNBT": null,
+              "fluidWithNBT": null,
+              "fluidwithtag": null,
+              "fluid_stack_with_n_b_t": null,
+              "fluid_stack_with_nbt": null,
+              "fluid_with_n_b_t": null,
+              "fluidstack_fluidwithtag": null,
+              "fluidstack_with_n_b_t": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid with tag",
+              "fluid fluidstack with tag",
+              "fluidstack fluid with tag",
+              "fluidstack fluidstack with tag",
+              "fluid with tag",
+              "fluidstack with tag"
+            ],
+            "entries": {
+              "fluid fluid with tag": null,
+              "fluid fluidstack with tag": null,
+              "fluidstack fluid with tag": null,
+              "fluidstack fluidstack with tag": null,
+              "fluid with tag": null,
+              "fluidstack with tag": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "NBT", "Result"],
+            "entries": {
+              "Fluid": null,
+              "NBT": {
+                "rawString": "{NBT}标签",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "israwfluidequal": {
+          "displayName": {
+            "rawString": "相同",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidIsrawfluidequal",
+              "fluidstackIsRawEqual",
+              "fluidstackIsrawfluidequal",
+              "fluidStackIsrawfluidequal",
+              "FluidstackIsrawfluidequal",
+              "israwfluidequal",
+              "isRawFluidEqual",
+              "rawFluidEquals",
+              "fluid_israwfluidequal",
+              "fluid_stack_israwfluidequal",
+              "fluidstack_is_raw_equal",
+              "fluidstack_israwfluidequal",
+              "is_raw_fluid_equal",
+              "raw_fluid_equals"
+            ],
+            "entries": {
+              "fluidIsrawfluidequal": null,
+              "fluidstackIsRawEqual": null,
+              "fluidstackIsrawfluidequal": null,
+              "fluidStackIsrawfluidequal": null,
+              "FluidstackIsrawfluidequal": null,
+              "israwfluidequal": null,
+              "isRawFluidEqual": null,
+              "rawFluidEquals": null,
+              "fluid_israwfluidequal": null,
+              "fluid_stack_israwfluidequal": null,
+              "fluidstack_is_raw_equal": null,
+              "fluidstack_israwfluidequal": null,
+              "is_raw_fluid_equal": null,
+              "raw_fluid_equals": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid raw fluid equals",
+              "fluid raw fluidstack equals",
+              "fluidstack raw fluid equals",
+              "fluidstack raw fluidstack equals",
+              "raw fluid equals",
+              "相同",
+              "raw fluidstack equals"
+            ],
+            "entries": {
+              "fluid raw fluid equals": null,
+              "fluid raw fluidstack equals": null,
+              "fluidstack raw fluid equals": null,
+              "fluidstack raw fluidstack equals": null,
+              "raw fluid equals": null,
+              "相同": {
+                "rawString": "相同",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "raw fluidstack equals": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid1", "Fluid2", "Equal"],
+            "entries": {
+              "Fluid1": null,
+              "Fluid2": null,
+              "Equal": null
+            }
+          }
+        },
+        "light_level": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidLightLevel",
+              "fluidstackLightLevel",
+              "fluidStackLightLevel",
+              "FluidstackLightLevel",
+              "lightLevel",
+              "fluid_light_level",
+              "fluid_stack_light_level",
+              "fluidstack_light_level",
+              "fluidstackLight_level",
+              "light_level"
+            ],
+            "entries": {
+              "fluidLightLevel": null,
+              "fluidstackLightLevel": null,
+              "fluidStackLightLevel": null,
+              "FluidstackLightLevel": null,
+              "lightLevel": null,
+              "fluid_light_level": null,
+              "fluid_stack_light_level": null,
+              "fluidstack_light_level": null,
+              "fluidstackLight_level": null,
+              "light_level": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid light level",
+              "fluidstack light level",
+              "light level",
+              "光亮等级"
+            ],
+            "entries": {
+              "fluid light level": null,
+              "fluidstack light level": null,
+              "light level": null,
+              "光亮等级": {
+                "rawString": "光亮等级",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Level"],
+            "entries": {
+              "Fluid": null,
+              "Level": null
+            }
+          }
+        },
+        "lighter_than_air": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidIsLighterThanAir",
+              "fluidstackIsLighterThanAir",
+              "fluidStackIsLighterThanAir",
+              "FluidstackIsLighterThanAir",
+              "fluidstackLighterThanAir",
+              "isLighterThanAir",
+              "lighterThanAir",
+              "fluid_is_lighter_than_air",
+              "fluid_stack_is_lighter_than_air",
+              "fluidstack_is_lighter_than_air",
+              "fluidstackLighter_than_air",
+              "is_lighter_than_air",
+              "lighter_than_air"
+            ],
+            "entries": {
+              "fluidIsLighterThanAir": null,
+              "fluidstackIsLighterThanAir": null,
+              "fluidStackIsLighterThanAir": null,
+              "FluidstackIsLighterThanAir": null,
+              "fluidstackLighterThanAir": null,
+              "isLighterThanAir": null,
+              "lighterThanAir": null,
+              "fluid_is_lighter_than_air": null,
+              "fluid_stack_is_lighter_than_air": null,
+              "fluidstack_is_lighter_than_air": null,
+              "fluidstackLighter_than_air": null,
+              "is_lighter_than_air": null,
+              "lighter_than_air": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid is lighter than air",
+              "fluidstack is lighter than air",
+              "is lighter than air"
+            ],
+            "entries": {
+              "fluid is lighter than air": null,
+              "fluidstack is lighter than air": null,
+              "is lighter than air": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Lighter"],
+            "entries": {
+              "Fluid": null,
+              "Lighter": null
+            }
+          }
+        },
+        "mod": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "流体对应的Mod",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "fluidModName",
+              "fluidstackMod",
+              "fluidstackModname",
+              "fluidStackModname",
+              "FluidstackModname",
+              "fluid_mod_name",
+              "fluid_stack_modname",
+              "fluidstack_mod",
+              "fluidstack_modname"
+            ],
+            "entries": {
+              "fluidModName": null,
+              "fluidstackMod": null,
+              "fluidstackModname": null,
+              "fluidStackModname": null,
+              "FluidstackModname": null,
+              "fluid_mod_name": null,
+              "fluid_stack_modname": null,
+              "fluidstack_mod": null,
+              "fluidstack_modname": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid mod", "fluidstack mod"],
+            "entries": {
+              "fluid mod": null,
+              "fluidstack mod": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Mod"],
+            "entries": {
+              "Fluid": null,
+              "Mod": null
+            }
+          }
+        },
+        "nbt": {
+          "displayName": {
+            "rawString": "流体{NBT}标签",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidData",
+              "fluidNBT",
+              "fluidstackData",
+              "fluidStackData",
+              "FluidstackData",
+              "fluidstackNbt",
+              "fluidStackNBT",
+              "fluid_data",
+              "fluid_n_b_t",
+              "fluid_NBT",
+              "fluid_stack_data",
+              "fluid_stack_n_b_t",
+              "fluid_stack_NBT",
+              "fluidstack_data",
+              "fluidstack_nbt",
+              "fluidstack_NBT"
+            ],
+            "entries": {
+              "fluidData": null,
+              "fluidNBT": null,
+              "fluidstackData": null,
+              "fluidStackData": null,
+              "FluidstackData": null,
+              "fluidstackNbt": null,
+              "fluidStackNBT": null,
+              "fluid_data": null,
+              "fluid_n_b_t": null,
+              "fluid_NBT": null,
+              "fluid_stack_data": null,
+              "fluid_stack_n_b_t": null,
+              "fluid_stack_NBT": null,
+              "fluidstack_data": null,
+              "fluidstack_nbt": null,
+              "fluidstack_NBT": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid nbt",
+              "fluid fluidstack nbt",
+              "fluidstack fluid nbt",
+              "fluidstack fluidstack nbt",
+              "fluid nbt",
+              "流体nbt标签",
+              "fluidstack nbt"
+            ],
+            "entries": {
+              "fluid fluid nbt": null,
+              "fluid fluidstack nbt": null,
+              "fluidstack fluid nbt": null,
+              "fluidstack fluidstack nbt": null,
+              "fluid nbt": null,
+              "流体nbt标签": {
+                "rawString": "流体{nbt}标签",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "upstream"
+              },
+              "fluidstack nbt": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "NBT"],
+            "entries": {
+              "Fluid": null,
+              "NBT": {
+                "rawString": "{NBT}标签",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "rarity": {
+          "displayName": {
+            "rawString": "稀有度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "流体稀有度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "fluidRarity",
+              "fluidstackRarity",
+              "fluidStackRarity",
+              "FluidstackRarity",
+              "fluid_rarity",
+              "fluid_stack_rarity",
+              "fluidstack_rarity"
+            ],
+            "entries": {
+              "fluidRarity": null,
+              "fluidstackRarity": null,
+              "fluidStackRarity": null,
+              "FluidstackRarity": null,
+              "fluid_rarity": null,
+              "fluid_stack_rarity": null,
+              "fluidstack_rarity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid rarity", "fluidstack rarity"],
+            "entries": {
+              "fluid rarity": null,
+              "fluidstack rarity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Rarity"],
+            "entries": {
+              "Fluid": null,
+              "Rarity": {
+                "rawString": "稀有度",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "sound_bucket_empty": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidSoundBucketEmpty",
+              "fluidstackBucketEmptySound",
+              "fluidstackSoundBucketEmpty",
+              "fluidStackSoundBucketEmpty",
+              "FluidstackSoundBucketEmpty",
+              "soundBucketEmpty",
+              "fluid_sound_bucket_empty",
+              "fluid_stack_sound_bucket_empty",
+              "fluidstack_bucket_empty_sound",
+              "fluidstack_sound_bucket_empty",
+              "fluidstackSound_bucket_empty",
+              "sound_bucket_empty"
+            ],
+            "entries": {
+              "fluidSoundBucketEmpty": null,
+              "fluidstackBucketEmptySound": null,
+              "fluidstackSoundBucketEmpty": null,
+              "fluidStackSoundBucketEmpty": null,
+              "FluidstackSoundBucketEmpty": null,
+              "soundBucketEmpty": null,
+              "fluid_sound_bucket_empty": null,
+              "fluid_stack_sound_bucket_empty": null,
+              "fluidstack_bucket_empty_sound": null,
+              "fluidstack_sound_bucket_empty": null,
+              "fluidstackSound_bucket_empty": null,
+              "sound_bucket_empty": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid bucket empty sound",
+              "fluidstack bucket empty sound",
+              "bucket empty sound"
+            ],
+            "entries": {
+              "fluid bucket empty sound": null,
+              "fluidstack bucket empty sound": null,
+              "bucket empty sound": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Sound"],
+            "entries": {
+              "Fluid": null,
+              "Sound": {
+                "rawString": "音乐",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "sound_bucket_fill": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidSoundBucketFill",
+              "fluidstackBucketFillSound",
+              "fluidstackSoundBucketFill",
+              "fluidStackSoundBucketFill",
+              "FluidstackSoundBucketFill",
+              "soundBucketFill",
+              "fluid_sound_bucket_fill",
+              "fluid_stack_sound_bucket_fill",
+              "fluidstack_bucket_fill_sound",
+              "fluidstack_sound_bucket_fill",
+              "fluidstackSound_bucket_fill",
+              "sound_bucket_fill"
+            ],
+            "entries": {
+              "fluidSoundBucketFill": null,
+              "fluidstackBucketFillSound": null,
+              "fluidstackSoundBucketFill": null,
+              "fluidStackSoundBucketFill": null,
+              "FluidstackSoundBucketFill": null,
+              "soundBucketFill": null,
+              "fluid_sound_bucket_fill": null,
+              "fluid_stack_sound_bucket_fill": null,
+              "fluidstack_bucket_fill_sound": null,
+              "fluidstack_sound_bucket_fill": null,
+              "fluidstackSound_bucket_fill": null,
+              "sound_bucket_fill": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid bucket fill sound",
+              "fluidstack bucket fill sound",
+              "bucket fill sound"
+            ],
+            "entries": {
+              "fluid bucket fill sound": null,
+              "fluidstack bucket fill sound": null,
+              "bucket fill sound": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Sound"],
+            "entries": {
+              "Fluid": null,
+              "Sound": {
+                "rawString": "音乐",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "sound_fluid_vaporize": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidSoundFluidVaporize",
+              "fluidstackFluidVaporizeSound",
+              "fluidstackSoundFluidVaporize",
+              "fluidStackSoundFluidVaporize",
+              "FluidstackSoundFluidVaporize",
+              "soundFluidVaporize",
+              "fluid_sound_fluid_vaporize",
+              "fluid_stack_sound_fluid_vaporize",
+              "fluidstack_fluid_vaporize_sound",
+              "fluidstack_sound_fluid_vaporize",
+              "fluidstackSound_fluid_vaporize",
+              "sound_fluid_vaporize"
+            ],
+            "entries": {
+              "fluidSoundFluidVaporize": null,
+              "fluidstackFluidVaporizeSound": null,
+              "fluidstackSoundFluidVaporize": null,
+              "fluidStackSoundFluidVaporize": null,
+              "FluidstackSoundFluidVaporize": null,
+              "soundFluidVaporize": null,
+              "fluid_sound_fluid_vaporize": null,
+              "fluid_stack_sound_fluid_vaporize": null,
+              "fluidstack_fluid_vaporize_sound": null,
+              "fluidstack_sound_fluid_vaporize": null,
+              "fluidstackSound_fluid_vaporize": null,
+              "sound_fluid_vaporize": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid vaporize sound",
+              "fluid fluidstack vaporize sound",
+              "fluidstack fluid vaporize sound",
+              "fluidstack fluidstack vaporize sound",
+              "fluid vaporize sound",
+              "fluidstack vaporize sound"
+            ],
+            "entries": {
+              "fluid fluid vaporize sound": null,
+              "fluid fluidstack vaporize sound": null,
+              "fluidstack fluid vaporize sound": null,
+              "fluidstack fluidstack vaporize sound": null,
+              "fluid vaporize sound": null,
+              "fluidstack vaporize sound": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Sound"],
+            "entries": {
+              "Fluid": null,
+              "Sound": {
+                "rawString": "音乐",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackTag",
+              "FluidstackTag",
+              "fluidstackTags",
+              "fluidTag",
+              "fluid_tag",
+              "fluidstack_tag",
+              "fluidstack_tags"
+            ],
+            "entries": {
+              "fluidstackTag": null,
+              "FluidstackTag": null,
+              "fluidstackTags": null,
+              "fluidTag": null,
+              "fluid_tag": null,
+              "fluidstack_tag": null,
+              "fluidstack_tags": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid tag names",
+              "fluid fluidstack tag names",
+              "fluidstack fluid tag names",
+              "fluidstack fluidstack tag names",
+              "fluid tag names",
+              "fluidstack tag names"
+            ],
+            "entries": {
+              "fluid fluid tag names": null,
+              "fluid fluidstack tag names": null,
+              "fluidstack fluid tag names": null,
+              "fluidstack fluidstack tag names": null,
+              "fluid tag names": null,
+              "fluidstack tag names": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Tags"],
+            "entries": {
+              "Fluid": null,
+              "Tags": null
+            }
+          }
+        },
+        "temperature": {
+          "displayName": {
+            "rawString": "温度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackTemperature",
+              "fluidStackTemperature",
+              "FluidstackTemperature",
+              "fluidTemperature",
+              "temperature",
+              "fluid_stack_temperature",
+              "fluid_temperature",
+              "fluidstack_temperature"
+            ],
+            "entries": {
+              "fluidstackTemperature": null,
+              "fluidStackTemperature": null,
+              "FluidstackTemperature": null,
+              "fluidTemperature": null,
+              "temperature": null,
+              "fluid_stack_temperature": null,
+              "fluid_temperature": null,
+              "fluidstack_temperature": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid temperature",
+              "fluidstack temperature",
+              "temperature",
+              "温度"
+            ],
+            "entries": {
+              "fluid temperature": null,
+              "fluidstack temperature": null,
+              "temperature": null,
+              "温度": {
+                "rawString": "温度",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Temperature"],
+            "entries": {
+              "Fluid": null,
+              "Temperature": {
+                "rawString": "温度",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "viscosity": {
+          "displayName": {
+            "rawString": "流动性",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "液体流动性",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "fluidstackViscosity",
+              "fluidStackViscosity",
+              "FluidstackViscosity",
+              "fluidViscosity",
+              "viscosity",
+              "fluid_stack_viscosity",
+              "fluid_viscosity",
+              "fluidstack_viscosity"
+            ],
+            "entries": {
+              "fluidstackViscosity": null,
+              "fluidStackViscosity": null,
+              "FluidstackViscosity": null,
+              "fluidViscosity": null,
+              "viscosity": null,
+              "fluid_stack_viscosity": null,
+              "fluid_viscosity": null,
+              "fluidstack_viscosity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid viscosity",
+              "fluidstack viscosity",
+              "viscosity",
+              "流动性"
+            ],
+            "entries": {
+              "fluid viscosity": null,
+              "fluidstack viscosity": null,
+              "viscosity": null,
+              "流动性": {
+                "rawString": "流动性",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Viscosity"],
+            "entries": {
+              "Fluid": null,
+              "Viscosity": {
+                "rawString": "流动性",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "with_amount": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackWithAmount",
+              "fluidStackWithAmount",
+              "FluidstackWithAmount",
+              "fluidWithAmount",
+              "withAmount",
+              "fluid_stack_with_amount",
+              "fluid_with_amount",
+              "fluidstack_with_amount",
+              "fluidstackWith_amount",
+              "with_amount"
+            ],
+            "entries": {
+              "fluidstackWithAmount": null,
+              "fluidStackWithAmount": null,
+              "FluidstackWithAmount": null,
+              "fluidWithAmount": null,
+              "withAmount": null,
+              "fluid_stack_with_amount": null,
+              "fluid_with_amount": null,
+              "fluidstack_with_amount": null,
+              "fluidstackWith_amount": null,
+              "with_amount": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid with amount",
+              "fluid fluidstack with amount",
+              "fluidstack fluid with amount",
+              "fluidstack fluidstack with amount",
+              "fluid with amount",
+              "fluidstack with amount"
+            ],
+            "entries": {
+              "fluid fluid with amount": null,
+              "fluid fluidstack with amount": null,
+              "fluidstack fluid with amount": null,
+              "fluidstack fluidstack with amount": null,
+              "fluid with amount": null,
+              "fluidstack with amount": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Amount", "Result"],
+            "entries": {
+              "Fluid": null,
+              "Amount": {
+                "rawString": "总量",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

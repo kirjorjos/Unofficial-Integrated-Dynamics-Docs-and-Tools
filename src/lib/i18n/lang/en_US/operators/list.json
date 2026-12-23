@@ -1,0 +1,1547 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "list": {
+          "name": {
+            "rawString": "List",
+            "tokens": {}
+          },
+          "basename": {
+            "rawString": "List {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            }
+          }
+        }
+      },
+      "list": {
+        "append": {
+          "displayName": {
+            "rawString": "Append",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Append to the given list the given item.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["append", "listAppend", "list_append"],
+            "entries": {
+              "append": {
+                "rawString": "append",
+                "tokens": {}
+              },
+              "listAppend": {
+                "rawString": "{listAppend}",
+                "tokens": {
+                  "listAppend": "listAppend"
+                }
+              },
+              "list_append": {
+                "rawString": "{list_append}",
+                "tokens": {
+                  "list_append": "list_append"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["append", "list append"],
+            "entries": {
+              "append": {
+                "rawString": "append",
+                "tokens": {}
+              },
+              "list append": {
+                "rawString": "list append",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "concat": {
+          "displayName": {
+            "rawString": "Concat",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Concatenate the two list to each other.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "listConcat",
+              "list_concat",
+              "listConcatenate",
+              "list_concatenate"
+            ],
+            "entries": {
+              "listConcat": {
+                "rawString": "{listConcat}",
+                "tokens": {
+                  "listConcat": "listConcat"
+                }
+              },
+              "list_concat": {
+                "rawString": "{list_concat}",
+                "tokens": {
+                  "list_concat": "list_concat"
+                }
+              },
+              "listConcatenate": {
+                "rawString": "{listConcatenate}",
+                "tokens": {
+                  "listConcatenate": "listConcatenate"
+                }
+              },
+              "list_concatenate": {
+                "rawString": "{list_concatenate}",
+                "tokens": {
+                  "list_concatenate": "list_concatenate"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list concat"],
+            "entries": {
+              "list concat": {
+                "rawString": "list concat",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Result"],
+            "entries": {
+              "List1": {
+                "rawString": "List1",
+                "tokens": {}
+              },
+              "List2": {
+                "rawString": "List2",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "Contains",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the list contains the given element.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["lcontains", "listContains", "list_contains"],
+            "entries": {
+              "lcontains": {
+                "rawString": "lcontains",
+                "tokens": {}
+              },
+              "listContains": {
+                "rawString": "{listContains}",
+                "tokens": {
+                  "listContains": "listContains"
+                }
+              },
+              "list_contains": {
+                "rawString": "{list_contains}",
+                "tokens": {
+                  "list_contains": "list_contains"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains", "list contains"],
+            "entries": {
+              "contains": {
+                "rawString": "contains",
+                "tokens": {}
+              },
+              "list contains": {
+                "rawString": "list contains",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {}
+              },
+              "Contains": {
+                "rawString": "Contains",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "contains_p": {
+          "displayName": {
+            "rawString": "Contains Predicate",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If at least one of the elements of the list returns true for the given predicate.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "containsP",
+              "containsPredicate",
+              "listContainsP",
+              "listContainsPredicate",
+              "contains_p",
+              "contains_predicate",
+              "list_contains_p",
+              "list_contains_predicate",
+              "listContains_p"
+            ],
+            "entries": {
+              "containsP": {
+                "rawString": "{containsP}",
+                "tokens": {
+                  "containsP": "containsP"
+                }
+              },
+              "containsPredicate": {
+                "rawString": "{containsPredicate}",
+                "tokens": {
+                  "containsPredicate": "containsPredicate"
+                }
+              },
+              "listContainsP": {
+                "rawString": "{listContainsP}",
+                "tokens": {
+                  "listContainsP": "listContainsP"
+                }
+              },
+              "listContainsPredicate": {
+                "rawString": "{listContainsPredicate}",
+                "tokens": {
+                  "listContainsPredicate": "listContainsPredicate"
+                }
+              },
+              "contains_p": {
+                "rawString": "{contains_p}",
+                "tokens": {
+                  "contains_p": "contains_p"
+                }
+              },
+              "contains_predicate": {
+                "rawString": "{contains_predicate}",
+                "tokens": {
+                  "contains_predicate": "contains_predicate"
+                }
+              },
+              "list_contains_p": {
+                "rawString": "{list_contains_p}",
+                "tokens": {
+                  "list_contains_p": "list_contains_p"
+                }
+              },
+              "list_contains_predicate": {
+                "rawString": "{list_contains_predicate}",
+                "tokens": {
+                  "list_contains_predicate": "list_contains_predicate"
+                }
+              },
+              "listContains_p": {
+                "rawString": "{listContains_p}",
+                "tokens": {
+                  "listContains_p": "listContains_p"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains predicate", "list contains predicate"],
+            "entries": {
+              "contains predicate": {
+                "rawString": "contains predicate",
+                "tokens": {}
+              },
+              "list contains predicate": {
+                "rawString": "list contains predicate",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Predicate": {
+                "rawString": "Predicate",
+                "tokens": {}
+              },
+              "Contains": {
+                "rawString": "Contains",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "count": {
+          "displayName": {
+            "rawString": "Count",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The number of times the given element is found in the list.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["count", "listCount", "list_count"],
+            "entries": {
+              "count": {
+                "rawString": "count",
+                "tokens": {}
+              },
+              "listCount": {
+                "rawString": "{listCount}",
+                "tokens": {
+                  "listCount": "listCount"
+                }
+              },
+              "list_count": {
+                "rawString": "{list_count}",
+                "tokens": {
+                  "list_count": "list_count"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["count", "list count"],
+            "entries": {
+              "count": {
+                "rawString": "count",
+                "tokens": {}
+              },
+              "list count": {
+                "rawString": "list count",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {}
+              },
+              "Count": {
+                "rawString": "Count",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "count_p": {
+          "displayName": {
+            "rawString": "Count Predicate",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The number of times the given predicate returns true for the elements in the list.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "countP",
+              "listCountP",
+              "listCountPredicate",
+              "count_p",
+              "list_count_p",
+              "list_count_predicate",
+              "listCount_p"
+            ],
+            "entries": {
+              "countP": {
+                "rawString": "{countP}",
+                "tokens": {
+                  "countP": "countP"
+                }
+              },
+              "listCountP": {
+                "rawString": "{listCountP}",
+                "tokens": {
+                  "listCountP": "listCountP"
+                }
+              },
+              "listCountPredicate": {
+                "rawString": "{listCountPredicate}",
+                "tokens": {
+                  "listCountPredicate": "listCountPredicate"
+                }
+              },
+              "count_p": {
+                "rawString": "{count_p}",
+                "tokens": {
+                  "count_p": "count_p"
+                }
+              },
+              "list_count_p": {
+                "rawString": "{list_count_p}",
+                "tokens": {
+                  "list_count_p": "list_count_p"
+                }
+              },
+              "list_count_predicate": {
+                "rawString": "{list_count_predicate}",
+                "tokens": {
+                  "list_count_predicate": "list_count_predicate"
+                }
+              },
+              "listCount_p": {
+                "rawString": "{listCount_p}",
+                "tokens": {
+                  "listCount_p": "listCount_p"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["count predicate", "list count predicate"],
+            "entries": {
+              "count predicate": {
+                "rawString": "count predicate",
+                "tokens": {}
+              },
+              "list count predicate": {
+                "rawString": "list count predicate",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Predicate": {
+                "rawString": "Predicate",
+                "tokens": {}
+              },
+              "Count": {
+                "rawString": "Count",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "empty": {
+          "displayName": {
+            "rawString": "Empty",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the list is empty",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "empty",
+              "listEmpty",
+              "listIsEmpty",
+              "isEmpty",
+              "list_empty",
+              "list_is_empty",
+              "is_empty"
+            ],
+            "entries": {
+              "empty": {
+                "rawString": "empty",
+                "tokens": {}
+              },
+              "listEmpty": {
+                "rawString": "{listEmpty}",
+                "tokens": {
+                  "listEmpty": "listEmpty"
+                }
+              },
+              "listIsEmpty": {
+                "rawString": "{listIsEmpty}",
+                "tokens": {
+                  "listIsEmpty": "listIsEmpty"
+                }
+              },
+              "isEmpty": {
+                "rawString": "{isEmpty}",
+                "tokens": {
+                  "isEmpty": "isEmpty"
+                }
+              },
+              "list_empty": {
+                "rawString": "{list_empty}",
+                "tokens": {
+                  "list_empty": "list_empty"
+                }
+              },
+              "list_is_empty": {
+                "rawString": "{list_is_empty}",
+                "tokens": {
+                  "list_is_empty": "list_is_empty"
+                }
+              },
+              "is_empty": {
+                "rawString": "{is_empty}",
+                "tokens": {
+                  "is_empty": "is_empty"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["empty", "list empty"],
+            "entries": {
+              "empty": {
+                "rawString": "empty",
+                "tokens": {}
+              },
+              "list empty": {
+                "rawString": "list empty",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Empty"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Empty": {
+                "rawString": "Empty",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "equals_multiset": {
+          "displayName": {
+            "rawString": "List Equals (Multiset)",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsMultiset",
+              "listEqualsMultiset",
+              "equals_multiset",
+              "list_equals_multiset",
+              "listEquals_multiset",
+              "=multiset="
+            ],
+            "entries": {
+              "equalsMultiset": {
+                "rawString": "{equalsMultiset}",
+                "tokens": {
+                  "equalsMultiset": "equalsMultiset"
+                }
+              },
+              "listEqualsMultiset": {
+                "rawString": "{listEqualsMultiset}",
+                "tokens": {
+                  "listEqualsMultiset": "listEqualsMultiset"
+                }
+              },
+              "equals_multiset": {
+                "rawString": "{equals_multiset}",
+                "tokens": {
+                  "equals_multiset": "equals_multiset"
+                }
+              },
+              "list_equals_multiset": {
+                "rawString": "{list_equals_multiset}",
+                "tokens": {
+                  "list_equals_multiset": "list_equals_multiset"
+                }
+              },
+              "listEquals_multiset": {
+                "rawString": "{listEquals_multiset}",
+                "tokens": {
+                  "listEquals_multiset": "listEquals_multiset"
+                }
+              },
+              "=multiset=": {
+                "rawString": "=multiset=",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (multiset)", "list list equals (multiset)"],
+            "entries": {
+              "list equals (multiset)": {
+                "rawString": "list equals (multiset)",
+                "tokens": {}
+              },
+              "list list equals (multiset)": {
+                "rawString": "list list equals (multiset)",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": {
+                "rawString": "List1",
+                "tokens": {}
+              },
+              "List2": {
+                "rawString": "List2",
+                "tokens": {}
+              },
+              "Equal": {
+                "rawString": "Equal",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "equals_set": {
+          "displayName": {
+            "rawString": "List Equals (Set)",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsSet",
+              "listEqualsSet",
+              "equals_set",
+              "list_equals_set",
+              "listEquals_set",
+              "=set="
+            ],
+            "entries": {
+              "equalsSet": {
+                "rawString": "{equalsSet}",
+                "tokens": {
+                  "equalsSet": "equalsSet"
+                }
+              },
+              "listEqualsSet": {
+                "rawString": "{listEqualsSet}",
+                "tokens": {
+                  "listEqualsSet": "listEqualsSet"
+                }
+              },
+              "equals_set": {
+                "rawString": "{equals_set}",
+                "tokens": {
+                  "equals_set": "equals_set"
+                }
+              },
+              "list_equals_set": {
+                "rawString": "{list_equals_set}",
+                "tokens": {
+                  "list_equals_set": "list_equals_set"
+                }
+              },
+              "listEquals_set": {
+                "rawString": "{listEquals_set}",
+                "tokens": {
+                  "listEquals_set": "listEquals_set"
+                }
+              },
+              "=set=": {
+                "rawString": "=set=",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (set)", "list list equals (set)"],
+            "entries": {
+              "list equals (set)": {
+                "rawString": "list equals (set)",
+                "tokens": {}
+              },
+              "list list equals (set)": {
+                "rawString": "list list equals (set)",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": {
+                "rawString": "List1",
+                "tokens": {}
+              },
+              "List2": {
+                "rawString": "List2",
+                "tokens": {}
+              },
+              "Equal": {
+                "rawString": "Equal",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "get": {
+          "displayName": {
+            "rawString": "Get",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get the list element at the given position, throws an error if the index is out of bounds.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "get",
+              "listElement",
+              "listGet",
+              "list_element",
+              "list_get"
+            ],
+            "entries": {
+              "get": {
+                "rawString": "get",
+                "tokens": {}
+              },
+              "listElement": {
+                "rawString": "{listElement}",
+                "tokens": {
+                  "listElement": "listElement"
+                }
+              },
+              "listGet": {
+                "rawString": "{listGet}",
+                "tokens": {
+                  "listGet": "listGet"
+                }
+              },
+              "list_element": {
+                "rawString": "{list_element}",
+                "tokens": {
+                  "list_element": "list_element"
+                }
+              },
+              "list_get": {
+                "rawString": "{list_get}",
+                "tokens": {
+                  "list_get": "list_get"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get", "list get"],
+            "entries": {
+              "get": {
+                "rawString": "get",
+                "tokens": {}
+              },
+              "list get": {
+                "rawString": "list get",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Element"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Index": {
+                "rawString": "Index",
+                "tokens": {}
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "get_or_default": {
+          "displayName": {
+            "rawString": "Get Or Default",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Safely get the list element at the given position, if that element is not available, return the given default value.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "getOrDefault",
+              "listElementDefault",
+              "listGetOrDefault",
+              "get_or_default",
+              "list_element_default",
+              "list_get_or_default",
+              "listGet_or_default"
+            ],
+            "entries": {
+              "getOrDefault": {
+                "rawString": "{getOrDefault}",
+                "tokens": {
+                  "getOrDefault": "getOrDefault"
+                }
+              },
+              "listElementDefault": {
+                "rawString": "{listElementDefault}",
+                "tokens": {
+                  "listElementDefault": "listElementDefault"
+                }
+              },
+              "listGetOrDefault": {
+                "rawString": "{listGetOrDefault}",
+                "tokens": {
+                  "listGetOrDefault": "listGetOrDefault"
+                }
+              },
+              "get_or_default": {
+                "rawString": "{get_or_default}",
+                "tokens": {
+                  "get_or_default": "get_or_default"
+                }
+              },
+              "list_element_default": {
+                "rawString": "{list_element_default}",
+                "tokens": {
+                  "list_element_default": "list_element_default"
+                }
+              },
+              "list_get_or_default": {
+                "rawString": "{list_get_or_default}",
+                "tokens": {
+                  "list_get_or_default": "list_get_or_default"
+                }
+              },
+              "listGet_or_default": {
+                "rawString": "{listGet_or_default}",
+                "tokens": {
+                  "listGet_or_default": "listGet_or_default"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get or default", "list get or default"],
+            "entries": {
+              "get or default": {
+                "rawString": "get or default",
+                "tokens": {}
+              },
+              "list get or default": {
+                "rawString": "list get or default",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Default", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Index": {
+                "rawString": "Index",
+                "tokens": {}
+              },
+              "Default": {
+                "rawString": "Default",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "head": {
+          "displayName": {
+            "rawString": "Head",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get the first element of the given list.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["head", "listHead", "list_head"],
+            "entries": {
+              "head": {
+                "rawString": "head",
+                "tokens": {}
+              },
+              "listHead": {
+                "rawString": "{listHead}",
+                "tokens": {
+                  "listHead": "listHead"
+                }
+              },
+              "list_head": {
+                "rawString": "{list_head}",
+                "tokens": {
+                  "list_head": "list_head"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["head", "list head"],
+            "entries": {
+              "head": {
+                "rawString": "head",
+                "tokens": {}
+              },
+              "list head": {
+                "rawString": "list head",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Head"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Head": {
+                "rawString": "Head",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "intersection": {
+          "displayName": {
+            "rawString": "Intersection",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "intersection",
+              "listIntersection",
+              "list_intersection",
+              "∩"
+            ],
+            "entries": {
+              "intersection": {
+                "rawString": "intersection",
+                "tokens": {}
+              },
+              "listIntersection": {
+                "rawString": "{listIntersection}",
+                "tokens": {
+                  "listIntersection": "listIntersection"
+                }
+              },
+              "list_intersection": {
+                "rawString": "{list_intersection}",
+                "tokens": {
+                  "list_intersection": "list_intersection"
+                }
+              },
+              "∩": {
+                "rawString": "∩",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["intersection", "list intersection"],
+            "entries": {
+              "intersection": {
+                "rawString": "intersection",
+                "tokens": {}
+              },
+              "list intersection": {
+                "rawString": "list intersection",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Intersection"],
+            "entries": {
+              "List1": {
+                "rawString": "List1",
+                "tokens": {}
+              },
+              "List2": {
+                "rawString": "List2",
+                "tokens": {}
+              },
+              "Intersection": {
+                "rawString": "Intersection",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "lazybuilt": {
+          "displayName": {
+            "rawString": "Lazy List Builder",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Build a list lazily using a start value and an operator that is applied to the previous element to get a next element.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "anyLazyBuilt",
+              "lazybuilt",
+              "listLazybuilt",
+              "any_lazy_built",
+              "list_lazybuilt"
+            ],
+            "entries": {
+              "anyLazyBuilt": {
+                "rawString": "{anyLazyBuilt}",
+                "tokens": {
+                  "anyLazyBuilt": "anyLazyBuilt"
+                }
+              },
+              "lazybuilt": {
+                "rawString": "lazybuilt",
+                "tokens": {}
+              },
+              "listLazybuilt": {
+                "rawString": "{listLazybuilt}",
+                "tokens": {
+                  "listLazybuilt": "listLazybuilt"
+                }
+              },
+              "any_lazy_built": {
+                "rawString": "{any_lazy_built}",
+                "tokens": {
+                  "any_lazy_built": "any_lazy_built"
+                }
+              },
+              "list_lazybuilt": {
+                "rawString": "{list_lazybuilt}",
+                "tokens": {
+                  "list_lazybuilt": "list_lazybuilt"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["lazy list builder", "list lazy list builder"],
+            "entries": {
+              "lazy list builder": {
+                "rawString": "lazy list builder",
+                "tokens": {}
+              },
+              "list lazy list builder": {
+                "rawString": "list lazy list builder",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "Generator", "List"],
+            "entries": {
+              "Start": {
+                "rawString": "Start",
+                "tokens": {}
+              },
+              "Generator": {
+                "rawString": "Generator",
+                "tokens": {}
+              },
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "Length",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The length of the given list",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["listLength", "list_length"],
+            "entries": {
+              "listLength": {
+                "rawString": "{listLength}",
+                "tokens": {
+                  "listLength": "listLength"
+                }
+              },
+              "list_length": {
+                "rawString": "{list_length}",
+                "tokens": {
+                  "list_length": "list_length"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list length"],
+            "entries": {
+              "list length": {
+                "rawString": "list length",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Length"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Length": {
+                "rawString": "Length",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "notempty": {
+          "displayName": {
+            "rawString": "Not Empty",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the list is not empty",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "listIsNotEmpty",
+              "listNotEmpty",
+              "notEmpty",
+              "list_is_not_empty",
+              "list_not_empty"
+            ],
+            "entries": {
+              "listIsNotEmpty": {
+                "rawString": "{listIsNotEmpty}",
+                "tokens": {
+                  "listIsNotEmpty": "listIsNotEmpty"
+                }
+              },
+              "listNotEmpty": {
+                "rawString": "{listNotEmpty}",
+                "tokens": {
+                  "listNotEmpty": "listNotEmpty"
+                }
+              },
+              "notEmpty": {
+                "rawString": "{notEmpty}",
+                "tokens": {
+                  "notEmpty": "notEmpty"
+                }
+              },
+              "list_is_not_empty": {
+                "rawString": "{list_is_not_empty}",
+                "tokens": {
+                  "list_is_not_empty": "list_is_not_empty"
+                }
+              },
+              "list_not_empty": {
+                "rawString": "{list_not_empty}",
+                "tokens": {
+                  "list_not_empty": "list_not_empty"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["not empty", "list not empty"],
+            "entries": {
+              "not empty": {
+                "rawString": "not empty",
+                "tokens": {}
+              },
+              "list not empty": {
+                "rawString": "list not empty",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Not Empty"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Not Empty": {
+                "rawString": "Not Empty",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "slice": {
+          "displayName": {
+            "rawString": "Slice",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Take a subset of the given list from the given index (inclusive) to the given index (exclusive).",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["listSlice", "slice", "list_slice"],
+            "entries": {
+              "listSlice": {
+                "rawString": "{listSlice}",
+                "tokens": {
+                  "listSlice": "listSlice"
+                }
+              },
+              "slice": {
+                "rawString": "slice",
+                "tokens": {}
+              },
+              "list_slice": {
+                "rawString": "{list_slice}",
+                "tokens": {
+                  "list_slice": "list_slice"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["slice", "list slice"],
+            "entries": {
+              "slice": {
+                "rawString": "slice",
+                "tokens": {}
+              },
+              "list slice": {
+                "rawString": "list slice",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Start", "End", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Start": {
+                "rawString": "Start",
+                "tokens": {}
+              },
+              "End": {
+                "rawString": "End",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "tail": {
+          "displayName": {
+            "rawString": "Tail",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Remove the first element from the list.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["listTail", "tail", "list_tail"],
+            "entries": {
+              "listTail": {
+                "rawString": "{listTail}",
+                "tokens": {
+                  "listTail": "listTail"
+                }
+              },
+              "tail": {
+                "rawString": "tail",
+                "tokens": {}
+              },
+              "list_tail": {
+                "rawString": "{list_tail}",
+                "tokens": {
+                  "list_tail": "list_tail"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["tail", "list tail"],
+            "entries": {
+              "tail": {
+                "rawString": "tail",
+                "tokens": {}
+              },
+              "list tail": {
+                "rawString": "list tail",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Tail"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Tail": {
+                "rawString": "Tail",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "uniq": {
+          "displayName": {
+            "rawString": "Uniq",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Deduplicate all elements in the list.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "listUniq",
+              "listUnique",
+              "uniq",
+              "list_uniq",
+              "list_unique"
+            ],
+            "entries": {
+              "listUniq": {
+                "rawString": "{listUniq}",
+                "tokens": {
+                  "listUniq": "listUniq"
+                }
+              },
+              "listUnique": {
+                "rawString": "{listUnique}",
+                "tokens": {
+                  "listUnique": "listUnique"
+                }
+              },
+              "uniq": {
+                "rawString": "uniq",
+                "tokens": {}
+              },
+              "list_uniq": {
+                "rawString": "{list_uniq}",
+                "tokens": {
+                  "list_uniq": "list_uniq"
+                }
+              },
+              "list_unique": {
+                "rawString": "{list_unique}",
+                "tokens": {
+                  "list_unique": "list_unique"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["uniq", "list uniq"],
+            "entries": {
+              "uniq": {
+                "rawString": "uniq",
+                "tokens": {}
+              },
+              "list uniq": {
+                "rawString": "list uniq",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "uniq_p": {
+          "displayName": {
+            "rawString": "Unique Predicate",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Deduplicate all elements in the list based on the given comparator predicate.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "listUniqP",
+              "listUniqPredicate",
+              "listUniquePredicate",
+              "uniqP",
+              "list_uniq_p",
+              "list_uniq_predicate",
+              "list_unique_predicate",
+              "listUniq_p",
+              "uniq_p"
+            ],
+            "entries": {
+              "listUniqP": {
+                "rawString": "{listUniqP}",
+                "tokens": {
+                  "listUniqP": "listUniqP"
+                }
+              },
+              "listUniqPredicate": {
+                "rawString": "{listUniqPredicate}",
+                "tokens": {
+                  "listUniqPredicate": "listUniqPredicate"
+                }
+              },
+              "listUniquePredicate": {
+                "rawString": "{listUniquePredicate}",
+                "tokens": {
+                  "listUniquePredicate": "listUniquePredicate"
+                }
+              },
+              "uniqP": {
+                "rawString": "{uniqP}",
+                "tokens": {
+                  "uniqP": "uniqP"
+                }
+              },
+              "list_uniq_p": {
+                "rawString": "{list_uniq_p}",
+                "tokens": {
+                  "list_uniq_p": "list_uniq_p"
+                }
+              },
+              "list_uniq_predicate": {
+                "rawString": "{list_uniq_predicate}",
+                "tokens": {
+                  "list_uniq_predicate": "list_uniq_predicate"
+                }
+              },
+              "list_unique_predicate": {
+                "rawString": "{list_unique_predicate}",
+                "tokens": {
+                  "list_unique_predicate": "list_unique_predicate"
+                }
+              },
+              "listUniq_p": {
+                "rawString": "{listUniq_p}",
+                "tokens": {
+                  "listUniq_p": "listUniq_p"
+                }
+              },
+              "uniq_p": {
+                "rawString": "{uniq_p}",
+                "tokens": {
+                  "uniq_p": "uniq_p"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["unique predicate", "list unique predicate"],
+            "entries": {
+              "unique predicate": {
+                "rawString": "unique predicate",
+                "tokens": {}
+              },
+              "list unique predicate": {
+                "rawString": "list unique predicate",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "List",
+                "tokens": {}
+              },
+              "Predicate": {
+                "rawString": "Predicate",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

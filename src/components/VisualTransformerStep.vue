@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { localize } from "lib/i18n";
 import DisplayPanelView from "./DisplayPanelView.vue";
 import DisplayPanelViewHolder from "./DisplayPanelViewHolder.vue";
 import {
@@ -73,7 +74,7 @@ const panelError = computed(
       class="logic-programmer-meta"
     >
       <div v-if="props.showStepNumbers !== false" class="logic-programmer-step">
-        Step {{ index + 1 }}
+        {{ localize("ui.common.step", index + 1) }}
       </div>
       <div
         v-if="props.showStepTitles !== false"

@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { ByteTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/ByteTag";
 import { CompoundTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/CompoundTag";
 import { DoubleTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/DoubleTag";
@@ -149,7 +150,10 @@ const givenPartId = (
   const parsed = authoredPartId(id);
   if (parsed === undefined) {
     warnings.push(
-      `The part id "${id}" is not a number, so a new part id was chosen for it`
+      localize(
+        "message.warning.parser.the-part-id-s-is-not-a-number-so-a-new-part-id-was-c",
+        id
+      )
     );
   }
   return parsed;
@@ -234,7 +238,10 @@ const propertyTag = (
     });
   }
   warnings.push(
-    `The reader setting "${key}" is not a number or a boolean, so the part was left with the default`
+    localize(
+      "message.warning.parser.the-reader-setting-s-is-not-a-number-or-a-boolean-so",
+      key
+    )
   );
   return undefined;
 };
@@ -268,7 +275,10 @@ const jsonValueTag = (
 ): Tag<IntegratedValue> | undefined => {
   if (value === null) {
     warnings.push(
-      `The part setting "${field}" is null, which has no NBT spelling, so it was left out`
+      localize(
+        "message.warning.parser.the-part-setting-s-is-null-which-has-no-nbt-spelling",
+        field
+      )
     );
     return undefined;
   }
@@ -382,7 +392,10 @@ class CardWriter {
     }
     if (!this.partIds.keep(authored)) {
       this.warnings.push(
-        `The part id ${authored} is used by two parts, and parts share one id space, so only one of them can be placed`
+        localize(
+          "message.warning.parser.the-part-id-s-is-used-by-two-parts-and-parts-share-o",
+          authored
+        )
       );
     }
     return authored;
@@ -428,7 +441,9 @@ class CardWriter {
       const original = node.label ?? node.id;
       if (original === undefined) {
         throw new StructuralParseError(
-          "A Variable node requires an id or a label"
+          localize(
+            "message.error.parser.a-variable-node-requires-an-id-or-a-label"
+          )
         );
       }
       const id = this.refs.get(original);
@@ -437,7 +452,10 @@ class CardWriter {
         return Number(original);
       }
       throw new StructuralParseError(
-        `The card refers to @${original}, which is not part of this input`
+        localize(
+          "message.error.parser.the-card-refers-to-s-which-is-not-part-of-this-input",
+          original
+        )
       );
     }
 
@@ -519,7 +537,9 @@ class CardWriter {
     }
     if (raw === null || typeof raw !== "object") {
       throw new StructuralParseError(
-        "Entity(...) needs a quoted entity id or a UUID"
+        localize(
+          "message.error.parser.entity-needs-a-quoted-entity-id-or-a-uuid"
+        )
       );
     }
     const value = raw as Record<string, unknown>;
@@ -537,7 +557,9 @@ class CardWriter {
 
     if (entityId === undefined) {
       throw new StructuralParseError(
-        "Entity(...) needs a quoted entity id or a UUID"
+        localize(
+          "message.error.parser.entity-needs-a-quoted-entity-id-or-a-uuid"
+        )
       );
     }
 
@@ -563,7 +585,11 @@ class CardWriter {
     if (this.materialize) {
       if (simulatedOutput === undefined) {
         this.warnings.push(
-          `${reader} ${aspect}: has no value to materialize, so it was written as an aspect card`
+          localize(
+            "message.warning.parser.s-s-has-no-value-to-materialize-so-it-was-written-as",
+            reader,
+            aspect
+          )
         );
       } else {
         return this.write(simulatedOutput);
@@ -577,7 +603,11 @@ class CardWriter {
         : getAspectName(readerClass, aspect);
     if (readerClass === undefined || aspectName === undefined) {
       throw new StructuralParseError(
-        `The aspect "${aspect}" of ${reader} is not one this tool knows`
+        localize(
+          "message.error.parser.the-aspect-s-of-s-is-not-one-this-tool-knows",
+          aspect,
+          reader
+        )
       );
     }
     const partId = this.readerPartId(node, readerClass, aspectName);
@@ -602,7 +632,12 @@ class CardWriter {
       if (known === undefined) return existing;
       if (partType !== undefined && known.partType !== partType) {
         this.warnings.push(
-          `Part ${existing} is claimed by both a ${known.partType} and a ${partType}; the first one was kept`
+          localize(
+            "message.warning.parser.part-s-is-claimed-by-both-a-s-and-a-s-the-first-one-",
+            existing,
+            known.partType,
+            partType
+          )
         );
         return existing;
       }
@@ -616,7 +651,12 @@ class CardWriter {
     const itemId = partType === undefined ? undefined : getPartItemId(partType);
     if (partType === undefined || itemId === undefined) {
       this.warnings.push(
-        `${readerClass.typeName} is a reader whose part this tool cannot emit, so no part command was written for ${aspectName}; the card still reads part ${id}`
+        localize(
+          "message.warning.parser.s-is-a-reader-whose-part-this-tool-cannot-emit-so-no",
+          readerClass.typeName,
+          aspectName,
+          id
+        )
       );
       return id;
     }
@@ -649,7 +689,11 @@ class CardWriter {
       JSON.stringify(settings) !== JSON.stringify(known.settings)
     ) {
       this.warnings.push(
-        `The settings of the aspect ${aspectName} of part ${part.id} were given twice; the first ones were kept`
+        localize(
+          "message.warning.parser.the-settings-of-the-aspect-s-of-part-s-were-given-tw",
+          aspectName,
+          part.id
+        )
       );
     }
   }
@@ -770,7 +814,10 @@ const expandSource = (
   const itemId = getPartItemId(partType);
   if (itemId === undefined) {
     warnings.push(
-      `${partType} is not a part this tool can emit as an item, so its cards were left out`
+      localize(
+        "message.warning.parser.s-is-not-a-part-this-tool-can-emit-as-an-item-so-its",
+        partType
+      )
     );
     return;
   }
@@ -886,14 +933,19 @@ const expandUnit = (
     const operand = node.value;
     if (operand.type === "Card") {
       throw new StructuralParseError(
-        "Card(...) cannot be used inside a call; give it a name of its own"
+        localize(
+          "message.error.parser.card-cannot-be-used-inside-a-call-give-it-a-name-of-"
+        )
       );
     }
     const partType = DISPLAY_PANEL_PART_TYPE;
     const itemId = getPartItemId(partType);
     if (itemId === undefined) {
       throw new StructuralParseError(
-        `${partType} is not an item this tool knows`
+        localize(
+          "message.error.parser.s-is-not-an-item-this-tool-knows",
+          partType
+        )
       );
     }
     const before = writer.cards.length;
@@ -928,7 +980,9 @@ const expandUnit = (
   if (node.type === "Card") {
     const inner = node.value;
     if (inner.type !== "NetworkCards") {
-      throw new StructuralParseError("Card(...) holds no cards");
+      throw new StructuralParseError(
+        localize("message.error.parser.card-holds-no-cards")
+      );
     }
     const preserve = (options.cardIds ?? "remap") === "preserve";
     if (preserve) {
@@ -1070,7 +1124,11 @@ export const astToGiveCommands = (
     const holder = holders.get(emission.index);
     if (holder === undefined) continue;
     warnings.push(
-      `Card _id:${writer.cards[emission.index]!.id} is held by ${holder}, so it was not given as an item of its own`
+      localize(
+        "message.warning.parser.card-id-s-is-held-by-s-so-it-was-not-given-as-an-ite",
+        writer.cards[emission.index]!.id,
+        holder
+      )
     );
   }
 

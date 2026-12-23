@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { iArray } from "lib/IntegratedDynamicsClasses/typeWrappers/iArray";
 import { iBoolean } from "lib/IntegratedDynamicsClasses/typeWrappers/iBoolean";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
@@ -13,46 +14,9 @@ export class OPERATOR_LIST_EQUALS_MULTISET extends BaseOperator<
   static override internalName =
     "integrateddynamics:list_equals_multiset" as const;
   static override numericID = 301;
-  static override nicknames = [
-    "equalsMultiset",
-    "listEqualsMultiset",
-    "equals_multiset",
-    "list_equals_multiset",
-    "listEquals_multiset",
-    "=multiset=",
-  ];
   static override symbol = "=multiset=";
   static override interactName = "listEquals_multiset";
   static override operatorName = "equals_multiset" as const;
-  static override displayName = "List Equals (Multiset)" as const;
-  static override fullDisplayName = "List List Equals (Multiset)" as const;
-  static override stringDisplayNames = [
-    "list equals (multiset)",
-    "list Equals (multiset)",
-    "List equals (multiset)",
-    "List Equals (multiset)",
-    "list equals (Multiset)",
-    "list Equals (Multiset)",
-    "List equals (Multiset)",
-    "List Equals (Multiset)",
-    "list list equals (multiset)",
-    "list list Equals (multiset)",
-    "list List equals (multiset)",
-    "list List Equals (multiset)",
-    "List list equals (multiset)",
-    "List list Equals (multiset)",
-    "List List equals (multiset)",
-    "List List Equals (multiset)",
-    "list list equals (Multiset)",
-    "list list Equals (Multiset)",
-    "list List equals (Multiset)",
-    "list List Equals (Multiset)",
-    "List list equals (Multiset)",
-    "List list Equals (Multiset)",
-    "List List equals (Multiset)",
-    "List List Equals (Multiset)",
-  ];
-  static override signatureNames = ["List1", "List2", "Equal"];
 
   static override kind = "list" as const;
   static override renderPattern = "INFIX" as const;
@@ -78,7 +42,9 @@ export class OPERATOR_LIST_EQUALS_MULTISET extends BaseOperator<
         return (list2: iArray<IntegratedValue>): iBoolean => {
           if (list1 instanceof iArrayLazy || list2 instanceof iArrayLazy)
             throw new iError(
-              "Equals Multiset not supported for infinite lists."
+              localize(
+                "message.error.values.equals-multiset-not-supported-for-infinite-lists"
+              )
             );
           const newList1 = [...list1.valueOf()].sort();
           const newList2 = [...list2.valueOf()].sort();

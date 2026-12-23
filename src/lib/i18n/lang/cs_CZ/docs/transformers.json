@@ -1,0 +1,4007 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "Přehled",
+          "tokens": {},
+          "method": "machine"
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "Čeho se tyto dokumenty týkají",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Tyto záložky popisují každý vstup, který jednotlivé transformátory akceptují. Formát se detekuje automaticky podle toho, co napíšete, takže si vyberte výstupní formát a po připravení klikněte na transformovat. <code>{SNBT}</code> se liší: přijímá herní výstup namísto výrazu.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "Sdílená vs. unikátní syntaxe",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Většina věcí je sdílená, ale ne všechno. Hlavní rozdíly jsou v definicích a seskupování argumentů.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "Názvy a odkazy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Samostatná záložka každého formátu ukazuje, jak jsou v něm definice a odkazy zapsány.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Expanded</code> deklaruje názvy proměnných jako {varName} = {someValue} a @name odkazuje na {ID} proměnné pro dřívější definici.",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue",
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Code Line</code> nemá žádné definice: na nejvyšší úrovni jde o příkazy oddělené středníky a @&lt;číslo příkazu&gt; odkazuje na {ID} proměnné finální karty z dřívějšího příkazu.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "<code>Condensed</code> nemá žádné definice, ale @&lt;číslo příkazu&gt; odkazuje na poslední kartu dřívějšího příkazu, stejně jako v Code Line.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "V <code>Expanded</code> se název vyžadující uvozovky zabalí jako Variable(\"name\") jak tam, kde je definován, tak tam, kde je použit, a Operator(\"name\") vyhledá hodnotu operátoru podle názvu v každém formátu.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Materialize(expression) obalí výraz do materializéru. Všechno uvnitř je standardně statické, včetně čteček. Obalte výraz do Dynamic(...), aby se místo toho stal parametrem materializovaného operátoru, nebo do Static(...) pro zrušení Dynamic kolem něj.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "Zpoždění",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Delay(expression, {tickInterval#1}, capacity, {freezeAt}) sestavuje zpožděnou hodnotu z generátoru zpoždění s nastaveným {tickInterval#2} (operace za tick), kapacitou a krokem zmrazení, přičemž vše je volitelné za předpokladu, že se nepoužije hodnota v pozdějším argumentu.",
+            "tokens": {
+              "tickInterval#1": "tickInterval",
+              "freezeAt": "freezeAt",
+              "tickInterval#2": "tickInterval"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Nastavení Cílový tick rozhoduje o tom, kolik ticků se simuluje od ticku 0. Vložený generátor zpoždění naplní seznam již uloženými vzorky, takže zpoždění vložené s plnou historií ukazuje tuto historii namísto vzorkování od začátku.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "{freezeAt#1} určuje tick, ve kterém se projeví volání Materialize: Delay(5, 1, 5, 3) uchovává historii, kterou měla v ticku 3 pro každý pozdější cílový tick. Argument {freezeAt#2} je platný pouze při použití v kombinaci s Materialized.",
+              "tokens": {
+                "freezeAt#1": "freezeAt",
+                "freezeAt#2": "freezeAt"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "výchozí hodnoty: interval 1 a kapacita 5; název se nestará o velikost písmen, podobně jako Materialize",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "Otočení názvů",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Otočení (rotate) je název, který mění pořadí argumentů zadaného operátoru a je dostupný bez nutnosti jakékoliv definice. Číslice za rotate udávají pozice argumentů a každá pozice od 1 do n se musí objevit právě jednou. Definice se generuje z číslic, takže neexistuje žádný pevný seznam ke kontrole: <code>{rotate_1_2_4_3}</code>, <code>{rotate_1_2_4_3_6_5}</code> a <code>{rotate_2_3_4_5_6_1}</code> fungují přesně tak, jak jsou napsány.",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_2_3_4_5_6_1": "rotate_2_3_4_5_6_1"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Každá číslice říká, který z argumentů otočení skončí v daném slotu operátoru, který obaluje: {rotate_3_1_2}(t) je operátor, který volá t(z, x, y), takže {rotate_2_1}(t) je převrácení.",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Záleží pouze na číslicích. {rotate_1_3_2} a {rotate_132} jsou dva zápisy téže vygenerované definice a podtržítka nebo spojené číslice se nesmí v jednom názvu míchat.",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Název může dosáhnout libovolného počtu argumentů. Oddělený zápis bere jedno číslo na pozici, takže {rotate_10_1_2_3_4_5_6_7_8_9} přinese desátý argument dopředu, zatímco spojený zápis končí u devíti, protože každá pozice je zde tvořena jedinou číslicí. {rotate_1_2_10} a {rotate_12_3} jsou stále odmítnuty: 10 a 12 nejsou pozice pro otočení o třech nebo dvou argumentech.",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Všechny tři textové formáty akceptují rotate všude, kde se očekává operátor, a vaše vlastní definice se stejným názvem má přednost před tou vygenerovanou.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "{pipe_N#1} je dalším názvem použitelným bez definice, generovaným pro libovolné N od 2 výše. {pipe_2}(f, g) předává g rozbalený výsledek f namísto operátoru, který f vrací, a každý pozdější {pipe_N#2} dělá totéž pro operátor, který bere N argumentů: {pipe_5}(f, g) je operátor, který volá g(f(x, y, z, w, v)).",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_2": "pipe_2",
+                "pipe_N#2": "pipe_N",
+                "pipe_5": "pipe_5"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "jedna pozice na argument, zapsáno jako {rotate_3_1_2} nebo {rotate_312}",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "krátký zápis: {r_3_1_2} nebo r312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "Panel nastavení",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Panel nastavení vám umožňuje kontrolovat, jak výstup vypadá ve vámi zvoleném formátu, a také obsahuje některé možnosti pro vstup. Každé nastavení má nápovědu při najetí myší s popisem.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "Povinné vs. volitelné",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Každá strukturální kostra je barevně odlišena:",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "povinné",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Potřebná data pro možnost provedení transformace",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "volitelné",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Další data, která se můžete rozhodnout přidat",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "obyčejné",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Normální syntaxe",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "Čtení příkladů",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Každá informační záložka ukazuje syntaktické kostry a spustitelné příklady. Kliknutí na spustitelný příklad jej provede transformátorem a ukáže, co produkuje; dlouhý příkaz se zobrazi zkráceně a kliknutí na něj načte plný text.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "zkráceno",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "dlouhý příklad zobrazený s odstraněným středem",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Komentáře",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "-- zahajuje komentář, který pokračuje až do konce řádku. Všechny tři textové formáty je akceptují a koncový komentář patří k výrazu, který následuje. Zapněte možnost <code>Preserve comments</code> pro jejich zachování ve výstupu <code>Expanded</code>; výstupy <code>Code Line</code> a <code>Condensed</code> je aktuálně znovu nevytvářejí.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {},
+          "method": "machine"
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "Definice",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Jedna definice na řádek. {K} výrazu se přiřadí název pomocí = a může obsahovat typový podpis zapsaný pomocí ::. Ve výstupu každá definice získá také řádek s odvozeným podpisem: Hloubka podpisu 0 sbalí typ na jeho holý název, ale nikdy neodstraní řádek, a Řádky podpisu umístí tento řádek na vlastní řádek nebo inline, přičemž Umístění inline podpisu vybírá před nebo za.",
+            "tokens": {
+              "K": "K"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Přiřadit název výrazu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Typed definition",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "odkázat na dřívější definici podle jména",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "Výstup a vygenerovaná jména",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Nepojmenovaný výraz dostane ve výstupu vygenerované jméno: jméno je sestaveno z částí výrazu a {ID} proměnné, takže z add(3, 4) se stane {addBy3}by4. Složené závorky jsou součástí jména, takže se výstup znovu parsuje. Wrappers přidávají vlastní předponu, takže se z Materialize stane Materialized{expression}, z Dynamic se stane Dynamic{expression} a ze Static se stane Static{expression}, přičemž složené závorky se mohou zdvojit. Samotný literál není jméno: píše se inline bez definice, takže 5 zůstává 5, ačkoliv se literál může objevit uvnitř vygenerovaného jména ({addBy3#1}). Block, Item, Fluid nebo Entity používá svůj zobrazovaný název v registru v {camelCase} (Oak Log se stane {oakLog}); pokud registr nemá žádný zobrazovaný název, použije se záložní item0, block0, fluid0 nebo entity0, přičemž se počítá pro každý druh zvlášť.",
+              "tokens": {
+                "ID": "ID",
+                "addBy3#1": "addBy3",
+                "camelCase": "camelCase",
+                "oakLog": "oakLog"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Odvozený podpis je vždy vypočítaný typ, a to i v případě, že typová definice deklaruje širší typ, jako je Number.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Rozbalený výstup může přidat pomocné definice, které vstup nenapsal: vnuntřené Materialize nejprve vytáhne svůj operand nahoru ({addBy1}by2 = {numberAdd}(1, 2)), a lambda, jejíž parametr abstrahuje převrácení, vydá {flipNumberSubtract} = {operatorFlip}({numberSubtract}). Pozdější řádky se na tyto pomocníky odkazují pomocí jejich vygenerovaných jmen.",
+              "tokens": {
+                "numberAdd": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorFlip": "operatorFlip",
+                "numberSubtract": "numberSubtract"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Vstup akceptuje odkazy @name (a @variable(\"name\") jako stejný odkaz) a @calculation; @0 a další číselné odkazy jsou odmítnuty. @calculation je poslední karta finálního příkazu, takže ji může použít pouze dřívější definice; v samotné finální definici je odmítnuta, protože tato karta ještě neexistuje. Rozbalená forma odkazu volí @name (výchozí) nebo vyřešené {ID#1} karty každé definice ve výstupu: pomocí Var {ID#2} se b = add(a, 1) zapíše jako b = add(0, 1). Číselné {ID#3} se načte zpět jako literál namísto odkazu.",
+              "tokens": {
+                "ID#1": "ID",
+                "ID#2": "ID",
+                "ID#3": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "Aplikace",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Volání je jméno operátoru následované jeho argumenty. Část výrazu při přiřazení může být buď ve formě <code>Code Line</code> nebo <code>Condensed</code>. Operátor lze pojmenovat libovolným jedinečným jménem nebo symbolem a flip&lt;Nickname&gt; vrací jeho převrácenou formu; na velikosti písmen záleží, takže {flipAdd} funguje a flipadd ne.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "v závorkách",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "oddělené mezerami",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "jméno rotace nepotřebuje definici",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "Typové podpisy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Typová definice je vynucená: deklarovaný typ musí odpovídat odvozenému typu výrazu. V typové definici musí být typ konkrétní, takže musí jít o jeden z typů ve hře (Any, Integer, Long, Double, Number, String, Boolean, Null, {NBT}, Block, Item, Fluid, Entity, Ingredients, Recipe, Operator nebo List). Number akceptuje hodnotu Integer, Long nebo Double, zatímco Integer, Long a Double akceptují pouze svůj vlastní druh. List&lt;type&gt; kontroluje každý prvek, nejen ten první, a List&lt;Integer&gt; je platný typ definice. Pojmenovaná typová proměnná, jako je A nebo Any&lt;A&gt;, je platná pouze uvnitř podpisu funkce: f :: A -&gt; A a f :: List&lt;A&gt; -&gt; A se zparsují, zatímco x :: List&lt;A&gt; = [1] a x :: Any&lt;A&gt; = 5 jsou odmítnuty.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "podpis může následovat také za výrazem",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "samostatný řádek; jméno již musí být definováno nebo musí jít o vestavěný operátor viditelný na referenčních stránkách",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "typová definice",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "podpis za výrazem",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "A a B jsou generické sloty",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "samostatný podpis vestavěného operátoru",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Hodnoty",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Čísla, řetězce, seznamy a objekty {NBT} se zapisují stejným způsobem v <code>Code Line</code> i v <code>Condensed</code>, což znamená, že jsou stejné pro <code>Expanded</code> výraz.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "obyčejné číslo je Integer, pokud se vejde do rozmezí -2147483648 až 2147483647, Long, pokud se vejde do rozsahu long, a Double nad toto rozmezí; jakýkoli zlomek je Double a .5, 3. a 1e3 jsou akceptovány jako Double (zapsané zpět jako 0.5, 3.0 a 1000.0); 5l nebo 5L vynutí Long a 3d nebo 3D vynutí Double; úvodní nuly jsou čteny jako číslo (03 je 3); 3f a 1_0 nejsou čísla",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "každý styl uvozovek dekóduje \\n \\r \\t \\b \\f \\\\ \\/ a své vlastní uvozovky a odmítá jakýkoli jiný escape, včetně \\\" uvnitř jednoduchých uvozovek a \\' uvnitř dvojitých uvozovek; uvnitř trojitých uvozovek je holá \" doslovnou uvozovkou kdekoli, dokonce i jako první nebo poslední znak, a \\\" je akceptováno pouze tehdy, když za ním následují další dvě uvozovky, což zapíše doslovné trojité uvozovky; jakákoli jiná escaped uvozovka je zde odmítnuta.",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>hodnota</required>, <required>hodnota</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "seznam",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"klíč\"</required>: <required>hodnota</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT} objekt; klíče jsou řetězce v uvozovkách {JSON}, hodnoty se vnořují (seznam nebo jiný objekt) a {} je platné",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "long",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "řetězec v trojitých uvozovkách",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "seznam",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "prázdný {NBT} objekt",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "vnořený {NBT} objekt",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "seznamy uvnitř {NBT} objektu",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Herní hodnoty",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Bloky, {ItemStack#1}, tekutiny a entity jsou zapsány jako volání konstruktoru: název typu, {ID#1} v uvozovkách, poté volitelná celočíselná velikost pro {ItemStack#2} a bloky, volitelné celočíselné množství pro tekutiny a volitelný tag nebo objekt vlastností; velikost nebo množství lze vynechat, pokud je dán tag nebo objekt vlastností, jako v Block(\"{minecraft_oak_log}\", {NBT#1}). Název typu se nestará o velikost písmen, {ID#2} musí být v uvozovkách a nejsou akceptovány žádné další argumenty; Operator vyhledá hodnotu operátoru podle kteréhokoli ze svých názvů, který je jedinečný pro jeden operátor. Symbol jako + je použitelný pouze tehdy, když si jej nárokuje právě jeden operátor. Entity přijímá pouze své {ID#3} a tag: nemá žádnou velikost. Ingredients(items, fluids?, energies?) přijímá seznam položek, volitelné seznamy tekutin a volitelnou energii zapsanou jako long; Recipe(input, output) přijímá dvě hodnoty Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "ItemStack#1": "ItemStack",
+              "ID#1": "ID",
+              "ItemStack#2": "ItemStack",
+              "minecraft_oak_log": "minecraft:oak_log",
+              "ID#2": "ID",
+              "ID#3": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, velikost</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "např. Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "minecraft_stone": "minecraft:stone"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, velikost</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "např. Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, množství</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "např. Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "minecraft_water": "minecraft:water"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "např. Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "minecraft_cow": "minecraft:cow"
+                },
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{ItemStack} s velikostí",
+                "tokens": {
+                  "ItemStack": "ItemStack"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "objekt tagu bez velikosti",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "blok s velikostí",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null
+            },
+            "4": {
+              "kind": null,
+              "text": null
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "přezdívka, oficiální název, zobrazovaný název a symbol fungují, pokud je název jedinečný",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Čtečky",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Volání čtečky specifikuje čtečku, volitelné {ID#1} části, aspekt, volitelná nastavení aspektu a volitelný simulovaný výsledek. Názvy čteček se nerozlišují velikost písmen a aspekt lze zapsat jako jeho klíč výčtu nebo jeho zobrazovaný název. {ID#2} části je nezáporné celé číslo a lze jej zapsat také jako řetězec v uvozovkách, například {InventoryReader}(\"0\").{slotItem}. Simulovaný výsledek je mezipamětí uložená hodnota, kterou může Materialize zapsat do karty.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID",
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tečková forma; () je totéž jako vynechání {ID#1} části a {ID#2} části může být řetězec v uvozovkách",
+                "tokens": {
+                  "ID#1": "ID",
+                  "ID#2": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "zkrácený název čtečky s příponou Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{ID} části 0, nastavení aspektu",
+                "tokens": {
+                  "ID": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "zkrácený název a zobrazovaný název aspektu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "obecná forma",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Čtečka inventáře",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspekt položky slotu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "Názvy v uvozovkách a odkazy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Obyčejný název může používat písmena, číslice, podtržítka, tečky, složené závorky, pomlčky a většinu interpunkčních znamének, ale ne bílé znaky, kulaté závorky, hranaté závorky, čárky, zpětná lomítka, uvozovky, @ nebo ;, ani sekvence --, ::, =&gt; nebo -&gt;. Nemůže to být ani přezdívka operátoru, jako je add nebo apply, protože by to skrylo operátor; jedinou výjimkou je definice, která přiřazuje tentýž operátor, jako v add = Operator(\"add\"). Definice může být pojmenována jako literál (123 = 5) a její vlastní řádek je zapsán holý; odkaz na ni se stále zapisuje Variable(\"123\"), protože holé 123 je číslo. Jakýkoli jiný název, který není obyčejný nebo který obsahuje = nebo ', se zapisuje jako Variable(\"...\"), jak tam, kde je definován, tak tam, kde je použit. @name odkazuje na {ID} proměnné dřívější definice a @calculation na poslední kartu konečného příkazu, kterou může použít pouze dřívější definice; číselné odkazy @0 jsou v Expanded odmítnuty, protože neexistují žádná čísla příkazů. @variable(\"name\") je týž odkaz jako @name.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "obyčejný identifikátor, např. picked",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "deklarovat název, který potřebuje uvozovky",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "poslední karta dřívější definice, např. @step0",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "název v uvozovkách definován a použit",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@name uvnitř seznamu",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Lambda se zapisuje jako param =&gt; expression, param -&gt; expression nebo \\{param.expression}, nebo jako definice, jejíž parametry pojmenovávají její argumenty. Je povoleno několik parametrů v závorkách, jako v (x, y) =&gt; expression, a parametr může nést typ, jako je (x: integer). Definice s několika parametry sestavuje jednu lambdu, nikoli řetězec vnořených lambd, a výstup vždy používá formu se šipkou. Definice lambdy si zachovává svůj název z levé strany. Top-level lambda bez názvu se stává lambda, lambda2 a tak dále. Vnořené lambdy zůstávají inline a nikdy jim není přiřazena vlastní definice, protože přesunutí zachycující lambdy ven by její zachycené parametry proměnilo ve volné proměnné.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "forma definice; parametry se stávají argumenty lambdy",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma šipky",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "totéž, forma definice",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "uzávorkované parametry",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "dva parametry, zobrazeno jako jedno lambda",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "typovaný parametr",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "žádné parametry",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "vnořené lambda zůstává v řádku",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "sčítání / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materializace čteček",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) obklopí výraz materializérem. Vše uvnitř je ve výchozím nastavení statické, takže čtečky jsou načteny a zabudovány do karty. Dynamic(expression) naproti tomu činí z výrazu parametr materializovaného operátoru a Static(expression) ponechává výraz fixní, čímž ruší obklopující Dynamic. Parametry jsou pojmenovány podle výrazu uvnitř Dynamic(...) a následují pořadí, v jakém se tyto výrazy poprvé objeví; identický výraz použitý více než jednou sdílí jeden parametr a výraz bez použitelného názvu se stává arg0, arg1 a tak dále. Materialize uvnitř jiného Materialize je spotřebováno vnitřním, čímž zůstává statické pro vnější.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "vše uvnitř je statické, pokud to není obaleno v Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "učinit z výrazu parametr materializovaného operátoru",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "zrušit Dynamic kolem výrazu a ponechat jej fixní",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "výsledkem materializéru je lambda nad čtečkou",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "čtečka se stává parametrem, dvojka je zabudována do karty",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static ruší Dynamic a ponechává čtečku uvnitř karty",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic přidává parametr, který neobsahuje žádnou čtečku",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Čtečka inventáře",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspekt Počet v inventáři",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "sčítání / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Displej a karta",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dva identifikátory, které dělají něco pouze tehdy, když je výstupem <code>{SNBT}</code>. Display(expression) říká „vlož toto do zobrazovacího panelu“; Card(paste) nebo Cards(paste) „rozbalí“ něco, co jste vložili, a extrahuje karty v částech namísto interpretace samotných částí.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card musí stát samostatně jako celý řádek, hodnota definice nebo přímo uvnitř Materialize; pokud je vnořena uvnitř volání nebo umístěna v seznamu, je zamítnuta. Card, Cards a obalové názvy Materialize, Dynamic, Static a Display se nerozlišují velká a malá písmena. Display je akceptován kdekoli: vnořený uvnitř volání nevytváří žádný panel a představuje svůj výraz, přesně jako by obal tam nebyl.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display vygeneruje nejprve panel tam, kde se nachází identifikátor, a poté karty, které výraz potřebuje.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize a Display se vnořují v libovolném pořadí a znamenají totéž: zhmotněnou kartu v zobrazovacím panelu. To platí pouze pro hodnoty, které může výstup zformátovat; čtečka bez mezipaměti hodnot zůstává čtečkou, takže Materialize a Display se pro ni nespojí v materializér.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "nejprve zobrazovací panel, potom karty, které výraz potřebuje",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards je akceptováno jako alias; výstupem jsou karty, které rozbalí, nikdy obal Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Komentáře",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Komentář může být na vlastním řádku nebo za definicí.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "vlastní řádek",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "za řádkem",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "Shrnutí",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Definice se může názvem odvolávat pouze na definice zapsané před ní; pozdější definice ještě není v rozsahu platnosti.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "malý program",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "typovaná definice použitá pozdější definicí",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "Řádek kódu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "application": {
+          "heading": {
+            "rawString": "Aplikace",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Napište nejprve operátor a potom jeho argumenty oddělené mezerami. Závorky lze použít k vytvoření dílčích volání jako argumentů, jak je znázorněno v části Seskupování. Zadání více argumentů, než operátor přijímá, je chybou, pokud výsledek operátoru sám o sobě není volatelný, v takovém případě se extra argumenty aplikují zleva.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "Seskupování",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Obalte dílčí výraz do závorek, abyste jeho výsledek použili jako argument.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Hodnoty",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Hodnota je nejjednodušší možný argument: číslo, řetězec v uvozovkách, true, false nebo null (jakékoli velká/malá písmena), seznam [ ... ] nebo objekt {NBT} {NBT#1}.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "obyčejné číslo je Integer, pokud se vejde do -2147483648 až 2147483647, Long, pokud se vejde do rozsahu long, a Double nad tento rámec; jakýkoli zlomek je Double a .5, 3. a 1e3 jsou akceptovány jako Double (zapsané zpět jako 0.5, 3.0 a 1000.0); 5l nebo 5L vynutí Long a 3d nebo 3D vynutí Double; úvodní nuly jsou čteny jako číslo (03 je 3); 3f a 1_0 nejsou čísla",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "každý styl uvozovek dekóduje \\n \\r \\t \\b \\f \\\\ \\/ a své vlastní uvozovky a odmítá jakýkoliv jiný escape, včetně \\\" uvnitř jednoduchých uvozovek a \\' uvnitř dvojitých uvozovek; uvnitř trojitých uvozovek je holá \" doslovnou uvozovkou kdekoli, dokonce jako první nebo poslední znak, a \\\" je akceptováno pouze tehdy, když za ním následují další dvě uvozovky, což zapíše doslovné trojité uvozovky; jakákoli jiná escaped uvozovka je zde odmítnuta; -- uvnitř řetězce není komentářem",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "seznam",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "dlouhý",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "dvojitý",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "seznam",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT} objekt jako argument",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "řetězec v jednoduchých uvozovkách s escape znakem",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "řetězec v trojitých uvozovkách",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Herní hodnoty",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Bloky, {ItemStack#1}, tekutiny a entity se zapisují jako volání konstruktoru: název typu, {ID#1} v uvozovkách, následované volitelnou celočíselnou velikostí pro {ItemStack#2} a bloky, volitelným celočíselným množstvím pro tekutiny a volitelným objektem tagu nebo vlastností; velikost nebo množství lze vynechat, pokud je zapsán tag nebo objekt vlastností, jako v Block(\"{minecraft_oak_log}\", {NBT#1}). Název typu se nesnadňuje na velikost písmen, {ID#2} musí být v uvozovkách a nejsou přijímány žádné další argumenty. Symbol jako + lze použít pouze tehdy, když si jej nárokuje právě jeden operátor. Entity přijímá pouze své {ID#3} a tag: nemá žádnou velikost. Ingredients(items, fluids?, energies?) přebírá seznam {ItemStack#3}, volitelné seznamy tekutin a volitelné energie zapsané jako long; Recipe(input, output) přebírá dvě hodnoty Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "ItemStack#1": "ItemStack",
+              "ID#1": "ID",
+              "ItemStack#2": "ItemStack",
+              "minecraft_oak_log": "minecraft:oak_log",
+              "ID#2": "ID",
+              "ID#3": "ID",
+              "ItemStack#3": "ItemStack"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "reference, jejíž název vyžaduje uvozovky",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "konstruktor na pozici argumentu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "s objektem tagu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tekutina s množstvím",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Názvy operátorů",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Operátor se zapisuje libovolným ze svých názvů: přezdívkou, jako je add, svým oficiálním názvem, zobrazovaným názvem, symbolem nebo názvem interakce, pokud tento název patří pouze jednomu operátoru. Sdílený symbol jako + je proto odmítnut, než aby se hádal. apply, pipe a flip jsou běžné operátory zapsané stejným způsobem a otočené operátory mají zkrácený zápis flip&lt;Nickname&gt; pro získání otočené formy; přezdívka musí zachovat velikost písmen, takže {flipAdd} funguje a flipadd ne.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "implicitní flip: flip + přezdívka operátoru",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "vygeneruj rotaci podle jejích číselných hodnot: {rotate_21} je {rotate_2_1}",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "aplikovat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "rourat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "otočit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Čtečky",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Volání čtečky specifikuje název čtečky, volitelné {ID#1} části, aspekt, volitelná nastavení aspektu a volitelný simulovaný výsledek. Názvy čteček jsou case-insensitive a aspekt lze zapsat jako jeho enum klíč nebo zobrazovaný název. {ID#2} části je nezáporné celé číslo a lze jej zapsat také jako řetězec v uvozovkách, například {InventoryReader}(\"0\".{slotItem}. Simulovaný výsledek je cached hodnota, kterou může Materialize zakomponovat do karty.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID",
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tečková forma; () je ekvivalentní vynechání {ID#1} části a {ID#2} části může být řetězec v uvozovkách",
+                "tokens": {
+                  "ID#1": "ID",
+                  "ID#2": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "krátký název čtečky s příponou Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tečková forma, {ID} části 0",
+                "tokens": {
+                  "ID": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "krátký název a zobrazovaný název aspektu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "obecná forma",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Čtečka inventáře",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspekt položky slotu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Lambda se zapisuje jako param =&gt; expression; starší zápisy param -&gt; expression a \\{param.expression} jsou rovněž akceptovány, ale výstup vždy používá formu se šipkou. Tělo se řídí pravidly bílých znaků Code Line a lze zapsat více parametrů (x, y) =&gt; expression. Parametr může nést typ, jako v (x: integer) =&gt; expression, a () =&gt; expression vytvoří lambdu bez parametrů. Lambda zůstává lambdou: vypisuje se zpět ve formě šipky namísto přepsání na volání pipe nebo apply. Vnořené lambdy zůstávají inline a parametr si zachovává svůj název. Funkční hodnota se volá pomocí operátoru apply, nikoliv zápisem f x.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma se šipkou",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "alias, vypisuje se jako =&gt;",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tycované parametry",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "bez parametrů",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "argument lambda je v závorkách",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "vnouřená lambda zůstává na řádku",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materializace čteček",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) obalí výraz materializérem. Všechno uvnitř je ve výchozím stavu statické, takže čtečky jsou načteny a zapsány do karty. Dynamic(expression) naopak činí z výrazu parametr materializovaného operátoru a Static(expression) uchovává výraz fixní a ruší obalení Dynamic kolem něj. Obal se zapisuje stejným způsobem jako v <code>Condensed</code>; výraz <code>Code Line</code> uvnitř závorek zachovává řádek <code>Code Line</code>, zatímco závorkové volání uvnitř z něj dělá <code>Condensed</code>, takže Materialize({numberAdd#1} 1 2) je <code>Code Line</code> a Materialize({numberAdd#2}(1, 2)) je <code>Condensed</code>.",
+            "tokens": {
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "všechno uvnitř je statické, pokud to není obaleno v Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "učinit z výrazu parametr materializovaného operátoru",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "zrušit Dynamic kolem výrazu a zachovat ho fixní",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "aplikovat materializovanou lampu na hodnotu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "použít materializovanou lampu jako argument",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "čtečka je zapsána do karty",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static ruší Dynamic a uchovává vše uvnitř karty",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic přidává parametr, který neobsahuje žádnou čtečku",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Čtečka inventáře",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspekt počtu v inventáři",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "4": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Příkazy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Jednotlivé příkazy oddělujte středníkem; poslední příkaz je výsledkem programu.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Odkazy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "U vstupu s více příkazy odkazuje @&lt;statement number&gt; na {ID#1} proměnné poslední karty dřívějšího příkazu (příkazy jsou očíslovány od nuly) a @calculation odkazuje na poslední kartu závěrečného příkazu, kterou může použít pouze dřívější příkaz; samotný závěrečný příkaz nemůže odkazovat na svoji vlastní kartu. Výchozí číselný styl odkazu ve výstupu vytiskne {ID#2} karty, což je prostý literál při opětovném načtení textu; použijte @n, pokud se výstup musí opětovně parsovat jako odkaz. #&lt;statement number&gt; je odkaz na hodnotu: představuje hodnotu poslední karty daného příkazu v prohlíženém tiku.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 a @1 jsou dva dřívější příkazy",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 je hodnota karty prvního příkazu",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display a Card",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dva identifikátory, které fungují pouze tehdy, když je výstupem <code>{SNBT}</code>. Display(expression) říká „vlož toto do zobrazovacího panelu“; Card(paste) nebo Cards(paste) „rozbalí“ něco, co jste vložili, a extrahuje karty v částech namísto interpretace samotných částí.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card musí stát samostatně jako celý řádek, hodnota definice nebo přímo uvnitř Materialize; pokud je vnořena uvnitř volání nebo umístěna v seznamu, je odmítnuta. Card, Cards a názvy wrapperů Materialize, Dynamic, Static a Display nerozlišují velká a malá písmena. Display je akceptován kdekoli: vnořený uvnitř volání nevytváří žádný panel a představuje svůj výraz, přesně jako by tam wrapper nebyl.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display vygeneruje nejprve panel, kde se nachází identifikátor, a poté karty, které výraz potřebuje.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize a Display se vnořují v libovolném pořadí a znamenají totéž: materializovanou kartu v zobrazovacím panelu. To platí pouze pro hodnoty, které může výstup zformátovat; čtečka bez mezipaměti zůstává čtečkou, takže Materialize a Display se pro ni nesloučí v materializér.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "nejprve zobrazovací panel, potom karty, které výraz potřebuje",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards je akceptováno jako alias; výstupem jsou karty, které rozbaluje, nikdy ne wrapper Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Komentáře",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Koncový komentář patří k výrazu, který následuje, takže jej přesuňte na vlastní řádek, abyste jej přiřadili k dřívějšímu argumentu. Se zapnutou možností Zachovat komentáře jsou komentáře argumentů vygenerovány v Expanded výstupu jako -- [argument N] těsně před komentářem.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "komentář patří k číslu 3",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "komentář patří k číslu 2",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "Zhutněno",
+          "tokens": {},
+          "method": "machine"
+        },
+        "calls": {
+          "heading": {
+            "rawString": "Volání",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Napište název operátoru následovaný jeho argumenty v závorkách, oddělené čárkami.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{operatorName}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "operatorName": "operatorName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "Vnořování",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Volání se vnořují přímo; nejsou potřeba žádné další seskupovací znaky.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>outer</required>(<required>inner</required>(x), y)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Hodnoty",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "V <code>Condensed</code> platí stejné hodnoty jako u ostatních textových forem: čísla, textové řetězce v uvozovkách, true, false a null v libovolné velikosti písmen, [ ... ] seznamy a {NBT#1} {NBT} objekty.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "obyčejné číslo je Integer, pokud se vejde od -2147483648 do 2147483647, Long, pokud se vejde do rozsahu long, a Double nad tento rámec; jakýkoli zlomek je Double a .5, 3. a 1e3 jsou akceptovány jako Double (zapsány zpět jako 0.5, 3.0 a 1000.0); 5l nebo 5L vynutí Long a 3d nebo 3D vynutí Double; úvodní nuly jsou čteny jako číslo (03 je 3); 3f a 1_0 nejsou čísla",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "každý styl uvozovek dekóduje \\n \\r \\t \\b \\f \\\\ \\/ a své vlastní uvozovky a odmítá jakýkoliv jiný escape, včetně \\\" uvnitř jednoduchých uvozovek a \\' uvnitř dvojitých uvozovek; trojité uvozovky používají \\\" jako své uvozovky",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "seznam",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT} objekt; klíče jsou v uvozovkách a hodnoty se vnořují",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "doubles",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "booleans",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "seznamy",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT} object",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Herní hodnoty",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Bloky, položky, tekutiny a entity se zapisují jako volání konstruktoru: název typu, {ID#1} v uvozovkách, následované volitelnou celočíselnou velikostí pro položky a bloky, volitelným celočíselným množstvím pro tekutiny a volitelným tagem nebo objektem vlastností; velikost nebo množství lze vynechat, pokud je zadán tag nebo objekt vlastností, jako v Block(\"{minecraft_oak_log}\", {NBT#1}). Název typu nerozlišuje velká a malá písmena, {ID#2} musí být v uvozovkách a nejsou přijímána žádná další argumenty. Operátor vyhledá hodnotu operátoru podle libovolného názvu, který je jedinečný pro jeden operátor, včetně symbolu. Entity přebírá pouze své {ID#3} a tag: nemá žádnou velikost. Ingrediencie(items, fluids?, energies?) přebírá seznam položek, volitelné seznamy tekutin a volitelná energie zapsané jako typu long; Recept(input, output) přebírá dvě hodnoty ingrediencí.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "ID#1": "ID",
+              "minecraft_oak_log": "minecraft:oak_log",
+              "ID#2": "ID",
+              "ID#3": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "přezdívka, oficiální název, zobrazovaný název a symbol fungují, pokud je název jedinečný",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "konstruktor jako argument volání",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Názvy operátorů",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Operátor se zapisuje libovolným ze svých názvů: přezdívkou jako add, oficiálním názvem, zobrazovaným názvem, symbolem nebo názvem interakce, následovaným jeho argumenty v závorkách; název sdílený několika operátory je nejednoznačný a nebude přijat. flip&lt;Nickname&gt; poskytuje převrácenou formu a přezdívka zachovává velká a malá písmena, takže {flipAdd} funguje a flipadd ne.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generovat rotaci podle jejích číslic: r21 je {rotate_2_1}",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "použít",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "roura",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "převrátit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Čtečky",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Volání čtečky uvádí čtečku, volitelné {ID#1} části, aspekt, volitelná nastavení aspektu a volitelný simulovaný výsledek. Názvy čteček nerozlišují velká a malá písmena a aspekt lze zapsat jako jeho klíč výčtu nebo jeho zobrazovaný název. {ID#2} části je nezáporné celé číslo a lze jej zapsat také jako řetězec v uvozovkách, například {InventoryReader}(\"0\").{slotItem}. Simulovaný výsledek je mezipaměťově uložená hodnota, kterou může Materialize zapsat do karty.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID",
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "krátký název čtečky s příponou Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{ID} dílu 0, nastavení aspektu",
+                "tokens": {
+                  "ID": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "zkrácený název a zobrazovaný název aspektu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "obecný tvar",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tvar readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Čtečka inventáře",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspekt Slot Item",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Lambda se zapisuje jako param =&gt; expression; starší zápisy param -&gt; expression a \\{param.expression} jsou také akceptovány, ale výstup vždy používá tvar se šipkou. Lze zapsat několik parametrů (x, y) =&gt; expression, parametr může nést typ, například (x: integer) nebo (x: List&lt;integer&gt;), a () =&gt; expression vytvoří lambdu bez parametrů. Lambda se nyní správně převádí zpět na lambdu: již se nevypisuje jako volání pipe nebo apply. Vnořené lambdy zůstávají v řádku, názvy parametrů se zachovávají a parametr se vypisuje z lambdy, která jej váže. Hodnota funkce se volá pomocí operátoru apply, nikoliv zápisem f(x).",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Když jsou zapnuté kroky rozbalování lambdy, definice obsahující lambdu se vypisuje jako opakované definice téhož názvu, od dané lambdy až po bezbodový tvar (point-free form).",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tvar šipky jako argument volání",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "typovaný parametr",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "žádné parametry",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "vnořená lambda zůstává v řádku",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materializace čteček",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) obalí výraz materializérem. Vše uvnitř je ve výchozím nastavení statické, takže čtečky jsou načteny a zabudovány do karty. Dynamic(expression) naproti tomu činí z výrazu parametr materializovaného operátoru a Static(expression) zachovává výraz fixní, čímž ruší Dynamic kolem něj. Parametry jsou pojmenovány podle výrazu uvnitř Dynamic(...) a řídí se pořadím, v jakém se tyto výrazy poprvé objeví; identický výraz použitý více než jednou sdílí jeden parametr a výraz bez použitelného názvu se stane arg0, arg1 a tak dále. Materialize uvnitř jiného Materialize je spotřebováno tím vnitřním, což jej ponechává statickým pro to vnější.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "vše uvnitř je statické, pokud to není obaleno v Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "učinit z výrazu parametr materializovaného operátoru",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "zrušit Dynamic kolem výrazu a zachovat jej fixní",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "čtečka se stane parametrem, dvojka je zabudována do karty",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static ruší Dynamic a uchovává čtečku uvnitř karty",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic přidává parametr, který neobsahuje žádnou čtečku",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Čtečka inventáře",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspekt počtu v inventáři",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "přičíst / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Příkazy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Oddělujte příkazy středníkem.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>výraz</required> ; <required>výraz</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Odkazy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Uvnitř vstupu s více příkazy odkazuje @&lt;číslo příkazu&gt; na {ID#1} proměnné poslední karty dřívějšího příkazu, přičemž příkazy jsou očíslovány od 0, a @calculation odkazuje na poslední kartu posledního příkazu, což může použít pouze dřívější příkaz; samotný poslední příkaz nemůže odkazovat na svou vlastní kartu. Ve výstupech styl výchozího číselného odkazu vytiskne {ID#2} karty, což je po opětovném přečtení textu prostý literál; použijte @n, pokud se výstup musí opětovně parsovat jako odkaz. #&lt;číslo příkazu&gt; je odkaz na hodnotu: představuje hodnotu poslední karty daného příkazu v právě zobrazeném tiku.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 je karta prvního příkazu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 je hodnota karty prvního příkazu",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Zobrazení a karta",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dva identifikátory, které mají nějaký účinek pouze tehdy, když je výstupem <code>{SNBT}</code>. Display(expression) říká „umístit do zobrazovacího panelu“; Card(paste) nebo Cards(paste) „rozbalí“ něco, co jste vložili, a extrahuje karty v částech namísto interpretace samotných částí.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Karta musí stát samostatně jako celý řádek, hodnota definice nebo přímo uvnitř Materialize; pokud je vnořena uvnitř volání nebo umístěna v seznamu, je zamítnuta. Card, Cards a obalové názvy Materialize, Dynamic, Static a Display se nerozlišují velká a malá písmena. Display je akceptován kdekoli: vnořený uvnitř volání nevytváří žádný panel a představuje svůj výraz, přesně tak, jako by obal neexistoval.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display vygeneruje nejprve panel tam, kde se nachází identifikátor, a poté karty, které výraz potřebuje.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize a Display se mohou vnořit v libovolném pořadí a znamenají totéž: materializovanou kartu v zobrazovacím panelu. To platí pouze pro hodnoty, které výstup dokáže upéct; čtečka bez mezipaměti zůstává čtečkou, takže se Materialize a Display v materializér pro ni nesloučí.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "nejprve zobrazovací panel, potom karty, které výraz potřebuje",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards je akceptováno jako alias; výstupem jsou karty, které rozbalí, nikdy ne obal Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Komentáře",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Komentář na konci řádku pokračuje až do jeho konce.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "Co vkládáte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Vložte to, co poskytuje hra: {keybind_F3_I}, výstup chatu příkazu <code>data get</code> nebo řádek <code>/give</code>, který vám poskytl tento nástroj. Výstupem je seznam <code>/give</code>, který to znovu vytvoří, a kliknutí na příklad jej spustí a přepne výstup na <code>{SNBT}</code>.",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "{keybind_F3_I} na bloku poskytne řádek <code>/setblock</code>; u entity poskytne složený tag obsahující <code>Pos</code>, <code>{UUID}</code> a <code>Item</code>.",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>data get</code> poskytne vnitřní název bloku a poté jeho data: {ID}, souřadnice a pozice slotů. Formátované řádky dat bloků a entit jsou akceptovány, stejně jako řádek obsahu, jehož datová část je složený tag (Chest má následující obsah: {NBT#1}); datová část v hranatých závorkách a surový příkaz /data get … akceptovány nejsou.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Samostatný objekt {NBT#1} je vždy detekován jako {SNBT}, takže holou hodnotu {NBT#2} nelze zadat jako výraz Expanded, Code Line nebo Condensed.",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "Obaly",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Obal kolem {NBT} určuje, co to je, a {ID} položky určuje, co je obsahem.",
+            "tokens": {
+              "NBT": "NBT",
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[state]</optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{keybind_F3_I} na bloku",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> targets <required>item-id</required><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Co tento nástroj generuje a co poskytuje {keybind_F3_I} na položce",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Holý složený tag, identifikovaný podle vlastních položek <code>Pos</code> / <code>{UUID}</code> / <code>Item</code>; složený tag holé karty se prohledá na přítomnost karet, takže nevyžaduje řádek /give, ale každá karta stále potřebuje své <code>_id</code> a rozpoznaný typ <code>_type</code>.",
+                "tokens": {
+                  "UUID": "UUID"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server má následující data bloku: </optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Příklad výstupu <code>data get</code>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "Výstup příkazu <code>/give</code>",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Každá karta a součásti, které její čtečky potřebují, jsou generovány jako příkazy <code>/give</code>. {ID#1} karet začínají hodnotou <code>Initial variable {ID#2}</code>; pomocí <code>Output shape</code> lze karty místo toho zabalit do úložišť.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Duplicate conflicts</code> určuje, co se stane, když dvě vložení definují stejnou proměnnou různě: ohlásí chybu, nebo zachovají první a upozorní na to.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Missing parts</code> určuje, co se stane, když karta čte součást, kterou vložení neobsahuje.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Součásti typu rozhraní se nikdy negenerují; karty, které obsahují, se vygenerují samostatně. Součást vložená dvakrát se počítá jen jednou.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Odkaz (@name nebo @&lt;statement&gt;) se vygeneruje jako obyčejná karta obsahující odkazované {ID#1} karty jako svou hodnotu. Toto {ID#2} je číslo, nikoliv živý odkaz, takže kopie provádí výpočet s tímto číslem namísto druhé karty.",
+              "tokens": {
+                "ID#1": "ID",
+                "ID#2": "ID"
+              },
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "{ID#1} karet a součástí se prečíslují od hodnoty <code>Initial variable {ID#2}</code>, pokud není nastaveno <code>Variable IDs</code> na zachování vložených {ID#3} – v takovém případě si vložená karta a součást ponechají {ID#4} z vložení. Vámi psané čtečce je vždy přiřazeno {ID#5} součásti.",
+              "tokens": {
+                "ID#1": "ID",
+                "ID#2": "ID",
+                "ID#3": "ID",
+                "ID#4": "ID",
+                "ID#5": "ID"
+              },
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "Součást, která si při položení zachová svůj inventář, se vygeneruje jako jeden řádek s kartami uvnitř; vložený panel, čtečka, zapisovač, exportér nebo importér je vždy na jednom řádku, nikdy ne jako samotná součást následovaná volnými kartami. Karty, které žádná vygenerovaná součást nedrží (například karty uvnitř součásti rozhraní), se vygenerují samostatně, protože výraz vyžaduje kartu pro každý krok a stavový <code>inventory</code> panelu má jen jeden slot. S nastavením <code>Output shape = Variable stores</code> se tyto volné karty místo toho zabalí do úložišť.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "jeden příkaz na kartu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "úložiště pojme až 45 karet (9x5); poslední úložiště pojme zbytek",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "panel se stavy, které hra čte, a kartami, které obsahoval",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "součást, kterou čte její aspektová karta, včetně nastavení aspektu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "zapisovač, exportér nebo importér včetně karet, které obsahoval",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> a materializace",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Vyberte jeden řádek ke zkopírování nebo naformátujte {NBT} pro lepší čitelnost; <code>Indentation</code> určuje odsazení. Materializace zapracuje hodnoty čteček do karet, takže karta čtečky nese svou mezipaměťovou hodnotu namísto aspektu, který četla. Vyhodnotitelný výraz se sbalí na svůj výsledek a karty, které existovaly pouze pro jeho sestavení, jsou zahazovány.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Zmaterializovaná karta potřebuje svou mezipaměťovou hodnotu: poskytněte čtečce ve výrazu simulovaný výsledek. Karta, která žádnou nemá, si ponechá svou aplikaci a informuje o tom, přičemž Display(Materialize(reader)) se zapnutou materializací stále generuje karty čtečky a aspektu namísto materializéru. Bez parametru Dynamic se materializér sbalí přímo na hodnotu: Materialize(add(1, 2)) se vygeneruje jako celočíselná karta 3. S parametrem Dynamic se zachová celý řetězec, protože výsledek závisí na hodnotě poskytnuté čtečkou.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Textový Block se stane tagem stavu bloku ({NBT#1}); Properties se objevuje pouze tehdy, když jsou zadány stavy bloku, a velikost nemá ve hře žádný význam. Textová Entity se ve své kartě stane řetězcem {UUID#1} a výsledek začíná řádkem /summon, pokud vstup již {UUID#2} nebo {NBT} {UUID#3} neobsahoval. Nastavení počáteční hodnoty pro Entity {UUID#4} zajišťuje, že generovaná {UUID#5} jsou opakovatelná.",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "NBT": "NBT",
+                "UUID#3": "UUID",
+                "UUID#4": "UUID",
+                "UUID#5": "UUID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Zahazování čteček je přesně to, k čemu Materialize slouží; zapisovač nebo exportér má vedlejší účinky, a proto se zachovává bez ohledu na to.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambda výrazy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "{SNBT} neobsahuje kartu lambda výrazu, takže lambda je převedena na řetězec operátorů, který ji vyhodnotí před zapsáním jakékoliv karty. Parametr se stane argumentem vloženým do tohoto řetězce a vnořená lambda se převede uvnitř nadřazené lambdy. Výsledkem je obvyklé množství karet, nikdy ne jediná karta lambdy nebo parametru. Pojmenovaný odkaz (@name) se převede na kartu definice, kterou pojmenovává; odkaz na jméno, které není součástí vstupu, zastaví výstup chybou, namísto aby kartu tipoval. Číselné odkazy (@5) si ponechávají význam {ID} karty 5.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lambda, Param a nevyřešená proměnná se v {SNBT} nemohou vyskytovat. Převod nahlásí každý nalezený problém a nic nezapíše, dokud nebudou opraveny.",
+              "tokens": {
+                "SNBT": "SNBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display a Card",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Tyto položky jsou zapsány ve formátu výrazu (<code>Expanded</code>, <code>Code Line</code> nebo <code>Condensed</code>) a fungují pouze tehdy, když je výstupem <code>{SNBT#1}</code>. Slouží k vyjádření příkazů typu „vlož tento program do zobrazovacího panelu“ nebo „rozbal toto vložení na karty“; jsou jedinou částí výstupu <code>{SNBT#2}</code>, která nepochází z vložení.",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Display nejprve poskytne panel a teprve potom karty, které výraz potřebuje; karty nemohou být uvnitř panelu, protože stavový <code>inventory</code> panelu má pouze jeden slot a hra to, co se nevejde, zahodí.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Card rozbalí vložení na karty, které obsahuje, a nic jiného; přijímá panel, zapisovač, exportér, importér, úložiště nebo holou kartu /give … {integrateddynamics_variable}{NBT#1} z vložení, ale nikoliv čtečku, která žádnou kartu neobsahuje.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Card musí stát samostatně: na celém řádku, jako hodnota definice nebo přímo uvnitř Materialize; pokud je vnořená uvnitř volání nebo umístěná v seznamu, je odmítnuta, protože neexistuje jediný panel, do kterého by se zbytek umístit. Card, Cards a obalové názvy Materialize, Dynamic, Static a Display jsou case-insensitive (nerozlišují velká a malá písmena). Display je akceptován kdekoliv: vnořený uvnitř volání negeneruje žádný panel a představuje svůj výraz, takže se vygenerují pouze karty tohoto výrazu.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "nejprve zobrazovací panel, potom karty, které výraz potřebuje",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards je akceptováno jako alias; výstupem jsou rozbalené karty, nikdy obal Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "Limit 256 znaků",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "256 znaků je limit chatovacího řádku klienta, takže delší příkaz do něj nelze napsat, přestože je platný. Jakýkoliv příkaz přesahující tuto délku je označen svou délkou a připomínkou k použití příkazového bloku, který pojme až 32 767 znaků; tato značka je při opětovném načtení vložení opět odstraněna.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "Vizuální",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "Čtení vizuálního výstupu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Každý krok je herní karta, kterou umístíš.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Každá karta má nápovědu při najetí myši, která ukazuje její typ a signaturu.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Pojmenování karet ve hře vyžaduje štítkovač; představ si je jako názvy proměnných v jiném jazyce.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Překryv červeného křížku na panelu zobrazení ukazuje na špatný vstup. Můžeš najet myší na červený křížek a podívat se, v čem je chyba.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Levý panel zobrazení ukazuje to, co je ve hře, pravý panel zobrazení používá v tomto projektu dodatečnou logiku, aby se více přiblížil tomu, co se skutečně očekává.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "Odkaz (@name nebo @&lt;statement&gt;) se zobrazuje jako obyčejná karta hodnoty obsahující {ID} odkazované karty, nikoli jako odkaz na jinou kartu.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "6": {
+              "rawString": "Krok materializéru ukazuje sestavovanou lambdu: karta, kterou materializuješ, sedí nahoře, slot proměnné, který vyplňuje parametr lambdy, je vlevo a výsledná karta lambdy je vpravo. Každá dynamická díra, kterou abstrahovala, pak dostane svou vlastní kartu a krok použití, který ji k této lambdě přivádí.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "7": {
+              "rawString": "Krok zpoždění ukazuje vstupní kartu nahoře, kartu seznamu historie v pravém slotu a samotný seznam v panelu zobrazení, přičemž aktuální tik je vedle názvu a interval a kapacita pod sloty.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "Vyzkoušet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kliknutí na příklad jej načte a sám přepne výstup na Vizuální, takže karty, které vytváří, se zobrazí okamžitě.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "malý program <code>Code Line</code>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "{ID} přiřazené první kartě ve výstupu",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "Omezuje počet vnořených generických úrovní &lt;...&gt;, které signatura ukazuje, než se sbalí na holý název typu. -1 zachovává plné, neomezené rozlišení.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "Vykresluje štítky {typeID}# u typových proměnných (označený tvar a&lt;List&lt;b&gt;&gt;) namísto obyčejného Any.",
+            "tokens": {
+              "typeID": "typeID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "Vybírá glyf šipky funkce: unicode nebo {ASCII} -&gt;.",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "Zobrazuje signaturu každé definice na vlastním řádku, nebo v řádku s definicí.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "Když jsou signatury v řádku, umístí signaturu za definici nebo před ni.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup a pouze tehdy, když jsou řádky signatur v řádku.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "Spojuje příkazy oddělené středníkem na jeden řádek, nebo umisťuje každý příkaz na vlastní řádek bez středníků.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro výstup Code Line a Condensed.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "Vykresluje odkazy na karty jako číselná {ID} proměnných nebo jako @refs.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro výstup Code Line a Condensed.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "Pro rozšířený výstup vykresluje odkazy na karty jako @name nebo jako vyřešené číselné {ID} karty definice. Rozšířený vstup akceptuje odkazy @name a @calculation, nikoli číselné odkazy @0.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "Způsobí, že každé textové pole buď automaticky zalamuje řádky, nebo se posouvá vodorovně.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "Zachovává vstupní komentáře.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "Zastaralé: samostatná deklarace operátoru nyní vždy vytvoří svou kartu, ať už sídlí kdekoli. Staré nastavení se stále dekóduje z původních odkazů, ale nemá žádný vliv.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "Vykresluje názvy definic ve tvaru Variable(\"name\") namísto holých názvů.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "Zapisuje částečně aplikovaný operátor jako syntaktický cukr parametru inc x = ... namísto tvaru bez argumentů.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup a pouze pro řetězec operátorů bez argumentů. Lambda, která byla napsána jako lambda, si zachovává svůj tvar šipky i při zapnutí této možnosti.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "Vypisuje každou definici obsahující lambdu jako řetězec opakovaných definic, od dané lambdy po konečný tvar bez argumentů.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "Jak se nakládá s názvem redefinovaným jinou definicí: vážná chyba, nebo se zachová první definice a pozdější se zahodí s varováním.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "Co dělá název proměnné, který odpovídá názvu vestavěného operátoru: vážná chyba, nebo varování, po kterém výstup pro tento operátor použije jiný název. Poslední použitelný název operátoru nelze nikdy zastínit.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "Kterou logiku tvrzení vykreslování signatury používá: herní logiku nebo úplnou logiku tvrzení.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "Skrývá obaly Operator&lt;...&gt; tam, kde rozlišení mezi operátorem a funkcí nemá nosný význam.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "Vyřešit typ Any tam, kde je to možné.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "Vykresluje hodnoty operátorů s uživatelsky zadanou přezdívkou namísto kanonického jména.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro rozšířený výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "Obalí celý program do Materialize(...) před vygenerováním, takže hodnoty čteček jsou zapečeny a čtečky, ze kterých pocházejí, jsou zahazovány. Hodnotu, kterou lze vyhodnotit, ji sbalí do jejího výsledku a karty, které ji pouze sestavovaly, jsou zahazovány; dynamické parametry zachovávají řetězec.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro výstup {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "Zobrazuje pojmenování jako samostatný krok štítkovače po krocích čtečky a materializéru.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro vizuální výstup.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "Vygeneruje jeden příkaz /give na kartu proměnné, nebo naplní úložiště proměnných o 45 slotech (9×5), přičemž poslední úložiště obsahuje zbytek.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro výstup {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "Zapisuje každý příkaz na jeden řádek, nebo rozděluje {NBT} do odsazených řádků.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro výstup {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "Kolika mezerami je odsazena každá úroveň vnoření v čitelném rozvržení.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro výstup {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "Zachovává {ID#1} proměnných a částí použitých ve vložení, nebo je přečísluje od počátečního {ID#2} proměnné.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro výstup {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "Co udělá karta, která čte část, již vložení neobsahuje: selže, nebo pokračuje s varováním.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro výstup {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "Selže nebo varuje, pokud vstup obsahuje 2 karty se stejným {ID} a různými hodnotami.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro výstup {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "Ziarno pro {UUID#1} generovaná pro textové hodnoty entit. Stejné ziarno a {ID} entity vždy vygenerují stejné {UUID#2}, takže příkaz summon a karta zůstanou synchronizované.",
+            "tokens": {
+              "UUID#1": "UUID",
+              "ID": "ID",
+              "UUID#2": "UUID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Platí pouze pro výstup {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "Kolik tiků se má simulovat od tiku 0. Zpoždění odebírají vzorky každých N tiků a uchovávají posledních C vzorků.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ovlivňuje pouze zpoždění ve vizuálním a {SNBT} výstupu.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

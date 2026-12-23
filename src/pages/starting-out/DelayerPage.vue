@@ -1,6 +1,10 @@
+<script setup lang="ts">
+import { localize } from "lib/i18n";
+</script>
+
 <template>
   <article class="doc-page">
-    <h2>Delayer</h2>
-    <p>Placeholder page for the Delayer section.</p>
+    <h2>{{ localize("ui.app.startingOut.delayer") }}</h2>
+    <p>{{ localize("docs.starting-out.delayer") }}</p>
   </article>
 </template>

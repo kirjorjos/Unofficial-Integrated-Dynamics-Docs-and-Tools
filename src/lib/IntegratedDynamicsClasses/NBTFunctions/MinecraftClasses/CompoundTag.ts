@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { Integer } from "lib/JavaNumberClasses/Integer";
 import { ListTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/ListTag";
 import { Tag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/Tag";
@@ -126,7 +127,11 @@ export class CompoundTag extends Tag<CompoundTag> {
   setAll(keys: iString[], values: Tag<IntegratedValue>[]): CompoundTag {
     if (keys.length != values.length)
       throw new Error(
-        `Keys (length ${keys.length}) is not the same as values (${values.length})`
+        localize(
+          "message.error.values.keys-length-s-is-not-the-same-as-values-s",
+          keys.length,
+          values.length
+        )
       );
     let data = { ...this.data };
     for (let i = 0; i < keys.length; i++) {

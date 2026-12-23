@@ -25,6 +25,7 @@ module.exports = {
     "!src/lib/**/*.test.ts",
     "!src/tests/**",
     "!src/lib/generated/**",
+    "!src/lib/i18n/*.generated.ts",
     "!src/lib/IntegratedDynamicsClasses/registries/registry.ts",
     "!src/pages/lib/visualTransformerHelpers.ts",
   ],

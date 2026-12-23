@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import {
   Operator,
   OperatorSerializationRegistry,
@@ -50,12 +51,18 @@ export class PipeOperator<
 
   static deserializeNBT(tag: Tag<IntegratedValue>): PipeOperator<any, any> {
     if (!(tag instanceof CompoundTag)) {
-      throw new Error("Could not deserialize pipe operator: not a CompoundTag");
+      throw new Error(
+        localize(
+          "message.error.values.could-not-deserialize-pipe-operator-not-a-compoundta"
+        )
+      );
     }
     const compound = tag as CompoundTag;
     const pipeNode = compound.get(new iString("pipe"));
     if (!(pipeNode instanceof CompoundTag)) {
-      throw new Error("Pipe node missing or not a CompoundTag");
+      throw new Error(
+        localize("message.error.values.pipe-node-missing-or-not-a-compoundtag")
+      );
     }
 
     const op1Node = pipeNode.get(new iString("op1"));

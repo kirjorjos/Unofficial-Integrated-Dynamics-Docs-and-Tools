@@ -8,25 +8,9 @@ export class OPERATOR_BINARY_AND extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:binary_and" as const;
   static override numericID = 6;
-  static override nicknames = [
-    "binaryAnd",
-    "integerBinaryAnd",
-    "binary_and",
-    "integer_binary_and",
-    "&",
-  ];
   static override symbol = "&";
   static override interactName = "integerBinaryAnd";
   static override operatorName = "and" as const;
-  static override displayName = "And" as const;
-  static override fullDisplayName = "Binary And" as const;
-  static override stringDisplayNames = [
-    "binary and",
-    "binary And",
-    "Binary and",
-    "Binary And",
-  ];
-  static override signatureNames = ["Integer1", "Integer2", "Masked"];
 
   static override kind = "binary" as const;
   static override renderPattern = "INFIX" as const;

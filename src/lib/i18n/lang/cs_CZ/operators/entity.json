@@ -1,0 +1,4272 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "entity": {
+          "name": {
+            "rawString": "Entita",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "Entita {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "entity": {
+        "age": {
+          "displayName": {
+            "rawString": "Věk entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Věk dané entity.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["age", "entityAge", "EntityAge", "entity_age"],
+            "entries": {
+              "age": {
+                "rawString": "věk",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entityAge": {
+                "rawString": "{entityAge}",
+                "tokens": {
+                  "entityAge": "entityAge"
+                },
+                "method": "machine"
+              },
+              "EntityAge": {
+                "rawString": "{EntityAge}",
+                "tokens": {
+                  "EntityAge": "EntityAge"
+                },
+                "method": "machine"
+              },
+              "entity_age": {
+                "rawString": "{entity_age}",
+                "tokens": {
+                  "entity_age": "entity_age"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity age", "entity entity age"],
+            "entries": {
+              "entity age": {
+                "rawString": "věk entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity age": {
+                "rawString": "věk entity entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Age"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Age": {
+                "rawString": "Věk",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "armorinventory": {
+          "displayName": {
+            "rawString": "Inventář brnění",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Seznam předmětů, které entita nese jako brnění.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "armorinventory",
+              "armorInventory",
+              "entityArmor",
+              "entityArmorinventory",
+              "entityArmorInventory",
+              "EntityArmorinventory",
+              "armor_inventory",
+              "entity_armor",
+              "entity_armor_inventory",
+              "entity_armorinventory"
+            ],
+            "entries": {
+              "armorinventory": {
+                "rawString": "armorinventory",
+                "tokens": {},
+                "method": "machine"
+              },
+              "armorInventory": {
+                "rawString": "{armorInventory}",
+                "tokens": {
+                  "armorInventory": "armorInventory"
+                },
+                "method": "machine"
+              },
+              "entityArmor": {
+                "rawString": "{entityArmor}",
+                "tokens": {
+                  "entityArmor": "entityArmor"
+                },
+                "method": "machine"
+              },
+              "entityArmorinventory": {
+                "rawString": "{entityArmorinventory}",
+                "tokens": {
+                  "entityArmorinventory": "entityArmorinventory"
+                },
+                "method": "machine"
+              },
+              "entityArmorInventory": {
+                "rawString": "{entityArmorInventory}",
+                "tokens": {
+                  "entityArmorInventory": "entityArmorInventory"
+                },
+                "method": "machine"
+              },
+              "EntityArmorinventory": {
+                "rawString": "{EntityArmorinventory}",
+                "tokens": {
+                  "EntityArmorinventory": "EntityArmorinventory"
+                },
+                "method": "machine"
+              },
+              "armor_inventory": {
+                "rawString": "{armor_inventory}",
+                "tokens": {
+                  "armor_inventory": "armor_inventory"
+                },
+                "method": "machine"
+              },
+              "entity_armor": {
+                "rawString": "{entity_armor}",
+                "tokens": {
+                  "entity_armor": "entity_armor"
+                },
+                "method": "machine"
+              },
+              "entity_armor_inventory": {
+                "rawString": "{entity_armor_inventory}",
+                "tokens": {
+                  "entity_armor_inventory": "entity_armor_inventory"
+                },
+                "method": "machine"
+              },
+              "entity_armorinventory": {
+                "rawString": "{entity_armorinventory}",
+                "tokens": {
+                  "entity_armorinventory": "entity_armorinventory"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["armor inventory", "entity armor inventory"],
+            "entries": {
+              "armor inventory": {
+                "rawString": "inventář brnění",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity armor inventory": {
+                "rawString": "inventář brnění entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Armor"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Armor": {
+                "rawString": "Brnění",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "canbreed": {
+          "displayName": {
+            "rawString": "Entita se může rozmnožovat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda je daná entita připravena k rozmnožování.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "canbreed",
+              "canBreed",
+              "entityCanbreed",
+              "entityCanBreed",
+              "EntityCanbreed",
+              "can_breed",
+              "entity_can_breed",
+              "entity_canbreed"
+            ],
+            "entries": {
+              "canbreed": {
+                "rawString": "canbreed",
+                "tokens": {},
+                "method": "machine"
+              },
+              "canBreed": {
+                "rawString": "{canBreed}",
+                "tokens": {
+                  "canBreed": "canBreed"
+                },
+                "method": "machine"
+              },
+              "entityCanbreed": {
+                "rawString": "{entityCanbreed}",
+                "tokens": {
+                  "entityCanbreed": "entityCanbreed"
+                },
+                "method": "machine"
+              },
+              "entityCanBreed": {
+                "rawString": "entita může mít potomky",
+                "tokens": {},
+                "method": "machine"
+              },
+              "EntityCanbreed": {
+                "rawString": "Entita může mít potomky",
+                "tokens": {},
+                "method": "machine"
+              },
+              "can_breed": {
+                "rawString": "můž{e_m}í{t_potomky}",
+                "tokens": {
+                  "e_m": "e_m",
+                  "t_potomky": "t_potomky"
+                },
+                "method": "machine"
+              },
+              "entity_can_breed": {
+                "rawString": "{entita_m}ůž{e_m}í{t_potomky}",
+                "tokens": {
+                  "entita_m": "entita_m",
+                  "e_m": "e_m",
+                  "t_potomky": "t_potomky"
+                },
+                "method": "machine"
+              },
+              "entity_canbreed": {
+                "rawString": "{entita_m}ůž{e_m}í{t_potomky}",
+                "tokens": {
+                  "entita_m": "entita_m",
+                  "e_m": "e_m",
+                  "t_potomky": "t_potomky"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity can breed", "entity entity can breed"],
+            "entries": {
+              "entity can breed": {
+                "rawString": "entita může mít potomky",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity can breed": {
+                "rawString": "entita entita může mít potomky",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Breedable"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Breedable": {
+                "rawString": "Schopný rozmnožování",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "canbreedwith": {
+          "displayName": {
+            "rawString": "Entita se může rozmnožovat s",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda se daná entita může rozmnožovat pomocí dané položky.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "canbreedwith",
+              "canBreedWith",
+              "entityCanbreedwith",
+              "entityCanBreedWith",
+              "EntityCanbreedwith",
+              "can_breed_with",
+              "entity_can_breed_with",
+              "entity_canbreedwith"
+            ],
+            "entries": {
+              "canbreedwith": {
+                "rawString": "můž{e_m}í{t_potomky_s}",
+                "tokens": {
+                  "e_m": "e_m",
+                  "t_potomky_s": "t_potomky_s"
+                },
+                "method": "machine"
+              },
+              "canBreedWith": {
+                "rawString": "můžeMí{tPotomkyS}",
+                "tokens": {
+                  "tPotomkyS": "tPotomkyS"
+                },
+                "method": "machine"
+              },
+              "entityCanbreedwith": {
+                "rawString": "{entitaM}ůžeMí{tPotomkyS}",
+                "tokens": {
+                  "entitaM": "entitaM",
+                  "tPotomkyS": "tPotomkyS"
+                },
+                "method": "machine"
+              },
+              "entityCanBreedWith": {
+                "rawString": "{entitaM}ůžeMí{tPotomkyS}",
+                "tokens": {
+                  "entitaM": "entitaM",
+                  "tPotomkyS": "tPotomkyS"
+                },
+                "method": "machine"
+              },
+              "EntityCanbreedwith": {
+                "rawString": "{EntitaM}ůžeMí{tPotomkyS}",
+                "tokens": {
+                  "EntitaM": "EntitaM",
+                  "tPotomkyS": "tPotomkyS"
+                },
+                "method": "machine"
+              },
+              "can_breed_with": {
+                "rawString": "můž{e_m}í{t_potomky_s}",
+                "tokens": {
+                  "e_m": "e_m",
+                  "t_potomky_s": "t_potomky_s"
+                },
+                "method": "machine"
+              },
+              "entity_can_breed_with": {
+                "rawString": "{entita_m}ůž{e_m}í{t_potomky_s}",
+                "tokens": {
+                  "entita_m": "entita_m",
+                  "e_m": "e_m",
+                  "t_potomky_s": "t_potomky_s"
+                },
+                "method": "machine"
+              },
+              "entity_canbreedwith": {
+                "rawString": "{entita_m}ůž{e_m}í{t_potomky_s}",
+                "tokens": {
+                  "entita_m": "entita_m",
+                  "e_m": "e_m",
+                  "t_potomky_s": "t_potomky_s"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity can breed with",
+              "entita se může množit s",
+              "entity entity can breed with"
+            ],
+            "entries": {
+              "entity can breed with": {
+                "rawString": "entita se může rozmnožovat s",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entita se může množit s": {
+                "rawString": "entita se může množit s",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity can breed with": {
+                "rawString": "entita entita se může množit s",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item", "Breedable"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Item": {
+                "rawString": "Předmět",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Breedable": {
+                "rawString": "Množitelný",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "deathsound": {
+          "displayName": {
+            "rawString": "Zvuk úmrtí entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zvuk úmrtí zadané entity.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "deathsound",
+              "entityDeathsound",
+              "entityDeathSound",
+              "EntityDeathsound",
+              "entity_death_sound",
+              "entity_deathsound"
+            ],
+            "entries": {
+              "deathsound": {
+                "rawString": "zvukúmrtí",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entityDeathsound": {
+                "rawString": "zvukÚmrtíEntity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entityDeathSound": {
+                "rawString": "zvukÚmrtíEntity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "EntityDeathsound": {
+                "rawString": "ZvukÚmrtíEntity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_death_sound": {
+                "rawString": "zvuk_úmrtí_entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_deathsound": {
+                "rawString": "zvuk_úmrtí_entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity death sound", "entity entity death sound"],
+            "entries": {
+              "entity death sound": {
+                "rawString": "zvuk úmrtí entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity death sound": {
+                "rawString": "zvuk úmrtí entity entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Sound"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Sound": {
+                "rawString": "Zvuk",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "entityenergycapacity": {
+          "displayName": {
+            "rawString": "Energetická kapacita entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Energetická kapacita této entit.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityenergycapacity",
+              "entityEnergyCapacity",
+              "EntityEnergyCapacity",
+              "entityEntityenergycapacity",
+              "entity_energy_capacity",
+              "entity_entityenergycapacity"
+            ],
+            "entries": {
+              "entityenergycapacity": {
+                "rawString": "energetickákapacitaentity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entityEnergyCapacity": {
+                "rawString": "energetická{KapacitaEntity}",
+                "tokens": {
+                  "KapacitaEntity": "KapacitaEntity"
+                },
+                "method": "machine"
+              },
+              "EntityEnergyCapacity": {
+                "rawString": "Energetická{KapacitaEntity}",
+                "tokens": {
+                  "KapacitaEntity": "KapacitaEntity"
+                },
+                "method": "machine"
+              },
+              "entityEntityenergycapacity": {
+                "rawString": "energetickákapacitaentity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_energy_capacity": {
+                "rawString": "energetická_kapacita_entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_entityenergycapacity": {
+                "rawString": "energetická_kapacita_entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity energy capacity",
+              "entity entity energy capacity",
+              "kapacita energie entity entity"
+            ],
+            "entries": {
+              "entity energy capacity": {
+                "rawString": "energetická kapacita entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity energy capacity": {
+                "rawString": "energetická kapacita entity entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "kapacita energie entity entity": {
+                "rawString": "kapacita energie entity entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Capacity"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Capacity": {
+                "rawString": "Kapacita",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityenergystored": {
+          "displayName": {
+            "rawString": "Uložená energie entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Množství energie uložené v této entitě.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityEnergy",
+              "entityenergystored",
+              "entityEnergyStored",
+              "EntityEnergyStored",
+              "entityEntityenergystored",
+              "entity_energy",
+              "entity_energy_stored",
+              "entity_entityenergystored"
+            ],
+            "entries": {
+              "entityEnergy": {
+                "rawString": "{entityEnergy}",
+                "tokens": {
+                  "entityEnergy": "entityEnergy"
+                },
+                "method": "machine"
+              },
+              "entityenergystored": {
+                "rawString": "entityenergystored",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entityEnergyStored": {
+                "rawString": "{entityEnergyStored}",
+                "tokens": {
+                  "entityEnergyStored": "entityEnergyStored"
+                },
+                "method": "machine"
+              },
+              "EntityEnergyStored": {
+                "rawString": "{EntityEnergyStored}",
+                "tokens": {
+                  "EntityEnergyStored": "EntityEnergyStored"
+                },
+                "method": "machine"
+              },
+              "entityEntityenergystored": {
+                "rawString": "{entityEntityenergystored}",
+                "tokens": {
+                  "entityEntityenergystored": "entityEntityenergystored"
+                },
+                "method": "machine"
+              },
+              "entity_energy": {
+                "rawString": "{entity_energy}",
+                "tokens": {
+                  "entity_energy": "entity_energy"
+                },
+                "method": "machine"
+              },
+              "entity_energy_stored": {
+                "rawString": "{entity_energy_stored}",
+                "tokens": {
+                  "entity_energy_stored": "entity_energy_stored"
+                },
+                "method": "machine"
+              },
+              "entity_entityenergystored": {
+                "rawString": "{entity_entityenergystored}",
+                "tokens": {
+                  "entity_entityenergystored": "entity_entityenergystored"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity energy stored", "entity entity energy stored"],
+            "entries": {
+              "entity energy stored": {
+                "rawString": "uložená energie entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity energy stored": {
+                "rawString": "uložená energie entity entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Stored"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Stored": {
+                "rawString": "Uložená",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "entityfluids": {
+          "displayName": {
+            "rawString": "Tekutiny entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Tekutiny obsažené v této entitě.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntityfluids",
+              "entityfluids",
+              "entityFluids",
+              "EntityFluids",
+              "entity_entityfluids",
+              "entity_fluids"
+            ],
+            "entries": {
+              "entityEntityfluids": {
+                "rawString": "{entityEntityfluids}",
+                "tokens": {
+                  "entityEntityfluids": "entityEntityfluids"
+                },
+                "method": "machine"
+              },
+              "entityfluids": {
+                "rawString": "entityfluids",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entityFluids": {
+                "rawString": "{entityFluids}",
+                "tokens": {
+                  "entityFluids": "entityFluids"
+                },
+                "method": "machine"
+              },
+              "EntityFluids": {
+                "rawString": "{EntityFluids}",
+                "tokens": {
+                  "EntityFluids": "EntityFluids"
+                },
+                "method": "machine"
+              },
+              "entity_entityfluids": {
+                "rawString": "{entity_entityfluids}",
+                "tokens": {
+                  "entity_entityfluids": "entity_entityfluids"
+                },
+                "method": "machine"
+              },
+              "entity_fluids": {
+                "rawString": "{entity_fluids}",
+                "tokens": {
+                  "entity_fluids": "entity_fluids"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity fluids",
+              "tekutiny entit",
+              "entity entity fluids"
+            ],
+            "entries": {
+              "entity fluids": {
+                "rawString": "tekutiny entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "tekutiny entit": {
+                "rawString": "tekutiny entit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity fluids": {
+                "rawString": "tekutiny entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Fluids"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Fluids": {
+                "rawString": "Kapaliny",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityitems": {
+          "displayName": {
+            "rawString": "Položky entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Položky, které jsou obsaženy v této entitě.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntityitems",
+              "entityItemList",
+              "entityitems",
+              "entityItems",
+              "EntityItems",
+              "entity_entityitems",
+              "entity_item_list",
+              "entity_items"
+            ],
+            "entries": {
+              "entityEntityitems": {
+                "rawString": "{entityEntityitems}",
+                "tokens": {
+                  "entityEntityitems": "entityEntityitems"
+                },
+                "method": "machine"
+              },
+              "entityItemList": {
+                "rawString": "{entityItemList}",
+                "tokens": {
+                  "entityItemList": "entityItemList"
+                },
+                "method": "machine"
+              },
+              "entityitems": {
+                "rawString": "entityitems",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entityItems": {
+                "rawString": "{entityItems}",
+                "tokens": {
+                  "entityItems": "entityItems"
+                },
+                "method": "machine"
+              },
+              "EntityItems": {
+                "rawString": "{EntityItems}",
+                "tokens": {
+                  "EntityItems": "EntityItems"
+                },
+                "method": "machine"
+              },
+              "entity_entityitems": {
+                "rawString": "{entity_entityitems}",
+                "tokens": {
+                  "entity_entityitems": "entity_entityitems"
+                },
+                "method": "machine"
+              },
+              "entity_item_list": {
+                "rawString": "{entity_item_list}",
+                "tokens": {
+                  "entity_item_list": "entity_item_list"
+                },
+                "method": "machine"
+              },
+              "entity_items": {
+                "rawString": "{entity_items}",
+                "tokens": {
+                  "entity_items": "entity_items"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity items", "entity entity items"],
+            "entries": {
+              "entity items": {
+                "rawString": "položky entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity items": {
+                "rawString": "položky entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Items"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Items": {
+                "rawString": "Předměty",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityitemtooltip": {
+          "displayName": {
+            "rawString": "Popisek entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "entityEntityitemtooltip",
+              "entityEntityItemTooltip",
+              "entityitemtooltip",
+              "itemEntityTooltip",
+              "itemstackEntityTooltip",
+              "ItemstackEntityTooltip",
+              "entity_entity_item_tooltip",
+              "entity_entityitemtooltip",
+              "item_entity_tooltip",
+              "itemstack_entity_tooltip"
+            ],
+            "entries": {
+              "entityEntityitemtooltip": {
+                "rawString": "{entityEntityitemtooltip}",
+                "tokens": {
+                  "entityEntityitemtooltip": "entityEntityitemtooltip"
+                },
+                "method": "machine"
+              },
+              "entityEntityItemTooltip": {
+                "rawString": "{entityEntityItemTooltip}",
+                "tokens": {
+                  "entityEntityItemTooltip": "entityEntityItemTooltip"
+                },
+                "method": "machine"
+              },
+              "entityitemtooltip": {
+                "rawString": "entityitemtooltip",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemEntityTooltip": {
+                "rawString": "{itemEntityTooltip}",
+                "tokens": {
+                  "itemEntityTooltip": "itemEntityTooltip"
+                },
+                "method": "machine"
+              },
+              "itemstackEntityTooltip": {
+                "rawString": "{itemstackEntityTooltip}",
+                "tokens": {
+                  "itemstackEntityTooltip": "itemstackEntityTooltip"
+                },
+                "method": "machine"
+              },
+              "ItemstackEntityTooltip": {
+                "rawString": "{ItemstackEntityTooltip}",
+                "tokens": {
+                  "ItemstackEntityTooltip": "ItemstackEntityTooltip"
+                },
+                "method": "machine"
+              },
+              "entity_entity_item_tooltip": {
+                "rawString": "{entity_entity_item_tooltip}",
+                "tokens": {
+                  "entity_entity_item_tooltip": "entity_entity_item_tooltip"
+                },
+                "method": "machine"
+              },
+              "entity_entityitemtooltip": {
+                "rawString": "{entity_entityitemtooltip}",
+                "tokens": {
+                  "entity_entityitemtooltip": "entity_entityitemtooltip"
+                },
+                "method": "machine"
+              },
+              "item_entity_tooltip": {
+                "rawString": "{item_entity_tooltip}",
+                "tokens": {
+                  "item_entity_tooltip": "item_entity_tooltip"
+                },
+                "method": "machine"
+              },
+              "itemstack_entity_tooltip": {
+                "rawString": "{itemstack_entity_tooltip}",
+                "tokens": {
+                  "itemstack_entity_tooltip": "itemstack_entity_tooltip"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity tooltip",
+              "entity entity tooltip",
+              "tooltip entity entity"
+            ],
+            "entries": {
+              "entity tooltip": {
+                "rawString": "popisek entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity tooltip": {
+                "rawString": "popisek entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "tooltip entity entity": {
+                "rawString": "tooltip entity entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item", "Tooltip"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Item": {
+                "rawString": "Předmět",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Tooltip": {
+                "rawString": "Tooltip",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "entitytype": {
+          "displayName": {
+            "rawString": "Typ entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Název typu entity.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntitytype",
+              "entitytype",
+              "entityType",
+              "EntityType",
+              "entity_entitytype",
+              "entity_type"
+            ],
+            "entries": {
+              "entityEntitytype": {
+                "rawString": "{entityEntitytype}",
+                "tokens": {
+                  "entityEntitytype": "entityEntitytype"
+                },
+                "method": "machine"
+              },
+              "entitytype": {
+                "rawString": "entitytype",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entityType": {
+                "rawString": "{entityType}",
+                "tokens": {
+                  "entityType": "entityType"
+                },
+                "method": "machine"
+              },
+              "EntityType": {
+                "rawString": "{EntityType}",
+                "tokens": {
+                  "EntityType": "EntityType"
+                },
+                "method": "machine"
+              },
+              "entity_entitytype": {
+                "rawString": "{entity_entitytype}",
+                "tokens": {
+                  "entity_entitytype": "entity_entitytype"
+                },
+                "method": "machine"
+              },
+              "entity_type": {
+                "rawString": "{entity_type}",
+                "tokens": {
+                  "entity_type": "entity_type"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity type", "entity entity type"],
+            "entries": {
+              "entity type": {
+                "rawString": "typ entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity type": {
+                "rawString": "typ entity entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Type"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Type": {
+                "rawString": "Typ",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "hasguiopen": {
+          "displayName": {
+            "rawString": "Má otevřené {GUI}",
+            "tokens": {
+              "GUI": "GUI"
+            },
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda má dané hrací rozhraní otevřené externí {GUI}.",
+            "tokens": {
+              "GUI": "GUI"
+            },
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityHasguiopen",
+              "entityHasGuiOpen",
+              "hasguiopen",
+              "hasGuiOpen",
+              "playerHasGuiOpen",
+              "PlayerHasguiopen",
+              "entity_has_gui_open",
+              "entity_hasguiopen",
+              "has_gui_open",
+              "player_has_gui_open",
+              "player_hasguiopen"
+            ],
+            "entries": {
+              "entityHasguiopen": {
+                "rawString": "{entityHasguiopen}",
+                "tokens": {
+                  "entityHasguiopen": "entityHasguiopen"
+                },
+                "method": "machine"
+              },
+              "entityHasGuiOpen": {
+                "rawString": "{entityHasGuiOpen}",
+                "tokens": {
+                  "entityHasGuiOpen": "entityHasGuiOpen"
+                },
+                "method": "machine"
+              },
+              "hasguiopen": {
+                "rawString": "hasguiopen",
+                "tokens": {},
+                "method": "machine"
+              },
+              "hasGuiOpen": {
+                "rawString": "{hasGuiOpen}",
+                "tokens": {
+                  "hasGuiOpen": "hasGuiOpen"
+                },
+                "method": "machine"
+              },
+              "playerHasGuiOpen": {
+                "rawString": "{playerHasGuiOpen}",
+                "tokens": {
+                  "playerHasGuiOpen": "playerHasGuiOpen"
+                },
+                "method": "machine"
+              },
+              "PlayerHasguiopen": {
+                "rawString": "{PlayerHasguiopen}",
+                "tokens": {
+                  "PlayerHasguiopen": "PlayerHasguiopen"
+                },
+                "method": "machine"
+              },
+              "entity_has_gui_open": {
+                "rawString": "{entity_has_gui_open}",
+                "tokens": {
+                  "entity_has_gui_open": "entity_has_gui_open"
+                },
+                "method": "machine"
+              },
+              "entity_hasguiopen": {
+                "rawString": "{entity_hasguiopen}",
+                "tokens": {
+                  "entity_hasguiopen": "entity_hasguiopen"
+                },
+                "method": "machine"
+              },
+              "has_gui_open": {
+                "rawString": "{has_gui_open}",
+                "tokens": {
+                  "has_gui_open": "has_gui_open"
+                },
+                "method": "machine"
+              },
+              "player_has_gui_open": {
+                "rawString": "{player_has_gui_open}",
+                "tokens": {
+                  "player_has_gui_open": "player_has_gui_open"
+                },
+                "method": "machine"
+              },
+              "player_hasguiopen": {
+                "rawString": "{player_hasguiopen}",
+                "tokens": {
+                  "player_hasguiopen": "player_hasguiopen"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "has gui open",
+              "entity has gui open",
+              "entita má otevřené gui"
+            ],
+            "entries": {
+              "has gui open": {
+                "rawString": "má otevřené gui",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity has gui open": {
+                "rawString": "entity má otevřené gui",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entita má otevřené gui": {
+                "rawString": "entita má otevřené {gui}",
+                "tokens": {
+                  "gui": "gui"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Has GUI"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Has GUI": {
+                "rawString": "Má {GUI}",
+                "tokens": {
+                  "GUI": "GUI"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "health": {
+          "displayName": {
+            "rawString": "Zdraví",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zdraví entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityHealth",
+              "EntityHealth",
+              "entityHealthValue",
+              "health",
+              "entity_health",
+              "entity_health_value",
+              "hp"
+            ],
+            "entries": {
+              "entityHealth": {
+                "rawString": "{entityHealth}",
+                "tokens": {
+                  "entityHealth": "entityHealth"
+                },
+                "method": "machine"
+              },
+              "EntityHealth": {
+                "rawString": "{EntityHealth}",
+                "tokens": {
+                  "EntityHealth": "EntityHealth"
+                },
+                "method": "machine"
+              },
+              "entityHealthValue": {
+                "rawString": "{entityHealthValue}",
+                "tokens": {
+                  "entityHealthValue": "entityHealthValue"
+                },
+                "method": "machine"
+              },
+              "health": {
+                "rawString": "zdraví",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_health": {
+                "rawString": "{entity_health}",
+                "tokens": {
+                  "entity_health": "entity_health"
+                },
+                "method": "machine"
+              },
+              "entity_health_value": {
+                "rawString": "{entity_health_value}",
+                "tokens": {
+                  "entity_health_value": "entity_health_value"
+                },
+                "method": "machine"
+              },
+              "hp": {
+                "rawString": "hp",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["health", "entity health"],
+            "entries": {
+              "health": {
+                "rawString": "zdraví",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity health": {
+                "rawString": "zdraví entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Health"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Health": {
+                "rawString": "Zdraví",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "height": {
+          "displayName": {
+            "rawString": "Výška",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Výška entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityHeight",
+              "EntityHeight",
+              "height",
+              "entity_height"
+            ],
+            "entries": {
+              "entityHeight": {
+                "rawString": "{entityHeight}",
+                "tokens": {
+                  "entityHeight": "entityHeight"
+                },
+                "method": "machine"
+              },
+              "EntityHeight": {
+                "rawString": "{EntityHeight}",
+                "tokens": {
+                  "EntityHeight": "EntityHeight"
+                },
+                "method": "machine"
+              },
+              "height": {
+                "rawString": "výška",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_height": {
+                "rawString": "{entity_height}",
+                "tokens": {
+                  "entity_height": "entity_height"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["height", "entity height"],
+            "entries": {
+              "height": {
+                "rawString": "výška",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity height": {
+                "rawString": "výška entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Height"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Height": {
+                "rawString": "Výška",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "helditem": {
+          "displayName": {
+            "rawString": "Držený předmět v hlavní ruce",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Předmět, který daná entita aktuálně drží v hlavní ruce.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityHelditem",
+              "entityHeldItem",
+              "entityHeldItemMain",
+              "EntityHelditemMain",
+              "helditem",
+              "heldItemMain",
+              "entity_held_item",
+              "entity_held_item_main",
+              "entity_helditem",
+              "entity_helditem_main",
+              "held_item_1",
+              "held_item_main"
+            ],
+            "entries": {
+              "entityHelditem": {
+                "rawString": "{entityHelditem}",
+                "tokens": {
+                  "entityHelditem": "entityHelditem"
+                },
+                "method": "machine"
+              },
+              "entityHeldItem": {
+                "rawString": "{entityHeldItem}",
+                "tokens": {
+                  "entityHeldItem": "entityHeldItem"
+                },
+                "method": "machine"
+              },
+              "entityHeldItemMain": {
+                "rawString": "{entityHeldItemMain}",
+                "tokens": {
+                  "entityHeldItemMain": "entityHeldItemMain"
+                },
+                "method": "machine"
+              },
+              "EntityHelditemMain": {
+                "rawString": "{EntityHelditemMain}",
+                "tokens": {
+                  "EntityHelditemMain": "EntityHelditemMain"
+                },
+                "method": "machine"
+              },
+              "helditem": {
+                "rawString": "helditem",
+                "tokens": {},
+                "method": "machine"
+              },
+              "heldItemMain": {
+                "rawString": "drž{ene_predmet_hlavni}",
+                "tokens": {
+                  "ene_predmet_hlavni": "ene_predmet_hlavni"
+                },
+                "method": "machine"
+              },
+              "entity_held_item": {
+                "rawString": "{predmet_v_ruce_entity}",
+                "tokens": {
+                  "predmet_v_ruce_entity": "predmet_v_ruce_entity"
+                },
+                "method": "machine"
+              },
+              "entity_held_item_main": {
+                "rawString": "{predmet_v_ruce_entity_hlavni}",
+                "tokens": {
+                  "predmet_v_ruce_entity_hlavni": "predmet_v_ruce_entity_hlavni"
+                },
+                "method": "machine"
+              },
+              "entity_helditem": {
+                "rawString": "{predmet_v_ruce_entity}",
+                "tokens": {
+                  "predmet_v_ruce_entity": "predmet_v_ruce_entity"
+                },
+                "method": "machine"
+              },
+              "entity_helditem_main": {
+                "rawString": "{predmet_v_ruce_entity_hlavni}",
+                "tokens": {
+                  "predmet_v_ruce_entity_hlavni": "predmet_v_ruce_entity_hlavni"
+                },
+                "method": "machine"
+              },
+              "held_item_1": {
+                "rawString": "drž{eny_predmet_1}",
+                "tokens": {
+                  "eny_predmet_1": "eny_predmet_1"
+                },
+                "method": "machine"
+              },
+              "held_item_main": {
+                "rawString": "drž{eny_predmet_hlavni}",
+                "tokens": {
+                  "eny_predmet_hlavni": "eny_predmet_hlavni"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "held item mainhand",
+              "held itemstack mainhand",
+              "entity held item mainhand",
+              "entity held itemstack mainhand",
+              "itemstack v hlavní ruce držený entitou"
+            ],
+            "entries": {
+              "held item mainhand": {
+                "rawString": "držený předmět v hlavní ruce",
+                "tokens": {},
+                "method": "machine"
+              },
+              "held itemstack mainhand": {
+                "rawString": "držený {itemstack} v hlavní ruce",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "entity held item mainhand": {
+                "rawString": "předmět v hlavní ruce entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity held itemstack mainhand": {
+                "rawString": "itemstack v hlavní ruce entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemstack v hlavní ruce držený entitou": {
+                "rawString": "{itemstack} v hlavní ruce držený entitou",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Main Hand"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Main Hand": {
+                "rawString": "Hlavní ruka",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "helditemoffhand": {
+          "displayName": {
+            "rawString": "Držený {ItemStack} v druhé ruce",
+            "tokens": {
+              "ItemStack": "ItemStack"
+            },
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Předmět, který daná entita aktuálně drží ve své druhé ruce.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityHeldItemOff",
+              "EntityHelditemOff",
+              "entityHelditemoffhand",
+              "entityHeldItemOffHand",
+              "heldItemOff",
+              "helditemoffhand",
+              "entity_held_item_off",
+              "entity_held_item_off_hand",
+              "entity_helditem_off",
+              "entity_helditemoffhand",
+              "held_item_2",
+              "held_item_off"
+            ],
+            "entries": {
+              "entityHeldItemOff": {
+                "rawString": "{entityHeldItemOff}",
+                "tokens": {
+                  "entityHeldItemOff": "entityHeldItemOff"
+                },
+                "method": "machine"
+              },
+              "EntityHelditemOff": {
+                "rawString": "{EntityHelditemOff}",
+                "tokens": {
+                  "EntityHelditemOff": "EntityHelditemOff"
+                },
+                "method": "machine"
+              },
+              "entityHelditemoffhand": {
+                "rawString": "{entityHelditemoffhand}",
+                "tokens": {
+                  "entityHelditemoffhand": "entityHelditemoffhand"
+                },
+                "method": "machine"
+              },
+              "entityHeldItemOffHand": {
+                "rawString": "{entityHeldItemOffHand}",
+                "tokens": {
+                  "entityHeldItemOffHand": "entityHeldItemOffHand"
+                },
+                "method": "machine"
+              },
+              "heldItemOff": {
+                "rawString": "{heldItemOff}",
+                "tokens": {
+                  "heldItemOff": "heldItemOff"
+                },
+                "method": "machine"
+              },
+              "helditemoffhand": {
+                "rawString": "helditemoffhand",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_held_item_off": {
+                "rawString": "{entity_held_item_off}",
+                "tokens": {
+                  "entity_held_item_off": "entity_held_item_off"
+                },
+                "method": "machine"
+              },
+              "entity_held_item_off_hand": {
+                "rawString": "{entity_held_item_off_hand}",
+                "tokens": {
+                  "entity_held_item_off_hand": "entity_held_item_off_hand"
+                },
+                "method": "machine"
+              },
+              "entity_helditem_off": {
+                "rawString": "{entity_helditem_off}",
+                "tokens": {
+                  "entity_helditem_off": "entity_helditem_off"
+                },
+                "method": "machine"
+              },
+              "entity_helditemoffhand": {
+                "rawString": "{entity_helditemoffhand}",
+                "tokens": {
+                  "entity_helditemoffhand": "entity_helditemoffhand"
+                },
+                "method": "machine"
+              },
+              "held_item_2": {
+                "rawString": "{held_item_2}",
+                "tokens": {
+                  "held_item_2": "held_item_2"
+                },
+                "method": "machine"
+              },
+              "held_item_off": {
+                "rawString": "{held_item_off}",
+                "tokens": {
+                  "held_item_off": "held_item_off"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "held item offhand",
+              "držený předmět v druhé ruce",
+              "held itemstack offhand",
+              "entity held item offhand",
+              "entity held itemstack offhand",
+              "itemstack v levé ruce držený entitou"
+            ],
+            "entries": {
+              "held item offhand": {
+                "rawString": "držený {itemstack} v druhé ruce",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "držený předmět v druhé ruce": {
+                "rawString": "držený předmět v druhé ruce",
+                "tokens": {},
+                "method": "machine"
+              },
+              "held itemstack offhand": {
+                "rawString": "držený {itemstack} v druhé ruce",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "entity held item offhand": {
+                "rawString": "předmět držený entitou v druhé ruce",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity held itemstack offhand": {
+                "rawString": "{itemstack} držený entitou v druhé ruce",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "itemstack v levé ruce držený entitou": {
+                "rawString": "{itemstack} v levé ruce držený entitou",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Off Hand"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Off Hand": {
+                "rawString": "Levá ruka",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "hurtsound": {
+          "displayName": {
+            "rawString": "Zvuk zranění entity",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zvuk zranění dané entity.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityHurtsound",
+              "entityHurtSound",
+              "EntityHurtsound",
+              "hurtsound",
+              "entity_hurt_sound",
+              "entity_hurtsound"
+            ],
+            "entries": {
+              "entityHurtsound": {
+                "rawString": "{entityHurtsound}",
+                "tokens": {
+                  "entityHurtsound": "entityHurtsound"
+                },
+                "method": "machine"
+              },
+              "entityHurtSound": {
+                "rawString": "{entityHurtSound}",
+                "tokens": {
+                  "entityHurtSound": "entityHurtSound"
+                },
+                "method": "machine"
+              },
+              "EntityHurtsound": {
+                "rawString": "{EntityHurtsound}",
+                "tokens": {
+                  "EntityHurtsound": "EntityHurtsound"
+                },
+                "method": "machine"
+              },
+              "hurtsound": {
+                "rawString": "hurtsound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_hurt_sound": {
+                "rawString": "{entity_hurt_sound}",
+                "tokens": {
+                  "entity_hurt_sound": "entity_hurt_sound"
+                },
+                "method": "machine"
+              },
+              "entity_hurtsound": {
+                "rawString": "{entity_hurtsound}",
+                "tokens": {
+                  "entity_hurtsound": "entity_hurtsound"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity hurt sound", "entity entity hurt sound"],
+            "entries": {
+              "entity hurt sound": {
+                "rawString": "zvuk zranění entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity hurt sound": {
+                "rawString": "zvuk zranění entity entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Hurt Sound"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Hurt Sound": {
+                "rawString": "Zvuk zranění",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "inventory": {
+          "displayName": {
+            "rawString": "Inventář hráče",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Seznam předmětů, které hráč nese.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityInventory",
+              "entityInventoryContents",
+              "EntityInventoryContents",
+              "entity_inventory",
+              "entity_inventory_contents"
+            ],
+            "entries": {
+              "entityInventory": {
+                "rawString": "{entityInventory}",
+                "tokens": {
+                  "entityInventory": "entityInventory"
+                },
+                "method": "machine"
+              },
+              "entityInventoryContents": {
+                "rawString": "{entityInventoryContents}",
+                "tokens": {
+                  "entityInventoryContents": "entityInventoryContents"
+                },
+                "method": "machine"
+              },
+              "EntityInventoryContents": {
+                "rawString": "{EntityInventoryContents}",
+                "tokens": {
+                  "EntityInventoryContents": "EntityInventoryContents"
+                },
+                "method": "machine"
+              },
+              "entity_inventory": {
+                "rawString": "{entity_inventory}",
+                "tokens": {
+                  "entity_inventory": "entity_inventory"
+                },
+                "method": "machine"
+              },
+              "entity_inventory_contents": {
+                "rawString": "{entity_inventory_contents}",
+                "tokens": {
+                  "entity_inventory_contents": "entity_inventory_contents"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["player inventory", "entity player inventory"],
+            "entries": {
+              "player inventory": {
+                "rawString": "inventář hráče",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity player inventory": {
+                "rawString": "inventář hráče entita",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Inventory"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Inventory": {
+                "rawString": "Inventář",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "isanimal": {
+          "displayName": {
+            "rawString": "Je zvíře",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda je entita zvířetem",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsanimal",
+              "entityIsAnimal",
+              "EntityIsanimal",
+              "isanimal",
+              "isAnimal",
+              "entity_is_animal",
+              "entity_isanimal",
+              "is_animal"
+            ],
+            "entries": {
+              "entityIsanimal": {
+                "rawString": "{entityIsanimal}",
+                "tokens": {
+                  "entityIsanimal": "entityIsanimal"
+                },
+                "method": "machine"
+              },
+              "entityIsAnimal": {
+                "rawString": "{entityIsAnimal}",
+                "tokens": {
+                  "entityIsAnimal": "entityIsAnimal"
+                },
+                "method": "machine"
+              },
+              "EntityIsanimal": {
+                "rawString": "{EntityIsanimal}",
+                "tokens": {
+                  "EntityIsanimal": "EntityIsanimal"
+                },
+                "method": "machine"
+              },
+              "isanimal": {
+                "rawString": "isanimal",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isAnimal": {
+                "rawString": "{isAnimal}",
+                "tokens": {
+                  "isAnimal": "isAnimal"
+                },
+                "method": "machine"
+              },
+              "entity_is_animal": {
+                "rawString": "{entity_is_animal}",
+                "tokens": {
+                  "entity_is_animal": "entity_is_animal"
+                },
+                "method": "machine"
+              },
+              "entity_isanimal": {
+                "rawString": "{entity_isanimal}",
+                "tokens": {
+                  "entity_isanimal": "entity_isanimal"
+                },
+                "method": "machine"
+              },
+              "is_animal": {
+                "rawString": "{is_animal}",
+                "tokens": {
+                  "is_animal": "is_animal"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is animal", "entity is animal"],
+            "entries": {
+              "is animal": {
+                "rawString": "je zvíře",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity is animal": {
+                "rawString": "entita je zvíře",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Animal"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Animal": {
+                "rawString": "Zvíře",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "isburning": {
+          "displayName": {
+            "rawString": "Hoří",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda entita hoří",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsburning",
+              "entityIsBurning",
+              "EntityIsburning",
+              "isburning",
+              "isBurning",
+              "entity_is_burning",
+              "entity_isburning",
+              "is_burning"
+            ],
+            "entries": {
+              "entityIsburning": {
+                "rawString": "{entityIsburning}",
+                "tokens": {
+                  "entityIsburning": "entityIsburning"
+                },
+                "method": "machine"
+              },
+              "entityIsBurning": {
+                "rawString": "{entityIsBurning}",
+                "tokens": {
+                  "entityIsBurning": "entityIsBurning"
+                },
+                "method": "machine"
+              },
+              "EntityIsburning": {
+                "rawString": "{EntityIsburning}",
+                "tokens": {
+                  "EntityIsburning": "EntityIsburning"
+                },
+                "method": "machine"
+              },
+              "isburning": {
+                "rawString": "isburning",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isBurning": {
+                "rawString": "{isBurning}",
+                "tokens": {
+                  "isBurning": "isBurning"
+                },
+                "method": "machine"
+              },
+              "entity_is_burning": {
+                "rawString": "entita hoří",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_isburning": {
+                "rawString": "entita hoří",
+                "tokens": {},
+                "method": "machine"
+              },
+              "is_burning": {
+                "rawString": "hoří",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is burning", "entity is burning"],
+            "entries": {
+              "is burning": {
+                "rawString": "hoří",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity is burning": {
+                "rawString": "entita hoří",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Burning"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Burning": {
+                "rawString": "Hoří",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "ischild": {
+          "displayName": {
+            "rawString": "Entita Je Dítě",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Pokud je dané entity dítětem.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIschild",
+              "entityIsChild",
+              "EntityIschild",
+              "ischild",
+              "isChild",
+              "entity_is_child",
+              "entity_ischild",
+              "is_child"
+            ],
+            "entries": {
+              "entityIschild": {
+                "rawString": "{entitaJeD}ítě",
+                "tokens": {
+                  "entitaJeD": "entitaJeD"
+                },
+                "method": "machine"
+              },
+              "entityIsChild": {
+                "rawString": "{entitaJeD}ítě",
+                "tokens": {
+                  "entitaJeD": "entitaJeD"
+                },
+                "method": "machine"
+              },
+              "EntityIschild": {
+                "rawString": "{EntitaJeD}ítě",
+                "tokens": {
+                  "EntitaJeD": "EntitaJeD"
+                },
+                "method": "machine"
+              },
+              "ischild": {
+                "rawString": "je dítě",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isChild": {
+                "rawString": "je dítě",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_is_child": {
+                "rawString": "{entita_je_d}ítě",
+                "tokens": {
+                  "entita_je_d": "entita_je_d"
+                },
+                "method": "machine"
+              },
+              "entity_ischild": {
+                "rawString": "{entita_je_d}ítě",
+                "tokens": {
+                  "entita_je_d": "entita_je_d"
+                },
+                "method": "machine"
+              },
+              "is_child": {
+                "rawString": "{je_d}ítě",
+                "tokens": {
+                  "je_d": "je_d"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity is child", "entity entity is child"],
+            "entries": {
+              "entity is child": {
+                "rawString": "entita je dítě",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity is child": {
+                "rawString": "entita entita je dítě",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Child"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Child": {
+                "rawString": "Potomek",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "iscrouching": {
+          "displayName": {
+            "rawString": "Je skrčený",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda je entita skrčená",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIscrouching",
+              "entityIsCrouching",
+              "EntityIscrouching",
+              "iscrouching",
+              "isCrouching",
+              "entity_is_crouching",
+              "entity_iscrouching",
+              "is_crouching"
+            ],
+            "entries": {
+              "entityIscrouching": {
+                "rawString": "{entityIscrouching}",
+                "tokens": {
+                  "entityIscrouching": "entityIscrouching"
+                },
+                "method": "machine"
+              },
+              "entityIsCrouching": {
+                "rawString": "{entityIsCrouching}",
+                "tokens": {
+                  "entityIsCrouching": "entityIsCrouching"
+                },
+                "method": "machine"
+              },
+              "EntityIscrouching": {
+                "rawString": "{EntityIscrouching}",
+                "tokens": {
+                  "EntityIscrouching": "EntityIscrouching"
+                },
+                "method": "machine"
+              },
+              "iscrouching": {
+                "rawString": "iscrouching",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isCrouching": {
+                "rawString": "{isCrouching}",
+                "tokens": {
+                  "isCrouching": "isCrouching"
+                },
+                "method": "machine"
+              },
+              "entity_is_crouching": {
+                "rawString": "{entity_is_crouching}",
+                "tokens": {
+                  "entity_is_crouching": "entity_is_crouching"
+                },
+                "method": "machine"
+              },
+              "entity_iscrouching": {
+                "rawString": "{entity_iscrouching}",
+                "tokens": {
+                  "entity_iscrouching": "entity_iscrouching"
+                },
+                "method": "machine"
+              },
+              "is_crouching": {
+                "rawString": "{is_crouching}",
+                "tokens": {
+                  "is_crouching": "is_crouching"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is crouching", "entity is crouching"],
+            "entries": {
+              "is crouching": {
+                "rawString": "je skrčený",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity is crouching": {
+                "rawString": "entita je skrčená",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Crouching"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Crouching": {
+                "rawString": "Skrčení",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "iseating": {
+          "displayName": {
+            "rawString": "Jí",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda entita jí",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIseating",
+              "entityIsEating",
+              "EntityIseating",
+              "iseating",
+              "isEating",
+              "entity_is_eating",
+              "entity_iseating",
+              "is_eating"
+            ],
+            "entries": {
+              "entityIseating": {
+                "rawString": "{entityIseating}",
+                "tokens": {
+                  "entityIseating": "entityIseating"
+                },
+                "method": "machine"
+              },
+              "entityIsEating": {
+                "rawString": "{entityIsEating}",
+                "tokens": {
+                  "entityIsEating": "entityIsEating"
+                },
+                "method": "machine"
+              },
+              "EntityIseating": {
+                "rawString": "{EntityIseating}",
+                "tokens": {
+                  "EntityIseating": "EntityIseating"
+                },
+                "method": "machine"
+              },
+              "iseating": {
+                "rawString": "iseating",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isEating": {
+                "rawString": "{isEating}",
+                "tokens": {
+                  "isEating": "isEating"
+                },
+                "method": "machine"
+              },
+              "entity_is_eating": {
+                "rawString": "{entity_is_eating}",
+                "tokens": {
+                  "entity_is_eating": "entity_is_eating"
+                },
+                "method": "machine"
+              },
+              "entity_iseating": {
+                "rawString": "{entity_iseating}",
+                "tokens": {
+                  "entity_iseating": "entity_iseating"
+                },
+                "method": "machine"
+              },
+              "is_eating": {
+                "rawString": "{is_eating}",
+                "tokens": {
+                  "is_eating": "is_eating"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is eating", "entity is eating"],
+            "entries": {
+              "is eating": {
+                "rawString": "jí",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity is eating": {
+                "rawString": "entita jí",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Eating"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Eating": {
+                "rawString": "Jídlo",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "isinlove": {
+          "displayName": {
+            "rawString": "Entita je zamilovaná",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda je daná entita zamilovaná a připravená k páření.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsinlove",
+              "entityIsInLove",
+              "EntityIsinlove",
+              "isinlove",
+              "isInLove",
+              "entity_is_in_love",
+              "entity_isinlove",
+              "is_in_love"
+            ],
+            "entries": {
+              "entityIsinlove": {
+                "rawString": "{entityIsinlove}",
+                "tokens": {
+                  "entityIsinlove": "entityIsinlove"
+                },
+                "method": "machine"
+              },
+              "entityIsInLove": {
+                "rawString": "{entityIsInLove}",
+                "tokens": {
+                  "entityIsInLove": "entityIsInLove"
+                },
+                "method": "machine"
+              },
+              "EntityIsinlove": {
+                "rawString": "{EntityIsinlove}",
+                "tokens": {
+                  "EntityIsinlove": "EntityIsinlove"
+                },
+                "method": "machine"
+              },
+              "isinlove": {
+                "rawString": "isinlove",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isInLove": {
+                "rawString": "{isInLove}",
+                "tokens": {
+                  "isInLove": "isInLove"
+                },
+                "method": "machine"
+              },
+              "entity_is_in_love": {
+                "rawString": "{entity_is_in_love}",
+                "tokens": {
+                  "entity_is_in_love": "entity_is_in_love"
+                },
+                "method": "machine"
+              },
+              "entity_isinlove": {
+                "rawString": "{entity_isinlove}",
+                "tokens": {
+                  "entity_isinlove": "entity_isinlove"
+                },
+                "method": "machine"
+              },
+              "is_in_love": {
+                "rawString": "{is_in_love}",
+                "tokens": {
+                  "is_in_love": "is_in_love"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is in love",
+              "entity entity is in love",
+              "entita entity je zamilovaná"
+            ],
+            "entries": {
+              "entity is in love": {
+                "rawString": "entity is in love",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity is in love": {
+                "rawString": "entity entity is in love",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entita entity je zamilovaná": {
+                "rawString": "entita entity je zamilovaná",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "In Love"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "In Love": {
+                "rawString": "Zamilovaná",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "isitem": {
+          "displayName": {
+            "rawString": "Je položka",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Pokud je entita položka",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsitem",
+              "entityIsItem",
+              "EntityIsitem",
+              "isitem",
+              "isItem",
+              "entity_is_item",
+              "entity_isitem",
+              "is_item"
+            ],
+            "entries": {
+              "entityIsitem": {
+                "rawString": "{entityIsitem}",
+                "tokens": {
+                  "entityIsitem": "entityIsitem"
+                },
+                "method": "machine"
+              },
+              "entityIsItem": {
+                "rawString": "{entityIsItem}",
+                "tokens": {
+                  "entityIsItem": "entityIsItem"
+                },
+                "method": "machine"
+              },
+              "EntityIsitem": {
+                "rawString": "{EntityIsitem}",
+                "tokens": {
+                  "EntityIsitem": "EntityIsitem"
+                },
+                "method": "machine"
+              },
+              "isitem": {
+                "rawString": "isitem",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isItem": {
+                "rawString": "{isItem}",
+                "tokens": {
+                  "isItem": "isItem"
+                },
+                "method": "machine"
+              },
+              "entity_is_item": {
+                "rawString": "{entity_is_item}",
+                "tokens": {
+                  "entity_is_item": "entity_is_item"
+                },
+                "method": "machine"
+              },
+              "entity_isitem": {
+                "rawString": "{entity_isitem}",
+                "tokens": {
+                  "entity_isitem": "entity_isitem"
+                },
+                "method": "machine"
+              },
+              "is_item": {
+                "rawString": "{is_item}",
+                "tokens": {
+                  "is_item": "is_item"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "is item",
+              "is itemstack",
+              "entity is item",
+              "entity is itemstack",
+              "entity je itemstack"
+            ],
+            "entries": {
+              "is item": {
+                "rawString": "is item",
+                "tokens": {},
+                "method": "machine"
+              },
+              "is itemstack": {
+                "rawString": "is itemstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity is item": {
+                "rawString": "entity is item",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity is itemstack": {
+                "rawString": "entity is itemstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity je itemstack": {
+                "rawString": "entity je {itemstack}",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Item": {
+                "rawString": "Předmět",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "isminecart": {
+          "displayName": {
+            "rawString": "Je Minecart",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Pokud je entita důlní vozík",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsminecart",
+              "entityIsMinecart",
+              "EntityIsminecart",
+              "isminecart",
+              "isMinecart",
+              "entity_is_minecart",
+              "entity_isminecart",
+              "is_minecart"
+            ],
+            "entries": {
+              "entityIsminecart": {
+                "rawString": "{entityIsminecart}",
+                "tokens": {
+                  "entityIsminecart": "entityIsminecart"
+                },
+                "method": "machine"
+              },
+              "entityIsMinecart": {
+                "rawString": "{entityIsMinecart}",
+                "tokens": {
+                  "entityIsMinecart": "entityIsMinecart"
+                },
+                "method": "machine"
+              },
+              "EntityIsminecart": {
+                "rawString": "{EntityIsminecart}",
+                "tokens": {
+                  "EntityIsminecart": "EntityIsminecart"
+                },
+                "method": "machine"
+              },
+              "isminecart": {
+                "rawString": "isminecart",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isMinecart": {
+                "rawString": "{isMinecart}",
+                "tokens": {
+                  "isMinecart": "isMinecart"
+                },
+                "method": "machine"
+              },
+              "entity_is_minecart": {
+                "rawString": "{entity_is_minecart}",
+                "tokens": {
+                  "entity_is_minecart": "entity_is_minecart"
+                },
+                "method": "machine"
+              },
+              "entity_isminecart": {
+                "rawString": "{entity_isminecart}",
+                "tokens": {
+                  "entity_isminecart": "entity_isminecart"
+                },
+                "method": "machine"
+              },
+              "is_minecart": {
+                "rawString": "{is_minecart}",
+                "tokens": {
+                  "is_minecart": "is_minecart"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is minecart", "je minecart", "entity is minecart"],
+            "entries": {
+              "is minecart": {
+                "rawString": "is minecart",
+                "tokens": {},
+                "method": "machine"
+              },
+              "je minecart": {
+                "rawString": "je minecart",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity is minecart": {
+                "rawString": "entity je minecart",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Is Minecart"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Is Minecart": {
+                "rawString": "Je Minecart",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "ismob": {
+          "displayName": {
+            "rawString": "Je Mob",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Pokud je entita mob",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsmob",
+              "entityIsMob",
+              "EntityIsmob",
+              "ismob",
+              "isMob",
+              "entity_is_mob",
+              "entity_ismob",
+              "is_mob"
+            ],
+            "entries": {
+              "entityIsmob": {
+                "rawString": "{entityIsmob}",
+                "tokens": {
+                  "entityIsmob": "entityIsmob"
+                },
+                "method": "machine"
+              },
+              "entityIsMob": {
+                "rawString": "{entityIsMob}",
+                "tokens": {
+                  "entityIsMob": "entityIsMob"
+                },
+                "method": "machine"
+              },
+              "EntityIsmob": {
+                "rawString": "{EntityIsmob}",
+                "tokens": {
+                  "EntityIsmob": "EntityIsmob"
+                },
+                "method": "machine"
+              },
+              "ismob": {
+                "rawString": "ismob",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isMob": {
+                "rawString": "{isMob}",
+                "tokens": {
+                  "isMob": "isMob"
+                },
+                "method": "machine"
+              },
+              "entity_is_mob": {
+                "rawString": "{entity_is_mob}",
+                "tokens": {
+                  "entity_is_mob": "entity_is_mob"
+                },
+                "method": "machine"
+              },
+              "entity_ismob": {
+                "rawString": "{entity_ismob}",
+                "tokens": {
+                  "entity_ismob": "entity_ismob"
+                },
+                "method": "machine"
+              },
+              "is_mob": {
+                "rawString": "{is_mob}",
+                "tokens": {
+                  "is_mob": "is_mob"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is mob", "je mob", "entity is mob"],
+            "entries": {
+              "is mob": {
+                "rawString": "is mob",
+                "tokens": {},
+                "method": "machine"
+              },
+              "je mob": {
+                "rawString": "je mob",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity is mob": {
+                "rawString": "entity je mob",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mob"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Mob": {
+                "rawString": "Mob",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "isplayer": {
+          "displayName": {
+            "rawString": "Je Hráč",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Pokud je entita hráč",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsplayer",
+              "entityIsPlayer",
+              "EntityIsplayer",
+              "isplayer",
+              "isPlayer",
+              "entity_is_player",
+              "entity_isplayer",
+              "is_player"
+            ],
+            "entries": {
+              "entityIsplayer": {
+                "rawString": "{entitaJeHrac}",
+                "tokens": {
+                  "entitaJeHrac": "entitaJeHrac"
+                },
+                "method": "machine"
+              },
+              "entityIsPlayer": {
+                "rawString": "{entitaJeHrac}",
+                "tokens": {
+                  "entitaJeHrac": "entitaJeHrac"
+                },
+                "method": "machine"
+              },
+              "EntityIsplayer": {
+                "rawString": "{EntitaJeHrac}",
+                "tokens": {
+                  "EntitaJeHrac": "EntitaJeHrac"
+                },
+                "method": "machine"
+              },
+              "isplayer": {
+                "rawString": "{jeHrac}",
+                "tokens": {
+                  "jeHrac": "jeHrac"
+                },
+                "method": "machine"
+              },
+              "isPlayer": {
+                "rawString": "{jeHrac}",
+                "tokens": {
+                  "jeHrac": "jeHrac"
+                },
+                "method": "machine"
+              },
+              "entity_is_player": {
+                "rawString": "{entity_is_player}",
+                "tokens": {
+                  "entity_is_player": "entity_is_player"
+                },
+                "method": "machine"
+              },
+              "entity_isplayer": {
+                "rawString": "{entity_is_player}",
+                "tokens": {
+                  "entity_is_player": "entity_is_player"
+                },
+                "method": "machine"
+              },
+              "is_player": {
+                "rawString": "{is_player}",
+                "tokens": {
+                  "is_player": "is_player"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is player", "entity is player"],
+            "entries": {
+              "is player": {
+                "rawString": "je hrac",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity is player": {
+                "rawString": "entita je hrac",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Player"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Player": {
+                "rawString": "Hrac",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "isshearable": {
+          "displayName": {
+            "rawString": "Entita Je Strihatelna",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Pokud je dana entita strihatelna",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsshearable",
+              "entityIsShearable",
+              "EntityIsshearable",
+              "entity_is_shearable",
+              "entity_isshearable"
+            ],
+            "entries": {
+              "entityIsshearable": {
+                "rawString": "{entitaJeStrihatelna}",
+                "tokens": {
+                  "entitaJeStrihatelna": "entitaJeStrihatelna"
+                },
+                "method": "machine"
+              },
+              "entityIsShearable": {
+                "rawString": "{entitaJeStrihatelna}",
+                "tokens": {
+                  "entitaJeStrihatelna": "entitaJeStrihatelna"
+                },
+                "method": "machine"
+              },
+              "EntityIsshearable": {
+                "rawString": "{EntitaJeStrihatelna}",
+                "tokens": {
+                  "EntitaJeStrihatelna": "EntitaJeStrihatelna"
+                },
+                "method": "machine"
+              },
+              "entity_is_shearable": {
+                "rawString": "{entity_is_shearable}",
+                "tokens": {
+                  "entity_is_shearable": "entity_is_shearable"
+                },
+                "method": "machine"
+              },
+              "entity_isshearable": {
+                "rawString": "{entity_is_shearable}",
+                "tokens": {
+                  "entity_is_shearable": "entity_is_shearable"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is shearable",
+              "entity entity is shearable",
+              "entita je stříhatelná"
+            ],
+            "entries": {
+              "entity is shearable": {
+                "rawString": "entita je strihatelna",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity is shearable": {
+                "rawString": "entita entita je strihatelna",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entita je stříhatelná": {
+                "rawString": "entita je stříhatelná",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Shearable"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Shearable": {
+                "rawString": "Stříhatelná",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "iswet": {
+          "displayName": {
+            "rawString": "Je mokrý/á",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Pokud je entita mokrá",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityIswet",
+              "entityIsWet",
+              "EntityIswet",
+              "iswet",
+              "isWet",
+              "entity_is_wet",
+              "entity_iswet",
+              "is_wet"
+            ],
+            "entries": {
+              "entityIswet": {
+                "rawString": "{entityIswet}",
+                "tokens": {
+                  "entityIswet": "entityIswet"
+                },
+                "method": "machine"
+              },
+              "entityIsWet": {
+                "rawString": "{entityIsWet}",
+                "tokens": {
+                  "entityIsWet": "entityIsWet"
+                },
+                "method": "machine"
+              },
+              "EntityIswet": {
+                "rawString": "{EntityIswet}",
+                "tokens": {
+                  "EntityIswet": "EntityIswet"
+                },
+                "method": "machine"
+              },
+              "iswet": {
+                "rawString": "{je_mokry}",
+                "tokens": {
+                  "je_mokry": "je_mokry"
+                },
+                "method": "machine"
+              },
+              "isWet": {
+                "rawString": "{jeMokry}",
+                "tokens": {
+                  "jeMokry": "jeMokry"
+                },
+                "method": "machine"
+              },
+              "entity_is_wet": {
+                "rawString": "{entity_is_wet}",
+                "tokens": {
+                  "entity_is_wet": "entity_is_wet"
+                },
+                "method": "machine"
+              },
+              "entity_iswet": {
+                "rawString": "{entity_iswet}",
+                "tokens": {
+                  "entity_iswet": "entity_iswet"
+                },
+                "method": "machine"
+              },
+              "is_wet": {
+                "rawString": "{je_mokry}",
+                "tokens": {
+                  "je_mokry": "je_mokry"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is wet", "entity is wet"],
+            "entries": {
+              "is wet": {
+                "rawString": "je mokrý",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity is wet": {
+                "rawString": "entita je mokrá",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Wet"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Wet": {
+                "rawString": "Mokrý",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "item": {
+          "displayName": {
+            "rawString": "Předmět",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Položka z {ItemStacku} entity",
+            "tokens": {
+              "ItemStacku": "ItemStacku"
+            },
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityItem",
+              "entityItemstack",
+              "entityItemStack",
+              "EntityItemstack",
+              "item",
+              "entity_item",
+              "entity_item_stack",
+              "entity_itemstack"
+            ],
+            "entries": {
+              "entityItem": {
+                "rawString": "{entityItem}",
+                "tokens": {
+                  "entityItem": "entityItem"
+                },
+                "method": "machine"
+              },
+              "entityItemstack": {
+                "rawString": "{entityItemstack}",
+                "tokens": {
+                  "entityItemstack": "entityItemstack"
+                },
+                "method": "machine"
+              },
+              "entityItemStack": {
+                "rawString": "{entityItemStack}",
+                "tokens": {
+                  "entityItemStack": "entityItemStack"
+                },
+                "method": "machine"
+              },
+              "EntityItemstack": {
+                "rawString": "{EntityItemstack}",
+                "tokens": {
+                  "EntityItemstack": "EntityItemstack"
+                },
+                "method": "machine"
+              },
+              "item": {
+                "rawString": "položka",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_item": {
+                "rawString": "{entity_item}",
+                "tokens": {
+                  "entity_item": "entity_item"
+                },
+                "method": "machine"
+              },
+              "entity_item_stack": {
+                "rawString": "{entity_item_stack}",
+                "tokens": {
+                  "entity_item_stack": "entity_item_stack"
+                },
+                "method": "machine"
+              },
+              "entity_itemstack": {
+                "rawString": "{entity_itemstack}",
+                "tokens": {
+                  "entity_itemstack": "entity_itemstack"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity item", "entity itemstack"],
+            "entries": {
+              "entity item": {
+                "rawString": "položka entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity itemstack": {
+                "rawString": "itemstack entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Item": {
+                "rawString": "Předmět",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "itemframecontents": {
+          "displayName": {
+            "rawString": "Obsah rámečku na položky",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Obsah z daného rámečku na položky.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityItemframecontents",
+              "entityItemFrameContents",
+              "itemframecontents",
+              "itemframeContents",
+              "itemFrameContents",
+              "ItemframeContents",
+              "entity_item_frame_contents",
+              "entity_itemframecontents",
+              "item_frame_contents",
+              "itemframe_contents"
+            ],
+            "entries": {
+              "entityItemframecontents": {
+                "rawString": "{entityItemframecontents}",
+                "tokens": {
+                  "entityItemframecontents": "entityItemframecontents"
+                },
+                "method": "machine"
+              },
+              "entityItemFrameContents": {
+                "rawString": "obsah rámečku na předměty entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemframecontents": {
+                "rawString": "obsah rámečku na předměty",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemframeContents": {
+                "rawString": "obsah rámečku na předměty",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemFrameContents": {
+                "rawString": "obsah rámečku na předměty",
+                "tokens": {},
+                "method": "machine"
+              },
+              "ItemframeContents": {
+                "rawString": "Obsah rámečku na předměty",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_item_frame_contents": {
+                "rawString": "{obsah_r}ámeč{ku_na_p}ředmě{ty_entity}",
+                "tokens": {
+                  "obsah_r": "obsah_r",
+                  "ku_na_p": "ku_na_p",
+                  "ty_entity": "ty_entity"
+                },
+                "method": "machine"
+              },
+              "entity_itemframecontents": {
+                "rawString": "{obsah_r}ámeč{ku_na_p}ředmě{ty_entity}",
+                "tokens": {
+                  "obsah_r": "obsah_r",
+                  "ku_na_p": "ku_na_p",
+                  "ty_entity": "ty_entity"
+                },
+                "method": "machine"
+              },
+              "item_frame_contents": {
+                "rawString": "{obsah_r}ámeč{ku_na_p}ředměty",
+                "tokens": {
+                  "obsah_r": "obsah_r",
+                  "ku_na_p": "ku_na_p"
+                },
+                "method": "machine"
+              },
+              "itemframe_contents": {
+                "rawString": "{obsah_r}ámeč{ku_na_p}ředměty",
+                "tokens": {
+                  "obsah_r": "obsah_r",
+                  "ku_na_p": "ku_na_p"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity item frame contents",
+              "entity itemstack frame contents",
+              "obsah rámečku entity itemstack",
+              "item frame contents",
+              "itemstack frame contents"
+            ],
+            "entries": {
+              "entity item frame contents": {
+                "rawString": "obsah rámečku na předměty entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity itemstack frame contents": {
+                "rawString": "obsah rámečku {itemstack} entity",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "obsah rámečku entity itemstack": {
+                "rawString": "obsah rámečku entity {itemstack}",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "item frame contents": {
+                "rawString": "obsah rámečku položky",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemstack frame contents": {
+                "rawString": "obsah rámečku itemstack",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item Frame", "Contents"],
+            "entries": {
+              "Item Frame": {
+                "rawString": "Rámeček položky",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Contents": {
+                "rawString": "Obsah",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "itemframerotation": {
+          "displayName": {
+            "rawString": "Rotace rámečku položky",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Rotace z daného rámečku položky.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityItemframerotation",
+              "entityItemFrameRotation",
+              "itemframerotation",
+              "itemframeRotation",
+              "itemFrameRotation",
+              "ItemframeRotation",
+              "entity_item_frame_rotation",
+              "entity_itemframerotation",
+              "item_frame_rotation",
+              "itemframe_rotation"
+            ],
+            "entries": {
+              "entityItemframerotation": {
+                "rawString": "entityitemframerotation",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entityItemFrameRotation": {
+                "rawString": "{entityItemFrameRotation}",
+                "tokens": {
+                  "entityItemFrameRotation": "entityItemFrameRotation"
+                },
+                "method": "machine"
+              },
+              "itemframerotation": {
+                "rawString": "itemframerotation",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemframeRotation": {
+                "rawString": "{itemframeRotation}",
+                "tokens": {
+                  "itemframeRotation": "itemframeRotation"
+                },
+                "method": "machine"
+              },
+              "itemFrameRotation": {
+                "rawString": "{itemFrameRotation}",
+                "tokens": {
+                  "itemFrameRotation": "itemFrameRotation"
+                },
+                "method": "machine"
+              },
+              "ItemframeRotation": {
+                "rawString": "{ItemframeRotation}",
+                "tokens": {
+                  "ItemframeRotation": "ItemframeRotation"
+                },
+                "method": "machine"
+              },
+              "entity_item_frame_rotation": {
+                "rawString": "{entity_item_frame_rotation}",
+                "tokens": {
+                  "entity_item_frame_rotation": "entity_item_frame_rotation"
+                },
+                "method": "machine"
+              },
+              "entity_itemframerotation": {
+                "rawString": "{entity_itemframerotation}",
+                "tokens": {
+                  "entity_itemframerotation": "entity_itemframerotation"
+                },
+                "method": "machine"
+              },
+              "item_frame_rotation": {
+                "rawString": "{item_frame_rotation}",
+                "tokens": {
+                  "item_frame_rotation": "item_frame_rotation"
+                },
+                "method": "machine"
+              },
+              "itemframe_rotation": {
+                "rawString": "{itemframe_rotation}",
+                "tokens": {
+                  "itemframe_rotation": "itemframe_rotation"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity item frame rotation",
+              "rotace rámečku položky entity",
+              "entity itemstack frame rotation",
+              "item frame rotation",
+              "rotace rámečku předmětu",
+              "itemstack frame rotation"
+            ],
+            "entries": {
+              "entity item frame rotation": null,
+              "rotace rámečku položky entity": {
+                "rawString": "rotace rámečku položky entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity itemstack frame rotation": null,
+              "item frame rotation": null,
+              "rotace rámečku předmětu": {
+                "rawString": "rotace rámečku předmětu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemstack frame rotation": {
+                "rawString": "rotace rámečku {itemstack}",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item Frame", "Rotation"],
+            "entries": {
+              "Item Frame": {
+                "rawString": "Rámeček předmětu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Rotation": {
+                "rawString": "Rotace",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "mod": {
+          "displayName": {
+            "rawString": "Mod",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Název modu, kterému patří daná entita",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityMod",
+              "EntityMod",
+              "entityModName",
+              "entity_mod",
+              "entity_mod_name"
+            ],
+            "entries": {
+              "entityMod": {
+                "rawString": "{entityMod}",
+                "tokens": {
+                  "entityMod": "entityMod"
+                },
+                "method": "machine"
+              },
+              "EntityMod": {
+                "rawString": "{EntityMod}",
+                "tokens": {
+                  "EntityMod": "EntityMod"
+                },
+                "method": "machine"
+              },
+              "entityModName": {
+                "rawString": "{entityModName}",
+                "tokens": {
+                  "entityModName": "entityModName"
+                },
+                "method": "machine"
+              },
+              "entity_mod": {
+                "rawString": "{entity_mod}",
+                "tokens": {
+                  "entity_mod": "entity_mod"
+                },
+                "method": "machine"
+              },
+              "entity_mod_name": {
+                "rawString": "{entity_mod_name}",
+                "tokens": {
+                  "entity_mod_name": "entity_mod_name"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity mod"],
+            "entries": {
+              "entity mod": {
+                "rawString": "entity mod",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mod"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Mod": {
+                "rawString": "Mod",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "mounted": {
+          "displayName": {
+            "rawString": "Připojené entiy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Entity, které jsou aktuálně připojeny k dané entitě.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityMounted",
+              "EntityMounted",
+              "entitysMounted",
+              "mounted",
+              "entity_mounted",
+              "entitys_mounted"
+            ],
+            "entries": {
+              "entityMounted": {
+                "rawString": "{entityMounted}",
+                "tokens": {
+                  "entityMounted": "entityMounted"
+                },
+                "method": "machine"
+              },
+              "EntityMounted": {
+                "rawString": "{EntityMounted}",
+                "tokens": {
+                  "EntityMounted": "EntityMounted"
+                },
+                "method": "machine"
+              },
+              "entitysMounted": {
+                "rawString": "{entitysMounted}",
+                "tokens": {
+                  "entitysMounted": "entitysMounted"
+                },
+                "method": "machine"
+              },
+              "mounted": {
+                "rawString": "připojeno",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_mounted": {
+                "rawString": "{entity_mounted}",
+                "tokens": {
+                  "entity_mounted": "entity_mounted"
+                },
+                "method": "machine"
+              },
+              "entitys_mounted": {
+                "rawString": "{entitys_mounted}",
+                "tokens": {
+                  "entitys_mounted": "entitys_mounted"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "mounted entities",
+              "entity mounted entities",
+              "entity připojené entity"
+            ],
+            "entries": {
+              "mounted entities": {
+                "rawString": "připojené entity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity mounted entities": {
+                "rawString": "entity mounted entities",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity připojené entity": {
+                "rawString": "entity připojené entity",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mounted"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Mounted": {
+                "rawString": "Připojeno",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "nbt": {
+          "displayName": {
+            "rawString": "Entity {NBT}",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získat danou entitu jako {NBT}.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityNbt",
+              "entityNBT",
+              "EntityNbt",
+              "entity_n_b_t",
+              "entity_nbt"
+            ],
+            "entries": {
+              "entityNbt": {
+                "rawString": "{entityNbt}",
+                "tokens": {
+                  "entityNbt": "entityNbt"
+                },
+                "method": "machine"
+              },
+              "entityNBT": {
+                "rawString": "{entityNBT}",
+                "tokens": {
+                  "entityNBT": "entityNBT"
+                },
+                "method": "machine"
+              },
+              "EntityNbt": {
+                "rawString": "{EntityNbt}",
+                "tokens": {
+                  "EntityNbt": "EntityNbt"
+                },
+                "method": "machine"
+              },
+              "entity_n_b_t": {
+                "rawString": "{entity_n_b_t}",
+                "tokens": {
+                  "entity_n_b_t": "entity_n_b_t"
+                },
+                "method": "machine"
+              },
+              "entity_nbt": {
+                "rawString": "{entity_nbt}",
+                "tokens": {
+                  "entity_nbt": "entity_nbt"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity nbt", "entity entity nbt"],
+            "entries": {
+              "entity nbt": {
+                "rawString": "entity nbt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity entity nbt": {
+                "rawString": "entity entity nbt",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "NBT"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "targetblock": {
+          "displayName": {
+            "rawString": "Cílový blok",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Blok, na který se daná entita aktuálně dívá.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "entityTargetblock",
+              "entityTargetBlock",
+              "playerTargetBlock",
+              "PlayerTargetblock",
+              "targetblock",
+              "entity_target_block",
+              "entity_targetblock",
+              "player_target_block",
+              "player_targetblock"
+            ],
+            "entries": {
+              "entityTargetblock": {
+                "rawString": "{entityTargetblock}",
+                "tokens": {
+                  "entityTargetblock": "entityTargetblock"
+                },
+                "method": "machine"
+              },
+              "entityTargetBlock": {
+                "rawString": "{entityTargetBlock}",
+                "tokens": {
+                  "entityTargetBlock": "entityTargetBlock"
+                },
+                "method": "machine"
+              },
+              "playerTargetBlock": {
+                "rawString": "{playerTargetBlock}",
+                "tokens": {
+                  "playerTargetBlock": "playerTargetBlock"
+                },
+                "method": "machine"
+              },
+              "PlayerTargetblock": {
+                "rawString": "{PlayerTargetblock}",
+                "tokens": {
+                  "PlayerTargetblock": "PlayerTargetblock"
+                },
+                "method": "machine"
+              },
+              "targetblock": {
+                "rawString": "targetblock",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity_target_block": {
+                "rawString": "{entity_target_block}",
+                "tokens": {
+                  "entity_target_block": "entity_target_block"
+                },
+                "method": "machine"
+              },
+              "entity_targetblock": {
+                "rawString": "{entity_targetblock}",
+                "tokens": {
+                  "entity_targetblock": "entity_targetblock"
+                },
+                "method": "machine"
+              },
+              "player_target_block": {
+                "rawString": "{player_target_block}",
+                "tokens": {
+                  "player_target_block": "player_target_block"
+                },
+                "method": "machine"
+              },
+              "player_targetblock": {
+                "rawString": "{player_targetblock}",
+                "tokens": {
+                  "player_targetblock": "player_targetblock"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["target block", "entity target block"],
+            "entries": {
+              "target block": {
+                "rawString": "target block",
+                "tokens": {},
+                "method": "machine"
+              },
+              "entity target block": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Target"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Target": null
+            }
+          }
+        },
+        "targetentity": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "entityTargetentity",
+              "entityTargetEntity",
+              "EntityTargetentity",
+              "playerTargetEntity",
+              "targetentity",
+              "entity_target_entity",
+              "entity_targetentity",
+              "player_target_entity"
+            ],
+            "entries": {
+              "entityTargetentity": null,
+              "entityTargetEntity": null,
+              "EntityTargetentity": null,
+              "playerTargetEntity": null,
+              "targetentity": null,
+              "entity_target_entity": null,
+              "entity_targetentity": null,
+              "player_target_entity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["target entity", "entity target entity"],
+            "entries": {
+              "target entity": null,
+              "entity target entity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Target"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Target": null
+            }
+          }
+        },
+        "width": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["entityWidth", "EntityWidth", "width", "entity_width"],
+            "entries": {
+              "entityWidth": null,
+              "EntityWidth": null,
+              "width": null,
+              "entity_width": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["width", "entity width"],
+            "entries": {
+              "width": null,
+              "entity width": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Width"],
+            "entries": {
+              "Entity": {
+                "rawString": "Entita",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Width": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

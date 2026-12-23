@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { CompoundTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/CompoundTag";
 import { ListTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/ListTag";
 import { NumericTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/NumericTag";
@@ -460,12 +461,19 @@ const decodeDelayBlock = (
     const value = entry.get(new iString("value"));
     if (valueType === undefined || value === undefined) {
       warnings.push(
-        `${label}: a stored history value has no type, so it was left out`
+        localize(
+          "message.warning.parser.s-a-stored-history-value-has-no-type-so-it-was-left-",
+          label
+        )
       );
       continue;
     }
     const decoded = decodeValueTag(valueType, value);
-    warnings.push(...decoded.warnings.map((warning) => `${label}: ${warning}`));
+    warnings.push(
+      ...decoded.warnings.map((warning) =>
+        localize("message.warning.parser.label-prefix", label, warning)
+      )
+    );
     if (decoded.value !== undefined) seeds.push(decoded.value);
   }
 
@@ -476,7 +484,10 @@ const decodeDelayBlock = (
   let value: TypeAST.AST;
   if (input === undefined) {
     warnings.push(
-      `${label}: the input card is missing, so its stored history is shown as a plain list`
+      localize(
+        "message.warning.parser.s-the-input-card-is-missing-so-its-stored-history-is",
+        label
+      )
     );
     value = { type: "List", value: seeds };
   } else {
@@ -632,11 +643,17 @@ const dedupeCards = (
       continue;
     }
     if (existing !== key) {
-      const message =
-        `Variable _id:${card.id} is defined twice with different values; ` +
-        `refusing to guess which one to use`;
+      const message = localize(
+        "message.error.parser.duplicate-variable",
+        card.id
+      );
       if (conflicts === "error") throw new StructuralParseError(message);
-      warnings.push(`${message.replace(/;.*$/, "")}. The first was kept`);
+      warnings.push(
+        localize(
+          "message.warning.parser.s-the-first-was-kept",
+          message.replace(/;.*$/, "")
+        )
+      );
       continue;
     }
     collapsed++;
@@ -644,9 +661,11 @@ const dedupeCards = (
 
   if (collapsed > 0) {
     warnings.push(
-      `${collapsed} duplicate ${
+      localize(
+        "message.warning.parser.s-duplicate-s-collapsed-onto-an-identical-definition",
+        collapsed,
         collapsed === 1 ? "card was" : "cards were"
-      } collapsed onto an identical definition`
+      )
     );
   }
 
@@ -690,11 +709,17 @@ const dedupeParts = (
       continue;
     }
     if (existing !== key) {
-      const message =
-        `Part ${part.partId} is present twice with different contents; ` +
-        `refusing to guess which one to use`;
+      const message = localize(
+        "message.error.parser.duplicate-part",
+        part.partId
+      );
       if (conflicts === "error") throw new StructuralParseError(message);
-      warnings.push(`${message.replace(/;.*$/, "")}. The first was kept`);
+      warnings.push(
+        localize(
+          "message.warning.parser.s-the-first-was-kept",
+          message.replace(/;.*$/, "")
+        )
+      );
     }
   }
 
@@ -734,7 +759,9 @@ const orderByDependency = (
 
   if (sawCycle) {
     warnings.push(
-      "The pasted cards refer to each other in a cycle, so they are left in the paste's order"
+      localize(
+        "message.warning.parser.the-pasted-cards-refer-to-each-other-in-a-cycle-so-t"
+      )
     );
     return cards;
   }
@@ -761,15 +788,20 @@ export const parseSnbtInput = (
       envelope = parseEnvelope(blob);
     } catch (e) {
       warnings.push(
-        `Blob ${lineIndex + 1}: not valid SNBT (${
+        localize(
+          "message.warning.parser.blob-s-not-valid-snbt-s",
+          lineIndex + 1,
           e instanceof Error ? e.message : String(e)
-        })`
+        )
       );
       return;
     }
     if (!envelope) {
       warnings.push(
-        `Blob ${lineIndex + 1}: not a /setblock, /give, data get or compound input`
+        localize(
+          "message.warning.parser.blob-s-not-a-setblock-give-data-get-or-compound-inpu",
+          lineIndex + 1
+        )
       );
       return;
     }
@@ -793,7 +825,10 @@ export const parseSnbtInput = (
       state.delayBlocks.length === 0
     ) {
       warnings.push(
-        `Blob ${lineIndex + 1}: no variable cards or parts were found in it`
+        localize(
+          "message.warning.parser.blob-s-no-variable-cards-or-parts-were-found-in-it",
+          lineIndex + 1
+        )
       );
     }
   });
@@ -863,7 +898,11 @@ export const parseSnbtInput = (
     for (const ref of getCardReferences(card)) {
       if (!cards.some((other) => other.id === ref)) {
         warnings.push(
-          `${label} refers to variable ${ref}, which is not in the paste`
+          localize(
+            "message.warning.parser.s-refers-to-variable-s-which-is-not-in-the-paste",
+            label,
+            ref
+          )
         );
       }
     }
@@ -896,7 +935,7 @@ export const parseSnbtInput = (
   }
 
   if (cards.length === 0) {
-    fail("No variable cards were found in the input", warnings);
+    fail(localize("message.error.parser.no-variable-cards"), warnings);
   }
 
   return {

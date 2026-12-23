@@ -1,0 +1,464 @@
+{
+  "ui": {
+    "common": {
+      "resetLayout": {
+        "rawString": "Obnovit rozvržení",
+        "tokens": {},
+        "method": "machine"
+      },
+      "clear": {
+        "rawString": "Vymazat",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "visual": {
+        "apply": {
+          "rawString": "Použít",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe": {
+          "rawString": "Trubka",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe2": {
+          "rawString": "Trubka2",
+          "tokens": {},
+          "method": "machine"
+        },
+        "flip": {
+          "rawString": "Převrátit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "list": {
+          "rawString": "Seznam",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "variable": {
+          "rawString": "Proměnná",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableCard": {
+          "rawString": "Proměnná karta",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "proxy": {
+          "rawString": "Proxy",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delayer": {
+          "rawString": "Zpožďovač",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "materializer": {
+          "rawString": "Materializér",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "labeller": {
+          "rawString": "Štítkovač",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ticksPerOperation": {
+          "rawString": "Ticky/Operace",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "capacity": {
+          "rawString": "Kapacita",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "any": {
+          "rawString": "Jakýkoliv",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "named": {
+          "rawString": "Pojmenovaný",
+          "tokens": {},
+          "method": "machine"
+        },
+        "uniquelyNamed": {
+          "rawString": "Unikátně pojmenovaný",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableIdLine": {
+          "rawString": "{color_e}{color_o#1}ID proměnné: {color_r}{color_o#2}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o#1": "§o",
+            "color_r": "§r",
+            "color_o#2": "§o",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "typeLine": {
+          "rawString": "{color_e}Typ: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "valueLine": {
+          "rawString": "{color_e}{color_o}Hodnota: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o": "§o",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "operatorLine": {
+          "rawString": "{color_e}Operátor: {color_r}{format_s#1} ({format_s#2})",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "categoryLine": {
+          "rawString": "{color_e}Kategorie: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "outputTypeLine": {
+          "rawString": "{color_e}Typ výstupu: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variableIdsLine": {
+          "rawString": "{color_e}ID proměnných: {color_r}{color_o}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "color_o": "§o",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "aspectLine": {
+          "rawString": "{color_e}Aspekt: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "partIdLine": {
+          "rawString": "{color_e}ID části: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "proxyIdLine": {
+          "rawString": "{color_e}ID proxy: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "signatureLine": {
+          "rawString": "{color_e}Podpis: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "inputTypeLine": {
+          "rawString": "{color_e}Vstupní typ {format_s#1}: {color_r}{format_s#2}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInputLine": {
+          "rawString": "{color_e}Očekávaný typ: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLine": {
+          "rawString": "{color_e}Očekávaný výstup: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedTypeLinePlain": {
+          "rawString": "{color_e}Očekávaný typ: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLinePlain": {
+          "rawString": "{color_e}Očekávaný výstup: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInput": {
+          "rawString": "Očekávaný vstup",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expectedOutput": {
+          "rawString": "Očekávaný výstup",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "add": {
+        "rawString": "Přidat",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "remove": {
+        "rawString": "Odstranit",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "none": {
+        "rawString": "Nic",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "search": {
+        "rawString": "Hledat...",
+        "tokens": {},
+        "method": "machine"
+      },
+      "selectPage": {
+        "rawString": "Vybrat stránku",
+        "tokens": {},
+        "method": "machine"
+      },
+      "settings": {
+        "rawString": "Nastavení",
+        "tokens": {},
+        "method": "machine"
+      },
+      "signature": {
+        "rawString": "Podpis",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyOutput": {
+        "rawString": "Kopírovat výstup",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyPath": {
+        "rawString": "Kopírovat cestu",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyLogic": {
+        "rawString": "Kopírovat logiku",
+        "tokens": {},
+        "method": "machine"
+      },
+      "openInTransformer": {
+        "rawString": "Otevřít v transformátoru",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expandAll": {
+        "rawString": "Rozbalit vše",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapseAll": {
+        "rawString": "Sbalit vše",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expand": {
+        "rawString": "Rozbalit",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapse": {
+        "rawString": "Sbalit",
+        "tokens": {},
+        "method": "machine"
+      },
+      "detected": {
+        "rawString": "Zjištěno: {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "step": {
+        "rawString": "Krok {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "move": {
+        "rawString": "Přesunout",
+        "tokens": {},
+        "method": "machine"
+      },
+      "dragTile": {
+        "rawString": "Přetažením uspořádejte dlaždici",
+        "tokens": {},
+        "method": "machine"
+      },
+      "options": {
+        "error": {
+          "rawString": "Chyba",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "warn": {
+          "rawString": "Varování",
+          "tokens": {},
+          "method": "machine"
+        },
+        "hardError": {
+          "rawString": "Závažná chyba",
+          "tokens": {},
+          "method": "machine"
+        },
+        "varId": {
+          "rawString": "{ID} prom.",
+          "tokens": {
+            "ID": "ID"
+          },
+          "method": "machine"
+        }
+      },
+      "tree": {
+        "entryCount": {
+          "one": {
+            "rawString": "{format_s} položka",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "{format_s} položek",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        },
+        "elementCount": {
+          "one": {
+            "rawString": "{format_s} prvek",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "{format_s} prvků",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "status": {
+        "copiedPath": {
+          "rawString": "Cesta zkopírována.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedLogic": {
+          "rawString": "Zkopírovaná logika.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedOutput": {
+          "rawString": "Zkopírovaný výstup.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "detected": {
+          "rawString": "Detekováno {format_s#1}. Výstup jako {format_s#2}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "loadedState": {
+          "rawString": "Stav načten z {URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        },
+        "loadedOutput": {
+          "rawString": "Výstup načten z {URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        }
+      },
+      "confirm": {
+        "replaceInput": {
+          "rawString": "Nahradit aktuální vstup tímto příkladem?",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expandLarge": {
+          "rawString": "Tento objekt je velmi velký; rozbalení všeho může být pomalé. Pokračovat?",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

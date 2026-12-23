@@ -1,0 +1,872 @@
+{
+  "aspect": {
+    "fluid": {
+      "BLOCK": {
+        "displayName": {
+          "rawString": "{blockFluid}",
+          "tokens": {
+            "blockFluid": "blockFluid"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Blok Vloeistof",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die vloeistof in die teikenblok",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["blockFluid", "block_fluid", "fluidBlock", "fluid_block"],
+          "entries": {
+            "blockFluid": {
+              "rawString": "{blockFluid}",
+              "tokens": {
+                "blockFluid": "blockFluid"
+              },
+              "method": "machine"
+            },
+            "block_fluid": {
+              "rawString": "{block_fluid}",
+              "tokens": {
+                "block_fluid": "block_fluid"
+              },
+              "method": "machine"
+            },
+            "fluidBlock": {
+              "rawString": "{fluidBlock}",
+              "tokens": {
+                "fluidBlock": "fluidBlock"
+              },
+              "method": "machine"
+            },
+            "fluid_block": {
+              "rawString": "{fluid_block}",
+              "tokens": {
+                "fluid_block": "fluid_block"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_APPLICABLE": {
+        "displayName": {
+          "rawString": "{isTank}",
+          "tokens": {
+            "isTank": "isTank"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Is Tenk",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "As die teiken 'n vloeistoftenk het",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["isTank", "is_tank", "tankApplicable", "tank_applicable"],
+          "entries": {
+            "isTank": {
+              "rawString": "{isTank}",
+              "tokens": {
+                "isTank": "isTank"
+              },
+              "method": "machine"
+            },
+            "is_tank": {
+              "rawString": "{is_tank}",
+              "tokens": {
+                "is_tank": "is_tank"
+              },
+              "method": "machine"
+            },
+            "tankApplicable": {
+              "rawString": "{tankApplicable}",
+              "tokens": {
+                "tankApplicable": "tankApplicable"
+              },
+              "method": "machine"
+            },
+            "tank_applicable": {
+              "rawString": "{tank_applicable}",
+              "tokens": {
+                "tank_applicable": "tank_applicable"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_EMPTY": {
+        "displayName": {
+          "rawString": "{tankEmpty}",
+          "tokens": {
+            "tankEmpty": "tankEmpty"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tenk Leeg",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "As die teiken vloeistoftenk leeg is",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "tankEmpty",
+            "tank_empty",
+            "isEmpty",
+            "fluidEmpty",
+            "fluid_empty"
+          ],
+          "entries": {
+            "tankEmpty": {
+              "rawString": "{tankEmpty}",
+              "tokens": {
+                "tankEmpty": "tankEmpty"
+              },
+              "method": "machine"
+            },
+            "tank_empty": {
+              "rawString": "{tank_empty}",
+              "tokens": {
+                "tank_empty": "tank_empty"
+              },
+              "method": "machine"
+            },
+            "isEmpty": {
+              "rawString": "{isEmpty}",
+              "tokens": {
+                "isEmpty": "isEmpty"
+              },
+              "method": "machine"
+            },
+            "fluidEmpty": {
+              "rawString": "{fluidEmpty}",
+              "tokens": {
+                "fluidEmpty": "fluidEmpty"
+              },
+              "method": "machine"
+            },
+            "fluid_empty": {
+              "rawString": "{fluid_empty}",
+              "tokens": {
+                "fluid_empty": "fluid_empty"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_FULL": {
+        "displayName": {
+          "rawString": "{tankFull}",
+          "tokens": {
+            "tankFull": "tankFull"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tenk Vol",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "As die teiken vloeistoftenk vol is",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "tankFull",
+            "tank_full",
+            "isFull",
+            "fluidFull",
+            "fluid_full"
+          ],
+          "entries": {
+            "tankFull": {
+              "rawString": "{tankFull}",
+              "tokens": {
+                "tankFull": "tankFull"
+              },
+              "method": "machine"
+            },
+            "tank_full": {
+              "rawString": "{tank_full}",
+              "tokens": {
+                "tank_full": "tank_full"
+              },
+              "method": "machine"
+            },
+            "isFull": {
+              "rawString": "{isFull}",
+              "tokens": {
+                "isFull": "isFull"
+              },
+              "method": "machine"
+            },
+            "fluidFull": {
+              "rawString": "{fluidFull}",
+              "tokens": {
+                "fluidFull": "fluidFull"
+              },
+              "method": "machine"
+            },
+            "fluid_full": {
+              "rawString": "{fluid_full}",
+              "tokens": {
+                "fluid_full": "fluid_full"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONEMPTY": {
+        "displayName": {
+          "rawString": "{tankNotEmpty}",
+          "tokens": {
+            "tankNotEmpty": "tankNotEmpty"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tenk Nie Leeg Nie",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "As die teiken vloeistoftenk iets daarin het",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "tankNotEmpty",
+            "tank_not_empty",
+            "hasFluid",
+            "has_fluid",
+            "fluidNotEmpty",
+            "fluid_not_empty"
+          ],
+          "entries": {
+            "tankNotEmpty": {
+              "rawString": "{tankNotEmpty}",
+              "tokens": {
+                "tankNotEmpty": "tankNotEmpty"
+              },
+              "method": "machine"
+            },
+            "tank_not_empty": {
+              "rawString": "{tank_not_empty}",
+              "tokens": {
+                "tank_not_empty": "tank_not_empty"
+              },
+              "method": "machine"
+            },
+            "hasFluid": {
+              "rawString": "{hasFluid}",
+              "tokens": {
+                "hasFluid": "hasFluid"
+              },
+              "method": "machine"
+            },
+            "has_fluid": {
+              "rawString": "{has_fluid}",
+              "tokens": {
+                "has_fluid": "has_fluid"
+              },
+              "method": "machine"
+            },
+            "fluidNotEmpty": {
+              "rawString": "{fluidNotEmpty}",
+              "tokens": {
+                "fluidNotEmpty": "fluidNotEmpty"
+              },
+              "method": "machine"
+            },
+            "fluid_not_empty": {
+              "rawString": "{fluid_not_empty}",
+              "tokens": {
+                "fluid_not_empty": "fluid_not_empty"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_FILLRATIO": {
+        "displayName": {
+          "rawString": "{fluidFillRatio}",
+          "tokens": {
+            "fluidFillRatio": "fluidFillRatio"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Vloeistofvullingsverhouding",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die hoeveelheid vloeistof in die aktiewe tenk gedeel deur sy kapasiteit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "fluidFillRatio",
+            "fluid_fill_ratio",
+            "fillRatio",
+            "fill_ratio"
+          ],
+          "entries": {
+            "fluidFillRatio": {
+              "rawString": "{fluidFillRatio}",
+              "tokens": {
+                "fluidFillRatio": "fluidFillRatio"
+              },
+              "method": "machine"
+            },
+            "fluid_fill_ratio": {
+              "rawString": "{fluid_fill_ratio}",
+              "tokens": {
+                "fluid_fill_ratio": "fluid_fill_ratio"
+              },
+              "method": "machine"
+            },
+            "fillRatio": {
+              "rawString": "{fillRatio}",
+              "tokens": {
+                "fillRatio": "fillRatio"
+              },
+              "method": "machine"
+            },
+            "fill_ratio": {
+              "rawString": "{fill_ratio}",
+              "tokens": {
+                "fill_ratio": "fill_ratio"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "Tenk {ID}",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "FLUIDSTACK": {
+        "displayName": {
+          "rawString": "{tankFluid}",
+          "tokens": {
+            "tankFluid": "tankFluid"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tenkvloeistof",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die vloeistof in die teikentenk",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "tankFluid",
+            "tank_fluid",
+            "fluidStack",
+            "fluid_stack",
+            "fluid"
+          ],
+          "entries": {
+            "tankFluid": {
+              "rawString": "tenkvloeistof",
+              "tokens": {},
+              "method": "machine"
+            },
+            "tank_fluid": {
+              "rawString": "{tenk_vloeistof}",
+              "tokens": {
+                "tenk_vloeistof": "tenk_vloeistof"
+              },
+              "method": "machine"
+            },
+            "fluidStack": {
+              "rawString": "{fluidStack}",
+              "tokens": {
+                "fluidStack": "fluidStack"
+              },
+              "method": "machine"
+            },
+            "fluid_stack": {
+              "rawString": "{fluid_stack}",
+              "tokens": {
+                "fluid_stack": "fluid_stack"
+              },
+              "method": "machine"
+            },
+            "fluid": {
+              "rawString": "vloeistof",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "Tenk {ID}",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "INTEGER_AMOUNT": {
+        "displayName": {
+          "rawString": "{vloeistofHoeveelheid}",
+          "tokens": {
+            "vloeistofHoeveelheid": "vloeistofHoeveelheid"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Vloeistofhoeveelheid",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die hoeveelheid vloeistof in mB in die aktiewe tenk",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "fluidAmount",
+            "fluid_amount",
+            "amount",
+            "fluidLevel",
+            "fluid_level"
+          ],
+          "entries": {
+            "fluidAmount": {
+              "rawString": "{vloeistofHoeveelheid}",
+              "tokens": {
+                "vloeistofHoeveelheid": "vloeistofHoeveelheid"
+              },
+              "method": "machine"
+            },
+            "fluid_amount": {
+              "rawString": "{vloeistof_hoeveelheid}",
+              "tokens": {
+                "vloeistof_hoeveelheid": "vloeistof_hoeveelheid"
+              },
+              "method": "machine"
+            },
+            "amount": {
+              "rawString": "hoeveelheid",
+              "tokens": {},
+              "method": "machine"
+            },
+            "fluidLevel": {
+              "rawString": "{vloeistofVlak}",
+              "tokens": {
+                "vloeistofVlak": "vloeistofVlak"
+              },
+              "method": "machine"
+            },
+            "fluid_level": {
+              "rawString": "{vloeistof_vlak}",
+              "tokens": {
+                "vloeistof_vlak": "vloeistof_vlak"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "Tenk {ID}",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "INTEGER_AMOUNTTOTAL": {
+        "displayName": {
+          "rawString": "{totaleVloeistofHoeveelheid}",
+          "tokens": {
+            "totaleVloeistofHoeveelheid": "totaleVloeistofHoeveelheid"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Totale Vloeistofhoeveelheid",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die totale hoeveelheid vloeistof in mB",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "totalFluidAmount",
+            "total_fluid_amount",
+            "totalAmount",
+            "total_amount"
+          ],
+          "entries": {
+            "totalFluidAmount": {
+              "rawString": "{totaleVloeistofHoeveelheid}",
+              "tokens": {
+                "totaleVloeistofHoeveelheid": "totaleVloeistofHoeveelheid"
+              },
+              "method": "machine"
+            },
+            "total_fluid_amount": {
+              "rawString": "{totale_vloeistof_hoeveelheid}",
+              "tokens": {
+                "totale_vloeistof_hoeveelheid": "totale_vloeistof_hoeveelheid"
+              },
+              "method": "machine"
+            },
+            "totalAmount": {
+              "rawString": "{totaleHoeveelheid}",
+              "tokens": {
+                "totaleHoeveelheid": "totaleHoeveelheid"
+              },
+              "method": "machine"
+            },
+            "total_amount": {
+              "rawString": "{totale_hoeveelheid}",
+              "tokens": {
+                "totale_hoeveelheid": "totale_hoeveelheid"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_CAPACITY": {
+        "displayName": {
+          "rawString": "{vloeistofKapasiteit}",
+          "tokens": {
+            "vloeistofKapasiteit": "vloeistofKapasiteit"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Vloeistofkapasiteit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Totale kapasiteit van die aktiewe tenk",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "fluidCapacity",
+            "fluid_capacity",
+            "capacity",
+            "tankCapacity",
+            "tank_capacity"
+          ],
+          "entries": {
+            "fluidCapacity": {
+              "rawString": "{vloeistofKapasiteit}",
+              "tokens": {
+                "vloeistofKapasiteit": "vloeistofKapasiteit"
+              },
+              "method": "machine"
+            },
+            "fluid_capacity": {
+              "rawString": "{vloeistof_kapasiteit}",
+              "tokens": {
+                "vloeistof_kapasiteit": "vloeistof_kapasiteit"
+              },
+              "method": "machine"
+            },
+            "capacity": {
+              "rawString": "kapasiteit",
+              "tokens": {},
+              "method": "machine"
+            },
+            "tankCapacity": {
+              "rawString": "{tenkKapasiteit}",
+              "tokens": {
+                "tenkKapasiteit": "tenkKapasiteit"
+              },
+              "method": "machine"
+            },
+            "tank_capacity": {
+              "rawString": "{tenk_kapasiteit}",
+              "tokens": {
+                "tenk_kapasiteit": "tenk_kapasiteit"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "Tenk {ID}",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "INTEGER_CAPACITYTOTAL": {
+        "displayName": {
+          "rawString": "{totaleVloeistofKapasiteit}",
+          "tokens": {
+            "totaleVloeistofKapasiteit": "totaleVloeistofKapasiteit"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Totale Vloeistofkapasiteit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Totale kapasiteit van die tenk",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "totalFluidCapacity",
+            "total_fluid_capacity",
+            "totalCapacity",
+            "total_capacity"
+          ],
+          "entries": {
+            "totalFluidCapacity": {
+              "rawString": "{totaleVloeistofKapasiteit}",
+              "tokens": {
+                "totaleVloeistofKapasiteit": "totaleVloeistofKapasiteit"
+              },
+              "method": "machine"
+            },
+            "total_fluid_capacity": {
+              "rawString": "{totale_vloeistof_kapasiteit}",
+              "tokens": {
+                "totale_vloeistof_kapasiteit": "totale_vloeistof_kapasiteit"
+              },
+              "method": "machine"
+            },
+            "totalCapacity": {
+              "rawString": "{totaleKapasiteit}",
+              "tokens": {
+                "totaleKapasiteit": "totaleKapasiteit"
+              },
+              "method": "machine"
+            },
+            "total_capacity": {
+              "rawString": "{totale_kapasiteit}",
+              "tokens": {
+                "totale_kapasiteit": "totale_kapasiteit"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_TANKS": {
+        "displayName": {
+          "rawString": "tenks",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tenks",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die hoeveelheid tenks gevind by die teiken",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["tanks", "tankCount", "tank_count"],
+          "entries": {
+            "tanks": {
+              "rawString": "tenks",
+              "tokens": {},
+              "method": "machine"
+            },
+            "tankCount": {
+              "rawString": "{tenkAantal}",
+              "tokens": {
+                "tenkAantal": "tenkAantal"
+              },
+              "method": "machine"
+            },
+            "tank_count": {
+              "rawString": "{tenk_aantal}",
+              "tokens": {
+                "tenk_aantal": "tenk_aantal"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_TANKCAPACITIES": {
+        "displayName": {
+          "rawString": "{tenkKapasiteite}",
+          "tokens": {
+            "tenkKapasiteite": "tenkKapasiteite"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tenkkapasiteite",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die lys van kapasiteite van alle tenks",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["tankCapacities", "tank_capacities", "capacities"],
+          "entries": {
+            "tankCapacities": {
+              "rawString": "{tenkKapasiteite}",
+              "tokens": {
+                "tenkKapasiteite": "tenkKapasiteite"
+              },
+              "method": "machine"
+            },
+            "tank_capacities": {
+              "rawString": "{tenk_kapasiteite}",
+              "tokens": {
+                "tenk_kapasiteite": "tenk_kapasiteite"
+              },
+              "method": "machine"
+            },
+            "capacities": {
+              "rawString": "kapasiteite",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_TANKFLUIDS": {
+        "displayName": {
+          "rawString": "{tankFluids}",
+          "tokens": {
+            "tankFluids": "tankFluids"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tenkvloeistowwe",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die lys van vloeistowwe in alle tenks",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "tankFluids",
+            "tank_fluids",
+            "fluids",
+            "fluidList",
+            "fluid_list"
+          ],
+          "entries": {
+            "tankFluids": {
+              "rawString": "{tankFluids}",
+              "tokens": {
+                "tankFluids": "tankFluids"
+              },
+              "method": "machine"
+            },
+            "tank_fluids": {
+              "rawString": "{tank_fluids}",
+              "tokens": {
+                "tank_fluids": "tank_fluids"
+              },
+              "method": "machine"
+            },
+            "fluids": {
+              "rawString": "vloeistowwe",
+              "tokens": {},
+              "method": "machine"
+            },
+            "fluidList": {
+              "rawString": "{fluidList}",
+              "tokens": {
+                "fluidList": "fluidList"
+              },
+              "method": "machine"
+            },
+            "fluid_list": {
+              "rawString": "{fluid_list}",
+              "tokens": {
+                "fluid_list": "fluid_list"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}

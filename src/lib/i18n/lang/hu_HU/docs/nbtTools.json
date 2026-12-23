@@ -1,0 +1,706 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "A kijelölés útvonala, érvényesítés előtt behelyettesítve: a $ból .{stats.health} lesz.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "Összehasonlítja az értéket az adott ponton egy számmal: 1b, ha igaz, különben 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "Összehasonlítja az értéket egy szövegliterállal: 1b, ha egyezik, különben 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "A listának vagy összetettnek az elemszáma az adott ponton.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "Csak azokat a gyermekeket tartja meg, amelyekre a belső kifejezés illeszkedik.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "Az a csomópont, amelyet a környező szűrő ellenőriz.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "Mit csinál ez az eszköz",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Illesszen be egy {SNBT}-halmazt, vizsgálja meg formázott faként, kattintson a kívánt kulcsra, nevezze el egy vagy több kijelölést, and olvassa ki a pontos {NBT} path karakterláncot, amelyet az útvonalkezelők várnak.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Az {nbtPathMatchFirst} egyetlen elnevezett kijelölésből felépített pontos útvonalat fogad el.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Az {nbtPathMatchAll} több elnevezett kijelölés alapján felépített minimális pontos útvonalat fogad el.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Az {nbtPathTest} egy érvényesített tesztútvonalat fogad el. Az összeállítás segítéséhez egy logikai sablon áll rendelkezésre.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "{SNBT} bemenet",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Az {SNBT} az {NBT} szöveges formája.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "A játék által adott bármilyen formátumnak érvényes bemenetnek kell lennie. Ha talál egyet, ami nem működik, kérjük, nyisson meg egy hibajegyet a <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">{GitHub} hibakövetőn</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Egynél több halmaz esetén használja a Halmazválasztót; alapértelmezés szerint az első halmaz aktív.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "A nem elemezhető halmaz a bemenet alatt egy figyelmeztetéssel átugrásra kerül, így a többi halmaz továbbra is betölthető.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "A beillesztett tartalom az {URL}-ben (?nbt=…) tárolódik, és újratöltéskor visszaáll. A bemenet törlése eltávolítja a paramétert.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "a név bejegyzés a statisztikákon belül",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Egy nyers összetett.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "az elem megjelenítési neve",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Paranccsal megadott szöveg.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "A fa és a kijelölés",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "A fa a {JSON.stringify}(value, null, 2) függvényhez hasonlóan formázza a halmazt a mentális elemzés megkönnyítése érdekében. Az üres tárolók így vannak írva: {}. A típussuffixumok megmaradnak: 1b, 5s, 1L, 1.5f, 1.0d, idézőjelek közé tett szövegek, valamint [B;…], [{I};…] és [L;…].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "A fa csak olvasható: egy sorra kattintva kiválasztja azt, és megjeleníti az útvonalát a Kijelölés alatt.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "A bájt-, egész- és long-tömbök egységes literálként jelennek meg; elemeik nem címezhetők külön.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Válasszon ki egy értéket vagy kulcsot a hozzáadáshoz, adjon neki nevet, majd nyomja meg a Hozzáadás gombot a kijelölési listához való hozzáadáshoz. A neveknek egyedieknek kell lenniük.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Az elnevezett bejegyzések soron belül átnevezhetők vagy eltávolíthatók.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "egy összetett gyermek",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "egy listaelem",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "egy kulcs, amely idézőjelet igényel",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "Útvonal szintaxisa",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Az útvonal szegmensek lánca. A $ a gyökér, és elhagyható, ha az útvonal ott kezdődik.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "A szegmensek balról jobbra épülnek fel: .{stats.health}, .Inventory[0].Count, .stats[health,name] és .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Az &amp;&amp;, ||, ! és a csoportosító zárójelek nem támogatottak.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "A tömbök egészként vannak címezve; elemeik nem címezhetők külön.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Szintaxis",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Találatok",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "a halmaz gyökere",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "egy összetett gyermek sima névvel",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "egy összetett gyermek tetszőleges névvel (a idézőjelek és visszaperjelek escapelve)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "a listaelemet az n. indexen",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "egy listaszelet; a [{start_end_step}] hozzáad egy lépésközt",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "több testvérnév vagy index",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "a bejegyzések száma egy listában vagy összetettben",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* vagy .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "minden gyermek",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "a szülő",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "az aktuális csomópont egy szűrőn belül",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "azok a gyermekek, amelyekre a belső kifejezés igaz",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "numerikus összehasonlítás",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "karakterlánc-egyenlőség",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "A három operátor",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Az oldal csak a részleges alkalmazást generálja: az operátort és az elérési út karakterláncát. Másolás előtt győződj meg arról, hogy kiválasztottad az operátort.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Az alábbi példák mindegyike beállítja a saját operátorát, amikor rákattintanak.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Hívás",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Aláírás",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Visszatérési érték",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Akkor használd, amikor",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "igaz, ha az elérési út bármire illeszkedik, egyébként hamis",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "feltételre van szükséged",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "az első illeszkedő csomópont",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "egy értékre van szükséged",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "minden illeszkedő csomópont",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "több értékre van szükséged, beleértve egy minimalizált testvérkiválasztást is",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: kiválasztja és elnevezi a selection1 csomópontot is",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: statikus hivatkozás, két elnevezett kiválasztásból összeállítva",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "Logikai sablonok",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "A logikai sablonok csak az {nbtPathTest}-re vonatkoznak. A $name helyére egy elnevezett kiválasztás elérési útja kerül, a $name nélküli sablon pedig sima elérési út. Érvénytelen sablon esetén beágyazott hiba jelenik meg, az utolsó érvényes előnézet a képernyőn marad, és a Logika másolása letiltásra kerül.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Az &amp;&amp;, ||, ! és a csoportosító zárójelek nem része a nyelvtannak.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "A $name formák az alábbi táblázatban láthatók.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "Kimenetek és megosztás",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Az Út másolása másolja a játékon belül használandó karakterláncot.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "A Logika másolása a 경로/teszt karakterlánc operátorra történő alkalmazásának reprezentációját másolja.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "A Megnyitás transzformátorban megnyitja a Transzformátorok oldalt a kiválasztott {NBT} operátorra vonatkozó teljes lánccal.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "A sablonok elérésiút-literált vagy <code>$name</code> helyőrzőket fogadnak el;",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "lásd: Logikai sablonok",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "a fenti útmutatóban.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

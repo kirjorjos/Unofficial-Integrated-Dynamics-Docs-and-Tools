@@ -1,0 +1,468 @@
+{
+  "ui": {
+    "common": {
+      "resetLayout": {
+        "rawString": "레이아웃 초기화",
+        "tokens": {},
+        "method": "machine"
+      },
+      "clear": {
+        "rawString": "지우기",
+        "tokens": {},
+        "method": "machine"
+      },
+      "visual": {
+        "apply": {
+          "rawString": "적용",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "pipe": {
+          "rawString": "파이프",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "pipe2": {
+          "rawString": "파이프 2",
+          "tokens": {},
+          "method": "machine"
+        },
+        "flip": {
+          "rawString": "뒤집기",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "list": {
+          "rawString": "목록",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variable": {
+          "rawString": "변수",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableCard": {
+          "rawString": "변수 카드",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "proxy": {
+          "rawString": "프록시",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "delayer": {
+          "rawString": "지연기",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "materializer": {
+          "rawString": "구체화장치",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "labeller": {
+          "rawString": "라벨러",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "ticksPerOperation": {
+          "rawString": "틱/작업",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "capacity": {
+          "rawString": "용량",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "any": {
+          "rawString": "모두",
+          "tokens": {},
+          "method": "machine"
+        },
+        "named": {
+          "rawString": "이름 있음",
+          "tokens": {},
+          "method": "machine"
+        },
+        "uniquelyNamed": {
+          "rawString": "고유 이름 있음",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableIdLine": {
+          "rawString": "{color_e}{color_o#1}변수 {ID}: {color_r}{color_o#2}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o#1": "§o",
+            "color_r": "§r",
+            "color_o#2": "§o",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "typeLine": {
+          "rawString": "{color_e}자료형: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "valueLine": {
+          "rawString": "{color_e}{color_o}값: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o": "§o",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "operatorLine": {
+          "rawString": "{color_e}연산자: {color_r}{format_s#1} ({format_s#2})",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "upstream"
+        },
+        "categoryLine": {
+          "rawString": "{color_e}카테고리: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "outputTypeLine": {
+          "rawString": "{color_e}출력 자료형: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "variableIdsLine": {
+          "rawString": "{color_e}변수 {ID}: {color_r}{color_o}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "color_o": "§o",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "aspectLine": {
+          "rawString": "{color_e}기능: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "partIdLine": {
+          "rawString": "{color_e}부품 {ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "proxyIdLine": {
+          "rawString": "{color_e}프록시 {ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "signatureLine": {
+          "rawString": "{color_e}서명: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "inputTypeLine": {
+          "rawString": "{color_e}입력 유형 {format_s#1}: {color_r}{format_s#2}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInputLine": {
+          "rawString": "{color_e}예상 유형: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLine": {
+          "rawString": "{color_e}예상 출력: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedTypeLinePlain": {
+          "rawString": "{color_e}예상 유형: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLinePlain": {
+          "rawString": "{color_e}예상 출력: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInput": {
+          "rawString": "예상 입력",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expectedOutput": {
+          "rawString": "예상 출력",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "add": {
+        "rawString": "추가",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "remove": {
+        "rawString": "제거",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "none": {
+        "rawString": "없음",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "search": {
+        "rawString": "검색...",
+        "tokens": {},
+        "method": "machine"
+      },
+      "selectPage": {
+        "rawString": "페이지 선택",
+        "tokens": {},
+        "method": "machine"
+      },
+      "settings": {
+        "rawString": "설정",
+        "tokens": {},
+        "method": "machine"
+      },
+      "signature": {
+        "rawString": "서명",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyOutput": {
+        "rawString": "출력 복사",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyPath": {
+        "rawString": "경로 복사",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyLogic": {
+        "rawString": "로직 복사",
+        "tokens": {},
+        "method": "machine"
+      },
+      "openInTransformer": {
+        "rawString": "변환기에서 열기",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expandAll": {
+        "rawString": "모두 펼치기",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapseAll": {
+        "rawString": "모두 접기",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expand": {
+        "rawString": "펼치기",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapse": {
+        "rawString": "접기",
+        "tokens": {},
+        "method": "machine"
+      },
+      "detected": {
+        "rawString": "감지됨: {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "step": {
+        "rawString": "단계 {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "move": {
+        "rawString": "이동",
+        "tokens": {},
+        "method": "machine"
+      },
+      "dragTile": {
+        "rawString": "타일을 재정렬하려면 드래그하세요",
+        "tokens": {},
+        "method": "machine"
+      },
+      "options": {
+        "error": {
+          "rawString": "오류",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "warn": {
+          "rawString": "경고",
+          "tokens": {},
+          "method": "machine"
+        },
+        "hardError": {
+          "rawString": "심각한 오류",
+          "tokens": {},
+          "method": "machine"
+        },
+        "varId": {
+          "rawString": "변수 {ID}",
+          "tokens": {
+            "ID": "ID"
+          },
+          "method": "machine"
+        }
+      },
+      "tree": {
+        "entryCount": {
+          "one": {
+            "rawString": "항목 {format_s}개",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "항목 {format_s}개",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        },
+        "elementCount": {
+          "one": {
+            "rawString": "요소 {format_s}개",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "요소 {format_s}개",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "status": {
+        "copiedPath": {
+          "rawString": "경로를 복사했습니다.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedLogic": {
+          "rawString": "로직을 복사했습니다.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedOutput": {
+          "rawString": "출력을 복사했습니다.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "detected": {
+          "rawString": "{format_s#1}을(를) 감지했습니다. {format_s#2}(으)로 출력합니다.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "loadedState": {
+          "rawString": "{URL}에서 상태를 불러왔습니다.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        },
+        "loadedOutput": {
+          "rawString": "{URL}에서 출력을 불러왔습니다.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        }
+      },
+      "confirm": {
+        "replaceInput": {
+          "rawString": "현재 입력을 이 예시로 교체하시겠습니까?",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expandLarge": {
+          "rawString": "이 데이터 블롭은 매우 큽니다. 모든 항목을 펼치면 속도가 느려질 수 있습니다. 계속하시겠습니까?",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

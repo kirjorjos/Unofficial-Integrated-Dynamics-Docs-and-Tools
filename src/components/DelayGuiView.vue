@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { localize } from "lib/i18n";
 import FitText from "./FitText.vue";
 import HoverMinecraftTooltip from "./HoverMinecraftTooltip.vue";
 import { publicAsset } from "pages-lib/visualTransformerHelpers";
@@ -78,7 +79,12 @@ const statusText = computed(() => {
     <div class="delay-gui-frame" :style="frameStyle">
       <div class="delay-gui-overlay">
         <div class="delay-title">
-          <FitText text="Delayer" align="left" :min-scale="0.5" exact-fit />
+          <FitText
+            :text="localize('ui.common.visual.delayer')"
+            align="left"
+            :min-scale="0.5"
+            exact-fit
+          />
         </div>
 
         <div class="delay-status">
@@ -134,7 +140,7 @@ const statusText = computed(() => {
 
         <div class="delay-label delay-label-interval">
           <FitText
-            text="Ticks/Operation"
+            :text="localize('ui.common.visual.ticksPerOperation')"
             align="left"
             :min-scale="0.5"
             exact-fit
@@ -151,7 +157,12 @@ const statusText = computed(() => {
         </div>
 
         <div class="delay-label delay-label-capacity">
-          <FitText text="Capacity" align="left" :min-scale="0.5" exact-fit />
+          <FitText
+            :text="localize('ui.common.visual.capacity')"
+            align="left"
+            :min-scale="0.5"
+            exact-fit
+          />
         </div>
         <div class="delay-field delay-field-capacity">
           <FitText

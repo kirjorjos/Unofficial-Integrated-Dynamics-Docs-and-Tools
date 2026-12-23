@@ -9,36 +9,9 @@ export class OPERATOR_RELATIONAL_GT extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:relational_gt" as const;
   static override numericID = 74;
-  static override nicknames = [
-    "gt",
-    "numberGreaterThan",
-    "relationalGt",
-    "greaterThan",
-    "number_greater_than",
-    "relational_gt",
-    "greater_than",
-    ">",
-  ];
   static override symbol = ">";
   static override interactName = "numberGreaterThan";
   static override operatorName = "gt" as const;
-  static override displayName = "Greater Than" as const;
-  static override fullDisplayName = "Relational Greater Than" as const;
-  static override stringDisplayNames = [
-    "greater than",
-    "greater Than",
-    "Greater than",
-    "Greater Than",
-    "relational greater than",
-    "relational greater Than",
-    "relational Greater than",
-    "relational Greater Than",
-    "Relational greater than",
-    "Relational greater Than",
-    "Relational Greater than",
-    "Relational Greater Than",
-  ];
-  static override signatureNames = ["Left", "Right", "Greater"];
 
   static override kind = "relational" as const;
   static override renderPattern = "INFIX" as const;

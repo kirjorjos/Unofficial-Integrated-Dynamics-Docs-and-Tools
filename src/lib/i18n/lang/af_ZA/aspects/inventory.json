@@ -1,0 +1,588 @@
+{
+  "aspect": {
+    "inventory": {
+      "BOOLEAN_APPLICABLE": {
+        "displayName": {
+          "rawString": "{isInventory}",
+          "tokens": {
+            "isInventory": "isInventory"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Is Inventaris",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "As die teiken 'n inventaris het",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "isInventory",
+            "inventoryApplicable",
+            "inventory_applicable",
+            "is_inventory"
+          ],
+          "entries": {
+            "isInventory": {
+              "rawString": "{isInventory}",
+              "tokens": {
+                "isInventory": "isInventory"
+              },
+              "method": "machine"
+            },
+            "inventoryApplicable": {
+              "rawString": "{inventoryApplicable}",
+              "tokens": {
+                "inventoryApplicable": "inventoryApplicable"
+              },
+              "method": "machine"
+            },
+            "inventory_applicable": {
+              "rawString": "{inventory_applicable}",
+              "tokens": {
+                "inventory_applicable": "inventory_applicable"
+              },
+              "method": "machine"
+            },
+            "is_inventory": {
+              "rawString": "{is_inventory}",
+              "tokens": {
+                "is_inventory": "is_inventory"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_EMPTY": {
+        "displayName": {
+          "rawString": "{inventoryEmpty}",
+          "tokens": {
+            "inventoryEmpty": "inventoryEmpty"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Inventaris Leeg",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "As alle gleuwe leeg is",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["inventoryEmpty", "inventory_empty", "empty", "isEmpty"],
+          "entries": {
+            "inventoryEmpty": {
+              "rawString": "{inventoryEmpty}",
+              "tokens": {
+                "inventoryEmpty": "inventoryEmpty"
+              },
+              "method": "machine"
+            },
+            "inventory_empty": {
+              "rawString": "{inventory_empty}",
+              "tokens": {
+                "inventory_empty": "inventory_empty"
+              },
+              "method": "machine"
+            },
+            "empty": {
+              "rawString": "leeg",
+              "tokens": {},
+              "method": "machine"
+            },
+            "isEmpty": {
+              "rawString": "{isEmpty}",
+              "tokens": {
+                "isEmpty": "isEmpty"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_FULL": {
+        "displayName": {
+          "rawString": "{inventoryFull}",
+          "tokens": {
+            "inventoryFull": "inventoryFull"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Inventaris Vol",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "As alle gleuwe ten minste een item het",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["inventoryFull", "inventory_full", "full", "isFull"],
+          "entries": {
+            "inventoryFull": {
+              "rawString": "{inventoryFull}",
+              "tokens": {
+                "inventoryFull": "inventoryFull"
+              },
+              "method": "machine"
+            },
+            "inventory_full": {
+              "rawString": "{inventory_full}",
+              "tokens": {
+                "inventory_full": "inventory_full"
+              },
+              "method": "machine"
+            },
+            "full": {
+              "rawString": "vol",
+              "tokens": {},
+              "method": "machine"
+            },
+            "isFull": {
+              "rawString": "{isFull}",
+              "tokens": {
+                "isFull": "isFull"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONEMPTY": {
+        "displayName": {
+          "rawString": "{inventoryNotEmpty}",
+          "tokens": {
+            "inventoryNotEmpty": "inventoryNotEmpty"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Inventaris Nie Leeg Nie",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "As daar ten minste een item is",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "inventoryNotEmpty",
+            "inventory_not_empty",
+            "nonEmpty",
+            "hasItems"
+          ],
+          "entries": {
+            "inventoryNotEmpty": {
+              "rawString": "{inventoryNotEmpty}",
+              "tokens": {
+                "inventoryNotEmpty": "inventoryNotEmpty"
+              },
+              "method": "machine"
+            },
+            "inventory_not_empty": {
+              "rawString": "{inventory_not_empty}",
+              "tokens": {
+                "inventory_not_empty": "inventory_not_empty"
+              },
+              "method": "machine"
+            },
+            "nonEmpty": {
+              "rawString": "{nieLeeg}",
+              "tokens": {
+                "nieLeeg": "nieLeeg"
+              },
+              "method": "machine"
+            },
+            "hasItems": {
+              "rawString": "{hasItems}",
+              "tokens": {
+                "hasItems": "hasItems"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_FILLRATIO": {
+        "displayName": {
+          "rawString": "{fillRatio}",
+          "tokens": {
+            "fillRatio": "fillRatio"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Vulverhouding",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die aantal nie-lege gleuwe gedeel deur die totale aantal gleuwe",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "fillRatio",
+            "fill_ratio",
+            "inventoryFillRatio",
+            "inventory_fill_ratio"
+          ],
+          "entries": {
+            "fillRatio": {
+              "rawString": "{fillRatio}",
+              "tokens": {
+                "fillRatio": "fillRatio"
+              },
+              "method": "machine"
+            },
+            "fill_ratio": {
+              "rawString": "{fill_ratio}",
+              "tokens": {
+                "fill_ratio": "fill_ratio"
+              },
+              "method": "machine"
+            },
+            "inventoryFillRatio": {
+              "rawString": "{inventoryFillRatio}",
+              "tokens": {
+                "inventoryFillRatio": "inventoryFillRatio"
+              },
+              "method": "machine"
+            },
+            "inventory_fill_ratio": {
+              "rawString": "{inventory_fill_ratio}",
+              "tokens": {
+                "inventory_fill_ratio": "inventory_fill_ratio"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_COUNT": {
+        "displayName": {
+          "rawString": "{inventoryCount}",
+          "tokens": {
+            "inventoryCount": "inventoryCount"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Inventaristelling",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Kry die totale aantal items",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["inventoryCount", "inventory_count", "count", "itemCount"],
+          "entries": {
+            "inventoryCount": {
+              "rawString": "{inventoryCount}",
+              "tokens": {
+                "inventoryCount": "inventoryCount"
+              },
+              "method": "machine"
+            },
+            "inventory_count": {
+              "rawString": "{inventory_count}",
+              "tokens": {
+                "inventory_count": "inventory_count"
+              },
+              "method": "machine"
+            },
+            "count": {
+              "rawString": "telling",
+              "tokens": {},
+              "method": "machine"
+            },
+            "itemCount": {
+              "rawString": "{itemCount}",
+              "tokens": {
+                "itemCount": "itemCount"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_SLOTS": {
+        "displayName": {
+          "rawString": "gleuwe",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Gleuwe",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die aantal gleuwe in die inventaris",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["slots", "inventorySlots", "inventory_slots", "slotCount"],
+          "entries": {
+            "slots": {
+              "rawString": "slots",
+              "tokens": {},
+              "method": "machine"
+            },
+            "inventorySlots": {
+              "rawString": "{inventorySlots}",
+              "tokens": {
+                "inventorySlots": "inventorySlots"
+              },
+              "method": "machine"
+            },
+            "inventory_slots": {
+              "rawString": "{inventory_slots}",
+              "tokens": {
+                "inventory_slots": "inventory_slots"
+              },
+              "method": "machine"
+            },
+            "slotCount": {
+              "rawString": "{slotCount}",
+              "tokens": {
+                "slotCount": "slotCount"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_SLOTSFILLED": {
+        "displayName": {
+          "rawString": "{slotsFilled}",
+          "tokens": {
+            "slotsFilled": "slotsFilled"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Gevulde Sleuwe",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Die aantal sleuwe wat 'n item bevat",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "slotsFilled",
+            "slots_filled",
+            "filledSlots",
+            "filled_slots"
+          ],
+          "entries": {
+            "slotsFilled": {
+              "rawString": "{slotsFilled}",
+              "tokens": {
+                "slotsFilled": "slotsFilled"
+              },
+              "method": "machine"
+            },
+            "slots_filled": {
+              "rawString": "{slots_filled}",
+              "tokens": {
+                "slots_filled": "slots_filled"
+              },
+              "method": "machine"
+            },
+            "filledSlots": {
+              "rawString": "{filledSlots}",
+              "tokens": {
+                "filledSlots": "filledSlots"
+              },
+              "method": "machine"
+            },
+            "filled_slots": {
+              "rawString": "{filled_slots}",
+              "tokens": {
+                "filled_slots": "filled_slots"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_ITEMSTACKS": {
+        "displayName": {
+          "rawString": "items",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Items",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Kry 'n lys van die items in die voorraad",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "items",
+            "itemStacks",
+            "inventoryItems",
+            "inventory_items",
+            "itemstacks",
+            "item_stacks"
+          ],
+          "entries": {
+            "items": {
+              "rawString": "items",
+              "tokens": {},
+              "method": "machine"
+            },
+            "itemStacks": {
+              "rawString": "{itemStacks}",
+              "tokens": {
+                "itemStacks": "itemStacks"
+              },
+              "method": "machine"
+            },
+            "inventoryItems": {
+              "rawString": "{inventoryItems}",
+              "tokens": {
+                "inventoryItems": "inventoryItems"
+              },
+              "method": "machine"
+            },
+            "inventory_items": {
+              "rawString": "{inventory_items}",
+              "tokens": {
+                "inventory_items": "inventory_items"
+              },
+              "method": "machine"
+            },
+            "itemstacks": {
+              "rawString": "itemstacks",
+              "tokens": {},
+              "method": "machine"
+            },
+            "item_stacks": {
+              "rawString": "{item_stacks}",
+              "tokens": {
+                "item_stacks": "item_stacks"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "OBJECT_ITEM_STACK_SLOT": {
+        "displayName": {
+          "rawString": "{slotItem}",
+          "tokens": {
+            "slotItem": "slotItem"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Sleuf Item",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "slotItem",
+            "slot_item",
+            "itemStackSlot",
+            "item_stack_slot",
+            "inventorySlotItem",
+            "inventory_slot_item"
+          ],
+          "entries": {
+            "slotItem": {
+              "rawString": "{slotItem}",
+              "tokens": {
+                "slotItem": "slotItem"
+              },
+              "method": "machine"
+            },
+            "slot_item": {
+              "rawString": "{slot_item}",
+              "tokens": {
+                "slot_item": "slot_item"
+              },
+              "method": "machine"
+            },
+            "itemStackSlot": {
+              "rawString": "{itemStackSlot}",
+              "tokens": {
+                "itemStackSlot": "itemStackSlot"
+              },
+              "method": "machine"
+            },
+            "item_stack_slot": {
+              "rawString": "{item_stack_slot}",
+              "tokens": {
+                "item_stack_slot": "item_stack_slot"
+              },
+              "method": "machine"
+            },
+            "inventorySlotItem": {
+              "rawString": "{inventorySlotItem}",
+              "tokens": {
+                "inventorySlotItem": "inventorySlotItem"
+              },
+              "method": "machine"
+            },
+            "inventory_slot_item": {
+              "rawString": "{inventory_slot_item}",
+              "tokens": {
+                "inventory_slot_item": "inventory_slot_item"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "slotid": {
+            "displayName": {
+              "rawString": "Sleuf {ID}",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      }
+    }
+  }
+}

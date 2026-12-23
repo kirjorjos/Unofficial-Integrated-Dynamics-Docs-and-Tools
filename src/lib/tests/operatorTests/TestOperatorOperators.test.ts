@@ -79,7 +79,6 @@ describe("TestOperatorOperators", () => {
       IntegratedValue,
       IntegratedValue
     > {
-      static override nicknames = ["NONE"];
       static override symbol = "NONE";
       static override interactName = "NONE";
     })({

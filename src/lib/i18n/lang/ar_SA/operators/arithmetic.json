@@ -1,0 +1,823 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "arithmetic": {
+          "name": {
+            "rawString": "الحساب",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "الحساب {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "arithmetic": {
+        "addition": {
+          "displayName": {
+            "rawString": "الجمع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "add",
+              "addition",
+              "arithmeticAddition",
+              "numberAdd",
+              "arithmetic_addition",
+              "number_add",
+              "+"
+            ],
+            "entries": {
+              "add": {
+                "rawString": "إضافة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "addition": {
+                "rawString": "جمع",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmeticAddition": {
+                "rawString": "{arithmeticAddition}",
+                "tokens": {
+                  "arithmeticAddition": "arithmeticAddition"
+                },
+                "method": "machine"
+              },
+              "numberAdd": {
+                "rawString": "{numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "arithmetic_addition": {
+                "rawString": "{arithmetic_addition}",
+                "tokens": {
+                  "arithmetic_addition": "arithmetic_addition"
+                },
+                "method": "machine"
+              },
+              "number_add": {
+                "rawString": "{number_add}",
+                "tokens": {
+                  "number_add": "number_add"
+                },
+                "method": "machine"
+              },
+              "+": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["addition", "الجمع", "arithmetic addition"],
+            "entries": {
+              "addition": {
+                "rawString": "جمع",
+                "tokens": {},
+                "method": "machine"
+              },
+              "الجمع": {
+                "rawString": "الجمع",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic addition": {
+                "rawString": "جمع حسابي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Augend", "Addend", "Sum"],
+            "entries": {
+              "Augend": {
+                "rawString": "المقسوم عليه الأول",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Addend": {
+                "rawString": "المضاف",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sum": {
+                "rawString": "المجموع",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "decrement": {
+          "displayName": {
+            "rawString": "إنقاص",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDecrement",
+              "decrement",
+              "numberDecrement",
+              "arithmetic_decrement",
+              "number_decrement"
+            ],
+            "entries": {
+              "arithmeticDecrement": {
+                "rawString": "{arithmeticDecrement}",
+                "tokens": {
+                  "arithmeticDecrement": "arithmeticDecrement"
+                },
+                "method": "machine"
+              },
+              "decrement": {
+                "rawString": "إنقاص",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberDecrement": {
+                "rawString": "{numberDecrement}",
+                "tokens": {
+                  "numberDecrement": "numberDecrement"
+                },
+                "method": "machine"
+              },
+              "arithmetic_decrement": {
+                "rawString": "{arithmetic_decrement}",
+                "tokens": {
+                  "arithmetic_decrement": "arithmetic_decrement"
+                },
+                "method": "machine"
+              },
+              "number_decrement": {
+                "rawString": "{number_decrement}",
+                "tokens": {
+                  "number_decrement": "number_decrement"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["decrement", "arithmetic decrement"],
+            "entries": {
+              "decrement": {
+                "rawString": "إنقاص",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic decrement": {
+                "rawString": "إنقاص حسابي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Decremented"],
+            "entries": {
+              "Number": {
+                "rawString": "رقم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Decremented": {
+                "rawString": "منقوص",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "division": {
+          "displayName": {
+            "rawString": "القسمة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDivision",
+              "divide",
+              "division",
+              "numberDivide",
+              "arithmetic_division",
+              "number_divide",
+              "/"
+            ],
+            "entries": {
+              "arithmeticDivision": {
+                "rawString": "{arithmeticDivision}",
+                "tokens": {
+                  "arithmeticDivision": "arithmeticDivision"
+                },
+                "method": "machine"
+              },
+              "divide": {
+                "rawString": "تقسيم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "division": {
+                "rawString": "قسمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberDivide": {
+                "rawString": "{numberDivide}",
+                "tokens": {
+                  "numberDivide": "numberDivide"
+                },
+                "method": "machine"
+              },
+              "arithmetic_division": {
+                "rawString": "{arithmetic_division}",
+                "tokens": {
+                  "arithmetic_division": "arithmetic_division"
+                },
+                "method": "machine"
+              },
+              "number_divide": {
+                "rawString": "{number_divide}",
+                "tokens": {
+                  "number_divide": "number_divide"
+                },
+                "method": "machine"
+              },
+              "/": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["division", "القسمة", "arithmetic division"],
+            "entries": {
+              "division": {
+                "rawString": "قسمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "القسمة": {
+                "rawString": "القسمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic division": {
+                "rawString": "قسمة حسابية",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Quotient"],
+            "entries": {
+              "Dividend": {
+                "rawString": "المقسوم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Divisor": {
+                "rawString": "المقسوم عليه",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Quotient": {
+                "rawString": "خارج القسمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "increment": {
+          "displayName": {
+            "rawString": "زيادة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticIncrement",
+              "increment",
+              "numberIncrement",
+              "arithmetic_increment",
+              "number_increment",
+              "++"
+            ],
+            "entries": {
+              "arithmeticIncrement": {
+                "rawString": "{arithmeticIncrement}",
+                "tokens": {
+                  "arithmeticIncrement": "arithmeticIncrement"
+                },
+                "method": "machine"
+              },
+              "increment": {
+                "rawString": "زيادة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberIncrement": {
+                "rawString": "زيادة العدد",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_increment": {
+                "rawString": "زيادة حسابية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_increment": {
+                "rawString": "زيادة العدد",
+                "tokens": {},
+                "method": "machine"
+              },
+              "++": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["increment", "arithmetic increment"],
+            "entries": {
+              "increment": {
+                "rawString": "زيادة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic increment": {
+                "rawString": "زيادة حسابية",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Incremented"],
+            "entries": {
+              "Number": {
+                "rawString": "رقم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Incremented": {
+                "rawString": "تمت الزيادة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "maximum": {
+          "displayName": {
+            "rawString": "الحد الأقصى",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "يأخذ القيمة الأكبر بين قيمتين.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMaximum",
+              "max",
+              "maximum",
+              "numberMax",
+              "arithmetic_maximum",
+              "number_max"
+            ],
+            "entries": {
+              "arithmeticMaximum": {
+                "rawString": "الحد الأقصى الحسابي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "max": {
+                "rawString": "الحد الأقصى",
+                "tokens": {},
+                "method": "machine"
+              },
+              "maximum": {
+                "rawString": "الحد الأقصى",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberMax": {
+                "rawString": "الحد الأقصى للعدد",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_maximum": {
+                "rawString": "الحد الأقصى الحسابي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_max": {
+                "rawString": "الحد الأقصى للعدد",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["maximum", "arithmetic maximum"],
+            "entries": {
+              "maximum": {
+                "rawString": "الحد الأقصى",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic maximum": {
+                "rawString": "الحد الأقصى الحسابي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Max"],
+            "entries": {
+              "Number1": {
+                "rawString": "الرقم 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Number2": {
+                "rawString": "الرقم 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Max": {
+                "rawString": "الأقصى",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "minimum": {
+          "displayName": {
+            "rawString": "الحد الأدنى",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "يأخذ القيمة الأصغر بين قيمتين.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMinimum",
+              "min",
+              "minimum",
+              "numberMin",
+              "arithmetic_minimum",
+              "number_min"
+            ],
+            "entries": {
+              "arithmeticMinimum": {
+                "rawString": "الحد الأدنى الحسابي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "min": {
+                "rawString": "الحد الأدنى",
+                "tokens": {},
+                "method": "machine"
+              },
+              "minimum": {
+                "rawString": "الحد الأدنى",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberMin": {
+                "rawString": "الحد الأدنى للعدد",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_minimum": {
+                "rawString": "الحد الأدنى الحسابي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_min": {
+                "rawString": "الحد الأدنى للعدد",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["minimum", "arithmetic minimum"],
+            "entries": {
+              "minimum": {
+                "rawString": "الحد الأدنى",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic minimum": {
+                "rawString": "الحد الأدنى الحسابي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Min"],
+            "entries": {
+              "Number1": {
+                "rawString": "الرقم 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Number2": {
+                "rawString": "الرقم 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Min": {
+                "rawString": "الأدنى",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "modulus": {
+          "displayName": {
+            "rawString": "باقي القسمة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticModulus",
+              "modulus",
+              "numberModulus",
+              "arithmetic_modulus",
+              "number_modulus",
+              "%"
+            ],
+            "entries": {
+              "arithmeticModulus": {
+                "rawString": "باقي القسمة الحسابي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "modulus": {
+                "rawString": "باقي القسمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberModulus": {
+                "rawString": "باقي قسمة العدد",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_modulus": {
+                "rawString": "معامل حسابي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_modulus": {
+                "rawString": "معامل الرقم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "%": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["modulus", "arithmetic modulus"],
+            "entries": {
+              "modulus": {
+                "rawString": "المعامل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic modulus": {
+                "rawString": "معامل حسابي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Remainder"],
+            "entries": {
+              "Dividend": {
+                "rawString": "المقسوم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Divisor": {
+                "rawString": "المقسوم عليه",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Remainder": {
+                "rawString": "الباقي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "multiplication": {
+          "displayName": {
+            "rawString": "الضرب",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticMultiplication",
+              "multiplication",
+              "multiply",
+              "numberMultiply",
+              "arithmetic_multiplication",
+              "number_multiply",
+              "*"
+            ],
+            "entries": {
+              "arithmeticMultiplication": {
+                "rawString": "الضرب الحسابي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "multiplication": {
+                "rawString": "الضرب",
+                "tokens": {},
+                "method": "machine"
+              },
+              "multiply": {
+                "rawString": "ضرب",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberMultiply": {
+                "rawString": "ضرب الرقم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_multiplication": {
+                "rawString": "الضرب الحسابي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_multiply": {
+                "rawString": "ضرب الرقم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "*": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["multiplication", "arithmetic multiplication"],
+            "entries": {
+              "multiplication": {
+                "rawString": "الضرب",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic multiplication": {
+                "rawString": "ضرب حسابي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Multiplicand", "Multiplier", "Product"],
+            "entries": {
+              "Multiplicand": {
+                "rawString": "المضروب",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Multiplier": {
+                "rawString": "المضروب به",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Product": {
+                "rawString": "الناتج",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "subtraction": {
+          "displayName": {
+            "rawString": "الطرح",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticSubtraction",
+              "numberSubtract",
+              "subtract",
+              "subtraction",
+              "arithmetic_subtraction",
+              "number_subtract",
+              "minus",
+              "-"
+            ],
+            "entries": {
+              "arithmeticSubtraction": {
+                "rawString": "الطرح الحسابي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberSubtract": {
+                "rawString": "طرح الرقم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "subtract": {
+                "rawString": "طرح",
+                "tokens": {},
+                "method": "machine"
+              },
+              "subtraction": {
+                "rawString": "الطرح",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_subtraction": {
+                "rawString": "الطرح الحسابي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_subtract": {
+                "rawString": "طرح الرقم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "minus": {
+                "rawString": "ناقص",
+                "tokens": {},
+                "method": "machine"
+              },
+              "-": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["subtraction", "arithmetic subtraction"],
+            "entries": {
+              "subtraction": {
+                "rawString": "الطرح",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic subtraction": {
+                "rawString": "طرح حسابي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Minuend", "Subtrahend", "Difference"],
+            "entries": {
+              "Minuend": {
+                "rawString": "المطروح منه",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Subtrahend": {
+                "rawString": "المطروح",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Difference": {
+                "rawString": "الفرق",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

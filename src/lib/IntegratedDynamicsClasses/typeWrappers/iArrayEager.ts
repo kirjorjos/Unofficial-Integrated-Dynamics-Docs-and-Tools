@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { iArrayLazy } from "lib/IntegratedDynamicsClasses/typeWrappers/iArrayLazy";
 import { iBoolean } from "lib/IntegratedDynamicsClasses/typeWrappers/iBoolean";
 import { Integer } from "lib/JavaNumberClasses/Integer";
@@ -83,7 +84,9 @@ export class iArrayEager<
 
   get(index: Integer): Result {
     if (this.size().lte(index))
-      throw new Error(`Index out of bounds: ${index.toString()}`);
+      throw new Error(
+        localize("message.error.values.index-out-of-bounds-s", index.toString())
+      );
     const i = index.toJSNumber();
     return this.arr[i] as unknown as Result;
   }

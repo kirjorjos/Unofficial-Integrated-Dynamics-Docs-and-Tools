@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, onMounted, ref } from "vue";
+import { localize } from "lib/i18n";
 import { TILE_GRID_KEY } from "pages-lib/tileGridContext";
 
 const props = withDefaults(
@@ -63,7 +64,7 @@ const beginDrag = (event: MouseEvent): void => {
     <div
       class="tile-drag-bar"
       role="separator"
-      aria-label="Drag to rearrange tile"
+      :aria-label="localize('ui.common.dragTile')"
       @mousedown="beginDrag"
     />
     <div class="tile-body">
