@@ -1,0 +1,280 @@
+{
+  "aspect": {
+    "inventory": {
+      "BOOLEAN_APPLICABLE": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "インベントリか",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "対象がインベントリである場合",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "isInventory",
+            "inventoryApplicable",
+            "inventory_applicable",
+            "is_inventory"
+          ],
+          "entries": {
+            "isInventory": null,
+            "inventoryApplicable": null,
+            "inventory_applicable": null,
+            "is_inventory": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_EMPTY": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "インベントリが空",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "すべてのスロットが空の場合",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["inventoryEmpty", "inventory_empty", "empty", "isEmpty"],
+          "entries": {
+            "inventoryEmpty": null,
+            "inventory_empty": null,
+            "empty": null,
+            "isEmpty": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_FULL": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "インベントリが満杯",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "すべてのスロットに少なくとも1つのアイテムがある場合",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["inventoryFull", "inventory_full", "full", "isFull"],
+          "entries": {
+            "inventoryFull": null,
+            "inventory_full": null,
+            "full": null,
+            "isFull": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONEMPTY": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "インベントリが空でない",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "少なくとも1つのアイテムがある場合",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "inventoryNotEmpty",
+            "inventory_not_empty",
+            "nonEmpty",
+            "hasItems"
+          ],
+          "entries": {
+            "inventoryNotEmpty": null,
+            "inventory_not_empty": null,
+            "nonEmpty": null,
+            "hasItems": null
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_FILLRATIO": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "充填率",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "空でないスロットの数をスロットの合計数で割った数",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "fillRatio",
+            "fill_ratio",
+            "inventoryFillRatio",
+            "inventory_fill_ratio"
+          ],
+          "entries": {
+            "fillRatio": null,
+            "fill_ratio": null,
+            "inventoryFillRatio": null,
+            "inventory_fill_ratio": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_COUNT": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "インベントリのカウント",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "アイテムの合計数を取得",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["inventoryCount", "inventory_count", "count", "itemCount"],
+          "entries": {
+            "inventoryCount": null,
+            "inventory_count": null,
+            "count": null,
+            "itemCount": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_SLOTS": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "スロット",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "インベントリ内のスロット数",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["slots", "inventorySlots", "inventory_slots", "slotCount"],
+          "entries": {
+            "slots": null,
+            "inventorySlots": null,
+            "inventory_slots": null,
+            "slotCount": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_SLOTSFILLED": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "埋まったスロット数",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "アイテムがあるスロットの数",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "slotsFilled",
+            "slots_filled",
+            "filledSlots",
+            "filled_slots"
+          ],
+          "entries": {
+            "slotsFilled": null,
+            "slots_filled": null,
+            "filledSlots": null,
+            "filled_slots": null
+          }
+        },
+        "settings": {}
+      },
+      "LIST_ITEMSTACKS": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "アイテム数",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "インベントリ内のアイテムのリストを取得",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "items",
+            "itemStacks",
+            "inventoryItems",
+            "inventory_items",
+            "itemstacks",
+            "item_stacks"
+          ],
+          "entries": {
+            "items": null,
+            "itemStacks": null,
+            "inventoryItems": null,
+            "inventory_items": null,
+            "itemstacks": null,
+            "item_stacks": null
+          }
+        },
+        "settings": {}
+      },
+      "OBJECT_ITEM_STACK_SLOT": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "スロットアイテム",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "slotItem",
+            "slot_item",
+            "itemStackSlot",
+            "item_stack_slot",
+            "inventorySlotItem",
+            "inventory_slot_item"
+          ],
+          "entries": {
+            "slotItem": null,
+            "slot_item": null,
+            "itemStackSlot": null,
+            "item_stack_slot": null,
+            "inventorySlotItem": null,
+            "inventory_slot_item": null
+          }
+        },
+        "settings": {
+          "slotid": {
+            "displayName": {
+              "rawString": "スロット{ID}",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "upstream"
+            }
+          }
+        }
+      }
+    }
+  }
+}

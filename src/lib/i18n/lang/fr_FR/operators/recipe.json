@@ -1,0 +1,290 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "recipe": {
+          "name": {
+            "rawString": "Recette",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "Recette {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "recipe": {
+        "input": {
+          "displayName": {
+            "rawString": "Ingrédients d'entrée de la recette",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Les ingrédients d'entrée de la recette donnée",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["input", "recipeInput", "recipe_input"],
+            "entries": {
+              "input": null,
+              "recipeInput": null,
+              "recipe_input": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe input ingredients",
+              "ingrédients d'entrée de la recette",
+              "recipe recipe input ingredients"
+            ],
+            "entries": {
+              "recipe input ingredients": null,
+              "ingrédients d'entrée de la recette": {
+                "rawString": "ingrédients d'entrée de la recette",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "recipe recipe input ingredients": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Inputs"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Recette",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Inputs": null
+            }
+          }
+        },
+        "output": {
+          "displayName": {
+            "rawString": "Ingrédients de sortie de la recette",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Les ingrédients de sortie de la recette donnée",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["output", "recipeOutput", "recipe_output"],
+            "entries": {
+              "output": null,
+              "recipeOutput": null,
+              "recipe_output": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe output ingredients",
+              "ingrédients de sortie de la recette",
+              "recipe recipe output ingredients"
+            ],
+            "entries": {
+              "recipe output ingredients": null,
+              "ingrédients de sortie de la recette": {
+                "rawString": "ingrédients de sortie de la recette",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "recipe recipe output ingredients": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Outputs"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Recette",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Outputs": null
+            }
+          }
+        },
+        "with_input": {
+          "displayName": {
+            "rawString": "Recette avec ingrédients d'entrée",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Obtient une copie de la recette donnée avec les ingrédients donnés en entrée",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "Recipe~1withIn",
+              "recipeWithInput",
+              "withInput",
+              "recipe_with_input",
+              "Recipe~1with_in",
+              "recipeWith_input",
+              "with_input"
+            ],
+            "entries": {
+              "Recipe~1withIn": null,
+              "recipeWithInput": null,
+              "withInput": null,
+              "recipe_with_input": null,
+              "Recipe~1with_in": null,
+              "recipeWith_input": null,
+              "with_input": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with input ingredients",
+              "recette avec ingrédients d'entrée",
+              "recipe recipe with input ingredients"
+            ],
+            "entries": {
+              "recipe with input ingredients": null,
+              "recette avec ingrédients d'entrée": {
+                "rawString": "recette avec ingrédients d'entrée",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "recipe recipe with input ingredients": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Inputs", "Result"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Recette",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Inputs": null,
+              "Result": null
+            }
+          }
+        },
+        "with_input_output": {
+          "displayName": {
+            "rawString": "Recette avec ingrédients d'entrée et de sortie",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Crée une recette avec les premiers ingrédients en entrée, et les seconds ingrédients en sortie",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "ingredientsWithInputOutput",
+              "recipeWithInputOutput",
+              "withInputOutput",
+              "ingredients_with_input_output",
+              "recipe_with_input_output",
+              "recipeWith_input_output",
+              "with_input_output"
+            ],
+            "entries": {
+              "ingredientsWithInputOutput": null,
+              "recipeWithInputOutput": null,
+              "withInputOutput": null,
+              "ingredients_with_input_output": null,
+              "recipe_with_input_output": null,
+              "recipeWith_input_output": null,
+              "with_input_output": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with input and output ingredients",
+              "recette avec ingrédients d'entrée et de sortie",
+              "recipe recipe with input and output ingredients"
+            ],
+            "entries": {
+              "recipe with input and output ingredients": null,
+              "recette avec ingrédients d'entrée et de sortie": {
+                "rawString": "recette avec ingrédients d'entrée et de sortie",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "recipe recipe with input and output ingredients": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Inputs", "Outputs", "Result"],
+            "entries": {
+              "Inputs": null,
+              "Outputs": null,
+              "Result": null
+            }
+          }
+        },
+        "with_output": {
+          "displayName": {
+            "rawString": "Recette avec ingrédients de sortie",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Obtient une copie de la recette donnée avec les ingrédients donnés en entrée",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "recipeWithOutput",
+              "withOutput",
+              "recipe_with_output",
+              "recipeWith_output",
+              "with_output"
+            ],
+            "entries": {
+              "recipeWithOutput": null,
+              "withOutput": null,
+              "recipe_with_output": null,
+              "recipeWith_output": null,
+              "with_output": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with output ingredients",
+              "recette avec ingrédients de sortie",
+              "recipe recipe with output ingredients"
+            ],
+            "entries": {
+              "recipe with output ingredients": null,
+              "recette avec ingrédients de sortie": {
+                "rawString": "recette avec ingrédients de sortie",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "recipe recipe with output ingredients": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Outputs", "Result"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Recette",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Outputs": null,
+              "Result": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

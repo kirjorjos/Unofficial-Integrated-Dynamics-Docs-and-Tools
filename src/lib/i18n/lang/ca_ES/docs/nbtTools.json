@@ -1,0 +1,706 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "El camí d'aquesta selecció, substituït abans de la validació: $a esdevé .{stats.health}.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "Compara el valor en aquell punt amb un nombre: 1b quan es compleix, si no 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "Compara el valor amb un literal de cadena: 1b quan és igual, si no 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "Recompte d'entrades de la llista o compound en aquell punt.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "Manté només els fills que coincideixen amb l'expressió interna.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "El node que el filtre circumdant està comprovant.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "Què fa aquesta eina",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Enganxa un blob {SNBT}, inspecciona'l com un arbre formatat, fes clic a la clau que t'interessi, posa nom a una o més seleccions i llegeix la cadena de camí {NBT} exacta que esperen els operadors de camí.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "{nbtPathMatchFirst} pren un camí exacte construït a partir d'una selecció anomenada.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "{nbtPathMatchAll} pren un camí exacte mínim construït a través de diverses seleccions anomenades.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "{nbtPathTest} pren un camí de prova validat. Es proporciona una plantilla lògica per ajudar en el muntatge.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "Entrada {SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} és la forma de text de {NBT}.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Qualsevol format que el joc proporcioni hauria de ser una entrada vàlida. Si trobes que algun no funciona, si us plau, obre una incidència al <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">seguidor d'incidències de {GitHub}</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Amb més d'un blob, utilitza el selector de Blob; el primer blob està actiu per defecte.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Un blob que no es pugui analitzar s'omet amb un avís sota l'entrada, permetent que els altres blobs es carreguin igualment.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "L'enganxament s'emmagatzema a l'{URL} (?nbt=…) i es restaura en recarregar. Netejar l'entrada elimina el paràmetre.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "l'entrada name dins de stats",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Un compound nu.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "el nom de visualització de l'itemstack",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Text de comanda.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "L'arbre i la selecció",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "L'arbre formatava el blob de manera similar a {JSON.stringify}(value, null, 2) per facilitar l'anàlisi mental. Els contenidors buits s'escriuen {}. Es conserven els sufixos de tipus: 1b, 5s, 1L, 1.5f, 1.0d, cadenes entre cometes i [B;…], [{I};…] i [L;…].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "L'arbre és de només lectura: fer clic en una fila la selecciona i mostra el seu camí sota Selecció.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Les matrius de bytes, enters i long es mostren com un únic literal; els seus elements no són endreçables.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Selecciona un valor o clau per afegir, posa-li un nom i prem Afegeix per afegir-lo a la llista de selecció. Els noms han de ser únics.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Les entrades anomenades es poden canviar de nom en línia o eliminar.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "un fill compound",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "un element de llista",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "una clau que necessita cometes",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "Sintaxi de camins",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Un camí és una cadena de segments. $ és l'arrel i es pot ometre quan el camí comença allà.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Els segments es componen d'esquerra a dreta: .{stats.health}, .Inventory[0].Count, .stats[health,name] i .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "&amp;&amp;, ||, ! i els parèntesis d'agrupació no són admesos.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Les matrius s'adrecen com un tot; els seus elements no s'adrecen individualment.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Sintaxi",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Coincidències",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "l'arrel del blob",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "un fill compost amb un nom senzill",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "un fill compost amb qualsevol nom (cometes i barra invertida escapades)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "l'element de la llista a l'índex n",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "un trossos de llista; [{start_end_step}] afegeix un pas",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "diversos noms de germans o índexs",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "el nombre d'entrades en una llista o compost",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* o .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "cada fill",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "el pare",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "el node actual dins d'un filtre",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "els fills per als quals es compleix l'expressió interna",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "comparació numèrica",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "igualtat de cadenes",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "Els tres operadors",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "La pàgina genera només l'aplicació parcial: l'operador i la seva cadena de ruta. Assegura't de triar l'operador abans de copiar.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Cada exemple a continuació estableix el seu propi operador quan es fa clic.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Crida",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Signatura",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Retorna",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Utilitza'l quan",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "true quan la ruta coincideix amb qualsevol cosa, false en cas contrari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "necessites una condició",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "el primer node coincident",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "necessites un valor",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "tots els nodes coincidents",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "necessites diversos valors, inclosa una selecció de germans minimitzada",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: també selecciona i anomena el node selection1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: una referència estàtica, construïda a partir de dues seleccions anomenades",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "Plantilles de lògica",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Les plantilles de lògica només s'apliquen a {nbtPathTest}. $name es reemplaça per la ruta d'una selecció anomenada, i una plantilla sense $name és simplement una ruta. Una plantilla invàlida mostra un error en línia, manté l'última vista prèvia vàlida a la pantalla i desactiva «Copia la lògica».",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;, ||, ! i els parèntesis d'agrupació no formen part de la gramàtica.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Les formes de $name es mostren a la taula següent.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "Sortides i compartició",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Copia la ruta copia la cadena per utilitzar-la al joc.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Copia la lògica copia una representació d'aplicar la cadena de ruta/prova a l'operador.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Obre al transformador obre la pàgina de Transformers amb una cadena completa per a l'operador {NBT} aplicat triat.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "Les plantilles accepten un literal de ruta o marcadors de posició <code>$name</code>;",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "consulta Plantilles de lògica",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "a la guia anterior.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

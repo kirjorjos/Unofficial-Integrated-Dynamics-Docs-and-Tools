@@ -10,39 +10,9 @@ export class OPERATOR_OBJECT_FLUIDSTACK_DENSITY extends BaseOperator<
   static override internalName =
     "integrateddynamics:fluidstack_density" as const;
   static override numericID = 39;
-  static override nicknames = [
-    "density",
-    "fluidDensity",
-    "fluidstackDensity",
-    "fluidStackDensity",
-    "FluidstackDensity",
-    "fluid_density",
-    "fluid_stack_density",
-    "fluidstack_density",
-  ];
   static override symbol = "density";
   static override interactName = "fluidstackDensity";
   static override operatorName = "density" as const;
-  static override displayName = "Density" as const;
-  static override fullDisplayName = "Fluid Density" as const;
-  static override stringDisplayNames = [
-    "fluid density",
-    "fluid Density",
-    "Fluid density",
-    "Fluid Density",
-    "fluidstack density",
-    "fluidstack Density",
-    "Fluidstack density",
-    "Fluidstack Density",
-    "fluidStack density",
-    "fluidStack Density",
-    "FluidStack density",
-    "FluidStack Density",
-    "density",
-    "Density",
-  ];
-  static override signatureNames = ["Fluid", "Density"];
-  static override tooltipInfo = "The fluid density" as const;
 
   static override kind = "fluidstack" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

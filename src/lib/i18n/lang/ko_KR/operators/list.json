@@ -1,0 +1,938 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "list": {
+          "name": null,
+          "basename": null
+        }
+      },
+      "list": {
+        "append": {
+          "displayName": {
+            "rawString": "추가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 리스트에 주어진 항목을 추가합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["append", "listAppend", "list_append"],
+            "entries": {
+              "append": null,
+              "listAppend": null,
+              "list_append": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["append", "추가", "list append"],
+            "entries": {
+              "append": null,
+              "추가": {
+                "rawString": "추가",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list append": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Result"],
+            "entries": {
+              "List": null,
+              "Element": null,
+              "Result": null
+            }
+          }
+        },
+        "concat": {
+          "displayName": {
+            "rawString": "연결",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "listConcat",
+              "list_concat",
+              "listConcatenate",
+              "list_concatenate"
+            ],
+            "entries": {
+              "listConcat": null,
+              "list_concat": null,
+              "listConcatenate": null,
+              "list_concatenate": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list concat"],
+            "entries": {
+              "list concat": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Result"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Result": null
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "포함",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "리스트가 주어진 요소를 포함하는가.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["lcontains", "listContains", "list_contains"],
+            "entries": {
+              "lcontains": null,
+              "listContains": null,
+              "list_contains": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains", "포함", "list contains"],
+            "entries": {
+              "contains": null,
+              "포함": {
+                "rawString": "포함",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list contains": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Contains"],
+            "entries": {
+              "List": null,
+              "Element": null,
+              "Contains": {
+                "rawString": "포함",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "contains_p": {
+          "displayName": {
+            "rawString": "술어 포함",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "리스트의 요소 중 하나 이상이 주어진 술어에 대해 참을 반환하는가.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "containsP",
+              "containsPredicate",
+              "listContainsP",
+              "listContainsPredicate",
+              "contains_p",
+              "contains_predicate",
+              "list_contains_p",
+              "list_contains_predicate",
+              "listContains_p"
+            ],
+            "entries": {
+              "containsP": null,
+              "containsPredicate": null,
+              "listContainsP": null,
+              "listContainsPredicate": null,
+              "contains_p": null,
+              "contains_predicate": null,
+              "list_contains_p": null,
+              "list_contains_predicate": null,
+              "listContains_p": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "contains predicate",
+              "술어 포함",
+              "list contains predicate"
+            ],
+            "entries": {
+              "contains predicate": null,
+              "술어 포함": {
+                "rawString": "술어 포함",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list contains predicate": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Contains"],
+            "entries": {
+              "List": null,
+              "Predicate": null,
+              "Contains": {
+                "rawString": "포함",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "count": {
+          "displayName": {
+            "rawString": "개수",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "리스트 안에 있는 주어진 요소의 개수",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["count", "listCount", "list_count"],
+            "entries": {
+              "count": null,
+              "listCount": null,
+              "list_count": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["count", "개수", "list count"],
+            "entries": {
+              "count": null,
+              "개수": {
+                "rawString": "개수",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list count": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Count"],
+            "entries": {
+              "List": null,
+              "Element": null,
+              "Count": {
+                "rawString": "개수",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "count_p": {
+          "displayName": {
+            "rawString": "술어 개수",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "리스트에서의 요소 중 주어진 술어에 대해 참을 반환하는 것의 개수",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "countP",
+              "listCountP",
+              "listCountPredicate",
+              "count_p",
+              "list_count_p",
+              "list_count_predicate",
+              "listCount_p"
+            ],
+            "entries": {
+              "countP": null,
+              "listCountP": null,
+              "listCountPredicate": null,
+              "count_p": null,
+              "list_count_p": null,
+              "list_count_predicate": null,
+              "listCount_p": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["count predicate", "술어 개수", "list count predicate"],
+            "entries": {
+              "count predicate": null,
+              "술어 개수": {
+                "rawString": "술어 개수",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list count predicate": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Count"],
+            "entries": {
+              "List": null,
+              "Predicate": null,
+              "Count": {
+                "rawString": "개수",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "empty": {
+          "displayName": {
+            "rawString": "비어있음",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "리스트가 비었는가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "empty",
+              "listEmpty",
+              "listIsEmpty",
+              "isEmpty",
+              "list_empty",
+              "list_is_empty",
+              "is_empty"
+            ],
+            "entries": {
+              "empty": null,
+              "listEmpty": null,
+              "listIsEmpty": null,
+              "isEmpty": null,
+              "list_empty": null,
+              "list_is_empty": null,
+              "is_empty": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["empty", "비어있음", "list empty"],
+            "entries": {
+              "empty": null,
+              "비어있음": {
+                "rawString": "비어있음",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list empty": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Empty"],
+            "entries": {
+              "List": null,
+              "Empty": {
+                "rawString": "비어있음",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "equals_multiset": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsMultiset",
+              "listEqualsMultiset",
+              "equals_multiset",
+              "list_equals_multiset",
+              "listEquals_multiset",
+              "=multiset="
+            ],
+            "entries": {
+              "equalsMultiset": null,
+              "listEqualsMultiset": null,
+              "equals_multiset": null,
+              "list_equals_multiset": null,
+              "listEquals_multiset": null,
+              "=multiset=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (multiset)", "list list equals (multiset)"],
+            "entries": {
+              "list equals (multiset)": null,
+              "list list equals (multiset)": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Equal": null
+            }
+          }
+        },
+        "equals_set": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsSet",
+              "listEqualsSet",
+              "equals_set",
+              "list_equals_set",
+              "listEquals_set",
+              "=set="
+            ],
+            "entries": {
+              "equalsSet": null,
+              "listEqualsSet": null,
+              "equals_set": null,
+              "list_equals_set": null,
+              "listEquals_set": null,
+              "=set=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (set)", "list list equals (set)"],
+            "entries": {
+              "list equals (set)": null,
+              "list list equals (set)": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Equal": null
+            }
+          }
+        },
+        "get": {
+          "displayName": {
+            "rawString": "가져오기",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 위치에 있는 리스트의 요소를 가져옵니다. 인덱스가 범위를 벗어났다면 오류가 발생합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "get",
+              "listElement",
+              "listGet",
+              "list_element",
+              "list_get"
+            ],
+            "entries": {
+              "get": null,
+              "listElement": null,
+              "listGet": null,
+              "list_element": null,
+              "list_get": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get", "가져오기", "list get"],
+            "entries": {
+              "get": null,
+              "가져오기": {
+                "rawString": "가져오기",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list get": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Element"],
+            "entries": {
+              "List": null,
+              "Index": null,
+              "Element": null
+            }
+          }
+        },
+        "get_or_default": {
+          "displayName": {
+            "rawString": "가져오기 혹은 기본값",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 위치에 있는 리스트의 요소를 안전하게 가져옵니다. 요소를 사용할 수 없다면 기본값을 가져옵니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "getOrDefault",
+              "listElementDefault",
+              "listGetOrDefault",
+              "get_or_default",
+              "list_element_default",
+              "list_get_or_default",
+              "listGet_or_default"
+            ],
+            "entries": {
+              "getOrDefault": null,
+              "listElementDefault": null,
+              "listGetOrDefault": null,
+              "get_or_default": null,
+              "list_element_default": null,
+              "list_get_or_default": null,
+              "listGet_or_default": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "get or default",
+              "가져오기 혹은 기본값",
+              "list get or default"
+            ],
+            "entries": {
+              "get or default": null,
+              "가져오기 혹은 기본값": {
+                "rawString": "가져오기 혹은 기본값",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list get or default": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Default", "Result"],
+            "entries": {
+              "List": null,
+              "Index": null,
+              "Default": null,
+              "Result": null
+            }
+          }
+        },
+        "head": {
+          "displayName": {
+            "rawString": "머리",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 리스트의 첫번째 요소를 가져옵니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["head", "listHead", "list_head"],
+            "entries": {
+              "head": null,
+              "listHead": null,
+              "list_head": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["head", "머리", "list head"],
+            "entries": {
+              "head": null,
+              "머리": {
+                "rawString": "머리",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list head": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Head"],
+            "entries": {
+              "List": null,
+              "Head": {
+                "rawString": "머리",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "intersection": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "intersection",
+              "listIntersection",
+              "list_intersection",
+              "∩"
+            ],
+            "entries": {
+              "intersection": null,
+              "listIntersection": null,
+              "list_intersection": null,
+              "∩": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["intersection", "list intersection"],
+            "entries": {
+              "intersection": null,
+              "list intersection": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Intersection"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Intersection": null
+            }
+          }
+        },
+        "lazybuilt": {
+          "displayName": {
+            "rawString": "느긋한 리스트 작성기",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "첫번째 값과 다음값을 만들기 위해 이전값에 적용될 연산자를 받아 느긋하게 리스트를 작성합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "anyLazyBuilt",
+              "lazybuilt",
+              "listLazybuilt",
+              "any_lazy_built",
+              "list_lazybuilt"
+            ],
+            "entries": {
+              "anyLazyBuilt": null,
+              "lazybuilt": null,
+              "listLazybuilt": null,
+              "any_lazy_built": null,
+              "list_lazybuilt": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "lazy list builder",
+              "느긋한 리스트 작성기",
+              "list lazy list builder"
+            ],
+            "entries": {
+              "lazy list builder": null,
+              "느긋한 리스트 작성기": {
+                "rawString": "느긋한 리스트 작성기",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list lazy list builder": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "Generator", "List"],
+            "entries": {
+              "Start": null,
+              "Generator": {
+                "rawString": "발전기",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "List": null
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "길이",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 리스트의 길이",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["listLength", "list_length"],
+            "entries": {
+              "listLength": null,
+              "list_length": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list length"],
+            "entries": {
+              "list length": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Length"],
+            "entries": {
+              "List": null,
+              "Length": {
+                "rawString": "길이",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "notempty": {
+          "displayName": {
+            "rawString": "비어있지 않음",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "리스트가 비어있지 않은가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "listIsNotEmpty",
+              "listNotEmpty",
+              "notEmpty",
+              "list_is_not_empty",
+              "list_not_empty"
+            ],
+            "entries": {
+              "listIsNotEmpty": null,
+              "listNotEmpty": null,
+              "notEmpty": null,
+              "list_is_not_empty": null,
+              "list_not_empty": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["not empty", "비어있지 않음", "list not empty"],
+            "entries": {
+              "not empty": null,
+              "비어있지 않음": {
+                "rawString": "비어있지 않음",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list not empty": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Not Empty"],
+            "entries": {
+              "List": null,
+              "Not Empty": {
+                "rawString": "비어있지 않음",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "slice": {
+          "displayName": {
+            "rawString": "분할",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 리스트를 주어진 인덱스(포함)에서부터 주어진 인덱스(미포함)까지 자른 부분 집합을 가져옵니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["listSlice", "slice", "list_slice"],
+            "entries": {
+              "listSlice": null,
+              "slice": null,
+              "list_slice": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["slice", "분할", "list slice"],
+            "entries": {
+              "slice": null,
+              "분할": {
+                "rawString": "분할",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list slice": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Start", "End", "Result"],
+            "entries": {
+              "List": null,
+              "Start": null,
+              "End": null,
+              "Result": null
+            }
+          }
+        },
+        "tail": {
+          "displayName": {
+            "rawString": "꼬리",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 리스트의 마지막 요소를 제거합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["listTail", "tail", "list_tail"],
+            "entries": {
+              "listTail": null,
+              "tail": null,
+              "list_tail": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["tail", "꼬리", "list tail"],
+            "entries": {
+              "tail": null,
+              "꼬리": {
+                "rawString": "꼬리",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list tail": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Tail"],
+            "entries": {
+              "List": null,
+              "Tail": {
+                "rawString": "꼬리",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "uniq": {
+          "displayName": {
+            "rawString": "고유",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "리스트의 모든 요소에서 중복을 제거합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "listUniq",
+              "listUnique",
+              "uniq",
+              "list_uniq",
+              "list_unique"
+            ],
+            "entries": {
+              "listUniq": null,
+              "listUnique": null,
+              "uniq": null,
+              "list_uniq": null,
+              "list_unique": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["uniq", "고유", "list uniq"],
+            "entries": {
+              "uniq": null,
+              "고유": {
+                "rawString": "고유",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list uniq": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Result"],
+            "entries": {
+              "List": null,
+              "Result": null
+            }
+          }
+        },
+        "uniq_p": {
+          "displayName": {
+            "rawString": "고유 술어",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 비교 술어를 기반으로 리스트의 모든 요소에서 중복을 제거합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "listUniqP",
+              "listUniqPredicate",
+              "listUniquePredicate",
+              "uniqP",
+              "list_uniq_p",
+              "list_uniq_predicate",
+              "list_unique_predicate",
+              "listUniq_p",
+              "uniq_p"
+            ],
+            "entries": {
+              "listUniqP": null,
+              "listUniqPredicate": null,
+              "listUniquePredicate": null,
+              "uniqP": null,
+              "list_uniq_p": null,
+              "list_uniq_predicate": null,
+              "list_unique_predicate": null,
+              "listUniq_p": null,
+              "uniq_p": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["unique predicate", "고유 술어", "list unique predicate"],
+            "entries": {
+              "unique predicate": null,
+              "고유 술어": {
+                "rawString": "고유 술어",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list unique predicate": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Result"],
+            "entries": {
+              "List": null,
+              "Predicate": null,
+              "Result": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

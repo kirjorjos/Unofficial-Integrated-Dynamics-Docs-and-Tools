@@ -1,0 +1,718 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "relational": {
+          "name": {
+            "rawString": "Relacional",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Relacional {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "relational": {
+        "equals": {
+          "displayName": {
+            "rawString": "Igual",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "El tipus u i el dos han de ser iguals.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "anyEquals",
+              "eq",
+              "equals",
+              "equal",
+              "relationalEquals",
+              "any_equals",
+              "relational_equals",
+              "=="
+            ],
+            "entries": {
+              "anyEquals": {
+                "rawString": "{anyEquals}",
+                "tokens": {
+                  "anyEquals": "anyEquals"
+                },
+                "method": "machine"
+              },
+              "eq": {
+                "rawString": "eq",
+                "tokens": {},
+                "method": "machine"
+              },
+              "equals": {
+                "rawString": "equals",
+                "tokens": {},
+                "method": "machine"
+              },
+              "equal": {
+                "rawString": "igual",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relationalEquals": {
+                "rawString": "{relationalEquals}",
+                "tokens": {
+                  "relationalEquals": "relationalEquals"
+                },
+                "method": "machine"
+              },
+              "any_equals": {
+                "rawString": "{any_equals}",
+                "tokens": {
+                  "any_equals": "any_equals"
+                },
+                "method": "machine"
+              },
+              "relational_equals": {
+                "rawString": "{relational_equals}",
+                "tokens": {
+                  "relational_equals": "relational_equals"
+                },
+                "method": "machine"
+              },
+              "==": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["equals", "igual", "relational equals"],
+            "entries": {
+              "equals": {
+                "rawString": "equals",
+                "tokens": {},
+                "method": "machine"
+              },
+              "igual": {
+                "rawString": "igual",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relational equals": {
+                "rawString": "relational equals",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Value1", "Value2", "Equals"],
+            "entries": {
+              "Value1": {
+                "rawString": "Valor1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Value2": {
+                "rawString": "Valor2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equals": {
+                "rawString": "Igual",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "ge": {
+          "displayName": {
+            "rawString": "Major o igual",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "anyGreaterThanOrEquals",
+              "ge",
+              "relationalGe",
+              "greaterThanOrEquals",
+              "any_greater_than_or_equals",
+              "relational_ge",
+              "greater_than_or_equals",
+              ">="
+            ],
+            "entries": {
+              "anyGreaterThanOrEquals": {
+                "rawString": "{anyGreaterThanOrEquals}",
+                "tokens": {
+                  "anyGreaterThanOrEquals": "anyGreaterThanOrEquals"
+                },
+                "method": "machine"
+              },
+              "ge": {
+                "rawString": "ge",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relationalGe": {
+                "rawString": "{relationalGe}",
+                "tokens": {
+                  "relationalGe": "relationalGe"
+                },
+                "method": "machine"
+              },
+              "greaterThanOrEquals": {
+                "rawString": "{greaterThanOrEquals}",
+                "tokens": {
+                  "greaterThanOrEquals": "greaterThanOrEquals"
+                },
+                "method": "machine"
+              },
+              "any_greater_than_or_equals": {
+                "rawString": "{any_greater_than_or_equals}",
+                "tokens": {
+                  "any_greater_than_or_equals": "any_greater_than_or_equals"
+                },
+                "method": "machine"
+              },
+              "relational_ge": {
+                "rawString": "{relational_ge}",
+                "tokens": {
+                  "relational_ge": "relational_ge"
+                },
+                "method": "machine"
+              },
+              "greater_than_or_equals": {
+                "rawString": "{greater_than_or_equals}",
+                "tokens": {
+                  "greater_than_or_equals": "greater_than_or_equals"
+                },
+                "method": "machine"
+              },
+              ">=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "greater than or equal",
+              "relational greater than or equal",
+              "relacional més gran o igual"
+            ],
+            "entries": {
+              "greater than or equal": {
+                "rawString": "greater than or equal",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relational greater than or equal": {
+                "rawString": "relational greater than or equal",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relacional més gran o igual": {
+                "rawString": "relacional més gran o igual",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Left", "Right", "At Least"],
+            "entries": {
+              "Left": {
+                "rawString": "Esquerra",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Right": {
+                "rawString": "Dreta",
+                "tokens": {},
+                "method": "machine"
+              },
+              "At Least": {
+                "rawString": "Com a mínim",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "gt": {
+          "displayName": {
+            "rawString": "Més gran que",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "gt",
+              "numberGreaterThan",
+              "relationalGt",
+              "greaterThan",
+              "number_greater_than",
+              "relational_gt",
+              "greater_than",
+              ">"
+            ],
+            "entries": {
+              "gt": {
+                "rawString": "gt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberGreaterThan": {
+                "rawString": "{numberGreaterThan}",
+                "tokens": {
+                  "numberGreaterThan": "numberGreaterThan"
+                },
+                "method": "machine"
+              },
+              "relationalGt": {
+                "rawString": "{relationalGt}",
+                "tokens": {
+                  "relationalGt": "relationalGt"
+                },
+                "method": "machine"
+              },
+              "greaterThan": {
+                "rawString": "{greaterThan}",
+                "tokens": {
+                  "greaterThan": "greaterThan"
+                },
+                "method": "machine"
+              },
+              "number_greater_than": {
+                "rawString": "{number_greater_than}",
+                "tokens": {
+                  "number_greater_than": "number_greater_than"
+                },
+                "method": "machine"
+              },
+              "relational_gt": {
+                "rawString": "{relational_gt}",
+                "tokens": {
+                  "relational_gt": "relational_gt"
+                },
+                "method": "machine"
+              },
+              "greater_than": {
+                "rawString": "{greater_than}",
+                "tokens": {
+                  "greater_than": "greater_than"
+                },
+                "method": "machine"
+              },
+              ">": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["greater than", "relational greater than"],
+            "entries": {
+              "greater than": {
+                "rawString": "més gran que",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relational greater than": {
+                "rawString": "relacional més gran que",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Left", "Right", "Greater"],
+            "entries": {
+              "Left": {
+                "rawString": "Esquerra",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Right": {
+                "rawString": "Dreta",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Greater": {
+                "rawString": "Major",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "le": {
+          "displayName": {
+            "rawString": "Menor o igual",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "anyLessThanOrEquals",
+              "le",
+              "relationalLe",
+              "lessThanOrEquals",
+              "any_less_than_or_equals",
+              "relational_le",
+              "less_than_or_equals",
+              "<="
+            ],
+            "entries": {
+              "anyLessThanOrEquals": {
+                "rawString": "{anyLessThanOrEquals}",
+                "tokens": {
+                  "anyLessThanOrEquals": "anyLessThanOrEquals"
+                },
+                "method": "machine"
+              },
+              "le": {
+                "rawString": "le",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relationalLe": {
+                "rawString": "{relationalLe}",
+                "tokens": {
+                  "relationalLe": "relationalLe"
+                },
+                "method": "machine"
+              },
+              "lessThanOrEquals": {
+                "rawString": "{lessThanOrEquals}",
+                "tokens": {
+                  "lessThanOrEquals": "lessThanOrEquals"
+                },
+                "method": "machine"
+              },
+              "any_less_than_or_equals": {
+                "rawString": "{any_less_than_or_equals}",
+                "tokens": {
+                  "any_less_than_or_equals": "any_less_than_or_equals"
+                },
+                "method": "machine"
+              },
+              "relational_le": {
+                "rawString": "{relational_le}",
+                "tokens": {
+                  "relational_le": "relational_le"
+                },
+                "method": "machine"
+              },
+              "less_than_or_equals": {
+                "rawString": "{less_than_or_equals}",
+                "tokens": {
+                  "less_than_or_equals": "less_than_or_equals"
+                },
+                "method": "machine"
+              },
+              "<=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "less than or equal",
+              "relational less than or equal",
+              "menor o igual relacional"
+            ],
+            "entries": {
+              "less than or equal": {
+                "rawString": "menor o igual",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relational less than or equal": {
+                "rawString": "relacional menor o igual",
+                "tokens": {},
+                "method": "machine"
+              },
+              "menor o igual relacional": {
+                "rawString": "menor o igual relacional",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Left", "Right", "At Most"],
+            "entries": {
+              "Left": {
+                "rawString": "Esquerra",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Right": {
+                "rawString": "Dreta",
+                "tokens": {},
+                "method": "machine"
+              },
+              "At Most": {
+                "rawString": "Com a màxim",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lt": {
+          "displayName": {
+            "rawString": "Menor que",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "lt",
+              "numberLessThan",
+              "relationalLt",
+              "lessThan",
+              "number_less_than",
+              "relational_lt",
+              "less_than",
+              "<"
+            ],
+            "entries": {
+              "lt": {
+                "rawString": "lt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberLessThan": {
+                "rawString": "{numberLessThan}",
+                "tokens": {
+                  "numberLessThan": "numberLessThan"
+                },
+                "method": "machine"
+              },
+              "relationalLt": {
+                "rawString": "{relationalLt}",
+                "tokens": {
+                  "relationalLt": "relationalLt"
+                },
+                "method": "machine"
+              },
+              "lessThan": {
+                "rawString": "{lessThan}",
+                "tokens": {
+                  "lessThan": "lessThan"
+                },
+                "method": "machine"
+              },
+              "number_less_than": {
+                "rawString": "{number_less_than}",
+                "tokens": {
+                  "number_less_than": "number_less_than"
+                },
+                "method": "machine"
+              },
+              "relational_lt": {
+                "rawString": "{relational_lt}",
+                "tokens": {
+                  "relational_lt": "relational_lt"
+                },
+                "method": "machine"
+              },
+              "less_than": {
+                "rawString": "{less_than}",
+                "tokens": {
+                  "less_than": "less_than"
+                },
+                "method": "machine"
+              },
+              "<": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["less than", "relational less than"],
+            "entries": {
+              "less than": {
+                "rawString": "menor que",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relational less than": {
+                "rawString": "menor que relacional",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Left", "Right", "Less"],
+            "entries": {
+              "Left": {
+                "rawString": "Esquerra",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Right": {
+                "rawString": "Dreta",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Less": {
+                "rawString": "Menor",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "notequals": {
+          "displayName": {
+            "rawString": "Diferent",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "El tipus u i el dos han de ser iguals.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "anyNotEquals",
+              "notEquals",
+              "notequals",
+              "relationalNotEquals",
+              "relationalNotequals",
+              "notEqual",
+              "any_not_equals",
+              "relational_notequals",
+              "relational_not_equals",
+              "not_equal",
+              "not_equals",
+              "!="
+            ],
+            "entries": {
+              "anyNotEquals": {
+                "rawString": "{anyNotEquals}",
+                "tokens": {
+                  "anyNotEquals": "anyNotEquals"
+                },
+                "method": "machine"
+              },
+              "notEquals": {
+                "rawString": "{notEquals}",
+                "tokens": {
+                  "notEquals": "notEquals"
+                },
+                "method": "machine"
+              },
+              "notequals": {
+                "rawString": "notequals",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relationalNotEquals": {
+                "rawString": "{relationalNotEquals}",
+                "tokens": {
+                  "relationalNotEquals": "relationalNotEquals"
+                },
+                "method": "machine"
+              },
+              "relationalNotequals": {
+                "rawString": "{relationalNotequals}",
+                "tokens": {
+                  "relationalNotequals": "relationalNotequals"
+                },
+                "method": "machine"
+              },
+              "notEqual": {
+                "rawString": "{notEqual}",
+                "tokens": {
+                  "notEqual": "notEqual"
+                },
+                "method": "machine"
+              },
+              "any_not_equals": {
+                "rawString": "{any_not_equals}",
+                "tokens": {
+                  "any_not_equals": "any_not_equals"
+                },
+                "method": "machine"
+              },
+              "relational_notequals": {
+                "rawString": "{relational_notequals}",
+                "tokens": {
+                  "relational_notequals": "relational_notequals"
+                },
+                "method": "machine"
+              },
+              "relational_not_equals": {
+                "rawString": "{relational_not_equals}",
+                "tokens": {
+                  "relational_not_equals": "relational_not_equals"
+                },
+                "method": "machine"
+              },
+              "not_equal": {
+                "rawString": "{not_equal}",
+                "tokens": {
+                  "not_equal": "not_equal"
+                },
+                "method": "machine"
+              },
+              "not_equals": {
+                "rawString": "{not_equals}",
+                "tokens": {
+                  "not_equals": "not_equals"
+                },
+                "method": "machine"
+              },
+              "!=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["not equals", "no és igual", "relational not equals"],
+            "entries": {
+              "not equals": {
+                "rawString": "diferent",
+                "tokens": {},
+                "method": "machine"
+              },
+              "no és igual": {
+                "rawString": "no és igual",
+                "tokens": {},
+                "method": "machine"
+              },
+              "relational not equals": {
+                "rawString": "relacional no és igual",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Value1", "Value2", "Differs"],
+            "entries": {
+              "Value1": {
+                "rawString": "Valor1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Value2": {
+                "rawString": "Valor2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Differs": {
+                "rawString": "Diferent",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

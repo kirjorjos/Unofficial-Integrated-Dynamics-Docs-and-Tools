@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { StructuralParseError } from "lib/transformers/parseErrors";
 
 export const DEFAULT_DELAY_INTERVAL = 1;
@@ -12,12 +13,12 @@ export interface DelayArgs {
 
 const delayArgumentMessage = (index: number): string => {
   if (index === 1) {
-    return "Delay's tick interval must be a positive non-zero integer";
+    return localize("message.error.snbt.delay-interval");
   }
   if (index === 2) {
-    return `Delay's capacity must be a whole number from 1 to ${MAX_DELAY_CAPACITY}`;
+    return localize("message.error.snbt.delay-capacity", MAX_DELAY_CAPACITY);
   }
-  return "Delay's freeze tick must be a positive integer";
+  return localize("message.error.snbt.delay-freeze-tick");
 };
 
 const isValidDelayArgument = (index: number, value: number): boolean => {

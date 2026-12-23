@@ -1,0 +1,163 @@
+name: i18n machine translation
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: Engine module (defaults to vars.MT_ENGINE)
+        required: false
+        type: string
+      locale:
+        description: Single locale, empty to translate all
+        required: false
+        type: string
+      batch:
+        description: Strings per request
+        required: false
+        default: "40"
+        type: string
+      limit:
+        description: Maximum strings per locale, 0 for no limit
+        required: false
+        default: "0"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: i18n-mt
+  cancel-in-progress: false
+
+env:
+  TARGET_BRANCH: 1.19.2/translations
+  LOCALE_DIR: src/lib/i18n/lang
+  STATE_FILE: scripts/i18n/mt-state.json
+
+jobs:
+  translate:
+    runs-on: ubuntu-24.04
+    env:
+      MT_ENGINE: ${{ inputs.engine || vars.MT_ENGINE }}
+      BATCH: ${{ inputs.batch || '40' }}
+      LIMIT: ${{ inputs.limit || '0' }}
+      LOCALE: ${{ inputs.locale || '' }}
+    timeout-minutes: 350
+    steps:
+      - name: Generate GitHub App installation token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Check out the translations branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TARGET_BRANCH }}
+          token: ${{ steps.app-token.outputs.token }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.19.5"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Write engine credentials
+        env:
+          MT_CREDENTIALS: ${{ secrets.MT_CREDENTIALS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MT_CREDENTIALS:-}" ]; then
+            echo "secret MT_CREDENTIALS is not set (dotenv lines for the engine)" >&2
+            exit 1
+          fi
+          umask 077
+          # `.env` is gitignored by the `.*` rule; never print its contents.
+          printf '%s\n' "$MT_CREDENTIALS" > .env
+
+      - name: Translate the remaining null leaves
+        env:
+          MT_LOG: ${{ runner.temp }}/i18n-mt.log
+        run: bash scripts/i18n-mt.sh
+
+      - name: Commit translated strings and the spent-unit state
+        id: commit
+        env:
+          PUSH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          echo "committed=false" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$LOCALE_DIR" "$STATE_FILE"
+          if git diff --cached --quiet -- "$LOCALE_DIR" "$STATE_FILE"; then
+            echo "nothing new to commit"
+            exit 0
+          fi
+          git commit -m "chore(i18n): machine translations from ${MT_ENGINE}"
+          git remote set-url origin \
+            "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin "HEAD:${TARGET_BRANCH}" || {
+            echo "push to ${TARGET_BRANCH} failed — is the App on the ruleset bypass list?" >&2
+            exit 1
+          }
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Merge translations back into development
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          PUSH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+
+          case "${TARGET_BRANCH}" in
+            */translations) DEV_BRANCH="${TARGET_BRANCH%/translations}/development" ;;
+            *)
+              echo "not a translations branch: ${TARGET_BRANCH}" >&2
+              exit 1
+              ;;
+          esac
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin "${DEV_BRANCH}" "${TARGET_BRANCH}"
+          git checkout -B "${DEV_BRANCH}" "origin/${DEV_BRANCH}"
+
+          if git merge-base --is-ancestor "origin/${TARGET_BRANCH}" HEAD; then
+            echo "${TARGET_BRANCH} is already merged into ${DEV_BRANCH}"
+            exit 0
+          fi
+
+          if ! git merge --no-ff --no-edit \
+            -m "chore(i18n): merge translations into development" \
+            "origin/${TARGET_BRANCH}"; then
+            git merge --abort || true
+            echo "merge into ${DEV_BRANCH} conflicted; resolve by hand" >&2
+            exit 1
+          fi
+
+          git remote set-url origin \
+            "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin "HEAD:${DEV_BRANCH}" || {
+            echo "push to ${DEV_BRANCH} failed — is the App on the ruleset bypass list?" >&2
+            exit 1
+          }
+
+      - name: Upload the run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: i18n-mt-log
+          path: ${{ runner.temp }}/i18n-mt.log
+          retention-days: 14
+          if-no-files-found: ignore

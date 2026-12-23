@@ -1,8 +1,5 @@
 import { AUDIO_INTEGER_BANJO_NOTE } from "lib/IntegratedDynamicsClasses/readers/AudioReader/Aspects/INTEGER_BANJO_NOTE";
-import { NETWORK_OPERATOR_GETVARIABLEBYID } from "lib/IntegratedDynamicsClasses/readers/NetworkReader/Aspects/OPERATOR_GETVARIABLEBYID";
 import { NetworkReader } from "lib/IntegratedDynamicsClasses/readers/NetworkReader/NetworkReader";
-import { REDSTONE_BOOLEAN_CLOCK } from "lib/IntegratedDynamicsClasses/readers/RedstoneReader/Aspects/BOOLEAN_CLOCK";
-import { REDSTONE_INTEGER_VALUE } from "lib/IntegratedDynamicsClasses/readers/RedstoneReader/Aspects/INTEGER_VALUE";
 import { RedstoneReader } from "lib/IntegratedDynamicsClasses/readers/RedstoneReader/RedstoneReader";
 import {
   getAspectSettingsEntries,
@@ -12,29 +9,31 @@ import {
   parseSimulatedValueText,
   readerRegistry,
 } from "lib/IntegratedDynamicsClasses/readers/readerRegistry";
-import type { AspectStatic } from "lib/IntegratedDynamicsClasses/readers/AspectBase";
+import { getAspectStrings } from "lib/i18n/aspects";
 
 describe("ported aspect descriptions (tooltipInfo)", () => {
   it("ports the mod-lang description onto aspects", () => {
-    expect(REDSTONE_INTEGER_VALUE.tooltipInfo).toBe(
+    expect(getAspectStrings("redstone", "INTEGER_VALUE").tooltipInfo).toBe(
       "Get the exact redstone level"
     );
-    expect(AUDIO_INTEGER_BANJO_NOTE.tooltipInfo).toContain(
-      "Reads a banjo note"
-    );
-    expect(NETWORK_OPERATOR_GETVARIABLEBYID.tooltipInfo).toContain(
-      "returns the value of a variable by its integer identifier"
-    );
+    expect(
+      getAspectStrings("audio", "INTEGER_BANJO_NOTE").tooltipInfo
+    ).toContain("Reads a banjo note");
+    expect(
+      getAspectStrings("network", "OPERATOR_GETVARIABLEBYID").tooltipInfo
+    ).toContain("returns the value of a variable by its integer identifier");
   });
 
   it("leaves the known 8 aspects without a description", () => {
     const withoutDescription = Object.values(readerRegistry)
       .flatMap((readerClass) =>
-        Object.values(readerClass.aspects).filter(
-          (aspect) => !aspect.tooltipInfo
-        )
+        Object.keys(readerClass.aspects)
+          .map((aspectKey) =>
+            getAspectStrings(readerClass.shortName, aspectKey)
+          )
+          .filter((strings) => !strings.tooltipInfo)
+          .map((strings) => strings.fullDisplayName)
       )
-      .map((aspect) => aspect.fullDisplayName)
       .sort();
     expect(withoutDescription).toEqual(
       [
@@ -54,9 +53,11 @@ describe("ported aspect descriptions (tooltipInfo)", () => {
     let total = 0;
     let withDescription = 0;
     for (const readerClass of Object.values(readerRegistry)) {
-      for (const aspect of Object.values(readerClass.aspects)) {
+      for (const aspectKey of Object.keys(readerClass.aspects)) {
         total++;
-        if (aspect.tooltipInfo) withDescription++;
+        if (getAspectStrings(readerClass.shortName, aspectKey).tooltipInfo) {
+          withDescription++;
+        }
       }
     }
     expect(total).toBe(115);
@@ -66,7 +67,7 @@ describe("ported aspect descriptions (tooltipInfo)", () => {
 
 describe("ported settings metadata (settingsInfo)", () => {
   it("maps redstone clock settings to display names", () => {
-    expect(REDSTONE_BOOLEAN_CLOCK.settingsInfo).toEqual({
+    expect(getAspectStrings("redstone", "BOOLEAN_CLOCK").settings).toEqual({
       interval: { displayName: "Pulse Interval" },
       length: { displayName: "Pulse Length" },
       offset: { displayName: "Pulse Time Offset" },
@@ -75,13 +76,13 @@ describe("ported settings metadata (settingsInfo)", () => {
 
   it("inherits the audio range setting metadata from the base class", () => {
     expect(AUDIO_INTEGER_BANJO_NOTE.settings).toEqual({ range: 64 });
-    expect(AUDIO_INTEGER_BANJO_NOTE.settingsInfo).toEqual({
+    expect(getAspectStrings("audio", "INTEGER_BANJO_NOTE").settings).toEqual({
       range: { displayName: "Range" },
     });
   });
 
   it("builds 3-line settings entries (name / value / optional description)", () => {
-    const entries = getAspectSettingsEntries(REDSTONE_BOOLEAN_CLOCK);
+    const entries = getAspectSettingsEntries(RedstoneReader, "BOOLEAN_CLOCK");
     expect(entries).toEqual([
       { key: "interval", displayName: "Pulse Interval", value: "20" },
       { key: "length", displayName: "Pulse Length", value: "1" },
@@ -90,9 +91,9 @@ describe("ported settings metadata (settingsInfo)", () => {
   });
 
   it("produces no entries for aspects without settings", () => {
-    expect(
-      getAspectSettingsEntries(REDSTONE_INTEGER_VALUE as AspectStatic)
-    ).toEqual([]);
+    expect(getAspectSettingsEntries(RedstoneReader, "INTEGER_VALUE")).toEqual(
+      []
+    );
   });
 });
 

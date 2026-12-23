@@ -1,0 +1,1758 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "list": {
+          "name": {
+            "rawString": "قائمة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "قائمة {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "list": {
+        "append": {
+          "displayName": {
+            "rawString": "إلحاق",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إلحاق العنصر المحدد بالقائمة المحددة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["append", "listAppend", "list_append"],
+            "entries": {
+              "append": {
+                "rawString": "إلحاق",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listAppend": {
+                "rawString": "{listAppend}",
+                "tokens": {
+                  "listAppend": "listAppend"
+                },
+                "method": "machine"
+              },
+              "list_append": {
+                "rawString": "{list_append}",
+                "tokens": {
+                  "list_append": "list_append"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["append", "list append"],
+            "entries": {
+              "append": {
+                "rawString": "إلحاق",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list append": {
+                "rawString": "list append",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "عنصر",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "concat": {
+          "displayName": {
+            "rawString": "دمج",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "دمج القائمتين مع بعضهما البعض.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listConcat",
+              "list_concat",
+              "listConcatenate",
+              "list_concatenate"
+            ],
+            "entries": {
+              "listConcat": {
+                "rawString": "{listConcat}",
+                "tokens": {
+                  "listConcat": "listConcat"
+                },
+                "method": "machine"
+              },
+              "list_concat": {
+                "rawString": "{list_concat}",
+                "tokens": {
+                  "list_concat": "list_concat"
+                },
+                "method": "machine"
+              },
+              "listConcatenate": {
+                "rawString": "{listConcatenate}",
+                "tokens": {
+                  "listConcatenate": "listConcatenate"
+                },
+                "method": "machine"
+              },
+              "list_concatenate": {
+                "rawString": "{list_concatenate}",
+                "tokens": {
+                  "list_concatenate": "list_concatenate"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list concat"],
+            "entries": {
+              "list concat": {
+                "rawString": "list concat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Result"],
+            "entries": {
+              "List1": {
+                "rawString": "List1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "List2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "يحتوي",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "ما إذا كانت القائمة تحتوي على العنصر المحدد.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["lcontains", "listContains", "list_contains"],
+            "entries": {
+              "lcontains": {
+                "rawString": "lcontains",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listContains": {
+                "rawString": "{listContains}",
+                "tokens": {
+                  "listContains": "listContains"
+                },
+                "method": "machine"
+              },
+              "list_contains": {
+                "rawString": "{list_contains}",
+                "tokens": {
+                  "list_contains": "list_contains"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains", "list contains"],
+            "entries": {
+              "contains": {
+                "rawString": "يحتوي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list contains": {
+                "rawString": "list contains",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "عنصر",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Contains": {
+                "rawString": "يحتوي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "contains_p": {
+          "displayName": {
+            "rawString": "شرط الاحتواء",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "ما إذا كان واحد على الأقل من عناصر القائمة يعيد القيمة صحيح (true) للشرط المحدد.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "containsP",
+              "containsPredicate",
+              "listContainsP",
+              "listContainsPredicate",
+              "contains_p",
+              "contains_predicate",
+              "list_contains_p",
+              "list_contains_predicate",
+              "listContains_p"
+            ],
+            "entries": {
+              "containsP": {
+                "rawString": "{containsP}",
+                "tokens": {
+                  "containsP": "containsP"
+                },
+                "method": "machine"
+              },
+              "containsPredicate": {
+                "rawString": "{containsPredicate}",
+                "tokens": {
+                  "containsPredicate": "containsPredicate"
+                },
+                "method": "machine"
+              },
+              "listContainsP": {
+                "rawString": "{listContainsP}",
+                "tokens": {
+                  "listContainsP": "listContainsP"
+                },
+                "method": "machine"
+              },
+              "listContainsPredicate": {
+                "rawString": "{listContainsPredicate}",
+                "tokens": {
+                  "listContainsPredicate": "listContainsPredicate"
+                },
+                "method": "machine"
+              },
+              "contains_p": {
+                "rawString": "{contains_p}",
+                "tokens": {
+                  "contains_p": "contains_p"
+                },
+                "method": "machine"
+              },
+              "contains_predicate": {
+                "rawString": "يحتوي على Predicate",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_contains_p": {
+                "rawString": "القائمة تحتوي على p",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_contains_predicate": {
+                "rawString": "القائمة تحتوي على Predicate",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listContains_p": {
+                "rawString": "قائمة تحتوي على p",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains predicate", "list contains predicate"],
+            "entries": {
+              "contains predicate": {
+                "rawString": "يحتوي على predicate",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list contains predicate": {
+                "rawString": "القائمة تحتوي على predicate",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Predicate": {
+                "rawString": "Predicate",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Contains": {
+                "rawString": "يحتوي على",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "count": {
+          "displayName": {
+            "rawString": "العدد",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "عدد المرات التي يتم فيها العثور على العنصر المحدد في القائمة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["count", "listCount", "list_count"],
+            "entries": {
+              "count": {
+                "rawString": "العدد",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listCount": {
+                "rawString": "عدد القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_count": {
+                "rawString": "عدد_القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["count", "list count"],
+            "entries": {
+              "count": {
+                "rawString": "العدد",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list count": {
+                "rawString": "عدد القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "العنصر",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Count": {
+                "rawString": "العدد",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "count_p": {
+          "displayName": {
+            "rawString": "العدد Predicate",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "عدد المرات التي يُرجع فيها Predicate قيمة صحيحة للعناصر الموجودة في القائمة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "countP",
+              "listCountP",
+              "listCountPredicate",
+              "count_p",
+              "list_count_p",
+              "list_count_predicate",
+              "listCount_p"
+            ],
+            "entries": {
+              "countP": {
+                "rawString": "عددP",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listCountP": {
+                "rawString": "عددالقائمةP",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listCountPredicate": {
+                "rawString": "عددالقائمةPredicate",
+                "tokens": {},
+                "method": "machine"
+              },
+              "count_p": {
+                "rawString": "عدد_p",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_count_p": {
+                "rawString": "عدد_القائمة_p",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_count_predicate": {
+                "rawString": "عدد_القائمة_predicate",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listCount_p": {
+                "rawString": "عددالقائمة_p",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "count predicate",
+              "list count predicate",
+              "محمول عدد القائمة"
+            ],
+            "entries": {
+              "count predicate": {
+                "rawString": "عدد predicate",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list count predicate": {
+                "rawString": "عدد قائمة predicate",
+                "tokens": {},
+                "method": "machine"
+              },
+              "محمول عدد القائمة": {
+                "rawString": "محمول عدد القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Predicate": {
+                "rawString": "محمول",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Count": {
+                "rawString": "عدد",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "empty": {
+          "displayName": {
+            "rawString": "فارغ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إذا كانت القائمة فارغة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "empty",
+              "listEmpty",
+              "listIsEmpty",
+              "isEmpty",
+              "list_empty",
+              "list_is_empty",
+              "is_empty"
+            ],
+            "entries": {
+              "empty": {
+                "rawString": "فارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listEmpty": {
+                "rawString": "{listEmpty}",
+                "tokens": {
+                  "listEmpty": "listEmpty"
+                },
+                "method": "machine"
+              },
+              "listIsEmpty": {
+                "rawString": "{listIsEmpty}",
+                "tokens": {
+                  "listIsEmpty": "listIsEmpty"
+                },
+                "method": "machine"
+              },
+              "isEmpty": {
+                "rawString": "{isEmpty}",
+                "tokens": {
+                  "isEmpty": "isEmpty"
+                },
+                "method": "machine"
+              },
+              "list_empty": {
+                "rawString": "{list_empty}",
+                "tokens": {
+                  "list_empty": "list_empty"
+                },
+                "method": "machine"
+              },
+              "list_is_empty": {
+                "rawString": "{list_is_empty}",
+                "tokens": {
+                  "list_is_empty": "list_is_empty"
+                },
+                "method": "machine"
+              },
+              "is_empty": {
+                "rawString": "{is_empty}",
+                "tokens": {
+                  "is_empty": "is_empty"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["empty", "list empty"],
+            "entries": {
+              "empty": {
+                "rawString": "فارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list empty": {
+                "rawString": "قائمة فارغة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Empty"],
+            "entries": {
+              "List": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Empty": {
+                "rawString": "فارغ",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "equals_multiset": {
+          "displayName": {
+            "rawString": "تساوي القائمة (مجموعة متعددة)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsMultiset",
+              "listEqualsMultiset",
+              "equals_multiset",
+              "list_equals_multiset",
+              "listEquals_multiset",
+              "=multiset="
+            ],
+            "entries": {
+              "equalsMultiset": {
+                "rawString": "{equalsMultiset}",
+                "tokens": {
+                  "equalsMultiset": "equalsMultiset"
+                },
+                "method": "machine"
+              },
+              "listEqualsMultiset": {
+                "rawString": "{listEqualsMultiset}",
+                "tokens": {
+                  "listEqualsMultiset": "listEqualsMultiset"
+                },
+                "method": "machine"
+              },
+              "equals_multiset": {
+                "rawString": "{equals_multiset}",
+                "tokens": {
+                  "equals_multiset": "equals_multiset"
+                },
+                "method": "machine"
+              },
+              "list_equals_multiset": {
+                "rawString": "{list_equals_multiset}",
+                "tokens": {
+                  "list_equals_multiset": "list_equals_multiset"
+                },
+                "method": "machine"
+              },
+              "listEquals_multiset": {
+                "rawString": "{listEquals_multiset}",
+                "tokens": {
+                  "listEquals_multiset": "listEquals_multiset"
+                },
+                "method": "machine"
+              },
+              "=multiset=": {
+                "rawString": "=multiset=",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "list equals (multiset)",
+              "list list equals (multiset)",
+              "قائمة تساوي القائمة (مجموعة متعددة)"
+            ],
+            "entries": {
+              "list equals (multiset)": {
+                "rawString": "تساوي القائمة (مجموعة متعددة)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list list equals (multiset)": {
+                "rawString": "تساوي قائمة القائمة (مجموعة متعددة)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "قائمة تساوي القائمة (مجموعة متعددة)": {
+                "rawString": "قائمة تساوي القائمة (مجموعة متعددة)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": {
+                "rawString": "القائمة 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "القائمة 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equal": {
+                "rawString": "متساوي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "equals_set": {
+          "displayName": {
+            "rawString": "تساوي القائمة (مجموعة)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsSet",
+              "listEqualsSet",
+              "equals_set",
+              "list_equals_set",
+              "listEquals_set",
+              "=set="
+            ],
+            "entries": {
+              "equalsSet": {
+                "rawString": "تساوي المجموعة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listEqualsSet": {
+                "rawString": "تساوي قائمة المجموعة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "equals_set": {
+                "rawString": "تساوي_المجموعة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_equals_set": {
+                "rawString": "تساوي_قائمة_المجموعة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listEquals_set": {
+                "rawString": "تساوي_قائمة_المجموعة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "=set=": {
+                "rawString": "=مجموعة=",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (set)", "list list equals (set)"],
+            "entries": {
+              "list equals (set)": {
+                "rawString": "تساوي القائمة (مجموعة)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list list equals (set)": {
+                "rawString": "تساوي قائمة القائمة (مجموعة)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": {
+                "rawString": "القائمة 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "القائمة 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equal": {
+                "rawString": "متساوي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "get": {
+          "displayName": {
+            "rawString": "إحضار",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "الحصول على عنصر القائمة في الموضع المحدد، ويطرح خطأ إذا كان الفهرس خارج الحدود.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "get",
+              "listElement",
+              "listGet",
+              "list_element",
+              "list_get"
+            ],
+            "entries": {
+              "get": {
+                "rawString": "إحضار",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listElement": {
+                "rawString": "عنصر القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listGet": {
+                "rawString": "إحضار القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_element": {
+                "rawString": "عنصر_القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_get": {
+                "rawString": "إحضار_القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get", "list get"],
+            "entries": {
+              "get": {
+                "rawString": "إحضار",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list get": {
+                "rawString": "جلب القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Element"],
+            "entries": {
+              "List": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Index": {
+                "rawString": "المؤشر",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "العنصر",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "get_or_default": {
+          "displayName": {
+            "rawString": "إحضار أو الافتراضي",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "استرداد عنصر القائمة بأمان في الموضع المحدد، وإذا لم يكن هذا العنصر متوفراً، فقم بإرجاع القيمة الافتراضية المحددة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "getOrDefault",
+              "listElementDefault",
+              "listGetOrDefault",
+              "get_or_default",
+              "list_element_default",
+              "list_get_or_default",
+              "listGet_or_default"
+            ],
+            "entries": {
+              "getOrDefault": {
+                "rawString": "إحضار_أو_الافتراضي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listElementDefault": {
+                "rawString": "عنصر_القائمة_الافتراضي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listGetOrDefault": {
+                "rawString": "جلب_القائمة_أو_الافتراضي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "get_or_default": {
+                "rawString": "إحضار_أو_الافتراضي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_element_default": {
+                "rawString": "عنصر_القائمة_الافتراضي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_get_or_default": {
+                "rawString": "جلب_القائمة_أو_الافتراضي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listGet_or_default": {
+                "rawString": "جلب_القائمة_أو_الافتراضي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get or default", "list get or default"],
+            "entries": {
+              "get or default": {
+                "rawString": "إحضار أو الافتراضي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list get or default": {
+                "rawString": "جلب القائمة أو الافتراضي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Default", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Index": {
+                "rawString": "المؤشر",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Default": {
+                "rawString": "الافتراضي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "head": {
+          "displayName": {
+            "rawString": "الرأس",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "احصل على العنصر الأول من القائمة المحددة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["head", "listHead", "list_head"],
+            "entries": {
+              "head": {
+                "rawString": "الرأس",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listHead": {
+                "rawString": "رأس_القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_head": {
+                "rawString": "رأس_القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["head", "list head"],
+            "entries": {
+              "head": {
+                "rawString": "الرأس",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list head": {
+                "rawString": "رأس القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Head"],
+            "entries": {
+              "List": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Head": {
+                "rawString": "الرأس",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "intersection": {
+          "displayName": {
+            "rawString": "التقاطع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "intersection",
+              "listIntersection",
+              "list_intersection",
+              "∩"
+            ],
+            "entries": {
+              "intersection": {
+                "rawString": "التقاطع",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listIntersection": {
+                "rawString": "تقاطع القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_intersection": {
+                "rawString": "تقاطع_القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "∩": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["intersection", "list intersection"],
+            "entries": {
+              "intersection": {
+                "rawString": "التقاطع",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list intersection": {
+                "rawString": "تقاطع القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Intersection"],
+            "entries": {
+              "List1": {
+                "rawString": "القائمة 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "القائمة 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Intersection": {
+                "rawString": "التقاطع",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lazybuilt": {
+          "displayName": {
+            "rawString": "منشئ القائمة الكسولة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إنشاء قائمة بطريقة كسولة باستخدام قيمة بداية ومعامل يتم تطبيقه على العنصر السابق للحصول على العنصر التالي.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "anyLazyBuilt",
+              "lazybuilt",
+              "listLazybuilt",
+              "any_lazy_built",
+              "list_lazybuilt"
+            ],
+            "entries": {
+              "anyLazyBuilt": {
+                "rawString": "مبني كسولاً بأي طريقة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "lazybuilt": {
+                "rawString": "مبني كسولاً",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listLazybuilt": {
+                "rawString": "قائمة مبنية كسولاً",
+                "tokens": {},
+                "method": "machine"
+              },
+              "any_lazy_built": {
+                "rawString": "مبني_كسولاً_بأي_طريقة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_lazybuilt": {
+                "rawString": "قائمة_مبنية_كسولاً",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "lazy list builder",
+              "list lazy list builder",
+              "منشئ قائمة list lazy list"
+            ],
+            "entries": {
+              "lazy list builder": {
+                "rawString": "منشئ القائمة الكسولة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list lazy list builder": {
+                "rawString": "منشئ قائمة القائمة الكسولة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "منشئ قائمة list lazy list": {
+                "rawString": "منشئ قائمة list lazy list",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "Generator", "List"],
+            "entries": {
+              "Start": {
+                "rawString": "البداية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Generator": {
+                "rawString": "المولد",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List": {
+                "rawString": "القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "الطول",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "طول القائمة المعطاة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["listLength", "list_length"],
+            "entries": {
+              "listLength": {
+                "rawString": "{listLength}",
+                "tokens": {
+                  "listLength": "listLength"
+                },
+                "method": "machine"
+              },
+              "list_length": {
+                "rawString": "{list_length}",
+                "tokens": {
+                  "list_length": "list_length"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list length"],
+            "entries": {
+              "list length": {
+                "rawString": "طول القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Length"],
+            "entries": {
+              "List": {
+                "rawString": "القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Length": {
+                "rawString": "الطول",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "notempty": {
+          "displayName": {
+            "rawString": "غير فارغة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إذا كانت القائمة غير فارغة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listIsNotEmpty",
+              "listNotEmpty",
+              "notEmpty",
+              "list_is_not_empty",
+              "list_not_empty"
+            ],
+            "entries": {
+              "listIsNotEmpty": {
+                "rawString": "{listIsNotEmpty}",
+                "tokens": {
+                  "listIsNotEmpty": "listIsNotEmpty"
+                },
+                "method": "machine"
+              },
+              "listNotEmpty": {
+                "rawString": "{listNotEmpty}",
+                "tokens": {
+                  "listNotEmpty": "listNotEmpty"
+                },
+                "method": "machine"
+              },
+              "notEmpty": {
+                "rawString": "{notEmpty}",
+                "tokens": {
+                  "notEmpty": "notEmpty"
+                },
+                "method": "machine"
+              },
+              "list_is_not_empty": {
+                "rawString": "{list_is_not_empty}",
+                "tokens": {
+                  "list_is_not_empty": "list_is_not_empty"
+                },
+                "method": "machine"
+              },
+              "list_not_empty": {
+                "rawString": "{list_not_empty}",
+                "tokens": {
+                  "list_not_empty": "list_not_empty"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["not empty", "list not empty"],
+            "entries": {
+              "not empty": {
+                "rawString": "غير فارغة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list not empty": {
+                "rawString": "القائمة غير فارغة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Not Empty"],
+            "entries": {
+              "List": {
+                "rawString": "القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Not Empty": {
+                "rawString": "غير فارغة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "slice": {
+          "displayName": {
+            "rawString": "قص",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "خذ مجموعة فرعية من القائمة المعطاة من المؤشر المعطى (شاملاً) إلى المؤشر المعطى (غير شامل).",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["listSlice", "slice", "list_slice"],
+            "entries": {
+              "listSlice": {
+                "rawString": "{listSlice}",
+                "tokens": {
+                  "listSlice": "listSlice"
+                },
+                "method": "machine"
+              },
+              "slice": {
+                "rawString": "slice",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_slice": {
+                "rawString": "{list_slice}",
+                "tokens": {
+                  "list_slice": "list_slice"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["slice", "قص", "list slice"],
+            "entries": {
+              "slice": {
+                "rawString": "slice",
+                "tokens": {},
+                "method": "machine"
+              },
+              "قص": {
+                "rawString": "قص",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list slice": {
+                "rawString": "قص القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Start", "End", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Start": {
+                "rawString": "البداية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "End": {
+                "rawString": "النهاية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "tail": {
+          "displayName": {
+            "rawString": "الذيل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إزالة العنصر الأول من القائمة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["listTail", "tail", "list_tail"],
+            "entries": {
+              "listTail": {
+                "rawString": "{listTail}",
+                "tokens": {
+                  "listTail": "listTail"
+                },
+                "method": "machine"
+              },
+              "tail": {
+                "rawString": "tail",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_tail": {
+                "rawString": "{list_tail}",
+                "tokens": {
+                  "list_tail": "list_tail"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["tail", "الذيل", "list tail"],
+            "entries": {
+              "tail": {
+                "rawString": "tail",
+                "tokens": {},
+                "method": "machine"
+              },
+              "الذيل": {
+                "rawString": "الذيل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list tail": {
+                "rawString": "ذيل القائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Tail"],
+            "entries": {
+              "List": {
+                "rawString": "القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Tail": {
+                "rawString": "الذيل",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "uniq": {
+          "displayName": {
+            "rawString": "فريد",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إزالة العناصر المكررة من القائمة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listUniq",
+              "listUnique",
+              "uniq",
+              "list_uniq",
+              "list_unique"
+            ],
+            "entries": {
+              "listUniq": {
+                "rawString": "{listUniq}",
+                "tokens": {
+                  "listUniq": "listUniq"
+                },
+                "method": "machine"
+              },
+              "listUnique": {
+                "rawString": "{listUnique}",
+                "tokens": {
+                  "listUnique": "listUnique"
+                },
+                "method": "machine"
+              },
+              "uniq": {
+                "rawString": "uniq",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_uniq": {
+                "rawString": "{list_uniq}",
+                "tokens": {
+                  "list_uniq": "list_uniq"
+                },
+                "method": "machine"
+              },
+              "list_unique": {
+                "rawString": "{list_unique}",
+                "tokens": {
+                  "list_unique": "list_unique"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["uniq", "فريد", "list uniq"],
+            "entries": {
+              "uniq": {
+                "rawString": "uniq",
+                "tokens": {},
+                "method": "machine"
+              },
+              "فريد": {
+                "rawString": "فريد",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list uniq": {
+                "rawString": "قائمة فريدة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "uniq_p": {
+          "displayName": {
+            "rawString": "مُحكّم الفرادة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إزالة العناصر المكررة من القائمة بناءً على مُحكّم المقارنة المعطى.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listUniqP",
+              "listUniqPredicate",
+              "listUniquePredicate",
+              "uniqP",
+              "list_uniq_p",
+              "list_uniq_predicate",
+              "list_unique_predicate",
+              "listUniq_p",
+              "uniq_p"
+            ],
+            "entries": {
+              "listUniqP": {
+                "rawString": "{listUniqP}",
+                "tokens": {
+                  "listUniqP": "listUniqP"
+                },
+                "method": "machine"
+              },
+              "listUniqPredicate": {
+                "rawString": "{listUniqPredicate}",
+                "tokens": {
+                  "listUniqPredicate": "listUniqPredicate"
+                },
+                "method": "machine"
+              },
+              "listUniquePredicate": {
+                "rawString": "{listUniquePredicate}",
+                "tokens": {
+                  "listUniquePredicate": "listUniquePredicate"
+                },
+                "method": "machine"
+              },
+              "uniqP": {
+                "rawString": "{uniqP}",
+                "tokens": {
+                  "uniqP": "uniqP"
+                },
+                "method": "machine"
+              },
+              "list_uniq_p": {
+                "rawString": "{list_uniq_p}",
+                "tokens": {
+                  "list_uniq_p": "list_uniq_p"
+                },
+                "method": "machine"
+              },
+              "list_uniq_predicate": {
+                "rawString": "{list_uniq_predicate}",
+                "tokens": {
+                  "list_uniq_predicate": "list_uniq_predicate"
+                },
+                "method": "machine"
+              },
+              "list_unique_predicate": {
+                "rawString": "{list_unique_predicate}",
+                "tokens": {
+                  "list_unique_predicate": "list_unique_predicate"
+                },
+                "method": "machine"
+              },
+              "listUniq_p": {
+                "rawString": "{listUniq_p}",
+                "tokens": {
+                  "listUniq_p": "listUniq_p"
+                },
+                "method": "machine"
+              },
+              "uniq_p": {
+                "rawString": "{uniq_p}",
+                "tokens": {
+                  "uniq_p": "uniq_p"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "unique predicate",
+              "list unique predicate",
+              "مُسند قائمة فريدة",
+              "مُسند القائمة الفريدة"
+            ],
+            "entries": {
+              "unique predicate": {
+                "rawString": "مُحكّم الفرادة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list unique predicate": {
+                "rawString": "مُحكّم فرادة القائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "مُسند قائمة فريدة": {
+                "rawString": "مُسند قائمة فريدة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "مُسند القائمة الفريدة": {
+                "rawString": "مُسند القائمة الفريدة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Predicate": {
+                "rawString": "مُسند",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

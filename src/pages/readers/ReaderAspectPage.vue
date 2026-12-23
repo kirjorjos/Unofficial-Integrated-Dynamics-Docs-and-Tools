@@ -9,6 +9,8 @@ import { FULL_TILE_SPAN } from "pages-lib/tileLayout";
 import { getTypeColor } from "pages-lib/visualTransformer";
 import { getCompactValueTextForAst } from "pages-lib/visualTransformerLogic";
 import type { ReaderClass } from "lib/IntegratedDynamicsClasses/readers/readerRegistry";
+import { localize } from "lib/i18n";
+import { getAspectStrings } from "lib/i18n/aspects";
 import { resolveReaderSimulatedValue } from "lib/IntegratedDynamicsClasses/readers/readerSimulatedValueResolver";
 import {
   getAspectSettingsEntries,
@@ -25,18 +27,8 @@ const props = defineProps<{
   aspectKey: string;
 }>();
 
-const READER_TITLES: Record<string, string> = {
-  redstone: "Redstone Reader",
-  inventory: "Inventory Reader",
-  world: "World Reader",
-  fluid: "Fluid Reader",
-  network: "Network Reader",
-  block: "Block Reader",
-  entity: "Entity Reader",
-  extradimensional: "Extra-Dimensional Reader",
-  machine: "Machine Reader",
-  audio: "Audio Reader",
-};
+const getReaderTitle = (shortName: string): string =>
+  localize(`ui.readers.titles.${shortName}`);
 
 const SETTING_INDENT = "\u00A0\u00A0";
 
@@ -77,6 +69,11 @@ const resolvedAspectKey = computed(() => {
 const aspect = computed(() => {
   if (!readerClass.value || !resolvedAspectKey.value) return undefined;
   return getReaderAspect(readerClass.value, resolvedAspectKey.value);
+});
+
+const aspectStrings = computed(() => {
+  if (!readerClass.value || !resolvedAspectKey.value) return undefined;
+  return getAspectStrings(readerClass.value.shortName, resolvedAspectKey.value);
 });
 
 const outputType = computed(() => aspect.value?.outputType ?? "Any");
@@ -178,14 +175,13 @@ const readerValues = computed<Record<string, string> | undefined>(() => {
 
 const readerTitle = computed(() => {
   if (!readerClass.value) return "";
-  return (
-    READER_TITLES[readerClass.value.shortName] ??
-    `${readerClass.value.shortName} Reader`
-  );
+  return getReaderTitle(readerClass.value.shortName);
 });
 
 const settingsEntries = computed(() =>
-  aspect.value ? getAspectSettingsEntries(aspect.value) : []
+  readerClass.value && resolvedAspectKey.value
+    ? getAspectSettingsEntries(readerClass.value, resolvedAspectKey.value)
+    : []
 );
 
 const hasSettings = computed(() => settingsEntries.value.length > 0);
@@ -197,14 +193,14 @@ const hasSettings = computed(() => settingsEntries.value.length > 0);
       <Tile id="title" :span="FULL_TILE_SPAN" :default-col="0" :default-row="0">
         <div class="tile-title-block">
           <div class="tile-title-text">
-            <h2>{{ aspect?.fullDisplayName ?? aspectKey }}</h2>
+            <h2>{{ aspectStrings?.fullDisplayName ?? aspectKey }}</h2>
             <p v-if="readerClass" class="reader-aspect-subtitle">
-              {{ readerTitle }} · {{ aspect?.displayName ?? aspectKey }}
+              {{ readerTitle }} · {{ aspectStrings?.displayName ?? aspectKey }}
             </p>
           </div>
           <div class="tile-actions">
             <button type="button" class="tile-reset" @click="resetLayout">
-              Reset layout
+              {{ localize("ui.common.resetLayout") }}
             </button>
           </div>
         </div>
@@ -214,24 +210,33 @@ const hasSettings = computed(() => settingsEntries.value.length > 0);
         <section class="reader-aspect-info-box">
           <div class="reader-aspect-info-top">
             <div class="reader-aspect-info-line">
-              <span class="reader-aspect-info-label">Display name</span>
-              <span>{{ aspect?.fullDisplayName ?? aspectKey }}</span>
+              <span class="reader-aspect-info-label">{{
+                localize("ui.aspect.displayName")
+              }}</span>
+              <span>{{ aspectStrings?.fullDisplayName ?? aspectKey }}</span>
             </div>
             <div class="reader-aspect-info-line">
-              <span class="reader-aspect-info-label">Output type</span>
+              <span class="reader-aspect-info-label">{{
+                localize("ui.aspect.outputType")
+              }}</span>
               <span :style="{ color: typeColor }">{{ outputType }}</span>
             </div>
             <div class="reader-aspect-info-line">
-              <span class="reader-aspect-info-label">Default value</span>
+              <span class="reader-aspect-info-label">{{
+                localize("ui.aspect.defaultValue")
+              }}</span>
               <span>{{ defaultText || "—" }}</span>
             </div>
-            <p v-if="aspect?.tooltipInfo" class="reader-aspect-description">
-              {{ aspect.tooltipInfo }}
+            <p
+              v-if="aspectStrings?.tooltipInfo"
+              class="reader-aspect-description"
+            >
+              {{ aspectStrings.tooltipInfo }}
             </p>
           </div>
 
           <div v-if="hasSettings" class="reader-aspect-settings-box">
-            <h3>Settings</h3>
+            <h3>{{ localize("ui.common.settings") }}</h3>
             <div
               v-for="entry in settingsEntries"
               :key="entry.key"
@@ -258,13 +263,19 @@ const hasSettings = computed(() => settingsEntries.value.length > 0);
         <section class="reader-aspect-input-box">
           <div class="reader-aspect-input-fields">
             <div v-if="isOperatorAspect" class="reader-aspect-operator-fields">
-              <div class="reader-aspect-input-type">Signature</div>
+              <div class="reader-aspect-input-type">
+                {{ localize("ui.common.signature") }}
+              </div>
               <div class="reader-aspect-operator-signature">
                 {{ operatorSignature }}
               </div>
               <div class="reader-aspect-operator-blob">
-                {{ aspect?.fullDisplayName }} does not support an overridden
-                simulatedValue.
+                {{
+                  localize(
+                    "ui.aspect.noOverriddenValue",
+                    aspectStrings?.fullDisplayName
+                  )
+                }}
               </div>
             </div>
             <div v-else class="reader-aspect-value-field">
@@ -272,13 +283,15 @@ const hasSettings = computed(() => settingsEntries.value.length > 0);
                 class="reader-aspect-input-type"
                 :style="{ color: typeColor }"
               >
-                Simulated Value
+                {{ localize("ui.aspect.simulatedValue") }}
               </div>
               <input
                 v-model="valueText"
                 class="reader-aspect-value-input"
                 type="text"
-                :aria-label="`Simulated ${outputType} value`"
+                :aria-label="
+                  localize('ui.aspect.simulatedValueAria', outputType)
+                "
                 :placeholder="defaultText"
               />
             </div>

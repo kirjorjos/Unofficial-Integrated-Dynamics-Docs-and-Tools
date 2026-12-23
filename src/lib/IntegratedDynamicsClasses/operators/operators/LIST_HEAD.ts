@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { iArray } from "lib/IntegratedDynamicsClasses/typeWrappers/iArray";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
@@ -10,23 +11,9 @@ export class OPERATOR_LIST_HEAD extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:list_head" as const;
   static override numericID = 116;
-  static override nicknames = ["head", "listHead", "list_head"];
   static override symbol = "head";
   static override interactName = "listHead";
   static override operatorName = "head" as const;
-  static override displayName = "Head" as const;
-  static override fullDisplayName = "List Head" as const;
-  static override stringDisplayNames = [
-    "head",
-    "Head",
-    "list head",
-    "list Head",
-    "List head",
-    "List Head",
-  ];
-  static override signatureNames = ["List", "Head"];
-  static override tooltipInfo =
-    "Get the first element of the given list." as const;
 
   static override kind = "list" as const;
   static override renderPattern = "PREFIX_1_LONG" as const;
@@ -42,7 +29,9 @@ export class OPERATOR_LIST_HEAD extends BaseOperator<
       ),
       function: (list: iArray<IntegratedValue>): IntegratedValue => {
         if (list.size().equals(Integer.ZERO).valueOf()) {
-          throw new iError("Head called on an empty list");
+          throw new iError(
+            localize("message.error.values.head-called-on-an-empty-list")
+          );
         }
         return list.get(Integer.ZERO);
       },

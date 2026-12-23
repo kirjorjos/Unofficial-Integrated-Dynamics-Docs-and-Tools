@@ -1,0 +1,909 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "list": {
+          "name": {
+            "rawString": "Lijst",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "Lijst {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "list": {
+        "append": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["append", "listAppend", "list_append"],
+            "entries": {
+              "append": null,
+              "listAppend": null,
+              "list_append": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["append", "list append"],
+            "entries": {
+              "append": null,
+              "list append": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Element": null,
+              "Result": null
+            }
+          }
+        },
+        "concat": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "listConcat",
+              "list_concat",
+              "listConcatenate",
+              "list_concatenate"
+            ],
+            "entries": {
+              "listConcat": null,
+              "list_concat": null,
+              "listConcatenate": null,
+              "list_concatenate": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list concat"],
+            "entries": {
+              "list concat": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Result"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Result": null
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "Bevat",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Of de lijst het gegeven element bevat.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["lcontains", "listContains", "list_contains"],
+            "entries": {
+              "lcontains": null,
+              "listContains": null,
+              "list_contains": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains", "bevat", "list contains"],
+            "entries": {
+              "contains": null,
+              "bevat": {
+                "rawString": "bevat",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list contains": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Element": null,
+              "Contains": {
+                "rawString": "Bevat",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "contains_p": {
+          "displayName": {
+            "rawString": "Bevat-predicaat",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Of ten minste één van de elementen uit de lijst waar geeft voor de gegeven predicaat.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "containsP",
+              "containsPredicate",
+              "listContainsP",
+              "listContainsPredicate",
+              "contains_p",
+              "contains_predicate",
+              "list_contains_p",
+              "list_contains_predicate",
+              "listContains_p"
+            ],
+            "entries": {
+              "containsP": null,
+              "containsPredicate": null,
+              "listContainsP": null,
+              "listContainsPredicate": null,
+              "contains_p": null,
+              "contains_predicate": null,
+              "list_contains_p": null,
+              "list_contains_predicate": null,
+              "listContains_p": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "contains predicate",
+              "bevat-predicaat",
+              "list contains predicate"
+            ],
+            "entries": {
+              "contains predicate": null,
+              "bevat-predicaat": {
+                "rawString": "bevat-predicaat",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list contains predicate": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Predicate": null,
+              "Contains": {
+                "rawString": "Bevat",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "count": {
+          "displayName": {
+            "rawString": "Tellen",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Het aantal keer dat het gegeven element in de lijst wordt gevonden.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["count", "listCount", "list_count"],
+            "entries": {
+              "count": null,
+              "listCount": null,
+              "list_count": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["count", "tellen", "list count"],
+            "entries": {
+              "count": null,
+              "tellen": {
+                "rawString": "tellen",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list count": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Element": null,
+              "Count": {
+                "rawString": "Tellen",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "count_p": {
+          "displayName": {
+            "rawString": "Tellen-predicaat",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Het aantal keer dat het gegeven predicaat waar geeft voor de elementen in de lijst.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "countP",
+              "listCountP",
+              "listCountPredicate",
+              "count_p",
+              "list_count_p",
+              "list_count_predicate",
+              "listCount_p"
+            ],
+            "entries": {
+              "countP": null,
+              "listCountP": null,
+              "listCountPredicate": null,
+              "count_p": null,
+              "list_count_p": null,
+              "list_count_predicate": null,
+              "listCount_p": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "count predicate",
+              "tellen-predicaat",
+              "list count predicate"
+            ],
+            "entries": {
+              "count predicate": null,
+              "tellen-predicaat": {
+                "rawString": "tellen-predicaat",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list count predicate": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Predicate": null,
+              "Count": {
+                "rawString": "Tellen",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "empty": {
+          "displayName": {
+            "rawString": "Leeg",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Of the lijst leeg is",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "empty",
+              "listEmpty",
+              "listIsEmpty",
+              "isEmpty",
+              "list_empty",
+              "list_is_empty",
+              "is_empty"
+            ],
+            "entries": {
+              "empty": null,
+              "listEmpty": null,
+              "listIsEmpty": null,
+              "isEmpty": null,
+              "list_empty": null,
+              "list_is_empty": null,
+              "is_empty": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["empty", "leeg", "list empty"],
+            "entries": {
+              "empty": null,
+              "leeg": {
+                "rawString": "leeg",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list empty": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Empty"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Empty": {
+                "rawString": "Leeg",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "equals_multiset": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsMultiset",
+              "listEqualsMultiset",
+              "equals_multiset",
+              "list_equals_multiset",
+              "listEquals_multiset",
+              "=multiset="
+            ],
+            "entries": {
+              "equalsMultiset": null,
+              "listEqualsMultiset": null,
+              "equals_multiset": null,
+              "list_equals_multiset": null,
+              "listEquals_multiset": null,
+              "=multiset=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (multiset)", "list list equals (multiset)"],
+            "entries": {
+              "list equals (multiset)": null,
+              "list list equals (multiset)": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Equal": null
+            }
+          }
+        },
+        "equals_set": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsSet",
+              "listEqualsSet",
+              "equals_set",
+              "list_equals_set",
+              "listEquals_set",
+              "=set="
+            ],
+            "entries": {
+              "equalsSet": null,
+              "listEqualsSet": null,
+              "equals_set": null,
+              "list_equals_set": null,
+              "listEquals_set": null,
+              "=set=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (set)", "list list equals (set)"],
+            "entries": {
+              "list equals (set)": null,
+              "list list equals (set)": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Equal": null
+            }
+          }
+        },
+        "get": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "get",
+              "listElement",
+              "listGet",
+              "list_element",
+              "list_get"
+            ],
+            "entries": {
+              "get": null,
+              "listElement": null,
+              "listGet": null,
+              "list_element": null,
+              "list_get": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get", "list get"],
+            "entries": {
+              "get": null,
+              "list get": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Element"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Index": null,
+              "Element": null
+            }
+          }
+        },
+        "get_or_default": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "getOrDefault",
+              "listElementDefault",
+              "listGetOrDefault",
+              "get_or_default",
+              "list_element_default",
+              "list_get_or_default",
+              "listGet_or_default"
+            ],
+            "entries": {
+              "getOrDefault": null,
+              "listElementDefault": null,
+              "listGetOrDefault": null,
+              "get_or_default": null,
+              "list_element_default": null,
+              "list_get_or_default": null,
+              "listGet_or_default": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get or default", "list get or default"],
+            "entries": {
+              "get or default": null,
+              "list get or default": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Default", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Index": null,
+              "Default": {
+                "rawString": "Standaard",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "head": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["head", "listHead", "list_head"],
+            "entries": {
+              "head": null,
+              "listHead": null,
+              "list_head": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["head", "list head"],
+            "entries": {
+              "head": null,
+              "list head": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Head"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Head": null
+            }
+          }
+        },
+        "intersection": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "intersection",
+              "listIntersection",
+              "list_intersection",
+              "∩"
+            ],
+            "entries": {
+              "intersection": null,
+              "listIntersection": null,
+              "list_intersection": null,
+              "∩": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["intersection", "list intersection"],
+            "entries": {
+              "intersection": null,
+              "list intersection": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Intersection"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Intersection": null
+            }
+          }
+        },
+        "lazybuilt": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "anyLazyBuilt",
+              "lazybuilt",
+              "listLazybuilt",
+              "any_lazy_built",
+              "list_lazybuilt"
+            ],
+            "entries": {
+              "anyLazyBuilt": null,
+              "lazybuilt": null,
+              "listLazybuilt": null,
+              "any_lazy_built": null,
+              "list_lazybuilt": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["lazy list builder", "list lazy list builder"],
+            "entries": {
+              "lazy list builder": null,
+              "list lazy list builder": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "Generator", "List"],
+            "entries": {
+              "Start": null,
+              "Generator": null,
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "Lengte",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "De lengte van de gegeven lijst",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["listLength", "list_length"],
+            "entries": {
+              "listLength": null,
+              "list_length": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list length"],
+            "entries": {
+              "list length": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Length"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Length": {
+                "rawString": "Lengte",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "notempty": {
+          "displayName": {
+            "rawString": "Niet leeg",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Of de lijst niet leeg is",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "listIsNotEmpty",
+              "listNotEmpty",
+              "notEmpty",
+              "list_is_not_empty",
+              "list_not_empty"
+            ],
+            "entries": {
+              "listIsNotEmpty": null,
+              "listNotEmpty": null,
+              "notEmpty": null,
+              "list_is_not_empty": null,
+              "list_not_empty": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["not empty", "niet leeg", "list not empty"],
+            "entries": {
+              "not empty": null,
+              "niet leeg": {
+                "rawString": "niet leeg",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list not empty": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Not Empty"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Not Empty": {
+                "rawString": "Niet leeg",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "slice": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["listSlice", "slice", "list_slice"],
+            "entries": {
+              "listSlice": null,
+              "slice": null,
+              "list_slice": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["slice", "list slice"],
+            "entries": {
+              "slice": null,
+              "list slice": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Start", "End", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Start": null,
+              "End": null,
+              "Result": null
+            }
+          }
+        },
+        "tail": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["listTail", "tail", "list_tail"],
+            "entries": {
+              "listTail": null,
+              "tail": null,
+              "list_tail": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["tail", "list tail"],
+            "entries": {
+              "tail": null,
+              "list tail": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Tail"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Tail": null
+            }
+          }
+        },
+        "uniq": {
+          "displayName": {
+            "rawString": "Uniek",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Verwijder alle dubbele elementen uit de lijst.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "listUniq",
+              "listUnique",
+              "uniq",
+              "list_uniq",
+              "list_unique"
+            ],
+            "entries": {
+              "listUniq": null,
+              "listUnique": null,
+              "uniq": null,
+              "list_uniq": null,
+              "list_unique": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["uniq", "uniek", "list uniq"],
+            "entries": {
+              "uniq": null,
+              "uniek": {
+                "rawString": "uniek",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list uniq": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "uniq_p": {
+          "displayName": {
+            "rawString": "Uniek-predicaat",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Verwijder alle dubbele elementen uit de lijst, gebaseerd op het gegeven vergelijkingspredicaat.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "listUniqP",
+              "listUniqPredicate",
+              "listUniquePredicate",
+              "uniqP",
+              "list_uniq_p",
+              "list_uniq_predicate",
+              "list_unique_predicate",
+              "listUniq_p",
+              "uniq_p"
+            ],
+            "entries": {
+              "listUniqP": null,
+              "listUniqPredicate": null,
+              "listUniquePredicate": null,
+              "uniqP": null,
+              "list_uniq_p": null,
+              "list_uniq_predicate": null,
+              "list_unique_predicate": null,
+              "listUniq_p": null,
+              "uniq_p": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "unique predicate",
+              "uniek-predicaat",
+              "list unique predicate"
+            ],
+            "entries": {
+              "unique predicate": null,
+              "uniek-predicaat": {
+                "rawString": "uniek-predicaat",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list unique predicate": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Lijst",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Predicate": null,
+              "Result": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

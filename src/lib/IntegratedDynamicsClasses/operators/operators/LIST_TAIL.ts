@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { iArray } from "lib/IntegratedDynamicsClasses/typeWrappers/iArray";
 import { Integer } from "lib/JavaNumberClasses/Integer";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
@@ -10,23 +11,9 @@ export class OPERATOR_LIST_TAIL extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:list_tail" as const;
   static override numericID = 117;
-  static override nicknames = ["listTail", "tail", "list_tail"];
   static override symbol = "tail";
   static override interactName = "listTail";
   static override operatorName = "tail" as const;
-  static override displayName = "Tail" as const;
-  static override fullDisplayName = "List Tail" as const;
-  static override stringDisplayNames = [
-    "tail",
-    "Tail",
-    "list tail",
-    "list Tail",
-    "List tail",
-    "List Tail",
-  ];
-  static override signatureNames = ["List", "Tail"];
-  static override tooltipInfo =
-    "Remove the first element from the list." as const;
 
   static override kind = "list" as const;
   static override renderPattern = "PREFIX_1_LONG" as const;
@@ -42,7 +29,9 @@ export class OPERATOR_LIST_TAIL extends BaseOperator<
       ),
       function: (list: iArray<IntegratedValue>): iArray<IntegratedValue> => {
         if (list.size().equals(Integer.ZERO).valueOf()) {
-          throw new iError("tail called on an empty list");
+          throw new iError(
+            localize("message.error.values.tail-called-on-an-empty-list")
+          );
         }
         return list.slice(Integer.ONE);
       },

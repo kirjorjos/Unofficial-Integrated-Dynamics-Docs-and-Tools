@@ -1,0 +1,608 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "general": {
+          "name": {
+            "rawString": "General",
+            "tokens": {}
+          },
+          "basename": {
+            "rawString": "General {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            }
+          }
+        }
+      },
+      "general": {
+        "choice": {
+          "displayName": {
+            "rawString": "Choice",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the first value is true, the second value is taken, otherwise the third value.\\nType two and three must be equal.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "booleanChoice",
+              "choice",
+              "generalChoice",
+              "if",
+              "ifElse",
+              "boolean_choice",
+              "general_choice",
+              "if_else",
+              "?",
+              "ternary"
+            ],
+            "entries": {
+              "booleanChoice": {
+                "rawString": "{booleanChoice}",
+                "tokens": {
+                  "booleanChoice": "booleanChoice"
+                }
+              },
+              "choice": {
+                "rawString": "choice",
+                "tokens": {}
+              },
+              "generalChoice": {
+                "rawString": "{generalChoice}",
+                "tokens": {
+                  "generalChoice": "generalChoice"
+                }
+              },
+              "if": {
+                "rawString": "if",
+                "tokens": {}
+              },
+              "ifElse": {
+                "rawString": "{ifElse}",
+                "tokens": {
+                  "ifElse": "ifElse"
+                }
+              },
+              "boolean_choice": {
+                "rawString": "{boolean_choice}",
+                "tokens": {
+                  "boolean_choice": "boolean_choice"
+                }
+              },
+              "general_choice": {
+                "rawString": "{general_choice}",
+                "tokens": {
+                  "general_choice": "general_choice"
+                }
+              },
+              "if_else": {
+                "rawString": "{if_else}",
+                "tokens": {
+                  "if_else": "if_else"
+                }
+              },
+              "?": {
+                "rawString": "?",
+                "tokens": {}
+              },
+              "ternary": {
+                "rawString": "ternary",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["choice", "general choice"],
+            "entries": {
+              "choice": {
+                "rawString": "choice",
+                "tokens": {}
+              },
+              "general choice": {
+                "rawString": "general choice",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Condition", "True", "False", "Chosen"],
+            "entries": {
+              "Condition": {
+                "rawString": "Condition",
+                "tokens": {}
+              },
+              "True": {
+                "rawString": "True",
+                "tokens": {}
+              },
+              "False": {
+                "rawString": "False",
+                "tokens": {}
+              },
+              "Chosen": {
+                "rawString": "Chosen",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "constant": {
+          "displayName": {
+            "rawString": "Constant",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "A copy of the first input value.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "anyConstant",
+              "const",
+              "constant",
+              "generalConstant",
+              "K",
+              "any_constant",
+              "general_constant"
+            ],
+            "entries": {
+              "anyConstant": {
+                "rawString": "{anyConstant}",
+                "tokens": {
+                  "anyConstant": "anyConstant"
+                }
+              },
+              "const": {
+                "rawString": "const",
+                "tokens": {}
+              },
+              "constant": {
+                "rawString": "constant",
+                "tokens": {}
+              },
+              "generalConstant": {
+                "rawString": "{generalConstant}",
+                "tokens": {
+                  "generalConstant": "generalConstant"
+                }
+              },
+              "K": {
+                "rawString": "{K}",
+                "tokens": {
+                  "K": "K"
+                }
+              },
+              "any_constant": {
+                "rawString": "{any_constant}",
+                "tokens": {
+                  "any_constant": "any_constant"
+                }
+              },
+              "general_constant": {
+                "rawString": "{general_constant}",
+                "tokens": {
+                  "general_constant": "general_constant"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["constant", "general constant"],
+            "entries": {
+              "constant": {
+                "rawString": "constant",
+                "tokens": {}
+              },
+              "general constant": {
+                "rawString": "general constant",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Constant", "Dummy", "Result"],
+            "entries": {
+              "Constant": {
+                "rawString": "Constant",
+                "tokens": {}
+              },
+              "Dummy": {
+                "rawString": "Dummy",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "identity": {
+          "displayName": {
+            "rawString": "Identity",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "A copy of the input value.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "anyIdentity",
+              "generalIdentity",
+              "id",
+              "identity",
+              "any_identity",
+              "general_identity"
+            ],
+            "entries": {
+              "anyIdentity": {
+                "rawString": "{anyIdentity}",
+                "tokens": {
+                  "anyIdentity": "anyIdentity"
+                }
+              },
+              "generalIdentity": {
+                "rawString": "{generalIdentity}",
+                "tokens": {
+                  "generalIdentity": "generalIdentity"
+                }
+              },
+              "id": {
+                "rawString": "id",
+                "tokens": {}
+              },
+              "identity": {
+                "rawString": "identity",
+                "tokens": {}
+              },
+              "any_identity": {
+                "rawString": "{any_identity}",
+                "tokens": {
+                  "any_identity": "any_identity"
+                }
+              },
+              "general_identity": {
+                "rawString": "{general_identity}",
+                "tokens": {
+                  "general_identity": "general_identity"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["identity", "general identity"],
+            "entries": {
+              "identity": {
+                "rawString": "identity",
+                "tokens": {}
+              },
+              "general identity": {
+                "rawString": "general identity",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Input", "Copy"],
+            "entries": {
+              "Input": {
+                "rawString": "Input",
+                "tokens": {}
+              },
+              "Copy": {
+                "rawString": "Copy",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "isnotnull": {
+          "displayName": {
+            "rawString": "Is Not Null",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the given value is not null",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "anyIsNotNull",
+              "generalIsNotNull",
+              "isNotNull",
+              "nullableIsNotNull",
+              "notNull",
+              "any_is_not_null",
+              "general_is_not_null",
+              "is_not_null",
+              "nullable_is_not_null",
+              "not_null"
+            ],
+            "entries": {
+              "anyIsNotNull": {
+                "rawString": "{anyIsNotNull}",
+                "tokens": {
+                  "anyIsNotNull": "anyIsNotNull"
+                }
+              },
+              "generalIsNotNull": {
+                "rawString": "{generalIsNotNull}",
+                "tokens": {
+                  "generalIsNotNull": "generalIsNotNull"
+                }
+              },
+              "isNotNull": {
+                "rawString": "{isNotNull}",
+                "tokens": {
+                  "isNotNull": "isNotNull"
+                }
+              },
+              "nullableIsNotNull": {
+                "rawString": "{nullableIsNotNull}",
+                "tokens": {
+                  "nullableIsNotNull": "nullableIsNotNull"
+                }
+              },
+              "notNull": {
+                "rawString": "{notNull}",
+                "tokens": {
+                  "notNull": "notNull"
+                }
+              },
+              "any_is_not_null": {
+                "rawString": "{any_is_not_null}",
+                "tokens": {
+                  "any_is_not_null": "any_is_not_null"
+                }
+              },
+              "general_is_not_null": {
+                "rawString": "{general_is_not_null}",
+                "tokens": {
+                  "general_is_not_null": "general_is_not_null"
+                }
+              },
+              "is_not_null": {
+                "rawString": "{is_not_null}",
+                "tokens": {
+                  "is_not_null": "is_not_null"
+                }
+              },
+              "nullable_is_not_null": {
+                "rawString": "{nullable_is_not_null}",
+                "tokens": {
+                  "nullable_is_not_null": "nullable_is_not_null"
+                }
+              },
+              "not_null": {
+                "rawString": "{not_null}",
+                "tokens": {
+                  "not_null": "not_null"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is not null", "general is not null"],
+            "entries": {
+              "is not null": {
+                "rawString": "is not null",
+                "tokens": {}
+              },
+              "general is not null": {
+                "rawString": "general is not null",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Nullable", "Not Null"],
+            "entries": {
+              "Nullable": {
+                "rawString": "Nullable",
+                "tokens": {}
+              },
+              "Not Null": {
+                "rawString": "Not Null",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "isnull": {
+          "displayName": {
+            "rawString": "Is Null",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the given value is null",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "anyIsNull",
+              "generalIsnull",
+              "isnull",
+              "isNull",
+              "null",
+              "nullableIsnull",
+              "any_is_null",
+              "GENERAL_IS_NULL",
+              "general_isnull",
+              "is_null",
+              "nullable_isnull"
+            ],
+            "entries": {
+              "anyIsNull": {
+                "rawString": "{anyIsNull}",
+                "tokens": {
+                  "anyIsNull": "anyIsNull"
+                }
+              },
+              "generalIsnull": {
+                "rawString": "{generalIsnull}",
+                "tokens": {
+                  "generalIsnull": "generalIsnull"
+                }
+              },
+              "isnull": {
+                "rawString": "isnull",
+                "tokens": {}
+              },
+              "isNull": {
+                "rawString": "{isNull}",
+                "tokens": {
+                  "isNull": "isNull"
+                }
+              },
+              "null": {
+                "rawString": "null",
+                "tokens": {}
+              },
+              "nullableIsnull": {
+                "rawString": "{nullableIsnull}",
+                "tokens": {
+                  "nullableIsnull": "nullableIsnull"
+                }
+              },
+              "any_is_null": {
+                "rawString": "{any_is_null}",
+                "tokens": {
+                  "any_is_null": "any_is_null"
+                }
+              },
+              "GENERAL_IS_NULL": {
+                "rawString": "{GENERAL_IS_NULL}",
+                "tokens": {
+                  "GENERAL_IS_NULL": "GENERAL_IS_NULL"
+                }
+              },
+              "general_isnull": {
+                "rawString": "{general_isnull}",
+                "tokens": {
+                  "general_isnull": "general_isnull"
+                }
+              },
+              "is_null": {
+                "rawString": "{is_null}",
+                "tokens": {
+                  "is_null": "is_null"
+                }
+              },
+              "nullable_isnull": {
+                "rawString": "{nullable_isnull}",
+                "tokens": {
+                  "nullable_isnull": "nullable_isnull"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is null", "general is null"],
+            "entries": {
+              "is null": {
+                "rawString": "is null",
+                "tokens": {}
+              },
+              "general is null": {
+                "rawString": "general is null",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Nullable", "Is Null"],
+            "entries": {
+              "Nullable": {
+                "rawString": "Nullable",
+                "tokens": {}
+              },
+              "Is Null": {
+                "rawString": "Is Null",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "join": {
+          "displayName": {
+            "rawString": "Join",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "generalJoin",
+              "join",
+              "stringJoin",
+              "general_join",
+              "string_join"
+            ],
+            "entries": {
+              "generalJoin": {
+                "rawString": "{generalJoin}",
+                "tokens": {
+                  "generalJoin": "generalJoin"
+                }
+              },
+              "join": {
+                "rawString": "join",
+                "tokens": {}
+              },
+              "stringJoin": {
+                "rawString": "{stringJoin}",
+                "tokens": {
+                  "stringJoin": "stringJoin"
+                }
+              },
+              "general_join": {
+                "rawString": "{general_join}",
+                "tokens": {
+                  "general_join": "general_join"
+                }
+              },
+              "string_join": {
+                "rawString": "{string_join}",
+                "tokens": {
+                  "string_join": "string_join"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["join", "general join"],
+            "entries": {
+              "join": {
+                "rawString": "join",
+                "tokens": {}
+              },
+              "general join": {
+                "rawString": "general join",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Delimiter", "Elements", "Joined"],
+            "entries": {
+              "Delimiter": {
+                "rawString": "Delimiter",
+                "tokens": {}
+              },
+              "Elements": {
+                "rawString": "Elements",
+                "tokens": {}
+              },
+              "Joined": {
+                "rawString": "Joined",
+                "tokens": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { NbtPath } from "lib/IntegratedDynamicsClasses/NBTFunctions/NbtPath";
 import { CompoundTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/CompoundTag";
 import {
@@ -12,6 +13,10 @@ import {
   splitInputBlobs,
   type EnvelopeKind,
 } from "lib/transformers/inputParser";
+import {
+  EN_US_STRING_CODEC,
+  type StringCodec,
+} from "lib/transformers/stringCodec";
 
 const ARRAY_TYPES: readonly number[] = [
   Tag.TAG_BYTE_ARRAY,
@@ -57,7 +62,10 @@ export const extractNbtBlobs = (text: string): NbtExtraction => {
         kind = envelope.kind;
       } else if (looksLikeCommand(blob)) {
         warnings.push(
-          `Blob ${lineIndex + 1}: this command has no NBT to format`
+          localize(
+            "message.warning.snbt.blob-s-this-command-has-no-nbt-to-format",
+            lineIndex + 1
+          )
         );
         return;
       } else {
@@ -65,9 +73,11 @@ export const extractNbtBlobs = (text: string): NbtExtraction => {
       }
     } catch (error) {
       warnings.push(
-        `Blob ${lineIndex + 1}: not valid SNBT (${
+        localize(
+          "message.warning.snbt.blob-s-not-valid-snbt-s",
+          lineIndex + 1,
           error instanceof Error ? error.message : String(error)
-        })`
+        )
       );
       return;
     }
@@ -87,16 +97,28 @@ export const buildNbtConstantAst = (blobs: NbtBlob[]): TypeAST.AST => {
   return { type: "List", value: constants };
 };
 
-export const encodeNbtPaste = (blobs: NbtBlob[], paste: string): string =>
-  compressWithInputState(buildNbtConstantAst(blobs), "snbt", {
-    format: "snbt",
-    mode: "raw",
-    rawText: paste,
-  });
+export const encodeNbtPaste = (
+  blobs: NbtBlob[],
+  paste: string,
+  codec: StringCodec = EN_US_STRING_CODEC
+): string =>
+  compressWithInputState(
+    buildNbtConstantAst(blobs),
+    "snbt",
+    {
+      format: "snbt",
+      mode: "raw",
+      rawText: paste,
+    },
+    codec
+  );
 
-export const decodeNbtPaste = (code: string): string | null => {
+export const decodeNbtPaste = (
+  code: string,
+  codec: StringCodec = EN_US_STRING_CODEC
+): string | null => {
   try {
-    const section = decodeInputStateFromCompressed(code, "snbt");
+    const section = decodeInputStateFromCompressed(code, "snbt", codec);
     return section?.mode === "raw" ? section.rawText : null;
   } catch {
     return null;
@@ -298,18 +320,25 @@ const finalize = (
   if (verification.ok) return { path: candidate };
   if (verification.invalid) {
     return {
-      error: `The generated path "${candidate}" is not a valid 1.19.2 path.`,
+      error: localize(
+        "message.error.snbt.the-generated-path-s-is-not-a-valid-1-19-2-path",
+        candidate
+      ),
     };
   }
   if (verification.extra > 0) {
     return {
-      error: `The shortest path also matches ${verification.extra} other ${
+      error: localize(
+        "message.error.snbt.the-shortest-path-also-matches-s-other-s-so-it-was-n",
+        verification.extra,
         verification.extra === 1 ? "node" : "nodes"
-      }, so it was not used.`,
+      ),
     };
   }
   return {
-    error: "The shortest path does not match exactly the selected nodes.",
+    error: localize(
+      "message.error.snbt.the-shortest-path-does-not-match-exactly-the-selecte"
+    ),
   };
 };
 
@@ -361,15 +390,19 @@ const minimizeSiblings = (
     );
     if (impossible !== undefined) {
       return {
-        error: `The key "${impossible}" cannot be written in a [a,b] union (1.19.2 splits the union on commas and reads numeric names as indexes).`,
+        error: localize(
+          "message.error.snbt.the-key-s-cannot-be-written-in-a-a-b-union-1-19-2-sp",
+          impossible
+        ),
       };
     }
     return { candidate: `${parentPath}[${keys.join(",")}]` };
   }
 
   return {
-    error:
-      "These selections mix keys and list indexes, so one path cannot match exactly them.",
+    error: localize(
+      "message.error.snbt.these-selections-mix-keys-and-list-indexes-so-one-pa"
+    ),
   };
 };
 
@@ -378,14 +411,20 @@ export const minimizeNamedPath = (
   nodes: NbtTreeNode[]
 ): MinimizedPath => {
   if (nodes.length === 0) {
-    return { error: "Select a key in the tree and name it first." };
+    return {
+      error: localize(
+        "message.error.snbt.select-a-key-in-the-tree-and-name-it-first"
+      ),
+    };
   }
 
   if (nodes.length === 1) {
     const path = nodes[0]!.path;
     if (path === null) {
       return {
-        error: "This node cannot be addressed by a 1.19.2 path.",
+        error: localize(
+          "message.error.snbt.this-node-cannot-be-addressed-by-a-1-19-2-path"
+        ),
       };
     }
     return { path };
@@ -396,15 +435,20 @@ export const minimizeNamedPath = (
   );
   if (parentIds.size > 1) {
     return {
-      error:
-        "These selections do not share a parent, so one path cannot match exactly them.",
+      error: localize(
+        "message.error.snbt.these-selections-do-not-share-a-parent-so-one-path-c"
+      ),
     };
   }
 
   const parentSegments = nodes[0]!.segments.slice(0, -1);
   const parent = findNbtNode(root, parentSegments);
   if (parent === undefined) {
-    return { error: "The selections' parent is not in the active blob." };
+    return {
+      error: localize(
+        "message.error.snbt.the-selections-parent-is-not-in-the-active-blob"
+      ),
+    };
   }
 
   const parentPath = pathForSegments(parentSegments);
@@ -533,14 +577,20 @@ export const substituteTemplate = (
   );
 
   if (unknown.length > 0) {
-    return { ok: false, error: `Unknown path name "$${unknown[0]}"` };
+    return {
+      ok: false,
+      error: localize("message.error.snbt.unknown-path-name-s", unknown[0]),
+    };
   }
 
   const unsupported = findUnsupportedConstruct(substituted);
   if (unsupported !== null) {
     return {
       ok: false,
-      error: `1.19.2 NBT paths do not support "${unsupported}"`,
+      error: localize(
+        "message.error.snbt.1-19-2-nbt-paths-do-not-support-s",
+        unsupported
+      ),
     };
   }
 
@@ -549,9 +599,10 @@ export const substituteTemplate = (
   } catch (error) {
     return {
       ok: false,
-      error: `Not a valid 1.19.2 NBT path (${
+      error: localize(
+        "message.error.snbt.not-a-valid-1-19-2-nbt-path-s",
         error instanceof Error ? error.message : String(error)
-      })`,
+      ),
     };
   }
 

@@ -20,19 +20,49 @@ import ReaderAspectPage from "./pages/readers/ReaderAspectPage.vue";
 import { readerRegistry } from "./lib/IntegratedDynamicsClasses/readers/readerRegistry";
 import type { ReaderStatic } from "./lib/IntegratedDynamicsClasses/readers/ReaderBase";
 import { humanizeIdentifier } from "./lib/HelperClasses/UtilityFunctions";
+import {
+  normalizeSearchText,
+  searchVariants,
+} from "./lib/HelperClasses/SearchText";
+import {
+  getActiveLocale,
+  getAvailableLocales,
+  normalizeLocaleCode,
+  stripBasePath,
+  LOCALE_META,
+  localize,
+} from "./lib/i18n";
+import {
+  DEFAULT_PAGE_ID,
+  operatorPageId,
+  operatorSegments,
+  pagePath,
+  readerPageId,
+  readerSegments,
+  routeKey,
+  staticRouteSegments,
+  type RouteSegments,
+} from "./lib/siteRoutes";
+import { getAspectStrings } from "./lib/i18n/aspects";
+import {
+  operatorFallbackLabel,
+  tryGetOperatorStringsForClass,
+} from "./lib/i18n/operators";
 
 type FilePage = {
   kind: "page";
   id: string;
+  path: RouteSegments;
   label: string;
+  title?: string;
   component: Component;
   props?: Record<string, unknown>;
   tooltip?: string;
   categoryId?: string;
   searchIndex?: {
     nicknames: string[];
-    internalName: string;
-    description?: string;
+    internalName: string[];
+    description?: string[];
   };
 };
 
@@ -49,14 +79,12 @@ type MatchResult = {
   matchLength: number;
 };
 
-const normalizeSearchText = (value: string): string => {
-  return value
-    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
-    .replace(/[^a-zA-Z0-9]+/g, " ")
-    .toLowerCase()
-    .replace(/\s+/g, " ")
-    .trim();
-};
+const availableLocales = getAvailableLocales();
+const localeOptions = availableLocales.map((code) => ({
+  code,
+  name: LOCALE_META[code]?.name ?? code,
+}));
+const activeLocale = computed(() => getActiveLocale());
 
 const tokenizeNormalizedText = (value: string): string[] => {
   if (!value) return [];
@@ -71,18 +99,8 @@ const getNormalizedSearchLength = (value: string): number => {
   return compactNormalizedText(value).length;
 };
 
-const READER_TITLES: Record<string, string> = {
-  redstone: "Redstone Reader",
-  inventory: "Inventory Reader",
-  world: "World Reader",
-  fluid: "Fluid Reader",
-  network: "Network Reader",
-  block: "Block Reader",
-  entity: "Entity Reader",
-  extradimensional: "Extra-Dimensional Reader",
-  machine: "Machine Reader",
-  audio: "Audio Reader",
-};
+const getReaderTitle = (shortName: string): string =>
+  localize(`ui.readers.titles.${shortName}`);
 
 const getSingleWordDirectMatch = (
   candidates: string[],
@@ -163,13 +181,13 @@ const matchPageDirect = (
   if (isMultiWord) {
     return (
       getPhraseMatch(index.nicknames, normalizedQuery, 5) ??
-      getPhraseMatch([index.internalName], normalizedQuery, 6)
+      getPhraseMatch(index.internalName, normalizedQuery, 6)
     );
   }
 
   return (
     getSingleWordDirectMatch(index.nicknames, normalizedQuery, 1, 3) ??
-    getSingleWordDirectMatch([index.internalName], normalizedQuery, 2, 4)
+    getSingleWordDirectMatch(index.internalName, normalizedQuery, 2, 4)
   );
 };
 
@@ -179,54 +197,59 @@ const matchPageDescription = (
 ): MatchResult | null => {
   if (!index.description) return null;
   const compactQuery = compactNormalizedText(normalizedQuery);
+  const matches = index.description.filter((candidate) => {
+    if (normalizedQuery.includes(" ")) {
+      return (
+        candidate.includes(normalizedQuery) ||
+        compactNormalizedText(candidate).includes(compactQuery)
+      );
+    }
 
-  if (normalizedQuery.includes(" ")) {
-    return index.description.includes(normalizedQuery) ||
-      compactNormalizedText(index.description).includes(compactQuery)
-      ? {
-          tier: 7,
-          matchLength: index.description.length,
-        }
-      : null;
-  }
+    return candidate.includes(normalizedQuery);
+  });
 
-  return index.description.includes(normalizedQuery)
-    ? {
-        tier: 7,
-        matchLength: index.description.length,
-      }
-    : null;
+  if (matches.length === 0) return null;
+
+  return {
+    tier: 7,
+    matchLength: Math.min(...matches.map((candidate) => candidate.length)),
+  };
 };
 
 const startingOutPages: FilePage[] = [
   {
     kind: "page",
     id: "starting-out-logic-programmer-and-labeller",
-    label: "Logic programmer and labeller",
+    path: staticRouteSegments("starting-out-logic-programmer-and-labeller"),
+    label: localize("ui.app.startingOut.logicProgrammerAndLabeller"),
     component: LogicProgrammerAndLabellerPage,
   },
   {
     kind: "page",
     id: "starting-out-data-types",
-    label: "Data types",
+    path: staticRouteSegments("starting-out-data-types"),
+    label: localize("ui.app.startingOut.dataTypes"),
     component: DataTypesPage,
   },
   {
     kind: "page",
     id: "starting-out-readers-and-writers",
-    label: "Readers and writers",
+    path: staticRouteSegments("starting-out-readers-and-writers"),
+    label: localize("ui.app.startingOut.readersAndWriters"),
     component: ReadersAndWritersPage,
   },
   {
     kind: "page",
     id: "starting-out-materializer",
-    label: "Materializer",
+    path: staticRouteSegments("starting-out-materializer"),
+    label: localize("ui.app.startingOut.materializer"),
     component: MaterializerPage,
   },
   {
     kind: "page",
     id: "starting-out-delayer",
-    label: "Delayer",
+    path: staticRouteSegments("starting-out-delayer"),
+    label: localize("ui.app.startingOut.delayer"),
     component: DelayerPage,
   },
 ];
@@ -239,24 +262,27 @@ const operatorPages: FilePage[] = Object.keys(operatorRegistry)
     ] as {
       symbol?: string;
       interactName?: string;
-      fullDisplayName?: string;
-      nicknames?: string[];
+      operatorName?: string;
+      stringsKey?: string;
       internalName?: string;
-      tooltipInfo?: string;
       kind?: string;
     };
+    const strings = tryGetOperatorStringsForClass(operatorClass);
 
     return {
       kind: "page" as const,
-      id: `operator-${key}`,
+      id: operatorPageId(key),
+      path: operatorSegments(operatorClass.kind ?? "misc", key),
       label: operatorClass.symbol ?? key,
-      tooltip:
-        operatorClass.fullDisplayName ?? operatorClass.interactName ?? key,
+      title: `${strings?.fullDisplayName || operatorFallbackLabel(operatorClass)}${
+        operatorClass.symbol ? ` (${operatorClass.symbol})` : ""
+      }`,
+      tooltip: strings?.fullDisplayName || operatorFallbackLabel(operatorClass),
       searchIndex: {
-        nicknames: (operatorClass.nicknames ?? []).map(normalizeSearchText),
-        internalName: normalizeSearchText(operatorClass.internalName ?? ""),
-        description: operatorClass.tooltipInfo
-          ? normalizeSearchText(operatorClass.tooltipInfo)
+        nicknames: (strings?.nicknames ?? []).flatMap(searchVariants),
+        internalName: searchVariants(operatorClass.internalName ?? ""),
+        description: strings?.tooltipInfo
+          ? searchVariants(strings.tooltipInfo)
           : undefined,
       },
       component: OperatorPage,
@@ -288,35 +314,37 @@ const operatorFolderPages: FolderPage[] = Array.from(
 const readerFolderPages: FolderPage[] = Object.values(readerRegistry)
   .map((readerClass) => {
     const reader = readerClass as unknown as ReaderStatic;
-    const title =
-      READER_TITLES[reader.shortName] ?? `${reader.shortName} Reader`;
+    const title = getReaderTitle(reader.shortName);
     const readerNames = [reader.shortName, reader.typeName, title];
     const pages: FilePage[] = Object.entries(reader.aspects).map(
-      ([aspectKey, aspect]) => ({
-        kind: "page" as const,
-        id: `reader-${reader.shortName}-${aspectKey
-          .toLowerCase()
-          .replace(/_/g, "-")}`,
-        label: aspect.fullDisplayName,
-        tooltip: aspect.displayName,
-        searchIndex: {
-          nicknames: [
-            ...aspect.nicknames,
-            aspect.fullDisplayName,
-            aspect.displayName,
-            ...readerNames,
-          ].map(normalizeSearchText),
-          internalName: normalizeSearchText(aspectKey),
-          description: aspect.tooltipInfo
-            ? normalizeSearchText(aspect.tooltipInfo)
-            : undefined,
-        },
-        component: ReaderAspectPage,
-        props: {
-          readerKey: reader.typeName,
-          aspectKey,
-        },
-      })
+      ([aspectKey]) => {
+        const strings = getAspectStrings(reader.shortName, aspectKey);
+
+        return {
+          kind: "page" as const,
+          id: readerPageId(reader.shortName, aspectKey),
+          path: readerSegments(reader.shortName, aspectKey),
+          label: strings.fullDisplayName,
+          tooltip: strings.displayName,
+          searchIndex: {
+            nicknames: [
+              ...strings.nicknames,
+              strings.fullDisplayName,
+              strings.displayName,
+              ...readerNames,
+            ].flatMap(searchVariants),
+            internalName: searchVariants(aspectKey),
+            description: strings.tooltipInfo
+              ? searchVariants(strings.tooltipInfo)
+              : undefined,
+          },
+          component: ReaderAspectPage,
+          props: {
+            readerKey: reader.typeName,
+            aspectKey,
+          },
+        };
+      }
     );
     return {
       kind: "folder" as const,
@@ -330,68 +358,76 @@ const readerFolderPages: FolderPage[] = Object.values(readerRegistry)
 const sections: NavItem[] = [
   {
     kind: "page",
-    id: "transformers",
-    label: "Transformers",
+    id: DEFAULT_PAGE_ID,
+    path: staticRouteSegments(DEFAULT_PAGE_ID),
+    label: localize("ui.app.pages.transformers"),
     component: TransformersPage,
   },
   {
     kind: "page",
     id: "nbt-tools",
-    label: "NBT tools",
+    path: staticRouteSegments("nbt-tools"),
+    label: localize("ui.app.pages.nbtTools"),
     component: NbtToolsPage,
   },
   {
     kind: "folder",
     id: "starting-out",
-    label: "Starting out",
+    label: localize("ui.app.pages.startingOut"),
     children: startingOutPages,
   },
   {
     kind: "page",
     id: "advanced",
-    label: "Advanced",
+    path: staticRouteSegments("advanced"),
+    label: localize("ui.app.pages.advanced"),
     component: AdvancedPage,
   },
   {
     kind: "folder",
     id: "operators",
-    label: "Operators",
+    label: localize("ui.app.pages.operators"),
     children: operatorFolderPages,
   },
   {
     kind: "folder",
     id: "readers",
-    label: "Readers",
+    label: localize("ui.app.pages.readers"),
     children: readerFolderPages,
   },
   {
     kind: "page",
     id: "integrated-tunnels",
-    label: "Integrated Tunnels",
+    path: staticRouteSegments("integrated-tunnels"),
+    label: localize("ui.app.pages.integratedTunnels"),
     component: IntegratedTunnelsPage,
   },
   {
     kind: "page",
     id: "integrated-terminals",
-    label: "Integrated Terminals",
+    path: staticRouteSegments("integrated-terminals"),
+    label: localize("ui.app.pages.integratedTerminals"),
     component: IntegratedTerminalsPage,
   },
   {
     kind: "page",
     id: "integrated-crafting",
-    label: "Integrated Crafting",
+    path: staticRouteSegments("integrated-crafting"),
+    label: localize("ui.app.pages.integratedCrafting"),
     component: IntegratedCraftingPage,
   },
   {
     kind: "page",
     id: "integrated-scripting",
-    label: "Integrated Scripting",
+    path: staticRouteSegments("integrated-scripting"),
+    label: localize("ui.app.pages.integratedScripting"),
     component: IntegratedScriptingPage,
   },
   {
     kind: "page",
     id: "integrated-mekanism",
-    label: "Integrated Mekanism",
+    path: staticRouteSegments("integrated-mekanism"),
+    label: localize("ui.app.pages.integratedMekanism"),
     component: IntegratedMekanismPage,
   },
 ];
@@ -413,7 +449,20 @@ const flattenItems = (items: NavItem[]): FilePage[] => {
   );
 };
 
-const selectedPageId = ref("transformers");
+const selectedPageId = ref(DEFAULT_PAGE_ID);
+const BASE_URL = import.meta.env.BASE_URL;
+const LOCALE_STORAGE_KEY = "idl.locale";
+
+const pageByRouteKey = computed(() => {
+  const pages = new Map<string, FilePage>();
+  for (const page of allPages.value) {
+    pages.set(routeKey(page.path), page);
+  }
+  return pages;
+});
+
+const defaultPage = (): FilePage | undefined =>
+  allPages.value.find((page) => page.id === DEFAULT_PAGE_ID);
 
 const allPages = computed(() => flattenItems(sections));
 
@@ -439,6 +488,18 @@ const pageFolderMap = computed(() => {
 const selectedPage = computed(() => {
   return allPages.value.find((page) => page.id === selectedPageId.value);
 });
+
+watch(
+  [selectedPage, activeLocale],
+  () => {
+    const label =
+      selectedPage.value?.title ??
+      selectedPage.value?.label ??
+      selectedPageId.value;
+    document.title = localize("ui.app.title", label);
+  },
+  { immediate: true }
+);
 
 const normalizedNavSearch = computed(() =>
   normalizeSearchText(navSearch.value)
@@ -541,10 +602,104 @@ const visibleSections = computed<NavItem[]>(() => {
   });
 });
 
-const normalizeHashPageId = (hash: string): string | undefined => {
-  const pageId = decodeURIComponent(hash.replace(/^#/, "").trim());
-  if (!pageId) return undefined;
+const pathSegments = (pathname: string): string[] =>
+  stripBasePath(pathname, BASE_URL)
+    .split("/")
+    .filter((segment) => segment !== "")
+    .map((segment) => {
+      try {
+        return decodeURIComponent(segment);
+      } catch {
+        return segment;
+      }
+    });
+
+const pageForSegments = (segments: RouteSegments): FilePage | undefined =>
+  pageByRouteKey.value.get(routeKey(segments));
+
+const localeFromSegments = (
+  segments: readonly string[]
+): string | undefined => {
+  const [first] = segments;
+  if (first === undefined) return undefined;
+  const candidate = normalizeLocaleCode(first);
+  return getAvailableLocales().includes(candidate) ? candidate : undefined;
+};
+
+const storedLocale = (): string | undefined => {
+  try {
+    return window.localStorage.getItem(LOCALE_STORAGE_KEY) ?? undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+const storeLocale = (code: string): void => {
+  try {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, code);
+  } catch {}
+};
+
+const matchBrowserLocale = (tag: string): string | undefined => {
+  const supported = getAvailableLocales();
+  const normalized = normalizeLocaleCode(tag);
+  if (supported.includes(normalized)) return normalized;
+  const language = normalized.split("_")[0]?.toLowerCase();
+  if (language === undefined || language === "") return undefined;
+  return supported.find(
+    (code) => code.split("_")[0]?.toLowerCase() === language
+  );
+};
+
+const preferredLocale = (): string => {
+  const stored = storedLocale();
+  if (stored !== undefined && getAvailableLocales().includes(stored)) {
+    return stored;
+  }
+
+  const tags =
+    typeof navigator === "undefined"
+      ? []
+      : (navigator.languages ?? [navigator.language]);
+
+  for (const tag of tags) {
+    const match = matchBrowserLocale(tag);
+    if (match !== undefined) return match;
+  }
+
+  return getActiveLocale();
+};
+
+const pageIdFromHash = (): string | undefined => {
+  const raw = window.location.hash.replace(/^#/, "").trim();
+  if (raw === "") return undefined;
+
+  let pageId = raw;
+  try {
+    pageId = decodeURIComponent(raw);
+  } catch {}
+
   return allPages.value.some((page) => page.id === pageId) ? pageId : undefined;
+};
+
+const setPageUrl = (
+  segments: RouteSegments,
+  locale: string,
+  mode: "push" | "replace"
+): void => {
+  const url = new URL(window.location.href);
+  url.pathname = pagePath(locale, segments, BASE_URL);
+  if (pageIdFromHash() !== undefined) url.hash = "";
+  if (mode === "push") {
+    window.history.pushState({}, "", url);
+  } else {
+    window.history.replaceState({}, "", url);
+  }
+};
+
+const applyPage = (page: FilePage): void => {
+  selectedPageId.value = page.id;
+  expandFolderForPage(page.id);
 };
 
 const expandFolderForPage = (pageId: string): void => {
@@ -554,15 +709,71 @@ const expandFolderForPage = (pageId: string): void => {
   }
 };
 
-const syncPageFromHash = (): void => {
-  const pageId = normalizeHashPageId(window.location.hash);
-  if (!pageId) return;
-  selectedPageId.value = pageId;
-  expandFolderForPage(pageId);
+const syncFromLocation = (): void => {
+  const segments = pathSegments(window.location.pathname);
+  const locale = localeFromSegments(segments);
+
+  if (locale === undefined) {
+    const legacyId = pageIdFromHash();
+    const legacyPage =
+      legacyId === undefined
+        ? undefined
+        : allPages.value.find((page) => page.id === legacyId);
+    const page = legacyPage ?? pageForSegments(segments) ?? defaultPage();
+
+    const url = new URL(window.location.href);
+    url.pathname = pagePath(preferredLocale(), page?.path ?? [], BASE_URL);
+    window.location.replace(url.toString());
+    return;
+  }
+
+  if (locale !== getActiveLocale()) {
+    window.location.reload();
+    return;
+  }
+
+  const legacyId = pageIdFromHash();
+  if (legacyId !== undefined) {
+    const legacyPage = allPages.value.find((page) => page.id === legacyId);
+    if (legacyPage !== undefined) {
+      applyPage(legacyPage);
+      setPageUrl(legacyPage.path, locale, "replace");
+      return;
+    }
+  }
+
+  const page = pageForSegments(segments.slice(1));
+  if (page !== undefined) {
+    applyPage(page);
+    return;
+  }
+
+  const fallback = defaultPage();
+  if (fallback !== undefined) {
+    applyPage(fallback);
+    setPageUrl(fallback.path, locale, "replace");
+  }
+};
+
+const navigateTo = (pageId: string): void => {
+  const page = allPages.value.find((item) => item.id === pageId);
+  if (page === undefined) return;
+  setPageUrl(page.path, getActiveLocale(), "push");
+  applyPage(page);
 };
 
 const openPage = (pageId: string): void => {
-  selectedPageId.value = pageId;
+  navigateTo(pageId);
+};
+
+const pageHref = (page: FilePage): string =>
+  pagePath(activeLocale.value, page.path, BASE_URL);
+
+const onPageLinkClick = (event: MouseEvent, pageId: string): void => {
+  if (event.defaultPrevented || event.button !== 0) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openPage(pageId);
 };
 
 const toggleFolder = (folderId: string): void => {
@@ -571,11 +782,6 @@ const toggleFolder = (folderId: string): void => {
 
 watch(selectedPageId, (pageId) => {
   expandFolderForPage(pageId);
-
-  const nextHash = `#${encodeURIComponent(pageId)}`;
-  if (window.location.hash !== nextHash) {
-    window.location.hash = nextHash;
-  }
 });
 
 watch(normalizedNavSearch, (query) => {
@@ -588,37 +794,71 @@ watch(normalizedNavSearch, (query) => {
   }
 });
 
-onMounted(() => {
-  syncPageFromHash();
+const switchLocale = (event: Event): void => {
+  const code = normalizeLocaleCode((event.target as HTMLSelectElement).value);
 
-  if (!window.location.hash) {
-    window.location.hash = `#${encodeURIComponent(selectedPageId.value)}`;
+  if (code === activeLocale.value) {
+    return;
   }
 
-  window.addEventListener("hashchange", syncPageFromHash);
+  storeLocale(code);
+
+  const page = allPages.value.find((item) => item.id === selectedPageId.value);
+  const url = new URL(window.location.href);
+  url.pathname = pagePath(code, page?.path ?? [], BASE_URL);
+  window.location.assign(url.toString());
+};
+
+onMounted(() => {
+  syncFromLocation();
+
+  window.addEventListener("hashchange", syncFromLocation);
+  window.addEventListener("popstate", syncFromLocation);
 });
 
 onBeforeUnmount(() => {
-  window.removeEventListener("hashchange", syncPageFromHash);
+  window.removeEventListener("hashchange", syncFromLocation);
+  window.removeEventListener("popstate", syncFromLocation);
 });
 </script>
 
 <template>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Navigation">
+    <aside class="sidebar" :aria-label="localize('ui.app.nav')">
       <div class="sidebar-header">
-        <h1>Integrated Dynamics</h1>
-        <p>Reference pages and generated operator docs.</p>
+        <h1>{{ localize("ui.app.brand") }}</h1>
+        <p>{{ localize("ui.app.tagline") }}</p>
       </div>
 
+      <label v-if="localeOptions.length > 1" class="sidebar-language">
+        <span class="sidebar-search-label">
+          {{ localize("ui.app.language") }}
+        </span>
+        <select
+          :value="activeLocale"
+          :aria-label="localize('ui.app.language')"
+          @change="switchLocale"
+        >
+          <option
+            v-for="locale in localeOptions"
+            :key="locale.code"
+            :value="locale.code"
+          >
+            {{ locale.name }}
+          </option>
+        </select>
+      </label>
+
       <label class="sidebar-search">
-        <span class="sidebar-search-label">Search tabs</span>
+        <span class="sidebar-search-label">{{
+          localize("ui.app.searchTabs")
+        }}</span>
         <input
           v-model="navSearch"
           class="sidebar-search-input"
           type="text"
-          placeholder="Search..."
-          aria-label="Search tabs"
+          :placeholder="localize('ui.common.search')"
+          :aria-label="localize('ui.app.searchTabs')"
         />
       </label>
 
@@ -628,16 +868,16 @@ onBeforeUnmount(() => {
           :key="section.id"
           class="sidebar-section"
         >
-          <button
+          <a
             v-if="section.kind === 'page'"
-            type="button"
             class="file-row top-level-file"
             :class="{ active: section.id === selectedPageId }"
-            @click="openPage(section.id)"
+            :href="pageHref(section)"
+            @click="onPageLinkClick($event, section.id)"
           >
             <span class="file-icon" aria-hidden="true">•</span>
             <span class="file-label">{{ section.label }}</span>
-          </button>
+          </a>
 
           <template v-else>
             <button
@@ -653,17 +893,17 @@ onBeforeUnmount(() => {
 
             <div v-if="!collapsedFolders[section.id]" class="file-list">
               <template v-for="item in section.children" :key="item.id">
-                <button
+                <a
                   v-if="item.kind === 'page'"
-                  type="button"
                   class="file-row"
                   :class="{ active: item.id === selectedPageId }"
                   :title="item.tooltip"
-                  @click="openPage(item.id)"
+                  :href="pageHref(item)"
+                  @click="onPageLinkClick($event, item.id)"
                 >
                   <span class="file-icon" aria-hidden="true">•</span>
                   <span class="file-label">{{ item.label }}</span>
-                </button>
+                </a>
 
                 <template v-else>
                   <button
@@ -682,17 +922,17 @@ onBeforeUnmount(() => {
                     class="file-list nested-file-list"
                   >
                     <template v-for="page in item.children" :key="page.id">
-                      <button
+                      <a
                         v-if="page.kind === 'page'"
-                        type="button"
                         class="file-row"
                         :class="{ active: page.id === selectedPageId }"
                         :title="page.tooltip"
-                        @click="openPage(page.id)"
+                        :href="pageHref(page)"
+                        @click="onPageLinkClick($event, page.id)"
                       >
                         <span class="file-icon" aria-hidden="true">•</span>
                         <span class="file-label">{{ page.label }}</span>
-                      </button>
+                      </a>
                     </template>
                   </div>
                 </template>
@@ -710,7 +950,7 @@ onBeforeUnmount(() => {
         v-bind="selectedPage.props"
       />
       <section v-else class="doc-page">
-        <h2>Select a page</h2>
+        <h2>{{ localize("ui.common.selectPage") }}</h2>
       </section>
     </main>
   </div>

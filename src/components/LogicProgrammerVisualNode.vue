@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { operatorRegistry } from "lib";
+import { localize } from "lib/i18n";
+import {
+  getOperatorStringsForClass,
+  operatorFallbackLabel,
+} from "lib/i18n/operators";
 
 defineOptions({ name: "LogicProgrammerVisualNode" });
 
@@ -11,13 +16,23 @@ const props = defineProps<{
 const getOperatorDisplay = (opName: TypeOperatorKey) => {
   const operatorClass = operatorRegistry[
     opName as keyof typeof operatorRegistry
-  ] as {
-    interactName?: string;
-    symbol?: string;
-  };
+  ] as
+    | {
+        kind?: string;
+        operatorName?: string;
+        stringsKey?: string;
+        symbol?: string;
+      }
+    | undefined;
+
+  const strings = operatorClass
+    ? getOperatorStringsForClass(operatorClass)
+    : undefined;
 
   return {
-    title: operatorClass?.interactName ?? opName,
+    title:
+      strings?.displayName ||
+      (operatorClass ? operatorFallbackLabel(operatorClass) : opName),
     symbol: operatorClass?.symbol ?? opName,
   };
 };
@@ -51,17 +66,17 @@ const title = computed(() => {
     case "Curry":
       return props.ast.base.type === "Operator"
         ? getOperatorDisplay(props.ast.base.opName).title
-        : "Apply";
+        : localize("ui.common.visual.apply");
     case "Pipe":
-      return "Pipe";
+      return localize("ui.common.visual.pipe");
     case "Pipe2":
-      return "Pipe2";
+      return localize("ui.common.visual.pipe2");
     case "Flip":
-      return "Flip";
+      return localize("ui.common.visual.flip");
     case "List":
-      return "List";
+      return localize("ui.common.visual.list");
     case "Variable":
-      return "Variable";
+      return localize("ui.common.visual.variable");
     default:
       return props.ast.type;
   }

@@ -1,0 +1,2333 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "entity": {
+          "name": {
+            "rawString": "개체",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "개체 {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "entity": {
+        "age": {
+          "displayName": {
+            "rawString": "개체 나이",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체의 나이.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["age", "entityAge", "EntityAge", "entity_age"],
+            "entries": {
+              "age": null,
+              "entityAge": null,
+              "EntityAge": null,
+              "entity_age": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity age", "개체 나이", "entity entity age"],
+            "entries": {
+              "entity age": null,
+              "개체 나이": {
+                "rawString": "개체 나이",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity age": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Age"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Age": null
+            }
+          }
+        },
+        "armorinventory": {
+          "displayName": {
+            "rawString": "방어구 인벤토리",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "개체가 방어구로 입고있는 아이템의 목록",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "armorinventory",
+              "armorInventory",
+              "entityArmor",
+              "entityArmorinventory",
+              "entityArmorInventory",
+              "EntityArmorinventory",
+              "armor_inventory",
+              "entity_armor",
+              "entity_armor_inventory",
+              "entity_armorinventory"
+            ],
+            "entries": {
+              "armorinventory": null,
+              "armorInventory": null,
+              "entityArmor": null,
+              "entityArmorinventory": null,
+              "entityArmorInventory": null,
+              "EntityArmorinventory": null,
+              "armor_inventory": null,
+              "entity_armor": null,
+              "entity_armor_inventory": null,
+              "entity_armorinventory": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "armor inventory",
+              "방어구 인벤토리",
+              "entity armor inventory"
+            ],
+            "entries": {
+              "armor inventory": null,
+              "방어구 인벤토리": {
+                "rawString": "방어구 인벤토리",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity armor inventory": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Armor"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Armor": null
+            }
+          }
+        },
+        "canbreed": {
+          "displayName": {
+            "rawString": "번식 가능 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 번식할 준비가 되었는가.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "canbreed",
+              "canBreed",
+              "entityCanbreed",
+              "entityCanBreed",
+              "EntityCanbreed",
+              "can_breed",
+              "entity_can_breed",
+              "entity_canbreed"
+            ],
+            "entries": {
+              "canbreed": null,
+              "canBreed": null,
+              "entityCanbreed": null,
+              "entityCanBreed": null,
+              "EntityCanbreed": null,
+              "can_breed": null,
+              "entity_can_breed": null,
+              "entity_canbreed": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity can breed",
+              "번식 가능 여부",
+              "entity entity can breed"
+            ],
+            "entries": {
+              "entity can breed": null,
+              "번식 가능 여부": {
+                "rawString": "번식 가능 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity can breed": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Breedable"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Breedable": null
+            }
+          }
+        },
+        "canbreedwith": {
+          "displayName": {
+            "rawString": "번식 가능 아이템 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "canbreedwith",
+              "canBreedWith",
+              "entityCanbreedwith",
+              "entityCanBreedWith",
+              "EntityCanbreedwith",
+              "can_breed_with",
+              "entity_can_breed_with",
+              "entity_canbreedwith"
+            ],
+            "entries": {
+              "canbreedwith": null,
+              "canBreedWith": null,
+              "entityCanbreedwith": null,
+              "entityCanBreedWith": null,
+              "EntityCanbreedwith": null,
+              "can_breed_with": null,
+              "entity_can_breed_with": null,
+              "entity_canbreedwith": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity can breed with",
+              "번식 가능 아이템 여부",
+              "entity entity can breed with"
+            ],
+            "entries": {
+              "entity can breed with": null,
+              "번식 가능 아이템 여부": {
+                "rawString": "번식 가능 아이템 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity can breed with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item", "Breedable"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Item": {
+                "rawString": "아이템",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Breedable": null
+            }
+          }
+        },
+        "deathsound": {
+          "displayName": {
+            "rawString": "개체 죽는 소리",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 죽는 소리.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "deathsound",
+              "entityDeathsound",
+              "entityDeathSound",
+              "EntityDeathsound",
+              "entity_death_sound",
+              "entity_deathsound"
+            ],
+            "entries": {
+              "deathsound": null,
+              "entityDeathsound": null,
+              "entityDeathSound": null,
+              "EntityDeathsound": null,
+              "entity_death_sound": null,
+              "entity_deathsound": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity death sound",
+              "개체 죽는 소리",
+              "entity entity death sound"
+            ],
+            "entries": {
+              "entity death sound": null,
+              "개체 죽는 소리": {
+                "rawString": "개체 죽는 소리",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity death sound": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Sound"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Sound": {
+                "rawString": "소리",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityenergycapacity": {
+          "displayName": {
+            "rawString": "개체 에너지 용량",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "이 개체의 에너지 용량.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityenergycapacity",
+              "entityEnergyCapacity",
+              "EntityEnergyCapacity",
+              "entityEntityenergycapacity",
+              "entity_energy_capacity",
+              "entity_entityenergycapacity"
+            ],
+            "entries": {
+              "entityenergycapacity": null,
+              "entityEnergyCapacity": null,
+              "EntityEnergyCapacity": null,
+              "entityEntityenergycapacity": null,
+              "entity_energy_capacity": null,
+              "entity_entityenergycapacity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity energy capacity",
+              "개체 에너지 용량",
+              "entity entity energy capacity"
+            ],
+            "entries": {
+              "entity energy capacity": null,
+              "개체 에너지 용량": {
+                "rawString": "개체 에너지 용량",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity energy capacity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Capacity"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Capacity": {
+                "rawString": "용량",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityenergystored": {
+          "displayName": {
+            "rawString": "개체에 저장된 에너지",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "이 개체에 저장된 에너지의 양",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEnergy",
+              "entityenergystored",
+              "entityEnergyStored",
+              "EntityEnergyStored",
+              "entityEntityenergystored",
+              "entity_energy",
+              "entity_energy_stored",
+              "entity_entityenergystored"
+            ],
+            "entries": {
+              "entityEnergy": null,
+              "entityenergystored": null,
+              "entityEnergyStored": null,
+              "EntityEnergyStored": null,
+              "entityEntityenergystored": null,
+              "entity_energy": null,
+              "entity_energy_stored": null,
+              "entity_entityenergystored": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity energy stored",
+              "개체에 저장된 에너지",
+              "entity entity energy stored"
+            ],
+            "entries": {
+              "entity energy stored": null,
+              "개체에 저장된 에너지": {
+                "rawString": "개체에 저장된 에너지",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity energy stored": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Stored"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Stored": null
+            }
+          }
+        },
+        "entityfluids": {
+          "displayName": {
+            "rawString": "개체 유체",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "이 개체에 들어있는 유체.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntityfluids",
+              "entityfluids",
+              "entityFluids",
+              "EntityFluids",
+              "entity_entityfluids",
+              "entity_fluids"
+            ],
+            "entries": {
+              "entityEntityfluids": null,
+              "entityfluids": null,
+              "entityFluids": null,
+              "EntityFluids": null,
+              "entity_entityfluids": null,
+              "entity_fluids": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity fluids", "개체 유체", "entity entity fluids"],
+            "entries": {
+              "entity fluids": null,
+              "개체 유체": {
+                "rawString": "개체 유체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity fluids": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Fluids"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Fluids": {
+                "rawString": "유체",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityitems": {
+          "displayName": {
+            "rawString": "개체 아이템 리스트",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "이 개체에 들어있는 아이템의 리스트.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntityitems",
+              "entityItemList",
+              "entityitems",
+              "entityItems",
+              "EntityItems",
+              "entity_entityitems",
+              "entity_item_list",
+              "entity_items"
+            ],
+            "entries": {
+              "entityEntityitems": null,
+              "entityItemList": null,
+              "entityitems": null,
+              "entityItems": null,
+              "EntityItems": null,
+              "entity_entityitems": null,
+              "entity_item_list": null,
+              "entity_items": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity items",
+              "개체 아이템 리스트",
+              "entity entity items"
+            ],
+            "entries": {
+              "entity items": null,
+              "개체 아이템 리스트": {
+                "rawString": "개체 아이템 리스트",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity items": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Items"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Items": null
+            }
+          }
+        },
+        "entityitemtooltip": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "entityEntityitemtooltip",
+              "entityEntityItemTooltip",
+              "entityitemtooltip",
+              "itemEntityTooltip",
+              "itemstackEntityTooltip",
+              "ItemstackEntityTooltip",
+              "entity_entity_item_tooltip",
+              "entity_entityitemtooltip",
+              "item_entity_tooltip",
+              "itemstack_entity_tooltip"
+            ],
+            "entries": {
+              "entityEntityitemtooltip": null,
+              "entityEntityItemTooltip": null,
+              "entityitemtooltip": null,
+              "itemEntityTooltip": null,
+              "itemstackEntityTooltip": null,
+              "ItemstackEntityTooltip": null,
+              "entity_entity_item_tooltip": null,
+              "entity_entityitemtooltip": null,
+              "item_entity_tooltip": null,
+              "itemstack_entity_tooltip": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity tooltip", "entity entity tooltip"],
+            "entries": {
+              "entity tooltip": null,
+              "entity entity tooltip": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item", "Tooltip"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Item": {
+                "rawString": "아이템",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Tooltip": null
+            }
+          }
+        },
+        "entitytype": {
+          "displayName": {
+            "rawString": "개체 유형",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "개체 유형 이름.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntitytype",
+              "entitytype",
+              "entityType",
+              "EntityType",
+              "entity_entitytype",
+              "entity_type"
+            ],
+            "entries": {
+              "entityEntitytype": null,
+              "entitytype": null,
+              "entityType": null,
+              "EntityType": null,
+              "entity_entitytype": null,
+              "entity_type": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity type", "개체 유형", "entity entity type"],
+            "entries": {
+              "entity type": null,
+              "개체 유형": {
+                "rawString": "개체 유형",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity type": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Type"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Type": null
+            }
+          }
+        },
+        "hasguiopen": {
+          "displayName": {
+            "rawString": "{GUI} 열고 있는지 여부",
+            "tokens": {
+              "GUI": "GUI"
+            },
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 플레이어가 외부 {GUI}를 열고 있는가.",
+            "tokens": {
+              "GUI": "GUI"
+            },
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHasguiopen",
+              "entityHasGuiOpen",
+              "hasguiopen",
+              "hasGuiOpen",
+              "playerHasGuiOpen",
+              "PlayerHasguiopen",
+              "entity_has_gui_open",
+              "entity_hasguiopen",
+              "has_gui_open",
+              "player_has_gui_open",
+              "player_hasguiopen"
+            ],
+            "entries": {
+              "entityHasguiopen": null,
+              "entityHasGuiOpen": null,
+              "hasguiopen": null,
+              "hasGuiOpen": null,
+              "playerHasGuiOpen": null,
+              "PlayerHasguiopen": null,
+              "entity_has_gui_open": null,
+              "entity_hasguiopen": null,
+              "has_gui_open": null,
+              "player_has_gui_open": null,
+              "player_hasguiopen": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "has gui open",
+              "gui 열고 있는지 여부",
+              "entity has gui open"
+            ],
+            "entries": {
+              "has gui open": null,
+              "gui 열고 있는지 여부": {
+                "rawString": "{gui} 열고 있는지 여부",
+                "tokens": {
+                  "gui": "gui"
+                },
+                "method": "upstream"
+              },
+              "entity has gui open": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Has GUI"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Has GUI": null
+            }
+          }
+        },
+        "health": {
+          "displayName": {
+            "rawString": "체력",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "개체의 체력",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHealth",
+              "EntityHealth",
+              "entityHealthValue",
+              "health",
+              "entity_health",
+              "entity_health_value",
+              "hp"
+            ],
+            "entries": {
+              "entityHealth": null,
+              "EntityHealth": null,
+              "entityHealthValue": null,
+              "health": null,
+              "entity_health": null,
+              "entity_health_value": null,
+              "hp": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["health", "체력", "entity health"],
+            "entries": {
+              "health": null,
+              "체력": {
+                "rawString": "체력",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity health": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Health"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Health": {
+                "rawString": "체력",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "height": {
+          "displayName": {
+            "rawString": "높이",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "개체의 높이",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHeight",
+              "EntityHeight",
+              "height",
+              "entity_height"
+            ],
+            "entries": {
+              "entityHeight": null,
+              "EntityHeight": null,
+              "height": null,
+              "entity_height": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["height", "높이", "entity height"],
+            "entries": {
+              "height": null,
+              "높이": {
+                "rawString": "높이",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity height": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Height"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Height": {
+                "rawString": "높이",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "helditem": {
+          "displayName": {
+            "rawString": "주요 손에 든 아이템",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 현재 주요 손에 들고 있는 아이템.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHelditem",
+              "entityHeldItem",
+              "entityHeldItemMain",
+              "EntityHelditemMain",
+              "helditem",
+              "heldItemMain",
+              "entity_held_item",
+              "entity_held_item_main",
+              "entity_helditem",
+              "entity_helditem_main",
+              "held_item_1",
+              "held_item_main"
+            ],
+            "entries": {
+              "entityHelditem": null,
+              "entityHeldItem": null,
+              "entityHeldItemMain": null,
+              "EntityHelditemMain": null,
+              "helditem": null,
+              "heldItemMain": null,
+              "entity_held_item": null,
+              "entity_held_item_main": null,
+              "entity_helditem": null,
+              "entity_helditem_main": null,
+              "held_item_1": null,
+              "held_item_main": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "held item mainhand",
+              "주요 손에 든 아이템",
+              "held itemstack mainhand",
+              "entity held item mainhand",
+              "entity held itemstack mainhand"
+            ],
+            "entries": {
+              "held item mainhand": null,
+              "주요 손에 든 아이템": {
+                "rawString": "주요 손에 든 아이템",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "held itemstack mainhand": null,
+              "entity held item mainhand": null,
+              "entity held itemstack mainhand": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Main Hand"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Main Hand": null
+            }
+          }
+        },
+        "helditemoffhand": {
+          "displayName": {
+            "rawString": "보조 손에 든 아이템",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "entityHeldItemOff",
+              "EntityHelditemOff",
+              "entityHelditemoffhand",
+              "entityHeldItemOffHand",
+              "heldItemOff",
+              "helditemoffhand",
+              "entity_held_item_off",
+              "entity_held_item_off_hand",
+              "entity_helditem_off",
+              "entity_helditemoffhand",
+              "held_item_2",
+              "held_item_off"
+            ],
+            "entries": {
+              "entityHeldItemOff": null,
+              "EntityHelditemOff": null,
+              "entityHelditemoffhand": null,
+              "entityHeldItemOffHand": null,
+              "heldItemOff": null,
+              "helditemoffhand": null,
+              "entity_held_item_off": null,
+              "entity_held_item_off_hand": null,
+              "entity_helditem_off": null,
+              "entity_helditemoffhand": null,
+              "held_item_2": null,
+              "held_item_off": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "held item offhand",
+              "보조 손에 든 아이템",
+              "held itemstack offhand",
+              "entity held item offhand",
+              "entity held itemstack offhand"
+            ],
+            "entries": {
+              "held item offhand": null,
+              "보조 손에 든 아이템": {
+                "rawString": "보조 손에 든 아이템",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "held itemstack offhand": null,
+              "entity held item offhand": null,
+              "entity held itemstack offhand": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Off Hand"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Off Hand": null
+            }
+          }
+        },
+        "hurtsound": {
+          "displayName": {
+            "rawString": "개체 맞는 소리",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 맞는 소리.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHurtsound",
+              "entityHurtSound",
+              "EntityHurtsound",
+              "hurtsound",
+              "entity_hurt_sound",
+              "entity_hurtsound"
+            ],
+            "entries": {
+              "entityHurtsound": null,
+              "entityHurtSound": null,
+              "EntityHurtsound": null,
+              "hurtsound": null,
+              "entity_hurt_sound": null,
+              "entity_hurtsound": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity hurt sound",
+              "개체 맞는 소리",
+              "entity entity hurt sound"
+            ],
+            "entries": {
+              "entity hurt sound": null,
+              "개체 맞는 소리": {
+                "rawString": "개체 맞는 소리",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity hurt sound": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Hurt Sound"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Hurt Sound": null
+            }
+          }
+        },
+        "inventory": {
+          "displayName": {
+            "rawString": "플레이어 인벤토리",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "플레이어가 들고있는 아이템의 목록.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityInventory",
+              "entityInventoryContents",
+              "EntityInventoryContents",
+              "entity_inventory",
+              "entity_inventory_contents"
+            ],
+            "entries": {
+              "entityInventory": null,
+              "entityInventoryContents": null,
+              "EntityInventoryContents": null,
+              "entity_inventory": null,
+              "entity_inventory_contents": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "player inventory",
+              "플레이어 인벤토리",
+              "entity player inventory"
+            ],
+            "entries": {
+              "player inventory": null,
+              "플레이어 인벤토리": {
+                "rawString": "플레이어 인벤토리",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity player inventory": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Inventory"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Inventory": {
+                "rawString": "인벤토리",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "isanimal": {
+          "displayName": {
+            "rawString": "동물 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 동물인가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsanimal",
+              "entityIsAnimal",
+              "EntityIsanimal",
+              "isanimal",
+              "isAnimal",
+              "entity_is_animal",
+              "entity_isanimal",
+              "is_animal"
+            ],
+            "entries": {
+              "entityIsanimal": null,
+              "entityIsAnimal": null,
+              "EntityIsanimal": null,
+              "isanimal": null,
+              "isAnimal": null,
+              "entity_is_animal": null,
+              "entity_isanimal": null,
+              "is_animal": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is animal", "동물 여부", "entity is animal"],
+            "entries": {
+              "is animal": null,
+              "동물 여부": {
+                "rawString": "동물 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is animal": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Animal"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Animal": null
+            }
+          }
+        },
+        "isburning": {
+          "displayName": {
+            "rawString": "불이 붙었는지 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "개체에 불이 붙었는가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsburning",
+              "entityIsBurning",
+              "EntityIsburning",
+              "isburning",
+              "isBurning",
+              "entity_is_burning",
+              "entity_isburning",
+              "is_burning"
+            ],
+            "entries": {
+              "entityIsburning": null,
+              "entityIsBurning": null,
+              "EntityIsburning": null,
+              "isburning": null,
+              "isBurning": null,
+              "entity_is_burning": null,
+              "entity_isburning": null,
+              "is_burning": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is burning", "불이 붙었는지 여부", "entity is burning"],
+            "entries": {
+              "is burning": null,
+              "불이 붙었는지 여부": {
+                "rawString": "불이 붙었는지 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is burning": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Burning"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Burning": null
+            }
+          }
+        },
+        "ischild": {
+          "displayName": {
+            "rawString": "개체 아기 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 아기인가.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIschild",
+              "entityIsChild",
+              "EntityIschild",
+              "ischild",
+              "isChild",
+              "entity_is_child",
+              "entity_ischild",
+              "is_child"
+            ],
+            "entries": {
+              "entityIschild": null,
+              "entityIsChild": null,
+              "EntityIschild": null,
+              "ischild": null,
+              "isChild": null,
+              "entity_is_child": null,
+              "entity_ischild": null,
+              "is_child": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is child",
+              "개체 아기 여부",
+              "entity entity is child"
+            ],
+            "entries": {
+              "entity is child": null,
+              "개체 아기 여부": {
+                "rawString": "개체 아기 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity is child": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Child"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Child": null
+            }
+          }
+        },
+        "iscrouching": {
+          "displayName": {
+            "rawString": "웅크리기 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "개체가 웅크리고 있는가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIscrouching",
+              "entityIsCrouching",
+              "EntityIscrouching",
+              "iscrouching",
+              "isCrouching",
+              "entity_is_crouching",
+              "entity_iscrouching",
+              "is_crouching"
+            ],
+            "entries": {
+              "entityIscrouching": null,
+              "entityIsCrouching": null,
+              "EntityIscrouching": null,
+              "iscrouching": null,
+              "isCrouching": null,
+              "entity_is_crouching": null,
+              "entity_iscrouching": null,
+              "is_crouching": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is crouching", "웅크리기 여부", "entity is crouching"],
+            "entries": {
+              "is crouching": null,
+              "웅크리기 여부": {
+                "rawString": "웅크리기 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is crouching": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Crouching"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Crouching": null
+            }
+          }
+        },
+        "iseating": {
+          "displayName": {
+            "rawString": "먹는지 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "개체가 먹고 있는가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIseating",
+              "entityIsEating",
+              "EntityIseating",
+              "iseating",
+              "isEating",
+              "entity_is_eating",
+              "entity_iseating",
+              "is_eating"
+            ],
+            "entries": {
+              "entityIseating": null,
+              "entityIsEating": null,
+              "EntityIseating": null,
+              "iseating": null,
+              "isEating": null,
+              "entity_is_eating": null,
+              "entity_iseating": null,
+              "is_eating": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is eating", "먹는지 여부", "entity is eating"],
+            "entries": {
+              "is eating": null,
+              "먹는지 여부": {
+                "rawString": "먹는지 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is eating": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Eating"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Eating": null
+            }
+          }
+        },
+        "isinlove": {
+          "displayName": {
+            "rawString": "사랑에 빠졌는지 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 사랑에 빠져서 번식할 준비가 되었는가.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsinlove",
+              "entityIsInLove",
+              "EntityIsinlove",
+              "isinlove",
+              "isInLove",
+              "entity_is_in_love",
+              "entity_isinlove",
+              "is_in_love"
+            ],
+            "entries": {
+              "entityIsinlove": null,
+              "entityIsInLove": null,
+              "EntityIsinlove": null,
+              "isinlove": null,
+              "isInLove": null,
+              "entity_is_in_love": null,
+              "entity_isinlove": null,
+              "is_in_love": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is in love",
+              "사랑에 빠졌는지 여부",
+              "entity entity is in love"
+            ],
+            "entries": {
+              "entity is in love": null,
+              "사랑에 빠졌는지 여부": {
+                "rawString": "사랑에 빠졌는지 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity is in love": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "In Love"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "In Love": null
+            }
+          }
+        },
+        "isitem": {
+          "displayName": {
+            "rawString": "아이템 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 아이템인가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsitem",
+              "entityIsItem",
+              "EntityIsitem",
+              "isitem",
+              "isItem",
+              "entity_is_item",
+              "entity_isitem",
+              "is_item"
+            ],
+            "entries": {
+              "entityIsitem": null,
+              "entityIsItem": null,
+              "EntityIsitem": null,
+              "isitem": null,
+              "isItem": null,
+              "entity_is_item": null,
+              "entity_isitem": null,
+              "is_item": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "is item",
+              "아이템 여부",
+              "is itemstack",
+              "entity is item",
+              "entity is itemstack"
+            ],
+            "entries": {
+              "is item": null,
+              "아이템 여부": {
+                "rawString": "아이템 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "is itemstack": null,
+              "entity is item": null,
+              "entity is itemstack": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Item": {
+                "rawString": "아이템",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "isminecart": {
+          "displayName": {
+            "rawString": "광산 수레 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 광산 수레인가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsminecart",
+              "entityIsMinecart",
+              "EntityIsminecart",
+              "isminecart",
+              "isMinecart",
+              "entity_is_minecart",
+              "entity_isminecart",
+              "is_minecart"
+            ],
+            "entries": {
+              "entityIsminecart": null,
+              "entityIsMinecart": null,
+              "EntityIsminecart": null,
+              "isminecart": null,
+              "isMinecart": null,
+              "entity_is_minecart": null,
+              "entity_isminecart": null,
+              "is_minecart": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is minecart", "광산 수레 여부", "entity is minecart"],
+            "entries": {
+              "is minecart": null,
+              "광산 수레 여부": {
+                "rawString": "광산 수레 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is minecart": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Is Minecart"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Is Minecart": {
+                "rawString": "광산 수레 여부",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "ismob": {
+          "displayName": {
+            "rawString": "몹 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "개체가 몹인가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsmob",
+              "entityIsMob",
+              "EntityIsmob",
+              "ismob",
+              "isMob",
+              "entity_is_mob",
+              "entity_ismob",
+              "is_mob"
+            ],
+            "entries": {
+              "entityIsmob": null,
+              "entityIsMob": null,
+              "EntityIsmob": null,
+              "ismob": null,
+              "isMob": null,
+              "entity_is_mob": null,
+              "entity_ismob": null,
+              "is_mob": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is mob", "몹 여부", "entity is mob"],
+            "entries": {
+              "is mob": null,
+              "몹 여부": {
+                "rawString": "몹 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is mob": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mob"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Mob": null
+            }
+          }
+        },
+        "isplayer": {
+          "displayName": {
+            "rawString": "플레이어 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 플레이어인가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsplayer",
+              "entityIsPlayer",
+              "EntityIsplayer",
+              "isplayer",
+              "isPlayer",
+              "entity_is_player",
+              "entity_isplayer",
+              "is_player"
+            ],
+            "entries": {
+              "entityIsplayer": null,
+              "entityIsPlayer": null,
+              "EntityIsplayer": null,
+              "isplayer": null,
+              "isPlayer": null,
+              "entity_is_player": null,
+              "entity_isplayer": null,
+              "is_player": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is player", "플레이어 여부", "entity is player"],
+            "entries": {
+              "is player": null,
+              "플레이어 여부": {
+                "rawString": "플레이어 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is player": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Player"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Player": null
+            }
+          }
+        },
+        "isshearable": {
+          "displayName": {
+            "rawString": "개체 깎을 수 있는지 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체를 깎을 수 있는가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsshearable",
+              "entityIsShearable",
+              "EntityIsshearable",
+              "entity_is_shearable",
+              "entity_isshearable"
+            ],
+            "entries": {
+              "entityIsshearable": null,
+              "entityIsShearable": null,
+              "EntityIsshearable": null,
+              "entity_is_shearable": null,
+              "entity_isshearable": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is shearable",
+              "개체 깎을 수 있는지 여부",
+              "entity entity is shearable"
+            ],
+            "entries": {
+              "entity is shearable": null,
+              "개체 깎을 수 있는지 여부": {
+                "rawString": "개체 깎을 수 있는지 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity is shearable": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Shearable"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Shearable": null
+            }
+          }
+        },
+        "iswet": {
+          "displayName": {
+            "rawString": "젖었는지 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "개체가 젖었는가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIswet",
+              "entityIsWet",
+              "EntityIswet",
+              "iswet",
+              "isWet",
+              "entity_is_wet",
+              "entity_iswet",
+              "is_wet"
+            ],
+            "entries": {
+              "entityIswet": null,
+              "entityIsWet": null,
+              "EntityIswet": null,
+              "iswet": null,
+              "isWet": null,
+              "entity_is_wet": null,
+              "entity_iswet": null,
+              "is_wet": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is wet", "젖었는지 여부", "entity is wet"],
+            "entries": {
+              "is wet": null,
+              "젖었는지 여부": {
+                "rawString": "젖었는지 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is wet": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Wet"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Wet": null
+            }
+          }
+        },
+        "item": {
+          "displayName": {
+            "rawString": "아이템",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "아이템 개체에 대한 아이템",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityItem",
+              "entityItemstack",
+              "entityItemStack",
+              "EntityItemstack",
+              "item",
+              "entity_item",
+              "entity_item_stack",
+              "entity_itemstack"
+            ],
+            "entries": {
+              "entityItem": null,
+              "entityItemstack": null,
+              "entityItemStack": null,
+              "EntityItemstack": null,
+              "item": null,
+              "entity_item": null,
+              "entity_item_stack": null,
+              "entity_itemstack": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity item", "entity itemstack"],
+            "entries": {
+              "entity item": null,
+              "entity itemstack": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Item": {
+                "rawString": "아이템",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "itemframecontents": {
+          "displayName": {
+            "rawString": "아이템 액자 내용물",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 아이템 액자의 내용물.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityItemframecontents",
+              "entityItemFrameContents",
+              "itemframecontents",
+              "itemframeContents",
+              "itemFrameContents",
+              "ItemframeContents",
+              "entity_item_frame_contents",
+              "entity_itemframecontents",
+              "item_frame_contents",
+              "itemframe_contents"
+            ],
+            "entries": {
+              "entityItemframecontents": null,
+              "entityItemFrameContents": null,
+              "itemframecontents": null,
+              "itemframeContents": null,
+              "itemFrameContents": null,
+              "ItemframeContents": null,
+              "entity_item_frame_contents": null,
+              "entity_itemframecontents": null,
+              "item_frame_contents": null,
+              "itemframe_contents": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity item frame contents",
+              "entity itemstack frame contents",
+              "item frame contents",
+              "아이템 액자 내용물",
+              "itemstack frame contents"
+            ],
+            "entries": {
+              "entity item frame contents": null,
+              "entity itemstack frame contents": null,
+              "item frame contents": null,
+              "아이템 액자 내용물": {
+                "rawString": "아이템 액자 내용물",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack frame contents": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item Frame", "Contents"],
+            "entries": {
+              "Item Frame": {
+                "rawString": "아이템 액자",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Contents": null
+            }
+          }
+        },
+        "itemframerotation": {
+          "displayName": {
+            "rawString": "아이템 액자 회전",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 아이템 액자의 회전.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityItemframerotation",
+              "entityItemFrameRotation",
+              "itemframerotation",
+              "itemframeRotation",
+              "itemFrameRotation",
+              "ItemframeRotation",
+              "entity_item_frame_rotation",
+              "entity_itemframerotation",
+              "item_frame_rotation",
+              "itemframe_rotation"
+            ],
+            "entries": {
+              "entityItemframerotation": null,
+              "entityItemFrameRotation": null,
+              "itemframerotation": null,
+              "itemframeRotation": null,
+              "itemFrameRotation": null,
+              "ItemframeRotation": null,
+              "entity_item_frame_rotation": null,
+              "entity_itemframerotation": null,
+              "item_frame_rotation": null,
+              "itemframe_rotation": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity item frame rotation",
+              "entity itemstack frame rotation",
+              "item frame rotation",
+              "아이템 액자 회전",
+              "itemstack frame rotation"
+            ],
+            "entries": {
+              "entity item frame rotation": null,
+              "entity itemstack frame rotation": null,
+              "item frame rotation": null,
+              "아이템 액자 회전": {
+                "rawString": "아이템 액자 회전",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack frame rotation": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item Frame", "Rotation"],
+            "entries": {
+              "Item Frame": {
+                "rawString": "아이템 액자",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Rotation": null
+            }
+          }
+        },
+        "mod": {
+          "displayName": {
+            "rawString": "모드",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체의 모드의 이름",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityMod",
+              "EntityMod",
+              "entityModName",
+              "entity_mod",
+              "entity_mod_name"
+            ],
+            "entries": {
+              "entityMod": null,
+              "EntityMod": null,
+              "entityModName": null,
+              "entity_mod": null,
+              "entity_mod_name": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity mod"],
+            "entries": {
+              "entity mod": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mod"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Mod": {
+                "rawString": "모드",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "mounted": {
+          "displayName": {
+            "rawString": "탑승한 개체 리스트",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체에 현재 탑승하고 있는 개체 리스트.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityMounted",
+              "EntityMounted",
+              "entitysMounted",
+              "mounted",
+              "entity_mounted",
+              "entitys_mounted"
+            ],
+            "entries": {
+              "entityMounted": null,
+              "EntityMounted": null,
+              "entitysMounted": null,
+              "mounted": null,
+              "entity_mounted": null,
+              "entitys_mounted": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "mounted entities",
+              "탑승한 개체 리스트",
+              "entity mounted entities"
+            ],
+            "entries": {
+              "mounted entities": null,
+              "탑승한 개체 리스트": {
+                "rawString": "탑승한 개체 리스트",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity mounted entities": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mounted"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Mounted": null
+            }
+          }
+        },
+        "nbt": {
+          "displayName": {
+            "rawString": "개체 {NBT}",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체의 {NBT}.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityNbt",
+              "entityNBT",
+              "EntityNbt",
+              "entity_n_b_t",
+              "entity_nbt"
+            ],
+            "entries": {
+              "entityNbt": null,
+              "entityNBT": null,
+              "EntityNbt": null,
+              "entity_n_b_t": null,
+              "entity_nbt": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity nbt", "개체 nbt", "entity entity nbt"],
+            "entries": {
+              "entity nbt": null,
+              "개체 nbt": {
+                "rawString": "개체 {nbt}",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "upstream"
+              },
+              "entity entity nbt": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "NBT"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "NBT": null
+            }
+          }
+        },
+        "targetblock": {
+          "displayName": {
+            "rawString": "대상 블록",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 현재 보고 있는 블록.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityTargetblock",
+              "entityTargetBlock",
+              "playerTargetBlock",
+              "PlayerTargetblock",
+              "targetblock",
+              "entity_target_block",
+              "entity_targetblock",
+              "player_target_block",
+              "player_targetblock"
+            ],
+            "entries": {
+              "entityTargetblock": null,
+              "entityTargetBlock": null,
+              "playerTargetBlock": null,
+              "PlayerTargetblock": null,
+              "targetblock": null,
+              "entity_target_block": null,
+              "entity_targetblock": null,
+              "player_target_block": null,
+              "player_targetblock": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["target block", "대상 블록", "entity target block"],
+            "entries": {
+              "target block": null,
+              "대상 블록": {
+                "rawString": "대상 블록",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity target block": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Target"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Target": null
+            }
+          }
+        },
+        "targetentity": {
+          "displayName": {
+            "rawString": "대상 개체",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 개체가 현재 보고 있는 개체.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityTargetentity",
+              "entityTargetEntity",
+              "EntityTargetentity",
+              "playerTargetEntity",
+              "targetentity",
+              "entity_target_entity",
+              "entity_targetentity",
+              "player_target_entity"
+            ],
+            "entries": {
+              "entityTargetentity": null,
+              "entityTargetEntity": null,
+              "EntityTargetentity": null,
+              "playerTargetEntity": null,
+              "targetentity": null,
+              "entity_target_entity": null,
+              "entity_targetentity": null,
+              "player_target_entity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["target entity", "대상 개체", "entity target entity"],
+            "entries": {
+              "target entity": null,
+              "대상 개체": {
+                "rawString": "대상 개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity target entity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Target"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Target": null
+            }
+          }
+        },
+        "width": {
+          "displayName": {
+            "rawString": "너비",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "개체의 너비",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["entityWidth", "EntityWidth", "width", "entity_width"],
+            "entries": {
+              "entityWidth": null,
+              "EntityWidth": null,
+              "width": null,
+              "entity_width": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["width", "너비", "entity width"],
+            "entries": {
+              "width": null,
+              "너비": {
+                "rawString": "너비",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity width": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Width"],
+            "entries": {
+              "Entity": {
+                "rawString": "개체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Width": {
+                "rawString": "너비",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

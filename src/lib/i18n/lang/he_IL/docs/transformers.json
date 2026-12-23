@@ -1,0 +1,3930 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "סקירה כללית",
+          "tokens": {},
+          "method": "machine"
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "מה המסמכים האלה מכסים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "לשוניות אלה מתארות כל קלט שכל אחד מהטרנספורמטורים מקבל. הצורה מנוהלת אוטומטית ממה שהקלדת, לכן בחר פורמט פלט ולחץ על השתמש בטרנספורמציה כאשר אתה מוכן. <code>{SNBT}</code> שונה: הוא מקבל פלט בתוך המשחק במקום ביטוי.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "תחביר משותף לעומת ייחודי",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "רוב הדברים משותפים, אך לא הכול. ההבדלים העיקריים הם הגדרות וקיבוץ ארגומנטים.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "שמות והפניות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "הלשונית של כל צורה מראה כיצד הגדרות והפניות נכתבות שם.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Expanded</code> מצהיר על שמות משתנים עם {varName} = {someValue}, ו-@name ממפה למזהה המשתנים עבור הגדרה קודמת.",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "ל-<code>Code Line</code> אין הגדרות: ברמה העליונה אלה פקודות המופרדות בנקודה-פסיק, ו-@&lt;statement number&gt; ממפה למזהה המשתנים של הכרטיס האחרון מפקודת קודם.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "ל-<code>Condensed</code> אין הגדרות, אך @&lt;statement number&gt; מתייחס לכרטיס האחרון של פקודה קודמת, בדומה ל-Code Line.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "ב-<code>Expanded</code> שם הדורש מרכאות עטוף כ-Variable(\"name\") הן במקום בו הוא מוגדר והן במקום בו נעשה בו שימוש, ו-Operator(\"name\") מחפש ערך אופרטור לפי שמו בכל צורה.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Materialize(expression) עוטף ביטוי בתוך מעבד חומר. כל מה שפנימה הוא סטטי כברירת מחדל, כולל קוראים. עטוף ביטוי ב-Dynamic(...) כדי להפוך אותו לפרמטר של האופרטור הממומש במקום זאת, או ב-Static(...) כדי לבטל Dynamic סביבו.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "השהיה",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Delay(expression, {tickInterval#1}, capacity, {freezeAt}) בונה ערך מושהה ממעכב עם {tickInterval#2} מוגדר (פעולות לכל טיק), קיבולת, וצעד להקפאה אשר כולם אופציונליים, בתנאי ששום ערך בארגומנט מאוחר יותר אינו בשימוש.",
+            "tokens": {
+              "tickInterval#1": "tickInterval",
+              "freezeAt": "freezeAt",
+              "tickInterval#2": "tickInterval"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "הגדרת טיק היעד קובעת כמה טיקים מדומה מטיק 0. מעכב מודבק מאכלס את הרשימה עם הדגימות שכבר אחסן, כך שהשהיה המודבקת עם היסטוריה מלאה מציגה את ההיסטוריה הזו במקום לדגימה מאפס.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "{freezeAt} מציין את הטיק שבו קריאת Materialize נכנסת לתוקף: Delay(5, 1, 5, 3) שומרת את ההיסטוריה שהייתה לה בטיק 3 עבור כל טיק יעד מאוחר יותר. ארגומנט ההקפאה תקף רק כאשר Materalized בשימוש במקביל.",
+              "tokens": {
+                "freezeAt": "freezeAt"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ברירות מחדל: מרווח 1 וקיבולת 5; השמם אינו רגיש לאותיות רישיות, כמו Materialize",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "שמות סיבוב",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "סיבוב הוא שם המסדר מחדש את הארגומנטים של האופרטור שניתן לו, והוא זמין מבלי להיות מוגדר בשום מקום. הספרות אחרי הסיבוב נותנות את מיקומי הארגומנטים, וכל מיקום מ-1 עד n חייב להופיע בדיוק פעם אחת. ההגדרות מיוצרות מהספרות, כך שאין רשימה קבועה לבדיקה: <code>{rotate_1_2_4_3}</code>, <code>{rotate_1_2_4_3_6_5}</code> ו-<code>{rotate_2_3_4_5_6_1}</code> כולם עובדים כמו שנכתבו.",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_2_3_4_5_6_1": "rotate_2_3_4_5_6_1"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "כל ספרה אומרת איזה מהארגומנטים של הסיבוב נוחת במשבצת הזו של האופרטור שהוא עוטף: {rotate_3_1_2}(t) הוא האופרטור שקורא ל-t(z, x, y), כך ש-{rotate_2_1}(t) הוא היפוך.",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "רק הספרות משנות. {rotate_1_3_2} ו-{rotate_132} הם שני כתיבים של אותה הגדרה מיוצרת, וקווי התחתית או הספרות הממוזגות עשויים שלא להיות מעורבבים בשם אחד.",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "שم יכול להגיע לכל מספר של ארגומנטים. הכתיב המופרד לוקח מספר אחד לכל מיקום, כך ש-{rotate_10_1_2_3_4_5_6_7_8_9} מביא את הארגומנט העשירי לקדמה, בעוד הכתיב הממוזג עוצר בתשעה מפני שכל מיקום שם הוא ספרה יחידה. {rotate_1_2_10} ו-{rotate_12_3} עדיין נדחים: 10 ו-12 אינם מיקומים של סיבוב בן שלושה או שני ארגומנטים.",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "כל שלוש צורות הטקסט מקבלות סיבוב היכן שמצופה אופרטור, והגדרה משלך עם אותו שם מקבלת עדיפות על פני זו המיוצרת.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "{pipe_N#1} הוא השם האחר שניתן לשימוש ללא הגדרה, המיוצר עבור כל N מ-2 ומעלה. {pipe_2}(f, g) מעביר ל-g את התוצאה המורחבת של f במקום האופרטור ש-f מחזיר, וכל {pipe_N#2} מאוחר יותר עושה את אותו הדבר עבור אופרטור המקבל N ארגומנטים: {pipe_5}(f, g) הוא האופרטור שקורא ל-g(f(x, y, z, w, v)).",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_2": "pipe_2",
+                "pipe_N#2": "pipe_N",
+                "pipe_5": "pipe_5"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "מיקום אחד לכל ארגומנט, נכתב {rotate_3_1_2} או {rotate_312}",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "הכתיב הקצר: {r_3_1_2} או r312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "לוח ההגדרות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "לוח ההגדרות מאפשר לך לשלוט במראה הפלט בתוך הצורה שתבחר, ויש לו גם מספר אפשרויות לקלט. לכל הגדרה יש חלונית ריחוף לתיאור.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "נדרש לעומת אופציונלי",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "כל שלד מבני צבוע בצבע:",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "נדרש",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "נתונים דרושים כדי להיות מסוגל לבצע טرנספורמציה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "אופציונלי",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "נתונים נוספים שתוכל לבחור להוסיף",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "רגיל",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "תחביר רגיל",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "קריאת הדוגמאות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "כל לשונית מידע מציגה שלדי תחביר ודוגמאות הניתנות להרצה. לחיצה על דוגמה ניתנת להרצה מריצה אותה דרך הטרנספורמטור ומציגה את מה שהיא מייצרת; פקודה ארוכה מוצגת כמקוצרת ולחיצה עליה טוענת את הטקסט המלא.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "מקוצר",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "דוגמה ארוכה, המוצגת כאשר האמצע שלה הוסר",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "הערות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "-- מתחיל הערה שרצה עד סוף השורה. כל שלוש צורות הטקסט מקבלות אותן, והערה נגררת שייכת לביטוי שאחריו היא באה. הפעל <code>Preserve comments</code> כדי לשמור אותן בפלט <code>Expanded</code>; פלטי <code>Code Line</code> ו-<code>Condensed</code> אינם מנפיקים אותן מחדש כרגע.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {},
+          "method": "machine"
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "הגדרות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "הגדרה אחת לשורה. שם ניתן לביטוי עם =, ויכול לשאת חתימת טיפוס הנכתבת עם ::. בפלט כל הגדרה מקבלת גם שורת חתימה משוערת: עומק חתימה 0 מכווץ את הטיפוס לשם הגולמי שלו אך לעולם אינו מסיר את השורה, ושורות חתימה שמות שורה זו בשורה משל עצמה או בתוך השורה, כאשר מיקום חתימה בתוך השורה בוחר לפני או אחרי.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "תן שם לביטוי",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "הגדרה מוקלדת",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "הפניה להגדרה קודמת לפי שם",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "פלט ושמות מיוצרים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "ביטוי חסר שם מקבל שם מיוצר בפלט: השם נבנה מחלקי הביטוי ומזהה המשתנים, כך ש-add(3, 4) הופך ל-{addBy3}by4. הסוגריים הממוזגים הם חלק מהשם, ולכן הפלט מנתח אותו מחדש. עוטפים מוסיפים קידומת משלהם, כך ש-Materialize הופך ל-Materialized{expression}, Dynamic הופך ל-Dynamic{expression} ו-Static הופך ל-Static{expression}, והסוגריים הממוזגים יכולים להוכפל. ליטרל חשוף אינו שם: הוא נכתב בשורה ללא הגדרה, ולכן 5 נשאר 5, אף על פי שליטרל עשוי להופיע בתוך שם מיוצר ({addBy3#1}). פריט Block, Item, Fluid או Entity משתמש בשם התצוגה של הרישום שלו ב-{camelCase} (הלוג Oak Log הופך ל-{oakLog}); כאשר ברישום אין שם תצוגה הוא חוזר אל item0, block0, fluid0 או entity0, לפי ספירה לכל סוג.",
+              "tokens": {
+                "addBy3#1": "addBy3",
+                "camelCase": "camelCase",
+                "oakLog": "oakLog"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "חתימה מוסקת היא תמיד הטיפוס המחושב, גם כאשר הגדרה מוקלדת מצהירה על טיפוס רחב יותר כגון Number.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "פלט מורחב יכול להוסיף הגדרות עזר שהקלט לא כתב: פריט Materialize מקונן מעלה תחילה את האופרנד שלו ({addBy1}by2 = {numberAdd}(1, 2)), ולambda שהפרמטר שלה מפשט היפוך מפיקה {flipNumberSubtract} = {operatorFlip}({numberSubtract}). שורות מאוחרות יותר מתייחסות לעזרי עזר אלו לפי השמות המיוצרים שלהם.",
+              "tokens": {
+                "numberAdd": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorFlip": "operatorFlip",
+                "numberSubtract": "numberSubtract"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "הקלט מקבל הפניות מסוג @name (וגם @variable(\"name\") באותה הפניה) ו-@calculation; הפניות מסוג @0 והפניות מסרויות אחרות נדחות. @calculation הוא הכרטיס האחרון של המשפט הסופי, ולכן רק הגדרה מוקדמת יותר יכולה להשתמש בו; בהדגרה הסופית עצמה הוא נדחה, כיוון שכרטיס זה עדיין אינו קיים. צורת ההפניה המורחבת בוחרת את @name (ברירת המחדל) או את מזהה הכרטיס המפוענח של כל הגדרה בפלט: עם Var {ID}, הערך b = add(a, 1) נכתב בתור b = add(0, 1). מזהה מספרי נקרא בחזרה כליטרל ולא כהפניה.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "יישום",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "קריאה היא שם האופרנד ואחריו הארגומנטים שלו. חלק הביטוי של השמה יכול להיות בצורת <code>Code Line</code> או <code>Condensed</code>. ניתן לתת לאופרטור שם על ידי כל שם ייחודי או סמל, ו-flip&lt;Nickname&gt; נותן את צורתו ההפוכה; האותיות (רישיות/קטנות) חשובות, כך ש-{flipAdd} עובד ו-flipadd לא עובד.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "מוקף בסוגריים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "מופרד بربح (רווחים)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "שם סיבוב a אינו דורש הגדרה",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "חתימות טיפוסים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "הגדרה מוקלדת נאכפת: הטיפוס המוצהר חייב להתאים לטיפוס המוסק של הביטוי. בהגדרה מוקלדת הטיפוס חייב להיות קונקרטי, כלומר עליו להיות אחד מטיפוסי המשחק (Any, Integer, Long, Double, Number, String, Boolean, Null, {NBT}, Block, Item, Fluid, Entity, Ingredients, Recipe, Operator או List). הערך Number מקבל ערך Integer, Long או Double, בעוד ש-Integer, Long ו-Double מקבלים רק את הסוג שלהם. הפריט List&lt;type&gt; בודק כל איבר, לא רק את הראשון, ו-List&lt;Integer&gt; הוא טיפוס הגדרה חוקי. משתנה טיפוס בעל שם כגון A או Any&lt;A&gt; תקף רק בתוך חתימת פונקציה: f :: A -&gt; A ו-f :: List&lt;A&gt; -&gt; A מתנתחים בהצלחה, בעוד ש-x :: List&lt;A&gt; = [1] ו-x :: Any&lt;A&gt; = 5 נדחים.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "החתימה יכולה להופיע גם אחרי הביטוי",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "שורה עצמאית; השם חייב להיות מוגדר כבר, או להיות אופרטור מובנה שנראה בדפי ההפניה",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "הגדרה מוקלדת",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "חתימה לאחר הביטוי",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "A ו-B הם חריצים גנריים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "חתימה עצמאית של אופרטור מובנה",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "ערכים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "מספרים, מחרוזות, רשימות ואובייקטי {NBT} נכתבים באותו אופן ב-<code>Code Line</code> וגם ב-<code>Condensed</code>, כלומר הם זהים עבור ביטוי מסוג <code>Expanded</code>.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "מספר רגיל הוא Integer כאשר הוא נכנס בטווח שבין -2147483648 ל-2147483647, Long כאשר הוא מתאים לטווח של long, ו-Double מעבר לכך; כל שבר הוא Double, ו- .5, 3. ו- 1e3 מתקבלים כ-Doubles (ונכתבים חזרה כ-0.5, 3.0 ו-1000.0); 5l או 5L מכריחים Long ו-3d או 3D מכריחים Double; אפסים מובילים נקראים כמספר (03 הוא 3); 3f ו-1_0 אינם מספרים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "כל סגנון מרכאות מבצע פענוח ל- \\n \\r \\t \\b \\f \\\\ \\/ ולמרכאות של עצמו, ודוחה כל תווית בריחה אחרת, כולל \\\" בתוך מרכאות יחידות ו-\\' בתוך מרכאות כפולות; בתוך מרכאות משולשות, \" בודד הוא תו מרכאות מילולי בכל מקום, אפילו כתו הראשון או האחרון, ו-\\- \\\" מתקבל רק כאשר עוד שני תווי מרכאות עוקבים אחריו, מה שכותב מרכאות משולשות מילולי; כל תו מרכאות בריחה אחר נדחה שם.",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "רשימה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "אובייקט {NBT}; המפתחות הם מחרוזות {JSON} במרכאות, הערכים מקוננים (רשימה או אובייקט אחר), ו-{} תקין",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "long",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "מחרוזת במרכאות משולשות",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "רשימה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "אובייקט {NBT} ריק",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "אובייקט {NBT} ממוקנן",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "רשימות בתוך אובייקט {NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "ערכים במשחק",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "בלוקים, פריטים, נוזלים וישויות נכתבים כקריאת בונה: שן הטיפוס, מזהה במרכאות, לאחר מכן גודל מספר שלם אופציונלי עבור פריטים ובלוקים, כמות מספר שלם אופציונלית עבור נוזלים, ואובייקט תגית או מאפיינים אופציונלי; ניתן להשמיט את הגודל או הכמות כאשר ניתן אובייקט תגית או מאפיינים, כמו ב-Block(\"{minecraft_oak_log}\", {NBT#1}). שם הטיפוס אינו רגיש לרישיות (case-insensitive), המזהה חייב להיות במרכאות, ולא מתקבלים טיעונים נוספים; Operator מחפש ערך אופרטור לפי כל אחד מהשמות שלו הייחודיים לאופרטור אחד. סמל כגון + ניתן לשימוש רק כל עוד בדיוק אופרטור אחד דורש אותו. Entity מקבל רק את המזהה והתגית שלו: אין לו גודל. Ingredients(items, fluids?, energies?) מקבל רשימה של פריטים, רשימות אופציונליות של נוזלים, ואנרגיות אופציונליות הכתובות כ-longs; Recipe(input, output) מקבל שני ערכי Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "לדוגמה Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "minecraft_stone": "minecraft:stone"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "לדוגמה Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "לדוגמה Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "minecraft_water": "minecraft:water"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "לדוגמה Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "minecraft_cow": "minecraft:cow"
+                },
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "פריט עם גודל",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "אובייקט תגית ללא גודל",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "בלוק עם גודל",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null
+            },
+            "4": {
+              "kind": null,
+              "text": null
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "כינוי, שם רשמי, שם תצוגה וסמל כולם פועלים, כל עוד השם ייחודי",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "קוראים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "קריאת קורא מציינת שם של קורא, מזהה חלק אופציונלי, היבט, הגדרות היבט אופציונליות ותוצאה סימולציית אופציונלית. שמות קוראים אינם רגישים לאותיות רישיות וקטנות, וניתן לכתוב את ההיבט כמפתח ה-Enum שלו או כשם התצוגה שלו. מזהה חלק הוא מספר שלם אי-שלילי, וניתן לכתוב אותו גם כמחרוזת במרכאות, כגון {InventoryReader}(\"0\").{slotItem}. התוצאה המדומה היא הערך המטומן ש-Materialize יכול לצרוב לתוך הכרטיס.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "צורת נקודה; () שווה ערך להשמטת מזהה החלק, ומזהה חלק עשוי להיות מחרוזת במרכאות",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "השם הקצר של הקורא עם סיומת Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "מזהה חלק 0, הגדרות היבט",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "שם קצר ושם תצוגה של היבט",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "צורה גנרית",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "צורת readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "קורא מלאי",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "היבט פריט משבצת",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "שמות במרכאות והפניות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "שם פשוט יכול להשתמש באותיות, ספרות, קווים תחתיים, נקודות, סוגריים מסולסלים, מקפים ורוב סימני הפיסוק, אך לא בתווים לבנים, סוגריים עגולים, סוגריים מרובעים, פסיקים, לכסנים הפוכים, מרכאות, @ או ;, וגם לא ברצפים --, ::, =&gt; או -&gt;. כמו כן, הוא אינו יכול להיות כינוי אופרטור כגון add או apply, משום הדבר היה מסתיר את האופרטור; החריג היחיד הוא הגדרה המקצה את אותו אופרטור עצמו, כמו ב-add = Operator(\"add\"). ניתן לתת להגדרה שם כמחרוזת ליטרלית (123 = 5) והשורה שלה נכתבת כמות שהיא; הפניה אליה עדיין נכתבת כ-Variable(\"123\"), משום ש-123 גולמי הוא המספר. כל שם אחר שאינו פשוט, או המכיל = או ', נכתב כ-Variable(\"...\"), הן במקום שבו הוא מוגדר והן במקום שבו נעשה בו שימוש. @name מתייחס למזהה המשתנה של הגדרה קודמת, ו-@calculation לכרטיס האחרון של ההצהרה הסופית, שרק הגדרה קודמת רשאית להשתמש בו; הפניות מספריות מסוג @0 נדחות ב-Expanded, משום שאין מספרי הצהרות. @variable(\"name\") הוא אותה הפניה כמו @name.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "מזהה פשוט, למשל picked",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "הצהרה על שם הדורש מרכאות",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "הכרטיס האחרון של הגדרה קודמת, למשל @step0",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "שם במרכאות שהוגדר ונמצא בשימוש",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@name בתוך רשימה",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "לאмбדות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "למבדה נכתבת כ-param =&gt; expression, param -&gt; expression או \\{param.expression}, או כהגדרה שהפרמטרים שלה נותנים שמות לארגומנטים שלה. מספר פרמטרים מוקפים בסוגריים מותרים, כגון (x, y) =&gt; expression, ופרמטר עשוי לשאת סוג כגון (x: integer). הגדרה עם מספר פרמטרים בונה למבדה אחת, ולא שרשרת של למבדות מקוננות, והפלט משתמש תמיד בצורת החץ. הגדרת למבדה שומרת על השם שלה מהצד השמאל. למבדה ברמה עליונה ללא שם הופכת ל-lambda, lambda2, וכן הלאה. למבדות מקוננות נשארות מוטמעות ולעולם אינן מקבלות הגדרה משל עצמן, משום שהעברת למבדה קולטת החוצה הייתה הופכת את הפרמטרים הנקלטים שלה למשתנים חופשיים.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "צורת הגדרה; הפרמטרים הופכים לארגומנטים של הלמבדה",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "צורת חץ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "אותו הדבר, צורת הגדרה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "פרמטרים בסוגריים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "שני פרמטרים, מודפסים כלambda אחד",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "פרמטר מוקלד",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ללא פרמטרים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lambda מקונן נשאר שורה",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "המחשת קוראים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) שותל מעבד חומרי סביב הביטוי. הכל בפנים הוא סטטי כבררת מחדל, כך שקוראים נקראים ונבנים לתוך הכרטיס. Dynamic(expression) הופך ביטוי לפרמטר של האופרטור המומحש במקום זאת, ו-Static(expression) שומר על ביטוי קבוע, ומבטל Dynamic סביבו. הפרמטרים נקראים על שם הביטוי שבתוך Dynamic(...) ועוקבים אחר הסדר שבו ביטויים אלו מופיעים לראשונה; ביטוי זהה המשמש יותר מפעם אחת חולקים פרמטר אחד, וביטוי ללא שם שמיש הופך ל-arg0, arg1, וכן הלאה. Materialize בתוך Materialize אחר נצרך על ידי הפנימי, מה שמשאיר אותו סטטי עבור החיצוני.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "הכל בפנים הוא סטטי אלא אם הוא עטוף ב-Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "הפוך ביטוי לפרמטר של האופרטור המומحש",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "בטל Dynamic סביב ביטוי, ושמור אותו קבוע",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "תוצאת המעבד החומרי היא lambda על הקורא",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "הקורא הופך לפרמטר, ה-2 בנוי לתוך הכרטיס",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static מבטל Dynamic, שומר את הקורא בתוך הכרטיס",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic מוסיף פרמטר שאין בו קורא",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "קורא מלאי",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "אספקט ספירת מלאי",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "תצוגה וכרטיס",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "שני מזהים שפועלים רק כאשר הפלט הוא <code>{SNBT}</code>. Display(expression) אומר \"שם זאת בלוח תצוגה\"; Card(paste) או Cards(paste) \"מחלצים\" משהו שהדבקת, ומוציאים את הכרטיסים שבחלקים במקום לפרש את החלקים עצמם.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card חייב לעמוד לבדו כשורה שלמה, כערך של הגדרה, או ישירות בתוך Materialize; אם הוא מוטמך בתוך קריאה או ממוקם ברשימה הוא נדחה. Card, Cards ושמות העטיפה Materialize, Dynamic, Static ו-Display אינם רגישים לרישיות (case-insensitive). Display מתקבל בכל מקום: מוטמע בתוך קריאה הוא אינו מפיק לוח ומייצג את הביטוי שלו, בדיוק כאילו העטיפה לא הייתה שם.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display מפיק את הלוח קודם, במקום שבו המזהה יושב, ולאחר מכן את הכרטיסים שהביטוי צריך.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize ו-Display משתלבים זה בזה בכל סדר ומשמעותם זהה: הכרטיס המומחש בלוח תצוגה. זה תקף רק עבור ערכים שהפלט יכול לאפות; קורא ללא ערך שמור במטמון נשאר קורא, ולכן Materialize ו-Display אינם מתמזגים למחולל חומרים עבורו.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "לוח התצוגה תחילה, ואז הכרטיסים שהביטוי צריך",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards מתקבל ככינוי; הפלט הוא הכרטיסים שהוא מחלץ, לעולם לא עטיפת Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "הערות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "הערה יכולה לשבת בשורה משל עצמה או לבוא אחרי הגדרה.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "שורה משל עצמה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "עוקב",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "חיבור הדברים יחד",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "הגדרה יכולה להתייחס בשמה רק להגדרות שנכתבו לפניה; הגדרה מאחרת אינה בטווח ההשפעה עדיין.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "תוכנית קטנה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "הגדרה מוקלדת המשמשת הגדרה מאוחרת יותר",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "שירת קוד",
+          "tokens": {},
+          "method": "machine"
+        },
+        "application": {
+          "heading": {
+            "rawString": "יישום",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "כתוב את האופרטור קודם, ואז את הארגומנטים שלו מופרדים ברווחים. ניתן להשתמש בסוגריים כדי לבצע תת-קריאות כארגומנטים כפי שמוצג בקיבוץ. אספקת ארגומנטים רבים יותר מכפי שהאופרטור לוקח היא שגיאה אלא אם תוצאת האופרטור ניתנת לקריאה בעצמה, ובמקרה כזה הארגומנטים הנוספים חלים בשיוך לשמאל.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "קיבוץ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "עטוף תת-ביטוי בסוגריים כדי להשתמש בתוצאה שלו כארגומנט.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "ערכים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ערך הוא הארגומנט הפשוט ביותר האפשרי: מספר, מחרוזת במרכאות, true, false או null (בכל רישיות שהיא), רשימת [ ... ] או אובייקט {NBT} בדفات {NBT#1}.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "מספר פשוט הוא Integer כאשר הוא מתאים לטווח -2147483648 עד 2147483647, Long כאשר הוא מתאים לטווח הארוך, ו-Double מעבר לכך; כל שבר הוא Double, ו-.5, 3. ו-1e3 מתקבלים כ-Double (נכתבים חזרה כ-0.5, 3.0 ו-1000.0); 5l או 5L מחייבים Long ו-3d או 3D מחייבים Double; אפסים מובילים נקראים כמספר (03 הוא 3); 3f ו-1_0 אינם מספרים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "כל סגנון מרכאות מפענח \\n \\r \\t \\b \\f \\\\ \\/ ואת המרכאות של עצמו, ודוחה כל תווית מילוט אחרת, כולל \\\" בתוך מרכאות יחידות ו-\\' בתוך מרכאות כפולות; בתוך מרכאות משולשות \" חשוף הוא מרכאות מילוליות בכל מקום, אפילו כתו הראשון או האחרון, ו-\\\"] מתקבל רק כאשר עוד שתי מרכאות עוקבות לו, מה שכותב מרכאות משולשות מילוליות; כל מרכאות מומלצות אחרות נדחות שם; -- בתוך מחרוזת אינו הערה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "רשימה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ארוך",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "כפול",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "רשימה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "אובייקט {NBT} כארגומנט",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "מחרוזת מרכאות-בודדות עם תו בריחה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "מחרוזת משולשת-מרכאות",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "ערכים במשחק",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "בלוקים, פריטים, נוזלים וישויות נכתבים כקריאת קונסטרוקטור: שם הטיפוס, מזהה במרכאות, לאחר מכן גודל שלם אופציונלי עבור פריטים ובלוקים, כמות שלמה אופציונלית עבור נוזלים, ואובייקט תגית או מאפיינים אופציונלי; ניתן להשמיט את הגודל או הכמות כאשר ניתן אובייקט תגית או מאפיינים, כמו ב-Block(\"{minecraft_oak_log}\", {NBT#1}). שם הטיפוס אינו רגיש לרישיות, המזהה חייב להיות במרכאות, ולא מתקבלים ארגומנטים נוספים. סמל כמו + שמיש אך ורק כאשר בדיוק אופרטור אחד דורש אותו. Entity לוקחת רק את המזהה והתגית שלה: אין לה גודל. Ingredients(items, fluids?, energies?) לוקחת רשימה של פריטים, רשימות אופציונליות של נוזלים, ואנרגיות אופציונליות הכתובות כמספרים ארוכים; Recipe(input, output) לוקחת שני ערכי Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "הפניה ששמה דורש מרכאות",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "קונסטרוקטור במיקום ארגומנט",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "עם אובייקט תגית",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "נוזל עם כמות",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "שמות אופרטורים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "אופרטור נכתב על ידי כל אחד משמותיו: כינוי כגון add, השם הרשמי שלו, שם התצוגה שלו, הסמל שלו או שם האינטראקציה שלו, כל עוד שם זה שייך לאופרטור יחיד בלבד. סמל משותף כמו + לפיכך נדחה במקום להיות מנוחש. apply, pipe ו-flip הם אופרטורים רגילים הנכתבים באותו אופן, ולאופרטורים הפוכים יש קיצור, flip&lt;Nickname&gt;, כדי לקבל את הצורה ההפוכה; על הכינוי לשמור על האותיות הגדולות והקטנות שלו, כך ש-{flipAdd} עובד ו-flipadd לא.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "היפוך משתמע: flip + כינוי האופרטור",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "יצר סיבוב לפי הספרות שלו: {rotate_21} הוא {rotate_2_1}",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "החל",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "צינور",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "הפוך",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "קוראים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "קריאת קורא מציינת קורא, מזהה רכיב אופציונלי, היבט, הגדרות היבט אופציונליות ותוצאה מדומת אופציונלית. שמות קוראים אינם רגישים לאותיות רישיות וקטנות, ואפשר לכתוב את ההיבט כמפתח ה-enum שלו או כשם התצוגה שלו. מזהה רכיב הוא מספר שלם אי-שלילי, ואפשר לכתוב אותו גם כמחרוזת במרכאות, כגון {InventoryReader}(\"0\").{slotItem}. התוצאה המדומת היא הערך במטמון ש-Materialize יכולה לצרוב בכרטיס.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "צורה מנוקדת; () זהה להשמטת מזהה הרכיב, ומזהה רכיב עשוי להיות מחרוזת במרכאות",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "השם הקצר של הקורא עם סיומת Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "צורה מנוקדת, מזהה רכיב 0",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "שם קצר ושם תצוגה של היבט",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "צורה כללית",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "צורת readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "קורא מלאי",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "היבט פריט במשבצת",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "פונקציות למבדה",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "פונקציות למבדה נכתבות בצורה param =&gt; expression; הכתיבים הישנים יותר param -&gt; expression ו-\\{param.expression} מקובלים גם הם, אך הפלט משתמש תמיד בצורת החץ. גוף הפונקציה מציית לחוקי הרווחים של Code Line, וניתן לרשום פרמטרים מרובים כגון (x, y) =&gt; expression. פרמטר עשוי לשאת טיפוס, כמו ב-(x: integer) =&gt; expression, ו-(() =&gt; expression יוצר למבדה ללא פרמטרים. פונקציית למבדה נשארת למבדה: היא מודפסת בחזרה בצורת חץ במקום להיות מנוסחת מחדש לקריאות pipe או apply. פונקציות למבדה מקוננות נשארות בתוך השורה, ופרמטר שומר על שמו. ערך פונקציה נקרא באמצעות אופרטור apply, ולא על ידי כתיבת f x.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "צורת חץ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "כינוי, מודפס כ-=&gt;",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "פרמטרים ממוקדים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ללא פרמטרים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ארgומנט למבda מוקף בסוגריים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "למבda מקוננת נשארת בשורה אחת",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "קוראים מתממשקים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) מוסיף מממשק סביב הביטוי. כל מה שפנים הוא סטטי כבררת מחדל, כך שקוראים נקראים ונבנים לתוך הכרטיס. Dynamic(expression) הופך ביטוי לפרמטר של האופרטור הממומש במקום זאת, ו-Static(expression) שומר על ביטוי קבוע ומבטל Dynamic סביבו. המעטפת נכתבת באותו אופן כמו ב-<code>Condensed</code>; ביטוי <code>Code Line</code> בתוך הסוגריים שומר על השורה כ-<code>Code Line</code>, בעוד שקריאה עטופה בסוגריים בתוכם הופכת אותה ל-<code>Condensed</code>, כך ש-Materialize({numberAdd#1} 1 2) הוא <code>Code Line</code> ו-Materialize({numberAdd#2}(1, 2)) הוא <code>Condensed</code>.",
+            "tokens": {
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "כל מה שפנים הוא סטטי אלא אם הוא עטוף ב-Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "הפוך ביטוי לפרמטר של האופרטור הממומש",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "בטל Dynamic סביב ביטוי ושמור אותו קבוע",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "החל את הלמבda הממומשת על ערך",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "השתמש בלמבda הממומשת כארgומנט",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "הקורא בנוי לתוך הכרטיס",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static מבטל Dynamic ושומר את כל מה שפנים הכרטיס",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic מוסיף פרמטר שאין בו קورא",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "קורא מלאי",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "אספקט ספירת מלאי",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "חיבור / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "החל",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "4": {
+              "label": {
+                "rawString": "צנרת",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "הצהרות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "הפרד הצהרות באמצעות נקודה-פסיק; ההצהרה האחרונה היא תוצאת התוכנית.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "הפניות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "בתוך קלט ריבוי-הצהרות, @&lt;statement number&gt; מתייחס למזהה המשתנה של הכרטיס האחרון מהצהרה קודמת, כאשר ההצהרות מתחילות מ-0, ו-@calculation מתייחס לכרטיס האחרון של ההצהרה הסופית, שרק הצهרה קודמת רשאית להשתמש בו; ההצהרה הסופית עצמה אינה יכולה להתייחס לכרטיס האחרון של עצמה. בפלט, סגנון ההפניה המספרי כבררת מחדל מדפיס את מזהה הכרטיס ההוא, שהוא ליטרל פשוט כאשר הטקסט נקרא חזרה; השתמש ב-@n כאשר הפלט חייב להתנתח מחדש כהפניה. #&lt;statement number&gt; הוא הפניית הערך: הוא מייצג את הערך של הכרטיס האחרון של אותה הצהרה בטיק הנצפה.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 ו-@1 הם שתי ההצהרות הקודמות",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 הוא הערך של הכרטיס של ההצהרה הראשונה",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "תצוגה וכרטיס",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "שני מזהים שפועלים רק כאשר הפלט הוא <code>{SNBT}</code>. Display(expression) אומר \"שם זאת בלוח תצוגה\"; Card(paste) או Cards(paste) \"מחלצים\" משהו שהדבקת, ומחלצים את הכרטיסים שבחלקים במקום לפרש את החלקים עצמם.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "הכרטיס חייב לעמוד לבדו כשורה שלמה, כערך של הגדרה, או בתוך Materialize ישירות; קבור בתוך קריאה או ממוקם ברשימה הוא נדחה. Card, Cards ושמות העטיפה Materialize, Dynamic, Static ו-Display אינם רגישים לרישיות (case-insensitive). Display מתקבל בכל מקום: קבור בתוך קריאה הוא אינו מפיק לוח ומייצג את הביטוי שלו, בדיוק כאילו המעטפת לא הייתה שם.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display מפיק את לוח התצוגה קודם, היכן שהמזהה יושב, ולאחר מכן את הכרטיסים שהביטוי דריש.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize ו-Display מקננים בכל סדר ומשמעותם זהה: הכרטיס המומحש בלוח תצוגה. זה תקף רק לגבי ערכים שהפלט יכול לאפות; קורא ללא ערך מטומן נשאר קורא, ולכן Materialize ו-Display אינם מתאחדים למחולל חומרים עבורו.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "לוח התצוגה ראשון, ואז הכרטיסים שהביטוי צריך",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards מתקבל ככינוי; הפלט הוא הכרטיסים שהוא מחלץ, לעולם לא מעטפת Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "הערות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "הערה נגררת שייכת לביטוי שהיא עוקבת אחריה, לכן העבר אותה לשורה משלה כדי לצרף אותה לארגומנט קודם. עם Preserve comments מופעל, הערות ארגומנט מופקות בפלט Expanded כ- -- [argument N] בדיוק לפני ההערה.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ההערה שייכת ל-3",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ההערה שייכת ל-2",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "דחוס",
+          "tokens": {},
+          "method": "machine"
+        },
+        "calls": {
+          "heading": {
+            "rawString": "קריאות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "כתוב את שם הא퍼טור ולאחריו את הארגומנטים שלו בסוגריים, מופרדים בפסיקים.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{operatorName}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "operatorName": "operatorName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "קינון",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "קריאות מקננות ישירות; אין צורך בתוَי קיבוץ נוספים.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>outer</required>(<required>inner</required>(x), y)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "ערכים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "אותם ערכים כמו צורות הטקסט האחרות חלים ב-<code>Condensed</code>: מספרים, מחרוזות במרכאות, true, false ו-null בכל רישיות שהיא, רשימות [ ... ], ואובייקטי {NBT} מסוג {NBT#1}.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "מספר רגיל הוא Integer כשהוא מתאים מ- -2147483648 ועד 2147483647, Long כשהוא מתאים לטווח הארוך, ו-Double מעבר לכך; כל שבר הוא Double, ו- .5, 3. ו- 1e3 מתקבלים כ-Doubles (נכתבים חזרה כ-0.5, 3.0 ו-1000.0); 5l או 5L מכריחים Long ו-3d או 3D מכריחים Double; אפסים מובילים נקראים כמספר (03 הוא 3); 3f ו-1_0 אינם מספרים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "כל סגנון מרכאות מפענח \\n \\r \\t \\b \\f \\\\ \\/ ואת המרכאות של עצמו, ודוחה כל בריחה אחרת, כולל \\\" בתוך מרכאות יחידות ו-\\' בתוך מרכאות כפולות; מרכאות משולשות משתמשות ב-\\\" כמרכאות שלהן",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "רשימה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "אובייקט {NBT}; המפתחות במרכאות והערכים מקננים",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "כפולים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "בוליאנים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "רשימות",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "אובייקט {NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "ערכים במשחק",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "בלוקים, פריטים, נוזלים וישויות נכתבים כקריאת בונה: שם הטיפוס, מזהה במרכאות, לאחר מכן גודל מספר שלם אופציונלי עבור פריטים ובלוקים, כמות מספר שלם אופציונלית עבור נוזלים, ותג אופציונלי או אובייקט מאפיינים; ניתן להשמיט את הגודל או הכמות כאשר ניתן תג או אובייקט מאפיינים, כמו ב-Block(\"{minecraft_oak_log}\", {NBT#1}). שם הטיפוס אינו רגיש לאותיות רישיות וקטנות, המזהה חייב להיות במרכאות, ולא מתקבלים ארגומנטים נוספים. Operator מחפש ערך אופרטור לפי כל שם הייחודי לאופרטור אחד, כולל סמל. Entity מקבל רק את המזהה והתג שלו: אין לו גודל. Ingredients(items, fluids?, energies?) מקבל רשימה של פריטים, רשימות אופציונליות של נוזלים, ואנרגיות אופציונליות הכתובות כמספרים שלמים ארוכים; Recipe(input, output) מקבל שני ערכי Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "כינוי, שם רשמי, שם תצוגה וסמל כולם פועלים, כל עוד השם ייחודי",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "בונה כארגומנט קריאה",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "שמות אופרטורים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "אופרטור נכתב על ידי כל אחד משמותיו: כינוי כגון add, השם הרשמי שלו, שם התצוגה שלו, הסמל שלו או שם האינטראקציה שלו, ואחריו האגומנטים שלו בסוגריים; שם המשותף למספר אופרטורים הוא דו-משמעי ואינו מתקבל. flip&lt;Nickname&gt; נותן את הצורה ההפוכה, והכינוי שומר על האותיות הגדולות והקטנות שלו, כך ש-{flipAdd} עובד ו-flipadd לא עובד.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "צור סיבוב לפי הספרות שלו: r21 הוא {rotate_2_1}",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "flip",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "קוראים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "קריאת קורא מציינת קורא, מזהה חלק אופציונלי, היבט, הגדרות היבט אופציונליות ותוצאה מדומה אופציונלית. שמות קוראים אינם רגישים לאותיות רישיות וקטנות וניתן לכתוב את ההיבט כמפתח ה-enum שלו או כשם התצוגה שלו. מזהה חלק הוא מספר שלם אי-שלילי, וניתן לכתוב אותו גם כמחרוזת במרכאות, כגון {InventoryReader}(\"0\").{slotItem}. התוצאה המדומה היא הערך המטומון ש-Materialize יכולה לצרוב לתוך הכרטיס.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "השם הקצר של הקורא עם סיומת Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "part id 0, aspect settings",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "short name and aspect display name",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "צורות כלליות",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt; form",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "קורא מלאי",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "האספקט Slot Item",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "פונקציות חץ (Lambdas)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "פונקציית חץ נכתבת כך: param => expression; הכתיבים הישנים יותר param -> expression ו־\\{param.expression} גם הם תקינים, אך הפלט תמיד משתמש בצורת החץ. ניתן לציין מספר פרמטרים כגון (x, y) => expression, פרמטר עשוי לשאת טיפוס כגון (x: integer) או (x: List&lt;integer&gt;), ו־() => expression יוצרת פונקציית חץ ללא פרמטרים. פונקציית חץ נשמרת כעת במלואה: היא אינה מודפסת עוד כקריאות pipe או apply. פונקציות חץ מקוננות נשארות בשורה אחת, שמות הפרמטרים נשמרים, ופרמטר מודפס מתוך פונקציית החץ שקושרת אותו. ערך של פונקציה נקרא באמצעות אופרטור apply, ולא על ידי כתיבת f(x).",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "כאשר שלבי הרחבת פונקציות החץ מופעלים, הגדרה הכוללת פונקציית חץ מודפסת כהגדרות חוזרות ונשנות של אותו השם, החל מפונקציית החץ הנתונה ועד לצורה חופשית מנקודות.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "צורת חץ כארגומנט לקריאה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "פרמטר עם טיפוס",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ללא פרמטרים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "פונקציית חץ מקוננת נשארת בשורה אחת",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "מימוש קוראים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) מוסיף מממש סביב הביטוי. הכל בפנים סטטי כברירת מחדל, כך שקוראים נקראים ונבנים לתוך הכרטיס. Dynamic(expression) הופך במקום זאת ביטוי לפרמטר של האופרטור המומש, ו־Static(expression) שומר על ביטוי קבוע, ומבטל את ה־Dynamic שסביבו. פרמטרים נקראים על שם הביטוי שבתוך Dynamic(...) ועוקבים אחר הסדר שבו ביטויים אלו מופיעים לראשונה; ביטוי זהה שנעשה בו שימוש יותר מפעם אחת חולק פרמטר אחד, וביטוי ללא שם שמיש הופך ל־arg0, arg1, וכן הלאה. פעולת Materialize בתוך Materialize אחר נבלעת על ידי הפנימית, מה שמשאיר אותה סטטית עבור החיצונית.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "הכל בפנים סטטי אלא אם כן הוא עטוף ב־Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "הפיכת ביטוי לפרמטר של האופרטור המומש",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ביטול ה־Dynamic סביב ביטוי ושמירתו כקבוע",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "הקורא הופך לפרמטר, וה־2 מובנה בתוך הכרטיס",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static מבטל את Dynamic ושומר את הקורא בתוך הכרטיס",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic מוסיף פרמטר שאין בו קורא",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "קורא מלאי",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "אספקט ספירת מלאי",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "חיבור / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "הצהרות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "הפרד הצהרות באמצעות נקודה-פסיק.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "הפניות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "בתוך קלט המכיל מספר הצהרות, @&lt;statement number&gt; מתייחס למזהה המשתנה של הכרטיס האחרון מהצהרה קודמת, כאשר ההצהרות מתחילות מ-0, ו-@calculation מתייחס לכרטיס האחרון של ההצהרה הסופית, שבה רק הצهרה קודמת רשאית להשתמש; ההצהרה הסופית עצמה אינה יכולה להתייחס לכרטיס האחרון של עצמה. בפלט, סגנון ההפניה המספרי ברירת המחדל מדפיס את מזהה הכרטיס הזה, שהוא ערך ליטרלי פשוט כאשר הטקסט נקרא בחזרה; השתמש ב-@n כאשר הפלט חייב להתפרש מחדש כהפניה. #&lt;statement number&gt; היא הפניית הערך: היא מייצגת את הערך של הכרטיס האחרון של אותה הצהרה בטיק הנצפה.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 הוא הכרטיס של ההצהרה הראשונה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 הוא הערך של הכרטיס של ההצהרה הראשונה",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "תצוגה וכרטיס",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "שני מזהים שפועלים רק כאשר הפלט הוא <code>{SNBT}</code>. Display(expression) אומר \"שם זאת בלוח תצוגה\"; Card(paste) או Cards(paste) \"מחלצים\" משהו שהדבקת, ומחלצים את הכרטיסים שבחלקים במקום לפרש את החלקים עצמם.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "הכרטיס חייב לעמוד לבדו כשורה שלמה, כערך של הגדרה, או ישירות בתוך Materialize; כשהוא טמון בתוך קריאה או ממוקם ברשימה הוא נדחה. Card, Cards ושמות העטיפה Materialize, Dynamic, Static ו-Display אינם רגישים לאותיות רישיות. Display מתקבל בכל מקום: טמון בתוך קריאה הוא אינו פולט לוח ומייצג את הביטוי שלו, בדיוק כאילו העטיפה לא הייתה שם.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display פולט תחילה את הלוח, במקום שבו המזהה יושב, ולאחר מכן את הכרטיסים שהביטוי דורש.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize ו-Display מקוננים בכל סדר ומשמעותם זהה: הכרטיס המומחש בלוח תצוגה. זה תקף רק עבור ערכים שהפלט יכול לאפות; קורא ללא ערך מטומון נשאר קורא, ולכן Materialize ו-Display אינם מתמזגים ליוצר-חומר עבורו.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "לוח התצוגה תחילה, ואז הכרטיסים שהביטוי דורש",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards מתקבל ככינוי; הפלט הוא הכרטיסים שהוא מחלץ, לעולם לא עטיפת Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "הערות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "הערה נגררת נמשכת עד סוף השורה.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "מה שאתה מדביק",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "הדבק את מה שהמשחק נותן לך: {keybind_F3_I}, פלט הצ'אט של <code>data get</code>, או שורה של <code>/give</code> שניתנה לך על ידי כלי זה. הפלט הוא רשימת ה-<code>/give</code> שמשחזרת זאת, ולחיצה על דוגמה מריצה אותה ומעבירה את הפלט ל-<code>{SNBT}</code>.",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "{keybind_F3_I} על בלוק נותן שורת <code>/setblock</code>; על ישות הוא נותן מבנה (compound) עם <code>Pos</code>, <code>{UUID}</code> ו-<code>Item</code>.",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>data get</code> נותן את השם הפנימי של הבלוק, ואז את הנתונים שלו: מזהה, קואורדינטות וחורי חריצים. שורות נתוני הבלוק והישות המעוצבות מתקבלות, וכך גם שורת תוכן שהמטען שלה הוא מבנה (Chest has the following contents: {NBT#1}); מטען רשימה ממוسגרת ופקודת /data get הגולמית אינם מתקבלים.",
+              "tokens": {
+                "NBT#1": "{…}"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "אובייקט {NBT#1} עצמאי מזוהה תמיד כ-{SNBT}, כך שערך {NBT#2} חשוף איناه ניתן להזנה כביטוי Expanded, Code Line או Condensed.",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "מעטפות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "העטיפה שסביב ה-{NBT} אומרת מהו, ומזהה הפריט אומר מהו המטען.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[state]</optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{keybind_F3_I} על בלוק",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> targets <required>item-id</required><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "מה שכלי זה פולט, ומה ש-{keybind_F3_I} נותן על פריט",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "מבנה חשוף, המזוהה מתוך <code>Pos</code> / <code>{UUID}</code> / <code>Item</code> משלו; מבנה כרטיס חשוף נסריק עבור כרטיסים, כך שהוא אינו דורש שורת /give, אך כל כרטיס עדיין זקוק ל-<code>_id</code> שלו ול-<code>_type</code> מוכר.",
+                "tokens": {
+                  "UUID": "UUID"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server has the following block data: </optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "דוגמה לפלט <code>data get</code>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "פלט ה-<code>/give</code>",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "כל כרטיס, והחלקים שהקוראים שלו צריכים, מופקים כפקודות <code>/give</code>. מזהי כרטיסים מתחילים ב-<code>Initial variable {ID}</code>; האפשרות <code>Output shape</code> יכולה לארוז את הכרטיסים במחסנים במקום זאת.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Duplicate conflicts</code> קובע מה קורה כאשר שתי הדבקות מגדירות משתנה אחד בצורה שונה: שגיאה, או שמירת הראשון והצגת אזהרה.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Missing parts</code> קובע מה קורה כאשר כרטיס קורא חלק שההדבקה אינה מכילה.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "חלקי ממשק לעולם אינם מופקים; הכרטיסים שהם מחזיקים יוצאים לבד. חלק שמודבק פעמיים נספאר פעם אחת.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "הפניה (@name או @&lt;statement&gt;) יוצאת ככרטיס רגיל המחזיק את מזהה הכרטיס המופנה כערך שלו. המזהה הוא מספר, ולא קישור חי, כך שההעתקה מחשבת באמצעות מספר זה ולא עם הכרטיס האחר.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "מזהי כרטיסים וחלקים ממוספרים מחדש החל מ-<code>Initial variable {ID}</code> אלא אם כן <code>Variable IDs</code> מוגדר לשמור על המזהים המודבקים, ובמקרה זה כרטיס וחלק מודבקים שומרים את המזהים מההדבקה. קורא שאתה כותב מקבל תמיד מזהה חלק.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "חלק ששומר את המלאי שלו בעת הנחה יוצא כשורה אחת יחד עם הכרטיסים שבתוכו; פאנל מודבק, קורא, כותב, מייצא או מייבא הוא תמיד שורה אחת, לעולם לא חלק חשוף שאחריו כרטיסים חופשיים. כרטיסים ששום חלק מופק אינו מחזיק, כגון הכרטיסים בתוך חלק ממשק, יוצאים לבד, משום שביטוי דורש כרטיס לכל שלב ולמצב <code>inventory</code> של פאנל יש חריץ אחד. עם <code>Output shape = Variable stores</code>, כרטיסים חופשיים אלו נארזים במחסנים במקום זאת.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "פקודה אחת לכל כרטיס",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "מחסן מחזיק עד 45 כרטיסים (9x5); המחסן האחרון מחזיק את השאר",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "פאנל, עם שדות המצב שהמשחק קורא והכרטיסים שהוא החזיק",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "החלק שכרטיס האספקט שלו קורא, עם הגדרות האספקט",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "כותב, מייצא או מייבא, עם הכרטיסים שהחזיק",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> והמחשה (Materialize)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "בחר שורה אחת להעתקה-הדבקה, או הוסף הזחה ל-{NBT} כדי לקרוא אותו במבט חטוף; <code>Indentation</code> קובע באיזה מרחק. המחשה אופה את ערכי הקוראים לתוך הכרטיסים, כך שכרטיס של קורא נושא את הערך הממומטל (cached) שלו במקום את האספקט שהוא קרא. ביטוי שניתן להערכה מתכווץ לתוצאה שלו, והכרטיסים שהתקיימו רק כדי לבנות אותו מושלכים.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "כרטיס מומחש זקוק לערך הממומטל שלו: תן לקורא תוצאה מדומיינת בביטוי. כרטיס שאין לו כזה שומר על היישום שלו ומציין זאת, ו-Display(Materialize(reader)) כאשר Materialize מופעל עדיין מפיק את כרטיסי הקורא והאספקט במקום ממחיש. ללא פרמטר דינמי, הממחיש מתכווץ לערך עצמו: Materialize(add(1, 2)) מופק ככרטיס המספר השלם 3. עם פרמטר דינמי, כל השרשרת נשמרת, משום שהתוצאה תלויה בערך שהקורא מספק.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "בלוק טקסט הופך לתג state של בלוק ({NBT#1}); Properties מופיע רק כאשר מצבי בלוק מסופקים, ולגודל אין משמעות במשחק. ישות טקסט הופכת למחרוזת {UUID#1} בכרטיס שלה, והפלט מתחיל בשורת /summon אלא אם כן הקלט כבר נשא {UUID#2} או {NBT} {UUID#3}. הגדרת זרע ה-{UUID#4} של ישויות הופכת UUIDs שנוצרים לניתנים לשחזור.",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "NBT": "NBT",
+                "UUID#3": "UUID",
+                "UUID#4": "UUID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "השלכת הקוראים היא המטרה של Materialize; לכותב או למייצא יש תופעות לוואי והוא נשמר ללא קשר.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "לאמבדות",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ל-{SNBT} אין כרטיס לאמבда, ולכן לאמבда מונמכת לשרשרת האופרטורים שמחשבת אותה לפני שכרטיס כלשהו נכתב. פרמטר הופך לארגומנט המוזן לתוך שרשרת זו, ולאמבדה מקוננת מונמכת בתוך זו שעוטפת אותה. הפלט הוא מספר כרטיסים רגילים, לעולם לא כרטיס לאמבда או פרמטר יחיד. הפניה בעלת שם (@name) מפותבת לכרטיס של ההגדרה שהיא מציינת; הפניה לשם שאינו חלק מהקלט עוצרת את הפלט עם שגיאה במקום לנחש כרטיס. הפניות מספריות (@5) שומרות על המשמעות כמזהה כרטיס 5.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "לאמבדה, פרמטר ומשתנה לא פתור אינם יכולים להופיע ב-{SNBT}. ההנמכה מדווחת על כל חוסם שהיא מוצאת ואינה כותבת דבר עד שהם מתוקנים.",
+              "tokens": {
+                "SNBT": "SNBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "תצוגה (Display) וכרטיס (Card)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "אלו נכתבים בפורמט ביטוי (<code>Expanded</code>, <code>Code Line</code> או <code>Condensed</code>) ועושים משהו רק כאשר הפלט הוא <code>{SNBT#1}</code>. כך אומרים \"הכנס תוכנית זו לפאנל תצוגה\" או \"פרוס הדבקה זו לכרטיסים\"; הם החלק היחיד בפלט ה-<code>{SNBT#2}</code> שאינו מגיע מהדבקה.",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "תצוגה מספקת את הפאנל תחילה, ואז את הכרטיסים שהביטוי צריך; הכרטיסים אינם יכולים להיכנס בתוכו, משום שלמצב <code>inventory</code> של פאנל יש חריץ אחד והמשחק זורק את מה שאינו נכנס.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "כרטיס פורס הדבקה לכרטיסים שהוא מחזיק ולא שום דבר אחר; הוא לקח פאנל, כותב, מייצא, מייבא או מחחסן, או כרטיס /give … {integrateddynamics_variable}{NBT#1} חשוף מההדבקה, אך לא קורא, שאינו מחזיק שכרטיס.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "על כרטיס לעמוד לבד: שורה שלמה, ערך של הגדרה, או ישירות בתוך Materialize; טמון עמוק בתוך קריאה או ממוקם ברשימה הוא נדחה, משום שאין פאנל יחיד לשים בו את השאר. Card, Cards ושמות העטיפה Materialize, Dynamic, Static ו-Display אינם רגישים לאותיות רישיות/קטנות. Display מתקבל בכל מקום: טמון בתוך קריאה הוא אינו מפיק פאנל ומייצג את הביטוי שלו, כך שרק הכרטיסים של ביטוי זה יוצאים.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "פאנל התצוגה תחילה, ואז הכרטיסים שהביטוי צריך",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards מתקבל ככינוי; הפלט הוא הכרטיסים שהוא פורס, לעולם לא עטיפת Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "מגבלת 256 התווים",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "256 היא המגבלה של תיבת הצ'אט של הלקוח, ולכן לא ניתן להקליד פפקודה ארוכה יותר שם למרות שהיא תקינה. כל פקודה מעבר לכך מסומנת בתוך השורה עם האורך שלה ותזכורת להשתמש בלוק פקודה, שלוקח לכל היותר 32,767 תווים; הסימון מוסר שוב כאשר ההדבקה נקראת בחזרה.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "ויזואלי",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "קריאת הפלט הויזואלי",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "כל שלב הוא כרטיס בתוך המשחק שאתה מניח.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "לכל כרטיס יש חלונית צפה המציגה את הסוג והחתימה שלו.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "מתן שם לכרטיסים במשחק דורש תווית; חשוב עליהם כשמות משתנים בשפה אחרת.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "סימון X אדום על גבי לוח תצוגה מצביע על הקלט השגוי. ניתן לרחף מעל ה-X האדום כדי לראות מהי השגיאה.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "לוח התצוגה השמאלי מציג את הנעשה במשחק, ולוח התצוגה הימני משתמש בלוגיקה נוספת בפרויקט זה כדי לנטות יותר להצגת מה שצפוי באמת.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "הפניה (@name או @&lt;statement&gt;) מוצגת ככרטיס ערך רגיל המכיל את מזהה הכרטיס המופנה, ולא כקישור לכרטיס האחר.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "6": {
+              "rawString": "שלב מימוש מציג את ה-lambda שנבנה: הכרטיס שאתה מממש יושב למעלה, חריץ המשתנה שאותו ממלא הפרמטר של ה-lambda נמצא בצד שמאל, וכרטיס ה-lambda המתקבל נמצא בצד ימין. כל חור דינמי שאותו הוא הפשט מקבל לאחר מכן כרטיס משלו ושלב החלה שמזין אותו לתוך אותה lambda.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "7": {
+              "rawString": "שלב השהיה מציג את כרטיס הקלט למעלה, את כרטיס רשימת ההיסטוריה בחריץ הימני, ואת הרשימה עצמה בלוח התצוגה, כאשר הפעימה הנוכחית מוצגת לצד הכותרת והמרווח והקיבולת מתחת לחריצים.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "נסה זאת",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "לחיצה על הדוגמה טוענת אותה ומעבירה את הפלט ל-Visual מעצמה, כך שהכרטיסים שהיא מפיקה מוצגים מיד.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "תוכנית <code>Code Line</code> קטנה",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "המזהה שניתן לכרטיס הראשון בפלט",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "מגביל את מספר רמות הגנריות המקוננות של &lt;...&gt; שחתימה מציגה בטרם היא מתקפלת לשם סוג חשוף. -1 שומר על הרזולוציה המלאה והבלתי מוגבלת.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "מציג את תוויות ה-{typeID}# על משתני סוג (הצורה המסומנת a&lt;List&lt;b&gt;&gt;) במקום Any רגיל.",
+            "tokens": {
+              "typeID": "typeID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "בוחר את גליף חץ-הפונקציה: יוניקוד או {ASCII} -&gt;.",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "מציג את החתימה של כל הגדרה בשורה משלה, או בשורה אחת עם ההגדרה.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "כאשר החתימות מוצגות בשורה אחת, ממקם את החתימה לאחר ההגדרות או לפני כן.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded), ורק כאשר שורות חתימה מוגדרות כשורה אחת (Inline).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "מחבר את ההצהרות המופרדות בנקודה-פסיק לשורה אחת, או ממקם כל הצהרה בשורה משלה ללא נקודה-פסיק.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט בשורת קוד (Code Line) ומכווץ (Condensed).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "מציג הפניות לכרטיסים כמזהי משתנים נומריים או כ-@refs.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט בשורת קוד (Code Line) ומכווץ (Condensed).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "עבור פלט מורחב (Expanded), מציג הפניות לכרטיסים כ-@name או כמזהה הכרטיס הנומרי המפנות של ההגדרה. קלט מורחב מקבל הפניות @name ו-@calculation, ולא הפניות נומריות @0.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "גורם לכל תיבת טקסט לבצע גלישת שורות רכה או גלילה אופקית.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "שומר על הערות קלט.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "מיושן: הצהרת אופרטור עצמאית יוצרת כעת תמיד את הכרטיס שלה, היכן שלא תמוקם. ההגדרה הישנה עדיין מנופחת מקישורים ישנים אך אין לה השפעה.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "מציג שמות הגדרות בצורה Variable(\"name\") במקום שמות חשופים.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "כותב אופרטור המיושם באופן חלקי בתור סוכר תחבירי של פרמטר inc x = ... במקום בצורה חסרת-נקודה (point-free).",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded), ורק לשרשרת האופרטורים חסרת-הנקודה. lambda שנכתבה בתור lambda שומרת על צורת החץ שלה גם כאשר אפשרות זו מופעלת.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "מציג כל הגדרה המכילה lambda כשרשרת של הגדרות חוזרות, מה-lambda הנתונה ועד לצורה חסרת-הנקודה הסופית.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "כיצד מטפלים בשם שמוגדר מחדש עם הגדרה שונה: שגיאה חמורה, או שההגדרה הראשונה נשמרת והמאוחרות יותר מושלכות עם אזהרה.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "מה עושה שם משתנים התואם לשם אופרטור מובנה: שגיאה חמורה, או אזהרה שלאחריה הפלט משתמש בשם אחר עבור אותו אופרטור. לעולם אין ליצור הסתרה (shadowing) לשם השימושי האחרון של אופרטור.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "באיזו לוגיקת הקשחה משתמשת תצוגת החתימות: לוגיקת המשחק או לוגיקת ההקשחה המלאה.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "מסתיר מעטפות Operator&lt;...&gt; במקומות שבהם ההבחנה בין אופרטור לפונקציה אינה משמעותית.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל רק על פלט מורחב (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "מפתור את הסוג של Any היכן שניתן.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט מורחב בלבד.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "מציג ערכי אופרטור עם הכינוי שסיפק המשתמש במקום השם הקנוני.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט מורחב בלבד.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "עוטף את כל התוכנית ב-Materialize(...) לפני ההפקה, כך שערכי הקוראים מוטמעים והקוראים שמהם הגיעו מוסרים. ערך שניתן להערכה מצטמצם לתוצאה שלו והכרטיסיות שבנו אותו בלבד מוסרות; פרמטרים דינמיים שומרים על השרשרת.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט {SNBT} בלבד.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "מציג מתן שמות כשלב תיוג משל עצמו לאחר שלבי הקורא ומחולל החומר (materializer).",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט ויזואלי בלבד.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "מפיק פקודת /give אחת לכל כרטיסיית משתנה, או ממלא מאגרי משתנים בני 45 משבצות (9×5) כשהמאغר האחרון מכיל את השארית.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט {SNBT} בלבד.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "כותב כל פקודה בשורה אחת, או שובר את ה-{NBT} על פני שורות מוסטות (indented).",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט {SNBT} בלבד.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "כמה רווחים מוסטת כל רמת קינון בפריסה קריאה.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט {SNBT} בלבד.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "שומר על מזהי המשתנים והרכיבים שבהם השתמשה ההדבקה, או ממספר אותם מחדש מזהה המשתנה הראשוני.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט {SNBT} בלבד.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "מה עושה כרטיסייה שקוראת רכיב שההדבקה אינה מכילה: נכשלת, או ממשיכה עם אזהרה.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט {SNBT} בלבד.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "נכשל או מזהיר כאשר בקלט יש 2 כרטיסיות עם אותו מזהה וערכים שונים.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט {SNBT} בלבד.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "גרעין (seed) עבור מזהי ה-{UUID#1} המיוצרים עבור ערכי ישות טקסט. אותו גרעין ומזהה ישות מייצרים תמיד את אותו ה-{UUID#2}, כך שפקודת הזימון והכרטיסייה נשארות מסונכרנות.",
+            "tokens": {
+              "UUID#1": "UUID",
+              "UUID#2": "UUID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "חל על פלט {SNBT} בלבד.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "כמה טיקים יש לדמות מטיק 0. השהיות דוגמות כל N טיקים ושומרות את C הדגימות האחרונות.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "משפיע רק על השהיות בפלט הוזואלי וב-{SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

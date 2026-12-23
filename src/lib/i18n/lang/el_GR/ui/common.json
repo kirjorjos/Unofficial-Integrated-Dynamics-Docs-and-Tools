@@ -1,0 +1,467 @@
+{
+  "ui": {
+    "common": {
+      "resetLayout": {
+        "rawString": "Επαναφορά διάταξης",
+        "tokens": {},
+        "method": "machine"
+      },
+      "clear": {
+        "rawString": "Καθαρισμός",
+        "tokens": {},
+        "method": "machine"
+      },
+      "visual": {
+        "apply": {
+          "rawString": "Εφαρμογή",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe": {
+          "rawString": "Αγωγός",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe2": {
+          "rawString": "Αγωγός 2",
+          "tokens": {},
+          "method": "machine"
+        },
+        "flip": {
+          "rawString": "Αναστροφή",
+          "tokens": {},
+          "method": "machine"
+        },
+        "list": {
+          "rawString": "Λίστα",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variable": {
+          "rawString": "Μεταβλητή",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableCard": {
+          "rawString": "Κάρτα Μεταβλητής",
+          "tokens": {},
+          "method": "machine"
+        },
+        "proxy": {
+          "rawString": "Διαμεσολαβητής",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delayer": {
+          "rawString": "Καθυστερητής",
+          "tokens": {},
+          "method": "machine"
+        },
+        "materializer": {
+          "rawString": "Υλοποιητής",
+          "tokens": {},
+          "method": "machine"
+        },
+        "labeller": {
+          "rawString": "Ετικετογράφος",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ticksPerOperation": {
+          "rawString": "Ticks/Λειτουργία",
+          "tokens": {},
+          "method": "machine"
+        },
+        "capacity": {
+          "rawString": "Χωρητικότητα",
+          "tokens": {},
+          "method": "machine"
+        },
+        "any": {
+          "rawString": "Οποιοδήποτε",
+          "tokens": {},
+          "method": "machine"
+        },
+        "named": {
+          "rawString": "Με όνομα",
+          "tokens": {},
+          "method": "machine"
+        },
+        "uniquelyNamed": {
+          "rawString": "Μοναδικά ονομασμένο",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableIdLine": {
+          "rawString": "{color_e}{color_o#1}Variable {ID}: {color_r}{color_o#2}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o#1": "§o",
+            "color_r": "§r",
+            "color_o#2": "§o",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "typeLine": {
+          "rawString": "{color_e}Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "valueLine": {
+          "rawString": "{color_e}{color_o}Value: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o": "§o",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operatorLine": {
+          "rawString": "{color_e}Operator: {color_r}{format_s#1} ({format_s#2})",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "categoryLine": {
+          "rawString": "{color_e}Category: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "outputTypeLine": {
+          "rawString": "{color_e}Output Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variableIdsLine": {
+          "rawString": "{color_e}Variable IDs: {color_r}{color_o}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "color_o": "§o",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "aspectLine": {
+          "rawString": "{color_e}Aspect: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "partIdLine": {
+          "rawString": "{color_e}Part {ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "proxyIdLine": {
+          "rawString": "{color_e}Proxy {ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "signatureLine": {
+          "rawString": "{color_e}Signature: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "inputTypeLine": {
+          "rawString": "{color_e}Input Type {format_s#1}: {color_r}{format_s#2}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInputLine": {
+          "rawString": "{color_e}Expected Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLine": {
+          "rawString": "{color_e}Expected Output: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedTypeLinePlain": {
+          "rawString": "{color_e}Expected Type: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLinePlain": {
+          "rawString": "{color_e}Expected Output: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInput": {
+          "rawString": "Αναμενόμενη Είσοδος",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expectedOutput": {
+          "rawString": "Αναμενόμενη Έξοδος",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "add": {
+        "rawString": "Προσθήκη",
+        "tokens": {},
+        "method": "machine"
+      },
+      "remove": {
+        "rawString": "Αφαίρεση",
+        "tokens": {},
+        "method": "machine"
+      },
+      "none": {
+        "rawString": "Κανένα",
+        "tokens": {},
+        "method": "machine"
+      },
+      "search": {
+        "rawString": "Αναζήτηση...",
+        "tokens": {},
+        "method": "machine"
+      },
+      "selectPage": {
+        "rawString": "Επιλογή σελίδας",
+        "tokens": {},
+        "method": "machine"
+      },
+      "settings": {
+        "rawString": "Ρυθμίσεις",
+        "tokens": {},
+        "method": "machine"
+      },
+      "signature": {
+        "rawString": "Υπογραφή",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyOutput": {
+        "rawString": "Αντιγραφή εξόδου",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyPath": {
+        "rawString": "Αντιγραφή διαδρομής",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyLogic": {
+        "rawString": "Αντιγραφή λογικής",
+        "tokens": {},
+        "method": "machine"
+      },
+      "openInTransformer": {
+        "rawString": "Άνοιγμα στον μετασχηματιστή",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expandAll": {
+        "rawString": "Ανάπτυξη όλων",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapseAll": {
+        "rawString": "Σύμπτυξη όλων",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expand": {
+        "rawString": "Ανάπτυξη",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapse": {
+        "rawString": "Σύμπτυξη",
+        "tokens": {},
+        "method": "machine"
+      },
+      "detected": {
+        "rawString": "Εντοπίστηκε: {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "step": {
+        "rawString": "Βήμα {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "move": {
+        "rawString": "Μετακίνηση",
+        "tokens": {},
+        "method": "machine"
+      },
+      "dragTile": {
+        "rawString": "Σύρετε για αναδιάταξη πλακιδίου",
+        "tokens": {},
+        "method": "machine"
+      },
+      "options": {
+        "error": {
+          "rawString": "Σφάλμα",
+          "tokens": {},
+          "method": "machine"
+        },
+        "warn": {
+          "rawString": "Προειδοποίηση",
+          "tokens": {},
+          "method": "machine"
+        },
+        "hardError": {
+          "rawString": "Σοβαρό σφάλμα",
+          "tokens": {},
+          "method": "machine"
+        },
+        "varId": {
+          "rawString": "{ID} μεταβλητής",
+          "tokens": {
+            "ID": "ID"
+          },
+          "method": "machine"
+        }
+      },
+      "tree": {
+        "entryCount": {
+          "one": {
+            "rawString": "{format_s} καταχώριση",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "{format_s} καταχωρίσεις",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        },
+        "elementCount": {
+          "one": {
+            "rawString": "{format_s} στοιχείο",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "{format_s} στοιχεία",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "status": {
+        "copiedPath": {
+          "rawString": "Η διαδρομή αντιγράφηκε.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedLogic": {
+          "rawString": "Η λογική αντιγράφηκε.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedOutput": {
+          "rawString": "Η έξοδος αντιγράφηκε.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "detected": {
+          "rawString": "Εντοπίστηκε {format_s#1}. Έξοδος ως {format_s#2}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "loadedState": {
+          "rawString": "Η κατάσταση φορτώθηκε από το {URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        },
+        "loadedOutput": {
+          "rawString": "Η έξοδος φορτώθηκε από το {URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        }
+      },
+      "confirm": {
+        "replaceInput": {
+          "rawString": "Αντικατάσταση της τρέχουσας εισόδου με αυτό το παράδειγμα;",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expandLarge": {
+          "rawString": "Αυτό το δεδομένο είναι πολύ μεγάλο. Η ανάπτυξη όλων των στοιχείων μπορεί να είναι αργή. Συνέχεια;",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "ui": {
+    "common": {
+      "resetLayout": {
+        "rawString": "אפס פריסה",
+        "tokens": {},
+        "method": "machine"
+      },
+      "clear": {
+        "rawString": "נקה",
+        "tokens": {},
+        "method": "machine"
+      },
+      "visual": {
+        "apply": {
+          "rawString": "החל",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe": {
+          "rawString": "צינור",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe2": {
+          "rawString": "צינור2",
+          "tokens": {},
+          "method": "machine"
+        },
+        "flip": {
+          "rawString": "הפוך",
+          "tokens": {},
+          "method": "machine"
+        },
+        "list": {
+          "rawString": "רשימה",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variable": {
+          "rawString": "Variable",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableCard": {
+          "rawString": "Variable Card",
+          "tokens": {},
+          "method": "machine"
+        },
+        "proxy": {
+          "rawString": "Proxy",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delayer": {
+          "rawString": "Delayer",
+          "tokens": {},
+          "method": "machine"
+        },
+        "materializer": {
+          "rawString": "Materializer",
+          "tokens": {},
+          "method": "machine"
+        },
+        "labeller": {
+          "rawString": "Labeller",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ticksPerOperation": {
+          "rawString": "Ticks/Operation",
+          "tokens": {},
+          "method": "machine"
+        },
+        "capacity": {
+          "rawString": "קיבולת",
+          "tokens": {},
+          "method": "machine"
+        },
+        "any": {
+          "rawString": "כלשהו",
+          "tokens": {},
+          "method": "machine"
+        },
+        "named": {
+          "rawString": "בעל שם",
+          "tokens": {},
+          "method": "machine"
+        },
+        "uniquelyNamed": {
+          "rawString": "בעל שם ייחודי",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableIdLine": {
+          "rawString": "{color_e}{color_o#1}Variable {ID}: {color_r}{color_o#2}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o#1": "§o",
+            "color_r": "§r",
+            "color_o#2": "§o",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "typeLine": {
+          "rawString": "{color_e}Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "valueLine": {
+          "rawString": "{color_e}{color_o}Value: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o": "§o",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operatorLine": {
+          "rawString": "{color_e}Operator: {color_r}{format_s#1} ({format_s#2})",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "categoryLine": {
+          "rawString": "{color_e}Category: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "outputTypeLine": {
+          "rawString": "{color_e}Output Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variableIdsLine": {
+          "rawString": "{color_e}Variable IDs: {color_r}{color_o}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "color_o": "§o",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "aspectLine": {
+          "rawString": "{color_e}Aspect: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "partIdLine": {
+          "rawString": "{color_e}Part {ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "proxyIdLine": {
+          "rawString": "{color_e}Proxy {ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "signatureLine": {
+          "rawString": "{color_e}Signature: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "inputTypeLine": {
+          "rawString": "{color_e}Input Type {format_s#1}: {color_r}{format_s#2}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInputLine": {
+          "rawString": "{color_e}Expected Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLine": {
+          "rawString": "{color_e}Expected Output: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedTypeLinePlain": {
+          "rawString": "{color_e}Expected Type: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLinePlain": {
+          "rawString": "{color_e}Expected Output: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInput": {
+          "rawString": "קלט צפוי",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expectedOutput": {
+          "rawString": "פלט צפוי",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "add": {
+        "rawString": "הוסף",
+        "tokens": {},
+        "method": "machine"
+      },
+      "remove": {
+        "rawString": "הסר",
+        "tokens": {},
+        "method": "machine"
+      },
+      "none": {
+        "rawString": "ללא",
+        "tokens": {},
+        "method": "machine"
+      },
+      "search": {
+        "rawString": "חיפוש...",
+        "tokens": {},
+        "method": "machine"
+      },
+      "selectPage": {
+        "rawString": "בחר עמוד",
+        "tokens": {},
+        "method": "machine"
+      },
+      "settings": {
+        "rawString": "הגדרות",
+        "tokens": {},
+        "method": "machine"
+      },
+      "signature": {
+        "rawString": "חתימה",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyOutput": {
+        "rawString": "העתק פלט",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyPath": {
+        "rawString": "העתק נתיב",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyLogic": {
+        "rawString": "העתק לוגיקה",
+        "tokens": {},
+        "method": "machine"
+      },
+      "openInTransformer": {
+        "rawString": "פתח בממיר",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expandAll": {
+        "rawString": "הרحب הכל",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapseAll": {
+        "rawString": "כווץ הכל",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expand": {
+        "rawString": "הורحب",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapse": {
+        "rawString": "כווץ",
+        "tokens": {},
+        "method": "machine"
+      },
+      "detected": {
+        "rawString": "זוהה: {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "step": {
+        "rawString": "שלב {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "move": {
+        "rawString": "הזז",
+        "tokens": {},
+        "method": "machine"
+      },
+      "dragTile": {
+        "rawString": "גרור כדי לסדר מחדש אריח",
+        "tokens": {},
+        "method": "machine"
+      },
+      "options": {
+        "error": {
+          "rawString": "שגיאה",
+          "tokens": {},
+          "method": "machine"
+        },
+        "warn": {
+          "rawString": "אזהרה",
+          "tokens": {},
+          "method": "machine"
+        },
+        "hardError": {
+          "rawString": "שגיאה חמורה",
+          "tokens": {},
+          "method": "machine"
+        },
+        "varId": {
+          "rawString": "מזהה משתנה",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "tree": {
+        "entryCount": {
+          "one": {
+            "rawString": "רשומה {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "רשומות {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        },
+        "elementCount": {
+          "one": {
+            "rawString": "אלמנט {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "אלמנטים {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "status": {
+        "copiedPath": {
+          "rawString": "הנתיב הועתק.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedLogic": {
+          "rawString": "הלוגיקה הועתקה.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedOutput": {
+          "rawString": "הפלט הועתק.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "detected": {
+          "rawString": "זוהה {format_s#1}. מופלט כ-{format_s#2}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "loadedState": {
+          "rawString": "המצב נטען מכתובת ה-{URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        },
+        "loadedOutput": {
+          "rawString": "הפלט נטען מכתובת ה-{URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        }
+      },
+      "confirm": {
+        "replaceInput": {
+          "rawString": "להחליף את הקלט הנוכחי בדוגמה זו?",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expandLarge": {
+          "rawString": "גוש מידע זה גדול מאוד; פריסת הכול עשויה להיות איטית. להמשיך?",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

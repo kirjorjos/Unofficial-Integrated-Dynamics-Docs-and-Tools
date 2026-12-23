@@ -6,6 +6,7 @@ import {
 } from "lib/transformers/helpers";
 import { ASTtoOperator } from "lib/transformers/Operator";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
+import { localizeUi } from "lib/i18n/ui";
 import {
   BaseOperator,
   type LogicProgrammerRenderPatternKey,
@@ -27,6 +28,7 @@ type OperatorClassLike = {
 
 export type ValueTypeTooltipMeta = {
   label: string;
+  labelKey?: string;
   colorCode: string;
   altColorCode?: string;
   infoKey?: string;
@@ -86,6 +88,7 @@ export const LOGIC_PROGRAMMER_TYPE_COLORS: Record<string, ValueTypeColor> = {
 export const VALUE_TYPE_TOOLTIP_META: Record<string, ValueTypeTooltipMeta> = {
   Any: {
     label: "Any",
+    labelKey: "ui.common.visual.any",
     colorCode: "§0",
     altColorCode: "§f",
     infoKey: "valuetype.integrateddynamics.any.info",
@@ -97,11 +100,13 @@ export const VALUE_TYPE_TOOLTIP_META: Record<string, ValueTypeTooltipMeta> = {
   },
   Named: {
     label: "Named",
+    labelKey: "ui.common.visual.named",
     colorCode: "§c",
     infoKey: "valuetype.integrateddynamics.named.info",
   },
   UniquelyNamed: {
     label: "Uniquely Named",
+    labelKey: "ui.common.visual.uniquelyNamed",
     colorCode: "§c",
     infoKey: "valuetype.integrateddynamics.uniquely_named.info",
   },
@@ -169,12 +174,13 @@ export const VALUE_TYPE_TOOLTIP_META: Record<string, ValueTypeTooltipMeta> = {
 };
 
 export function getValueTypeMeta(typeName: string): ValueTypeTooltipMeta {
-  return (
-    VALUE_TYPE_TOOLTIP_META[typeName] ?? {
-      label: typeName,
-      colorCode: "§f",
-    }
-  );
+  const meta = VALUE_TYPE_TOOLTIP_META[typeName];
+
+  if (!meta) {
+    return { label: typeName, colorCode: "§f" };
+  }
+
+  return meta.labelKey ? { ...meta, label: localizeUi(meta.labelKey) } : meta;
 }
 
 export function getValueTypeMetaForAst(

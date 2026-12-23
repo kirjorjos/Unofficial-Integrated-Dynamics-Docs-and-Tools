@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 export const variableFromAt = (raw: string): TypeAST.Variable => {
   const rest = raw.slice(1);
   return /^\d+$/.test(rest)
@@ -23,9 +24,16 @@ export const variableRefText = (node: TypeAST.Variable): string | undefined =>
 
 export const assertVariableShape = (node: TypeAST.Variable): void => {
   if (node.id === undefined && node.label === undefined) {
-    throw new Error("A Variable node requires an id or a label");
+    throw new Error(
+      localize("message.error.parser.a-variable-node-requires-an-id-or-a-label")
+    );
   }
   if (node.id !== undefined && !/^\d+$/.test(node.id)) {
-    throw new Error(`Invalid variable id "${node.id}": expected a decimal id`);
+    throw new Error(
+      localize(
+        "message.error.parser.invalid-variable-id-s-expected-a-decimal-id",
+        node.id
+      )
+    );
   }
 };

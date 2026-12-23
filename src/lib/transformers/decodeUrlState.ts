@@ -15,6 +15,10 @@ import {
   stripAutoCurryVarNames,
 } from "lib/transformers/inputState";
 import { ASTToSnbt } from "lib/transformers/snbtFormat";
+import {
+  EN_US_STRING_CODEC,
+  type StringCodec,
+} from "lib/transformers/stringCodec";
 
 export type UrlCodeOutputFormat = InputFormatKey | "visual";
 
@@ -44,12 +48,13 @@ const canonicalInputForFormat = (
 export const decodeTransformerUrlCode = (
   code: string,
   outputFormat: UrlCodeOutputFormat,
-  opts?: { initialVariableId?: number }
+  opts?: { initialVariableId?: number; codec?: StringCodec }
 ): DecodedUrlCode => {
   const initialVariableId = opts?.initialVariableId ?? 0;
-  const ast = stripAutoCurryVarNames(CompressedToAST(code));
+  const codec = opts?.codec ?? EN_US_STRING_CODEC;
+  const ast = stripAutoCurryVarNames(CompressedToAST(code, codec));
 
-  const inputState = decodeInputStateFromCompressed(code, outputFormat);
+  const inputState = decodeInputStateFromCompressed(code, outputFormat, codec);
   if (!inputState) {
     return { ast, input: null };
   }

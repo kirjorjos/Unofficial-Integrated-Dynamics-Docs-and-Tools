@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { localize } from "lib/i18n";
 import FitText from "./FitText.vue";
 import HoverMinecraftTooltip from "./HoverMinecraftTooltip.vue";
 import {
@@ -129,7 +130,9 @@ const outputTooltip = computed(() => getOutputSlotTooltip(props.step));
         />
       </div>
 
-      <div class="logic-clear-button-overlay">Clear</div>
+      <div class="logic-clear-button-overlay">
+        {{ localize("ui.common.clear") }}
+      </div>
 
       <template v-if="step.workspaceMode === 'operatorValue'">
         <div

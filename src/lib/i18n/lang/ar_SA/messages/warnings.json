@@ -1,0 +1,389 @@
+{
+  "message": {
+    "warning": {
+      "__name": {
+        "rawString": "تحذير",
+        "tokens": {},
+        "method": "machine"
+      },
+      "parser": {
+        "the-part-id-s-is-used-by-two-parts-and-parts-share-o": {
+          "rawString": "معرف الجزء {format_s} مستخدم بواسطة جزأين، وتتشارك الأجزاء في مساحة معرف واحدة، لذا يمكن وضع واحد فقط منهما",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-s-has-no-value-to-materialize-so-it-was-written-as": {
+          "rawString": "{format_s#1} {format_s#2}: ليس له قيمة ليتم تجسيدها، لذا تم كتابته كبطاقة جانبية",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-is-claimed-by-both-a-s-and-a-s-the-first-one-": {
+          "rawString": "الجزء {format_s#1} مطلوب بواسطة كل من {format_s#2} و {format_s#3}؛ تم الاحتفاظ بالأول",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-a-reader-whose-part-this-tool-cannot-emit-so-no": {
+          "rawString": "{format_s#1} هو قارئ لا يمكن لهذه الأداة إصدار جزئه، لذا لم يتم كتابة أي أمر جزء لـ {format_s#2}؛ لا تزال البطاقة تقرأ الجزء {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "the-settings-of-the-aspect-s-of-part-s-were-given-tw": {
+          "rawString": "تم إعطاء إعدادات الجانب {format_s#1} للجزء {format_s#2} مرتين؛ تم الاحتفاظ بالأولى",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-tag-did-not-decode-to-an-operator": {
+          "rawString": "لم يتم فك تشفير وسم المشغل إلى مشغل",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-decode-operator-s": {
+          "rawString": "تعذر فك تشفير المشغل: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-value-is-not-a-compound": {
+          "rawString": "قيمة {format_s} ليست مركبة",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-decode-a-s-value-s": {
+          "rawString": "تعذر فك تشفير قيمة {format_s#1}: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "infinite-lazy-list-values-cannot-be-rendered-the-lis": {
+          "rawString": "لا يمكن عرض قيم القائمة اللانهائية (الكسولة)، تم استبعاد القائمة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-decode-a-list-proxy-s": {
+          "rawString": "تعذر فك تشفير وكيل القائمة: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-part-id-s-is-not-a-number-so-a-new-part-id-was-c": {
+          "rawString": "معرف الجزء \"{format_s}\" ليس رقماً، لذا تم اختيار معرف جزء جديد له",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-reader-setting-s-is-not-a-number-or-a-boolean-so": {
+          "rawString": "إعداد القارئ \"{format_s}\" ليس رقماً أو قيمة منطقية، لذا تم ترك الجزء بالقيمة الافتراضية",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-part-setting-s-is-null-which-has-no-nbt-spelling": {
+          "rawString": "إعداد الجزء \"{format_s}\" فارغ، وليس له صيغة {NBT}، لذا تم استبعاده",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-part-this-tool-can-emit-as-an-item-so-its": {
+          "rawString": "{format_s} ليس جزءاً يمكن لهذه الأداة إصداره كعنصر، لذا تم استبعاد بطاقاته",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-id-s-is-held-by-s-so-it-was-not-given-as-an-ite": {
+          "rawString": "البطاقة _id:{format_s#1} مملوكة بواسطة {format_s#2}، لذا لم يتم تقديمها كعنصر خاص بها",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-serializer-s-has-no-payload": {
+          "rawString": "مزامن المشغل \"{format_s}\" ليس له حمولة",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-serializer-s-has-no-operators": {
+          "rawString": "مزامن المشغل \"{format_s}\" ليس له مشغلات",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unsupported-operator-serializer-s-the-operator-is-le": {
+          "rawString": "مزامن المشغل \"{format_s}\" غير مدعوم، تم استبعاد المشغل",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-aspect-card-has-no-aspect-or-part": {
+          "rawString": "{format_s}: بطاقة الجانب ليس لها جانب أو جزء",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-s-is-not-an-aspect-this-tool-knows": {
+          "rawString": "{format_s#1}: \"{format_s#2}\" ليس جانباً تعرفه هذه الأداة",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-reads-aspect-s-from-part-s-which-is-not-in-the-pas": {
+          "rawString": "{format_s#1}: تقرأ الجانب \"{format_s#2}\" من الجزء {format_s#3}، والذي ليس موجوداً في النسخ",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "s-part-s-is-a-s-which-does-not-read-aspects": {
+          "rawString": "{format_s#1}: الجزء {format_s#2} هو {format_s#3}، والذي لا يقرأ الجوانب",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "s-delay-parts-are-approximated-with-the-identity-ope": {
+          "rawString": "{format_s}: أجزاء التأخير يتم تقريبها بمشغل الهوية",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-an-operator-card-needs-both-operatorname-and-varia": {
+          "rawString": "{format_s}: بطاقة المشغل تحتاج إلى كل من {operatorName} و {variableIds}",
+          "tokens": {
+            "operatorName": "operatorName",
+            "variableIds": "variableIds",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-operator-application-could-not-be-decoded": {
+          "rawString": "{format_s}: تعذر فك تشفير تطبيق المشغل",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-a-valuetype-card-needs-both-typename-and-value": {
+          "rawString": "{format_s}: بطاقة نوع القيمة تحتاج إلى كل من {typeName} و value",
+          "tokens": {
+            "typeName": "typeName",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-has-no-facade-this-tool-knows-s": {
+          "rawString": "{format_s#1}: ليس لها واجهة تعرفها هذه الأداة{format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-has-no-cached-value-to-materialize-so-its-applicat": {
+          "rawString": "{format_s}: ليس لها قيمة مخزنة مؤقتاً لتجسيدها، لذا تم الاحتفاظ بتطبيقها",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-s-is-an-interface-part-which-is-never-emitted": {
+          "rawString": "الجزء {format_s#1} ({format_s#2}) هو جزء واجهة، ولا يتم إصداره أبداً؛ تظهر بطاقاته بمفردها",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-is-of-a-family-this-tool-cannot-emit-it-was-l": {
+          "rawString": "الجزء {format_s} ينتمي إلى عائلة لا تستطيع هذه الأداة إصدارها؛ تم استبعاده",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-s-reads-part-s-which-is-not-in-the-paste-so-no-": {
+          "rawString": "البطاقة {format_s#1} تقرأ الجزء {format_s#2}، وهو غير موجود في النسخ، لذا لم يتم إصدار أمر جزء",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "part-s-s-is-in-the-paste-but-no-emitted-card-reads-i": {
+          "rawString": "الجزء {format_s#1} ({format_s#2}) موجود في النسخ ولكن لا توجد بطاقة مصدرة تقرأه؛ تم استبعاده",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-a-stored-history-value-has-no-type-so-it-was-left-": {
+          "rawString": "{format_s}: قيمة التاريخ المخزنة ليس لها نوع، لذا تم استبعادها",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-input-card-is-missing-so-its-stored-history-is": {
+          "rawString": "{format_s}: بطاقة الإدخال مفقودة، لذا يتم عرض تاريخها المخزن كقائمة عادية",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-the-first-was-kept": {
+          "rawString": "{format_s}. تم الاحتفاظ بالأول",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-duplicate-s-collapsed-onto-an-identical-definition": {
+          "rawString": "{format_s#1} تم دمج العنصر المكرر {format_s#2} مع تعريف مطابق",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "the-pasted-cards-refer-to-each-other-in-a-cycle-so-t": {
+          "rawString": "البطاقات المنسوخة تشير إلى بعضها البعض في دورة، لذا تم تركها بترتيب النسخ",
+          "tokens": {},
+          "method": "machine"
+        },
+        "blob-s-not-valid-snbt-s": {
+          "rawString": "الكتلة {format_s#1}: ليست {SNBT} صالحة ({format_s#2})",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "blob-s-not-a-setblock-give-data-get-or-compound-inpu": {
+          "rawString": "الكتلة {format_s}: ليست /setblock أو /give أو data get أو مدخلاً مركباً",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "blob-s-no-variable-cards-or-parts-were-found-in-it": {
+          "rawString": "الكتلة {format_s}: لم يتم العثور على أي بطاقات متغيرات أو أجزاء فيها",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-refers-to-variable-s-which-is-not-in-the-paste": {
+          "rawString": "{format_s#1} يشير إلى المتغير {format_s#2}، وهو غير موجود في النسخ",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "label-prefix": {
+          "rawString": "{format_s#1}: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        }
+      },
+      "expanded": {
+        "variable-s-is-already-used-as-an-operator-on-line-s-": {
+          "rawString": "المتغير \"{format_s#1}\" مستخدم بالفعل كمشغل في السطر {format_s#2}؛ تم إسقاط التعريف.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-s-shadows-the-operator-s-output-will-use-s-": {
+          "rawString": "المتغير \"{format_s#1}\" يحجب المشغل {format_s#2}. سيستخدم الإخراج \"{format_s#3}\" للمشغل.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-s-was-defined-twice-the-first-definition-wa": {
+          "rawString": "تم تعريف المتغير \"{format_s}\" مرتين؛ تم الاحتفاظ بالتعريف الأول وإسقاط الأخير.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-s-is-still-used-as-an-operator-s-time-s-s": {
+          "rawString": "المتغير \"{format_s#1}\" لا يزال مستخدماً كمشغل {format_s#2} مرة{format_s#3}{format_s#4}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          },
+          "method": "machine"
+        }
+      },
+      "snbt": {
+        "blob-s-this-command-has-no-nbt-to-format": {
+          "rawString": "الكتلة {format_s}: هذا الأمر ليس له {NBT} ليتم تنسيقه",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "blob-s-not-valid-snbt-s": {
+          "rawString": "الكتلة {format_s#1}: ليست {SNBT} صالحة ({format_s#2})",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

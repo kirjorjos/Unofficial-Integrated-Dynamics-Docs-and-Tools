@@ -1,0 +1,706 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "مسار ذلك التحديد، ليتم استبداله قبل التحقق: $a ليصبح .{stats.health}.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "يقارن القيمة عند تلك النقطة برقم: 1b عندما تتطابق، وإلا 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "يقارن القيمة بنص حرفي: 1b عندما تتساوى، وإلا 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "عدد العناصر للقائمة أو المركب عند تلك النقطة.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "يحتفظ فقط بالأبناء الذين يتطابق معهم التعبير الداخلي.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "العقدة التي يفحصها المرشح المحيط.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "ما تقوم به هذه الأداة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "قم لصق كتلة {SNBT}، افحصها كشجرة منسقة، انقر فوق المفتاح الذي تهتم به، سمِّ تحديدًا واحدًا أو أكثر، واقرأ سلسلة مسار {NBT} الدقيقة التي تتوقعها عوامل تشغيل المسار.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "يأخذ {nbtPathMatchFirst} مسارًا دقيقًا مبنيًا من تحديد مسمى واحد.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "يأخذ {nbtPathMatchAll} مسارًا دقيقًا أدنى مبنيًا عبر عدة تحديدات مسماة.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "يأخذ {nbtPathTest} مسار اختبار متحقق منه. يتم توفير قالب منطقي للمساعدة في التجميع.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "إدخال {SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} هو الشكل النصي لـ {NBT}.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "يجب أن تكون أي صيغة يوفرها اللعبة إدخالاً صالحاً. إذا وجدت أن واحدة لا تعمل، يرجى فتح مشكلة على <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">متبع مشكلات {GitHub}</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "مع وجود أكثر من كتلة واحدة، استخدم محدد الكتلة؛ الكتلة الأولى نشطة افتراضياً.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "يتم تخطي الكتلة التي لا يمكن تحليلها مع تحذير تحت الإدخال، مما يسمح للكتل الأخرى بالتحميل.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "يتم تخزين اللصق في عنوان {URL} (?nbt=...) واستعادته عند إعادة التحميل. يؤدي مسح الإدخال إلى إزالة المعلمة.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "إدخال الاسم داخل stats",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "مركب مجرد.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "اسم العرض الخاص بـ {ItemStack}",
+                  "tokens": {
+                    "ItemStack": "ItemStack"
+                  },
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "نص الأمر.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "الشجرة والتحديد",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "تنسيق الشجرة يشبه {JSON.stringify}(value, null, 2) لسهولة التحليل الذهني. الحاوية الفارغة تُكتب {}. يتم الحفاظ على لواحق الأنواع: 1b، 5s، 1L، 1.5f، 1.0d، السصوص المقتبسة، و [B;...]، [{I};...] و [L;...].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "الشجرة للقراءة فقط: النقر على صف يحدده ويعرض مساره تحت التحديد.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "يتم عرض مصفوفات البايت والعدد الصحيح والطويل كحرفي واحد؛ وعناصرها غير قابلة للعنونة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "حدد قيمة أو مفتاحاً لإضافته، وامنحه اسماً، واضغط على إضافة للإضافة إلى قائمة التحديد. يجب أن تكون الأسماء فريدة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "يمكن إعادة تسمية المدخلات المسماة في الحال أو إزالتها.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "ابن مركب",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "عنصر قائمة",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "مفتاح يحتاج إلى علامات اقتباس",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "بنية المسار",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "المسار هو سلسلة من القطع. $ هو الجذر وقد يتم تركه خارجاً عندما يبدأ المسار هناك.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "تتكون القطع من اليسار إلى اليمين: .{stats.health}، .Inventory[0].Count، .stats[health,name] و .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "&amp;&amp;، ||، ! وأقواس التجميع غير مدعومة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "يتم التعامل مع المصفوفات ككل؛ وعناصرها غير قابلة للعنونة بشكل فردي.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "البنية",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "المطابقات",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "جذر الكتلة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "عنصر فرعي مركب باسم عادي",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "عنصر فرعي مركب بأي اسم (مع الهروب من علامات التنصيص والشرطة المائلة العكسية)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "عنصر القائمة عند الفهرس n",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "شريحة قائمة؛ [{start_end_step}] يضيف خطوة",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "عدة أسماء أو فهارس متجاورة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "عدد الإدخالات في القائمة أو المركب",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* أو .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "كل عنصر فرعي",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "العنصر الأساسي",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "العقدة الحالية داخل عامل التصفية",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "الأعضاء الفرعيون الذين تنطبق عليهم التعبير الداخلي",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "مقارنة رقمية",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "تساوي النص",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "العوامل الثلاثة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "تقوم الصفحة بإنشاء التطبيق الجزئي فقط: العامل وسلسلة مساره. تأكد من اختيار العامل قبل النسخ.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "كل مثال أدناه يضبطامله الخاص عند النقر عليه.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "استدعاء",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "التوقيع",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "يعيد",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "استخدمه عندما",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "صحيح عندما يتطابق المسار مع أي شيء، خطأ خلاف ذلك",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "تحتاج إلى شرط",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "العقدة المطابقة الأولى",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "تحتاج إلى قيمة واحدة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "جميع العقد المطابقة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "تحتاج إلى عدة قيم، بما في ذلك تحديد شقيق مصغر",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "اختبار_مسار_nbt",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: يحدد أيضاً ويسمي عقدة الاختيار1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: مرجع ثابت، مبني من اختيارين مسسميين",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "قوالب المنطق",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "قوالب المنطق تنطبق فقط على {nbtPathTest}. يتم استبدال $name بمسار اختيار مسمى، والقالب الذي لا يحتوي على $name هو مجرد مسار. القالب غير الصالح يظهر خطأ ضمني، ويحافظ على آخر معاينة صالحة على الشاشة، ويوطل زر نسخ المنطق.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;, ||, ! وأقواس التجميع ليست جزءاً من القواعد النحوية.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "أشكال $name موضحة في الجدول أدناه.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "المخرجات والمشاركة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "نسخ المسار ينسخ السلسلة للاستخدام داخل اللعبة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "نسخ المنطق ينسخ تمثيلاً لتطبيق سلسلة المسار/الاختبار على المشغل.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "فتح في المحول يفتح صفحة المحولات مع سلسلة كاملة لمشغل {NBT} المطبق المختاره.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "تقبل القوالب حرف مسار أو عناصر نائب <code>$name</code>؛",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "انظر قوالب المنطق",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "في الدليل أعلاه.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

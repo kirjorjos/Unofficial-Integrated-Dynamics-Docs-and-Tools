@@ -1,0 +1,448 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "number": {
+          "name": {
+            "rawString": "Nombre",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "Nombre {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "number": {
+        "cast_double__integer_to_double": {
+          "displayName": {
+            "rawString": "Convertir un nombre en décimal",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "integerIntegerToDouble",
+              "integerToDouble",
+              "intToDouble",
+              "int_to_double",
+              "integer_integer_to_double",
+              "integer_to_double"
+            ],
+            "entries": {
+              "integerIntegerToDouble": null,
+              "integerToDouble": null,
+              "intToDouble": null,
+              "int_to_double": null,
+              "integer_integer_to_double": null,
+              "integer_to_double": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast integer to double"],
+            "entries": {
+              "number cast integer to double": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer", "Double"],
+            "entries": {
+              "Integer": {
+                "rawString": "Entier",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Double": {
+                "rawString": "Décimal",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "cast_double__long_to_double": {
+          "displayName": {
+            "rawString": "Convertir un nombre en décimal",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "longDouble",
+              "longLongToDouble",
+              "longToDouble",
+              "long_double",
+              "long_long_to_double",
+              "long_to_double"
+            ],
+            "entries": {
+              "longDouble": null,
+              "longLongToDouble": null,
+              "longToDouble": null,
+              "long_double": null,
+              "long_long_to_double": null,
+              "long_to_double": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast long to double"],
+            "entries": {
+              "number cast long to double": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Long", "Double"],
+            "entries": {
+              "Long": null,
+              "Double": {
+                "rawString": "Décimal",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "cast_integer__double_to_integer": {
+          "displayName": {
+            "rawString": "Convertir un nombre en entier",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "doubleDoubleToInteger",
+              "doubleInteger",
+              "doubleToInt",
+              "doubleToInteger",
+              "double_double_to_integer",
+              "double_integer",
+              "double_to_int",
+              "double_to_integer"
+            ],
+            "entries": {
+              "doubleDoubleToInteger": null,
+              "doubleInteger": null,
+              "doubleToInt": null,
+              "doubleToInteger": null,
+              "double_double_to_integer": null,
+              "double_integer": null,
+              "double_to_int": null,
+              "double_to_integer": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast double to integer"],
+            "entries": {
+              "number cast double to integer": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Double", "Integer"],
+            "entries": {
+              "Double": {
+                "rawString": "Décimal",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Integer": {
+                "rawString": "Entier",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "cast_integer__long_to_integer": {
+          "displayName": {
+            "rawString": "Convertir un nombre en entier",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "longInteger",
+              "longLongToInteger",
+              "longToInt",
+              "longToInteger",
+              "long_integer",
+              "long_long_to_integer",
+              "long_to_int",
+              "long_to_integer"
+            ],
+            "entries": {
+              "longInteger": null,
+              "longLongToInteger": null,
+              "longToInt": null,
+              "longToInteger": null,
+              "long_integer": null,
+              "long_long_to_integer": null,
+              "long_to_int": null,
+              "long_to_integer": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast long to integer"],
+            "entries": {
+              "number cast long to integer": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Long", "Integer"],
+            "entries": {
+              "Long": null,
+              "Integer": {
+                "rawString": "Entier",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "cast_long__double_to_long": {
+          "displayName": {
+            "rawString": "Convertir un nombre en long",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "doubleDoubleToLong",
+              "doubleToLong",
+              "double_double_to_long",
+              "double_to_long"
+            ],
+            "entries": {
+              "doubleDoubleToLong": null,
+              "doubleToLong": null,
+              "double_double_to_long": null,
+              "double_to_long": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast double to long"],
+            "entries": {
+              "number cast double to long": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Double", "Long"],
+            "entries": {
+              "Double": {
+                "rawString": "Décimal",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Long": null
+            }
+          }
+        },
+        "cast_long__integer_to_long": {
+          "displayName": {
+            "rawString": "Convertir un nombre en long",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "integerIntegerToLong",
+              "integerLong",
+              "intToLong",
+              "integerToLong",
+              "int_to_long",
+              "integer_integer_to_long",
+              "integer_long",
+              "integer_to_long"
+            ],
+            "entries": {
+              "integerIntegerToLong": null,
+              "integerLong": null,
+              "intToLong": null,
+              "integerToLong": null,
+              "int_to_long": null,
+              "integer_integer_to_long": null,
+              "integer_long": null,
+              "integer_to_long": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast integer to long"],
+            "entries": {
+              "number cast integer to long": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer", "Long"],
+            "entries": {
+              "Integer": {
+                "rawString": "Entier",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Long": null
+            }
+          }
+        },
+        "ceil": {
+          "displayName": {
+            "rawString": "Plafond",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["ceil", "numberCeil", "number_ceil", "ceiling", "⌈⌉"],
+            "entries": {
+              "ceil": null,
+              "numberCeil": null,
+              "number_ceil": null,
+              "ceiling": null,
+              "⌈⌉": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["ceil", "plafond", "number ceil"],
+            "entries": {
+              "ceil": null,
+              "plafond": {
+                "rawString": "plafond",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "number ceil": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Ceiled"],
+            "entries": {
+              "Number": {
+                "rawString": "Nombre",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Ceiled": null
+            }
+          }
+        },
+        "compact": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["compact", "numberCompact", "number_compact"],
+            "entries": {
+              "compact": null,
+              "numberCompact": null,
+              "number_compact": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["compact", "number compact"],
+            "entries": {
+              "compact": null,
+              "number compact": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Compacted"],
+            "entries": {
+              "Number": {
+                "rawString": "Nombre",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Compacted": null
+            }
+          }
+        },
+        "floor": {
+          "displayName": {
+            "rawString": "Plancher",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["floor", "numberFloor", "number_floor", "⌊⌋"],
+            "entries": {
+              "floor": null,
+              "numberFloor": null,
+              "number_floor": null,
+              "⌊⌋": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["floor", "plancher", "number floor"],
+            "entries": {
+              "floor": null,
+              "plancher": {
+                "rawString": "plancher",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "number floor": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Floored"],
+            "entries": {
+              "Number": {
+                "rawString": "Nombre",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Floored": null
+            }
+          }
+        },
+        "round": {
+          "displayName": {
+            "rawString": "Arrondir",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["numberRound", "round", "number_round"],
+            "entries": {
+              "numberRound": null,
+              "round": null,
+              "number_round": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["round", "arrondir", "number round"],
+            "entries": {
+              "round": null,
+              "arrondir": {
+                "rawString": "arrondir",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "number round": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Rounded"],
+            "entries": {
+              "Number": {
+                "rawString": "Nombre",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Rounded": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

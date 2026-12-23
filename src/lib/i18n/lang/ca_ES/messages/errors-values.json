@@ -1,0 +1,676 @@
+{
+  "message": {
+    "error": {
+      "values": {
+        "getstrengthvsblock-method-not-implemented": {
+          "rawString": "El mètode {getStrengthVsBlock} no està implementat",
+          "tokens": {
+            "getStrengthVsBlock": "getStrengthVsBlock"
+          },
+          "method": "machine"
+        },
+        "canharvestblock-method-not-implemented": {
+          "rawString": "El mètode {canHarvestBlock} no està implementat",
+          "tokens": {
+            "canHarvestBlock": "canHarvestBlock"
+          },
+          "method": "machine"
+        },
+        "block-is-not-a-block": {
+          "rawString": "el bloc no és un Block",
+          "tokens": {},
+          "method": "machine"
+        },
+        "matchcontexts-from-inbtpathexpression-ts-should-not-": {
+          "rawString": "No s'havia d'haver cridat {matchContexts} de {INbtPathExpression.ts}!",
+          "tokens": {
+            "matchContexts": "matchContexts",
+            "INbtPathExpression.ts": "INbtPathExpression.ts"
+          },
+          "method": "machine"
+        },
+        "this-nbt-path-expression-has-no-navigation-keys": {
+          "rawString": "Aquesta expressió {NBT} Path no té claus de navegació.",
+          "tokens": {
+            "NBT": "NBT"
+          },
+          "method": "machine"
+        },
+        "keys-length-s-is-not-the-same-as-values-s": {
+          "rawString": "Les claus (longitud {format_s#1}) no coincideixen amb els valors ({format_s#2})",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "failed-to-parse-expression-at-pos-s-s": {
+          "rawString": "No s'ha pogut analitzar l'expressió a la pos. '{format_s#1}': {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "nbtpathexpressionparsehandlerunion-expression-asnavi": {
+          "rawString": "{NbtPathExpressionParseHandlerUnion.Expression}#{asNavigation} no està implementat per a llistes",
+          "tokens": {
+            "NbtPathExpressionParseHandlerUnion.Expression": "NbtPathExpressionParseHandlerUnion.Expression",
+            "asNavigation": "asNavigation"
+          },
+          "method": "machine"
+        },
+        "unsupported-value-type-in-properties-s-value-s": {
+          "rawString": "Tipus de valor no compatible a Properties: {format_s#1} (valor: {format_s#2})",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "cannot-serialize-value-of-type-s": {
+          "rawString": "No es pot serialitzar el valor de tipus {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "cannot-deserialize-value-of-type-s": {
+          "rawString": "No es pot deserialitzar el valor de tipus {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "cannot-get-type-name-for-value-of-type-s": {
+          "rawString": "No es pot obtenir el nom de tipus per al valor de tipus {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "index-out-of-bounds": {
+          "rawString": "Índex fora dels límits",
+          "tokens": {},
+          "method": "machine"
+        },
+        "concat-proxy-has-no-lists": {
+          "rawString": "El intermediari Concat no té llistes",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-materialize-infinite-list": {
+          "rawString": "No es pot materialitzar una llista infinita",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-call-some-on-infinite-list": {
+          "rawString": "No es pot cridar some en una llista infinita",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-call-every-on-infinite-list": {
+          "rawString": "No es pot cridar every en una llista infinita",
+          "tokens": {},
+          "method": "machine"
+        },
+        "not-implemented": {
+          "rawString": "No implementat",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-filter-infinite-list": {
+          "rawString": "No es pot filtrar una llista infinita",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-call-includes-on-infinite-list": {
+          "rawString": "No es pot cridar includes en una llista infinita",
+          "tokens": {},
+          "method": "machine"
+        },
+        "append-not-supported-on-mapped-proxy": {
+          "rawString": "L'addició no és compatible amb el intermediari Mapped",
+          "tokens": {},
+          "method": "machine"
+        },
+        "concat-not-supported-on-mapped-proxy": {
+          "rawString": "La concatenació no és compatible amb el intermediari Mapped",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-deserialize-lazybuilt-not-a-compoundtag": {
+          "rawString": "No es pot deserialitzar lazybuilt: no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "cannot-deserialize-mapped-not-a-compoundtag": {
+          "rawString": "No es pot deserialitzar mapped: no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "no-serialization-factory-exists-for-the-list-proxy-t": {
+          "rawString": "No existeix cap fàbrica de serialització per al nom de tipus d'intermediari de llista '{format_s}'.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-deserialize-list-proxy-not-a-compoundtag": {
+          "rawString": "No s'ha pogut deserialitzar l'intermediari de llista: no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "proxyname-missing-or-not-a-string": {
+          "rawString": "Falta {proxyName} o no és una cadena",
+          "tokens": {
+            "proxyName": "proxyName"
+          },
+          "method": "machine"
+        },
+        "no-deserialization-factory-exists-for-the-list-proxy": {
+          "rawString": "No existeix cap fàbrica de deserialització per al nom de tipus d'intermediari de llista '{format_s}'.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-deserialize-operator-not-a-compoundtag": {
+          "rawString": "No s'ha pogut deserialitzar l'operador: no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "operatorname-missing-or-not-a-string": {
+          "rawString": "Falta {operatorName} o no és una cadena",
+          "tokens": {
+            "operatorName": "operatorName"
+          },
+          "method": "machine"
+        },
+        "operator-s-not-found": {
+          "rawString": "Operador {format_s} no trobat",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-s-does-not-implement-serializenbt": {
+          "rawString": "L'operador {format_s} no implementa {serializeNBT}",
+          "tokens": {
+            "serializeNBT": "serializeNBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-determine-operator-type-from-nbt": {
+          "rawString": "No s'ha pogut determinar el tipus d'operador a partir de {NBT}",
+          "tokens": {
+            "NBT": "NBT"
+          },
+          "method": "machine"
+        },
+        "cannot-curry-operator-with-null-undefined-argument": {
+          "rawString": "No es pot aplicar curry a un operador amb un argument nul o indefinit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unexpected-type-during-curried-evaluation-s": {
+          "rawString": "Tipus inesperat durant l'avaluació amb currying: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-deserialize-curried-operator-not-a-compoun": {
+          "rawString": "No s'ha pogut deserialitzar l'operador amb currying: no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "curry-node-missing-or-not-a-compoundtag": {
+          "rawString": "Falta el node Curry o no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "curried-operator-values-missing-or-not-a-list": {
+          "rawString": "Falten els valors de l'operador amb currying o no són una llista",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-deserialize-flip-operator-not-a-compoundta": {
+          "rawString": "No s'ha pogut deserialitzar l'operador d'inversió: no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "flip-node-missing-or-not-a-compoundtag": {
+          "rawString": "Falta el node Flip o no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "operator-expected-s-args-got-s": {
+          "rawString": "L'operador esperava {format_s#1} arguments, n'ha rebut {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "evaluation-reached-a-non-operator-before-exhausting-": {
+          "rawString": "L'avaluació ha arribat a un element que no és un operador abans d'esgotar els arguments",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-apply-operator-to-null-undefined": {
+          "rawString": "No es pot aplicar l'operador a un valor nul o indefinit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tried-to-apply-operator-to-it-s-self": {
+          "rawString": "S'ha intentat aplicar l'operador a ell mateix",
+          "tokens": {},
+          "method": "machine"
+        },
+        "type-mismatch-s": {
+          "rawString": "Incompatibilitat de tipus: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "tried-to-pipe-an-operator-into-it-s-self": {
+          "rawString": "S'ha intentat canalitzar un operador cap a ell mateix",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-deserialize-pipe2-operator-not-a-compoundt": {
+          "rawString": "No s'ha pogut deserialitzar l'operador pipe2: no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "pipe2-node-missing-or-not-a-compoundtag": {
+          "rawString": "Falta el node Pipe2 o no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "could-not-deserialize-pipe-operator-not-a-compoundta": {
+          "rawString": "No s'ha pogut deserialitzar l'operador pipe: no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "pipe-node-missing-or-not-a-compoundtag": {
+          "rawString": "Falta el node Pipe o no és un {CompoundTag}",
+          "tokens": {
+            "CompoundTag": "CompoundTag"
+          },
+          "method": "machine"
+        },
+        "division-by-zero": {
+          "rawString": "Divisió per zero",
+          "tokens": {},
+          "method": "machine"
+        },
+        "modulus-by-zero": {
+          "rawString": "Residus per zero",
+          "tokens": {},
+          "method": "machine"
+        },
+        "can-t-add-s-to-s": {
+          "rawString": "No es pot afegir {format_s#1} a {format_s#2}[]",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "equals-multiset-not-supported-for-infinite-lists": {
+          "rawString": "Equals Multiset no és compatible amb llistes infinites.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "equals-set-not-supported-for-infinite-lists": {
+          "rawString": "Equals Set no és compatible amb llistes infinites.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "head-called-on-an-empty-list": {
+          "rawString": "S'ha cridat Head en una llista buida",
+          "tokens": {},
+          "method": "machine"
+        },
+        "invalid-slice-range-s-s-for-list-of-length-s": {
+          "rawString": "Rang de tall invàlid: [{format_s#1}, {format_s#2}) per a una llista de longitud {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "tail-called-on-an-empty-list": {
+          "rawString": "s'ha cridat tail en una llista buida",
+          "tokens": {},
+          "method": "machine"
+        },
+        "s-is-not-a-boolean-in-s": {
+          "rawString": "{format_s#1} no és un bolegi a {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-compound-in-s": {
+          "rawString": "{format_s#1} no és un Compound a {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-double-in-s": {
+          "rawString": "{format_s#1} no és un double a {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-an-integer-in-s": {
+          "rawString": "{format_s#1} no és un enter a {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-list-of-byte-in-s": {
+          "rawString": "{format_s#1} no és una llista de byte a {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-list-of-int-in-s": {
+          "rawString": "{format_s#1} no és una llista d'int a {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-list-of-long-in-s": {
+          "rawString": "{format_s#1} no és una llista de long a {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-list-of-nbt-in-s": {
+          "rawString": "{format_s#1} no és una llista de {NBT} a {format_s#2}",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-long-in-s": {
+          "rawString": "{format_s#1} no és un long a {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "s-is-not-a-string-in-s": {
+          "rawString": "{format_s#1} no és una cadena a {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-path-s": {
+          "rawString": "Camí invàlid: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "entity-is-not-an-item-frame": {
+          "rawString": "L'entitat no és un marc d'ítems.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "operator-expected-1-arg-got-s": {
+          "rawString": "L'operador esperava 1 argument, n'ha rebut {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "applyn-requires-all-arguments-to-be-defined-and-non-": {
+          "rawString": "applyn requereix que tots els arguments estiguin definits i no siguin nuls.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "apply-n-got-too-big-a-list": {
+          "rawString": "{apply_n} ha rebut una llista massa gran",
+          "tokens": {
+            "apply_n": "apply_n"
+          },
+          "method": "machine"
+        },
+        "no-operator-found-s": {
+          "rawString": "No s'ha trobat cap operador: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "pipe-expected-2-args-got-s": {
+          "rawString": "Pipe esperava 2 arguments, n'ha rebut {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "can-t-pipe-a-non-operator": {
+          "rawString": "No es pot fer un pipe d'un no-operador",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe2-expected-3-args-got-s": {
+          "rawString": "Pipe2 esperava 3 arguments, n'ha rebut {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "can-t-pipe2-a-non-operator": {
+          "rawString": "No es pot fer un pipe2 d'un no-operador",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-parse-double-from-s-s": {
+          "rawString": "No s'ha pogut analitzar el double de \"{format_s#1}\": {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-parse-integer-from-s-s": {
+          "rawString": "No s'ha pogut analitzar l'enter de \"{format_s#1}\": {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-parse-long-from-s-s": {
+          "rawString": "No s'ha pogut analitzar el long de \"{format_s#1}\": {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-parse-nbt-from-s-s": {
+          "rawString": "No s'ha pogut analitzar l'nbt de \"{format_s#1}\": {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "error-s": {
+          "rawString": "Error: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "stringjoin-expects-a-list-of-strings": {
+          "rawString": "{stringJoin} espera una llista de cadenes",
+          "tokens": {
+            "stringJoin": "stringJoin"
+          },
+          "method": "machine"
+        },
+        "group-index-cannot-be-negative-got-s": {
+          "rawString": "L'índex del grup no pot ser negatiu, s'ha rebut {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "no-match-found-for-group-index-s-in-regex-s-on-strin": {
+          "rawString": "No s'ha trobat cap coincidència per a l'índex de grup {format_s#1} a l'expressió regular \"{format_s#2}\" a la cadena \"{format_s#3}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "index-s-not-found-in-regex-s": {
+          "rawString": "No s'ha trobat l'índex {format_s#1} a l'expressió regular {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-replacement-group-reference": {
+          "rawString": "Referència de grup de substitució invàlida",
+          "tokens": {},
+          "method": "machine"
+        },
+        "s-does-not-support-an-overridden-simulatedvalue": {
+          "rawString": "{format_s} no admet un {simulatedValue} sobreescrit.",
+          "tokens": {
+            "simulatedValue": "simulatedValue",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expected-output-type-s-got-simulatedoutput-type-s": {
+          "rawString": "S'esperava el tipus de sortida {format_s#1}, s'ha rebut el tipus {simulatedOutput} {format_s#2}",
+          "tokens": {
+            "simulatedOutput": "simulatedOutput",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "index-out-of-bounds-s": {
+          "rawString": "Índex fora dels límits: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "some-not-supported-on-infinite-list": {
+          "rawString": "Some no és compatible amb una llista infinita",
+          "tokens": {},
+          "method": "machine"
+        },
+        "every-not-supported-on-infinite-list": {
+          "rawString": "Every no és compatible amb una llista infinita",
+          "tokens": {},
+          "method": "machine"
+        },
+        "filter-not-supported-on-infinite-list": {
+          "rawString": "Filter no és compatible amb una llista infinita",
+          "tokens": {},
+          "method": "machine"
+        },
+        "includes-not-supported-on-an-infinite-list": {
+          "rawString": "Includes no és compatible amb una llista infinita",
+          "tokens": {},
+          "method": "machine"
+        },
+        "value-of-not-supported-for-infinite-list": {
+          "rawString": "Value of no és compatible amb una llista infinita",
+          "tokens": {},
+          "method": "machine"
+        },
+        "zero-length-string": {
+          "rawString": "Cadena de longitud zero",
+          "tokens": {},
+          "method": "machine"
+        },
+        "invalid-number-format-for-string-s": {
+          "rawString": "Format de nombre invàlid per a la cadena \"{format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-number-format": {
+          "rawString": "Format de nombre invàlid",
+          "tokens": {},
+          "method": "machine"
+        },
+        "value-s-is-out-of-range-for-a-32-bit-integer": {
+          "rawString": "El valor \"{format_s}\" està fora del rang per a un enter de 32 bits",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "value-s-is-out-of-range-for-a-64-bit-long": {
+          "rawString": "El valor \"{format_s}\" està fora de rang per a un enter llarg de 64 bits",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

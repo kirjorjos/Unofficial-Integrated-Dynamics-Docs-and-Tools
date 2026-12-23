@@ -10,39 +10,10 @@ export class OPERATOR_OBJECT_FLUIDSTACK_TEMPERATURE extends BaseOperator<
   static override internalName =
     "integrateddynamics:fluidstack_temperature" as const;
   static override numericID = 276;
-  static override nicknames = [
-    "fluidstackTemperature",
-    "fluidStackTemperature",
-    "FluidstackTemperature",
-    "fluidTemperature",
-    "temperature",
-    "fluid_stack_temperature",
-    "fluid_temperature",
-    "fluidstack_temperature",
-  ];
   static override symbol = "temperature";
   static override interactName = "fluidstackTemperature";
   static override operatorName = "temperature" as const;
-  static override displayName = "Temperature" as const;
-  static override fullDisplayName = "Fluid Temperature" as const;
-  static override stringDisplayNames = [
-    "fluid temperature",
-    "fluid Temperature",
-    "Fluid temperature",
-    "Fluid Temperature",
-    "fluidstack temperature",
-    "fluidstack Temperature",
-    "Fluidstack temperature",
-    "Fluidstack Temperature",
-    "fluidStack temperature",
-    "fluidStack Temperature",
-    "FluidStack temperature",
-    "FluidStack Temperature",
-    "temperature",
-    "Temperature",
-  ];
   static override kind = "fluidstack" as const;
-  static override signatureNames = ["Fluid", "Temperature"];
 
   static override renderPattern = "SUFFIX_1_LONG" as const;
   constructor(normalizeSignature = true) {

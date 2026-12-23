@@ -9,38 +9,9 @@ export class OPERATOR_OBJECT_PLAYER_TARGETENTITY extends BaseOperator<
   static override internalName =
     "integrateddynamics:entity_targetentity" as const;
   static override numericID = 36;
-  static override nicknames = [
-    "entityTargetentity",
-    "entityTargetEntity",
-    "EntityTargetentity",
-    "playerTargetEntity",
-    "targetentity",
-    "entity_target_entity",
-    "entity_targetentity",
-    "player_target_entity",
-  ];
   static override symbol = "target_entity";
   static override interactName = "entityTargetEntity";
   static override operatorName = "targetentity" as const;
-  static override displayName = "Target Entity" as const;
-  static override fullDisplayName = "Entity Target Entity" as const;
-  static override stringDisplayNames = [
-    "target entity",
-    "target Entity",
-    "Target entity",
-    "Target Entity",
-    "entity target entity",
-    "entity target Entity",
-    "entity Target entity",
-    "entity Target Entity",
-    "Entity target entity",
-    "Entity target Entity",
-    "Entity Target entity",
-    "Entity Target Entity",
-  ];
-  static override signatureNames = ["Entity", "Target"];
-  static override tooltipInfo =
-    "The entity the given entity is currently looking at." as const;
 
   static override kind = "entity" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

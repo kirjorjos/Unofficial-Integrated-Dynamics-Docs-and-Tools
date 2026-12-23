@@ -11,6 +11,7 @@ import { MachineReader } from "lib/IntegratedDynamicsClasses/readers/MachineRead
 import { NetworkReader } from "lib/IntegratedDynamicsClasses/readers/NetworkReader/NetworkReader";
 import { RedstoneReader } from "lib/IntegratedDynamicsClasses/readers/RedstoneReader/RedstoneReader";
 import { WorldReader } from "lib/IntegratedDynamicsClasses/readers/WorldReader/WorldReader";
+import { getAspectStrings } from "lib/i18n/aspects";
 
 type OperatorStatic = {
   numericID: number;
@@ -211,17 +212,20 @@ describe("TestCompressedTransformer", () => {
     for (const reader of readers) {
       const seenDisplayNames = new Set<string>();
       for (const [key, aspect] of Object.entries(reader.aspects)) {
-        expect(aspect.displayName).toBeTruthy();
-        expect(nicknameRegex.test(aspect.displayName)).toBe(true);
-        expect(aspect.fullDisplayName).toBeTruthy();
+        const strings = getAspectStrings(reader.shortName, key);
+        expect(strings.displayName).toBeTruthy();
+        expect(nicknameRegex.test(strings.displayName)).toBe(true);
+        expect(strings.fullDisplayName).toBeTruthy();
         expect(aspect.outputType).toBeTruthy();
-        expect(aspect.nicknames).toContain(aspect.displayName);
-        for (const nickname of aspect.nicknames) {
+        expect(strings.nicknames).toContain(strings.displayName);
+        for (const nickname of strings.nicknames) {
           expect(nicknameRegex.test(nickname)).toBe(true);
         }
-        expect(seenDisplayNames.has(aspect.displayName)).toBe(false);
-        seenDisplayNames.add(aspect.displayName);
-        expect(reader.aspects[key]!.displayName).toBe(aspect.displayName);
+        expect(seenDisplayNames.has(strings.displayName)).toBe(false);
+        seenDisplayNames.add(strings.displayName);
+        expect(getAspectStrings(reader.shortName, key).displayName).toBe(
+          strings.displayName
+        );
       }
     }
   });

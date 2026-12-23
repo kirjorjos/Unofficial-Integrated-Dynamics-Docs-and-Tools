@@ -1,0 +1,424 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "arithmetic": {
+          "name": {
+            "rawString": "Arithmétique",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "Arithmétique {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "arithmetic": {
+        "addition": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "add",
+              "addition",
+              "arithmeticAddition",
+              "numberAdd",
+              "arithmetic_addition",
+              "number_add",
+              "+"
+            ],
+            "entries": {
+              "add": null,
+              "addition": null,
+              "arithmeticAddition": null,
+              "numberAdd": null,
+              "arithmetic_addition": null,
+              "number_add": null,
+              "+": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "addition",
+              "arithmetic addition",
+              "addition arithmétique"
+            ],
+            "entries": {
+              "addition": null,
+              "arithmetic addition": null,
+              "addition arithmétique": {
+                "rawString": "addition arithmétique",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Augend", "Addend", "Sum"],
+            "entries": {
+              "Augend": null,
+              "Addend": null,
+              "Sum": null
+            }
+          }
+        },
+        "decrement": {
+          "displayName": {
+            "rawString": "Décrément",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDecrement",
+              "decrement",
+              "numberDecrement",
+              "arithmetic_decrement",
+              "number_decrement"
+            ],
+            "entries": {
+              "arithmeticDecrement": null,
+              "decrement": null,
+              "numberDecrement": null,
+              "arithmetic_decrement": null,
+              "number_decrement": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["decrement", "décrément", "arithmetic decrement"],
+            "entries": {
+              "decrement": null,
+              "décrément": {
+                "rawString": "décrément",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic decrement": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Decremented"],
+            "entries": {
+              "Number": {
+                "rawString": "Nombre",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Decremented": null
+            }
+          }
+        },
+        "division": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDivision",
+              "divide",
+              "division",
+              "numberDivide",
+              "arithmetic_division",
+              "number_divide",
+              "/"
+            ],
+            "entries": {
+              "arithmeticDivision": null,
+              "divide": null,
+              "division": null,
+              "numberDivide": null,
+              "arithmetic_division": null,
+              "number_divide": null,
+              "/": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["division", "arithmetic division"],
+            "entries": {
+              "division": null,
+              "arithmetic division": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Quotient"],
+            "entries": {
+              "Dividend": null,
+              "Divisor": null,
+              "Quotient": null
+            }
+          }
+        },
+        "increment": {
+          "displayName": {
+            "rawString": "Incrément",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticIncrement",
+              "increment",
+              "numberIncrement",
+              "arithmetic_increment",
+              "number_increment",
+              "++"
+            ],
+            "entries": {
+              "arithmeticIncrement": null,
+              "increment": null,
+              "numberIncrement": null,
+              "arithmetic_increment": null,
+              "number_increment": null,
+              "++": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["increment", "incrément", "arithmetic increment"],
+            "entries": {
+              "increment": null,
+              "incrément": {
+                "rawString": "incrément",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic increment": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Incremented"],
+            "entries": {
+              "Number": {
+                "rawString": "Nombre",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Incremented": null
+            }
+          }
+        },
+        "maximum": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "Prend la plus grande de deux valeurs.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMaximum",
+              "max",
+              "maximum",
+              "numberMax",
+              "arithmetic_maximum",
+              "number_max"
+            ],
+            "entries": {
+              "arithmeticMaximum": null,
+              "max": null,
+              "maximum": null,
+              "numberMax": null,
+              "arithmetic_maximum": null,
+              "number_max": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["maximum", "arithmetic maximum"],
+            "entries": {
+              "maximum": null,
+              "arithmetic maximum": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Max"],
+            "entries": {
+              "Number1": null,
+              "Number2": null,
+              "Max": null
+            }
+          }
+        },
+        "minimum": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "Prend la plus petite de deux valeurs.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMinimum",
+              "min",
+              "minimum",
+              "numberMin",
+              "arithmetic_minimum",
+              "number_min"
+            ],
+            "entries": {
+              "arithmeticMinimum": null,
+              "min": null,
+              "minimum": null,
+              "numberMin": null,
+              "arithmetic_minimum": null,
+              "number_min": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["minimum", "arithmetic minimum"],
+            "entries": {
+              "minimum": null,
+              "arithmetic minimum": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Min"],
+            "entries": {
+              "Number1": null,
+              "Number2": null,
+              "Min": null
+            }
+          }
+        },
+        "modulus": {
+          "displayName": {
+            "rawString": "Modulo",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticModulus",
+              "modulus",
+              "numberModulus",
+              "arithmetic_modulus",
+              "number_modulus",
+              "%"
+            ],
+            "entries": {
+              "arithmeticModulus": null,
+              "modulus": null,
+              "numberModulus": null,
+              "arithmetic_modulus": null,
+              "number_modulus": null,
+              "%": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["modulus", "modulo", "arithmetic modulus"],
+            "entries": {
+              "modulus": null,
+              "modulo": {
+                "rawString": "modulo",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic modulus": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Remainder"],
+            "entries": {
+              "Dividend": null,
+              "Divisor": null,
+              "Remainder": null
+            }
+          }
+        },
+        "multiplication": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticMultiplication",
+              "multiplication",
+              "multiply",
+              "numberMultiply",
+              "arithmetic_multiplication",
+              "number_multiply",
+              "*"
+            ],
+            "entries": {
+              "arithmeticMultiplication": null,
+              "multiplication": null,
+              "multiply": null,
+              "numberMultiply": null,
+              "arithmetic_multiplication": null,
+              "number_multiply": null,
+              "*": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["multiplication", "arithmetic multiplication"],
+            "entries": {
+              "multiplication": null,
+              "arithmetic multiplication": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Multiplicand", "Multiplier", "Product"],
+            "entries": {
+              "Multiplicand": null,
+              "Multiplier": null,
+              "Product": null
+            }
+          }
+        },
+        "subtraction": {
+          "displayName": {
+            "rawString": "Soustraction",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticSubtraction",
+              "numberSubtract",
+              "subtract",
+              "subtraction",
+              "arithmetic_subtraction",
+              "number_subtract",
+              "minus",
+              "-"
+            ],
+            "entries": {
+              "arithmeticSubtraction": null,
+              "numberSubtract": null,
+              "subtract": null,
+              "subtraction": null,
+              "arithmetic_subtraction": null,
+              "number_subtract": null,
+              "minus": null,
+              "-": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["subtraction", "soustraction", "arithmetic subtraction"],
+            "entries": {
+              "subtraction": null,
+              "soustraction": {
+                "rawString": "soustraction",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic subtraction": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Minuend", "Subtrahend", "Difference"],
+            "entries": {
+              "Minuend": null,
+              "Subtrahend": null,
+              "Difference": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

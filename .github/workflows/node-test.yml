@@ -159,9 +159,9 @@ jobs:
         if: steps.target.outputs.kind == 'normal'
         run: npm ci
 
-      - name: Jest + typecheck
+      - name: Translations, Jest and typecheck
         if: steps.target.outputs.kind == 'normal'
-        run: npx jest && npm run typecheck
+        run: npm run i18n:check && npx jest && npm run typecheck
 
       - name: Check out the base branch's baselines
         id: base

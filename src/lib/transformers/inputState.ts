@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import {
   formatVarName,
   getNicknameCharacterRegex,
@@ -148,7 +149,11 @@ export const tokenizeWithGaps = (condensed: string): CondensedTokenStream => {
       if (state.isEscaped) {
         if (!/^[nrtbf"'\\\/]$/.test(char)) {
           throw new InvalidEscapeParseError(
-            `Invalid escape sequence "\\${char}" at position ${i}`
+            localize(
+              "message.error.snbt.invalid-escape-sequence-s-at-position-s",
+              char,
+              i
+            )
           );
         }
         state.isEscaped = false;
@@ -206,7 +211,11 @@ export const tokenizeWithGaps = (condensed: string): CondensedTokenStream => {
         continue;
       } else {
         throw new StructuralParseError(
-          `Unexpected character "${char}" at position ${i}`
+          localize(
+            "message.error.snbt.unexpected-character-s-at-position-s",
+            char,
+            i
+          )
         );
       }
     }
@@ -1046,12 +1055,19 @@ export const applyExpandedOverlay = (
     if (item.kind === 5 || item.kind === 6) {
       if (!canonSigs) {
         throw new Error(
-          "Expanded overlay has a canonical-signature item but no sig knobs stored"
+          localize(
+            "message.error.snbt.expanded-overlay-has-a-canonical-signature-item-but-"
+          )
         );
       }
       const sig = canonSigs.get(name);
       if (sig === undefined) {
-        throw new Error(`Unknown signature for definition "${name}"`);
+        throw new Error(
+          localize(
+            "message.error.snbt.unknown-signature-for-definition-s",
+            name
+          )
+        );
       }
       lines.push(
         (item.kind === 5 ? sig : applySignatureDiff(sig, item.sigOverlay)) +
@@ -1061,12 +1077,19 @@ export const applyExpandedOverlay = (
       if (item.kind === 7) {
         if (!canonSigs) {
           throw new Error(
-            "Expanded overlay has a kind-7 def (preceding matched sig) but no sig knobs stored"
+            localize(
+              "message.error.snbt.expanded-overlay-has-a-kind-7-def-preceding-matched-"
+            )
           );
         }
         const sig = canonSigs.get(name);
         if (sig === undefined) {
-          throw new Error(`Unknown signature for definition "${name}"`);
+          throw new Error(
+            localize(
+              "message.error.snbt.unknown-signature-for-definition-s",
+              name
+            )
+          );
         }
         lines.push(sig + suffix);
       }
@@ -1077,7 +1100,10 @@ export const applyExpandedOverlay = (
         const rhsCanon = defs.get(name);
         if (rhsCanon === undefined) {
           throw new Error(
-            `Expanded overlay references unknown definition "${name}"`
+            localize(
+              "message.error.snbt.expanded-overlay-references-unknown-definition-s",
+              name
+            )
           );
         }
         lines.push(
@@ -1099,7 +1125,10 @@ const resolveExpandedItemName = (
   const n = canonNameOrder[item.nameRef];
   if (n === undefined) {
     throw new Error(
-      `Expanded overlay references unknown name index ${item.nameRef}`
+      localize(
+        "message.error.snbt.expanded-overlay-references-unknown-name-index-s",
+        item.nameRef
+      )
     );
   }
   return n;
@@ -1322,7 +1351,10 @@ export const tokenizeSnbt = (snbt: string): SnbtTokenStream => {
       }
       if (!closed) {
         throw new StructuralParseError(
-          `Unterminated SNBT string at position ${i}`
+          localize(
+            "message.error.snbt.unterminated-snbt-string-at-position-s",
+            i
+          )
         );
       }
       pushToken("string", value);
@@ -1334,7 +1366,11 @@ export const tokenizeSnbt = (snbt: string): SnbtTokenStream => {
     while (j < snbt.length && !/[\s{}\[\]:;,"']/.test(snbt[j]!)) j++;
     if (j === i) {
       throw new StructuralParseError(
-        `Unexpected character "${char}" at position ${i}`
+        localize(
+          "message.error.snbt.unexpected-character-s-at-position-s",
+          char,
+          i
+        )
       );
     }
     pushToken("bare", snbt.slice(i, j));

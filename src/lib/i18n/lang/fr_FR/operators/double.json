@@ -1,0 +1,111 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "double": {
+          "name": {
+            "rawString": "Décimal",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "Décimal {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "double": {
+        "pow": {
+          "displayName": {
+            "rawString": "Puissance",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["doublePow", "pow", "double_pow", "**", "power"],
+            "entries": {
+              "doublePow": null,
+              "pow": null,
+              "double_pow": null,
+              "**": null,
+              "power": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["power", "puissance", "double power"],
+            "entries": {
+              "power": null,
+              "puissance": {
+                "rawString": "puissance",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "double power": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Base", "Exponent", "Power"],
+            "entries": {
+              "Base": null,
+              "Exponent": null,
+              "Power": {
+                "rawString": "Puissance",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "sqrt": {
+          "displayName": {
+            "rawString": "Racine carrée",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "doubleSqrt",
+              "sqrt",
+              "double_sqrt",
+              "squareRoot",
+              "square_root",
+              "√"
+            ],
+            "entries": {
+              "doubleSqrt": null,
+              "sqrt": null,
+              "double_sqrt": null,
+              "squareRoot": null,
+              "square_root": null,
+              "√": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["square root", "racine carrée", "double square root"],
+            "entries": {
+              "square root": null,
+              "racine carrée": {
+                "rawString": "racine carrée",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "double square root": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Radicand", "Root"],
+            "entries": {
+              "Radicand": null,
+              "Root": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

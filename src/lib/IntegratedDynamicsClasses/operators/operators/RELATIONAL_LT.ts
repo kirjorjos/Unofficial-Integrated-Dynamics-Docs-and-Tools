@@ -9,37 +9,10 @@ export class OPERATOR_RELATIONAL_LT extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:relational_lt" as const;
   static override numericID = 76;
-  static override nicknames = [
-    "lt",
-    "numberLessThan",
-    "relationalLt",
-    "lessThan",
-    "number_less_than",
-    "relational_lt",
-    "less_than",
-    "<",
-  ];
   static override symbol = "<";
 
   static override interactName = "numberLessThan";
   static override operatorName = "lt" as const;
-  static override displayName = "Less Than" as const;
-  static override fullDisplayName = "Relational Less Than" as const;
-  static override stringDisplayNames = [
-    "less than",
-    "less Than",
-    "Less than",
-    "Less Than",
-    "relational less than",
-    "relational less Than",
-    "relational Less than",
-    "relational Less Than",
-    "Relational less than",
-    "Relational less Than",
-    "Relational Less than",
-    "Relational Less Than",
-  ];
-  static override signatureNames = ["Left", "Right", "Less"];
 
   static override kind = "relational" as const;
   static override renderPattern = "INFIX" as const;

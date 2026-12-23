@@ -1,0 +1,474 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "arithmetic": {
+          "name": {
+            "rawString": "Арифметический",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "Арифметический {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "arithmetic": {
+        "addition": {
+          "displayName": {
+            "rawString": "Сложение",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "add",
+              "addition",
+              "arithmeticAddition",
+              "numberAdd",
+              "arithmetic_addition",
+              "number_add",
+              "+"
+            ],
+            "entries": {
+              "add": null,
+              "addition": null,
+              "arithmeticAddition": null,
+              "numberAdd": null,
+              "arithmetic_addition": null,
+              "number_add": null,
+              "+": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "addition",
+              "сложение",
+              "arithmetic addition",
+              "арифметическое сложение"
+            ],
+            "entries": {
+              "addition": null,
+              "сложение": {
+                "rawString": "сложение",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic addition": null,
+              "арифметическое сложение": {
+                "rawString": "арифметическое сложение",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Augend", "Addend", "Sum"],
+            "entries": {
+              "Augend": null,
+              "Addend": null,
+              "Sum": null
+            }
+          }
+        },
+        "decrement": {
+          "displayName": {
+            "rawString": "Декремент",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDecrement",
+              "decrement",
+              "numberDecrement",
+              "arithmetic_decrement",
+              "number_decrement"
+            ],
+            "entries": {
+              "arithmeticDecrement": null,
+              "decrement": null,
+              "numberDecrement": null,
+              "arithmetic_decrement": null,
+              "number_decrement": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["decrement", "декремент", "arithmetic decrement"],
+            "entries": {
+              "decrement": null,
+              "декремент": {
+                "rawString": "декремент",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic decrement": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Decremented"],
+            "entries": {
+              "Number": {
+                "rawString": "Число",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Decremented": null
+            }
+          }
+        },
+        "division": {
+          "displayName": {
+            "rawString": "Деление",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDivision",
+              "divide",
+              "division",
+              "numberDivide",
+              "arithmetic_division",
+              "number_divide",
+              "/"
+            ],
+            "entries": {
+              "arithmeticDivision": null,
+              "divide": null,
+              "division": null,
+              "numberDivide": null,
+              "arithmetic_division": null,
+              "number_divide": null,
+              "/": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["division", "деление", "arithmetic division"],
+            "entries": {
+              "division": null,
+              "деление": {
+                "rawString": "деление",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic division": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Quotient"],
+            "entries": {
+              "Dividend": null,
+              "Divisor": null,
+              "Quotient": null
+            }
+          }
+        },
+        "increment": {
+          "displayName": {
+            "rawString": "Инкремент",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticIncrement",
+              "increment",
+              "numberIncrement",
+              "arithmetic_increment",
+              "number_increment",
+              "++"
+            ],
+            "entries": {
+              "arithmeticIncrement": null,
+              "increment": null,
+              "numberIncrement": null,
+              "arithmetic_increment": null,
+              "number_increment": null,
+              "++": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["increment", "инкремент", "arithmetic increment"],
+            "entries": {
+              "increment": null,
+              "инкремент": {
+                "rawString": "инкремент",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic increment": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Incremented"],
+            "entries": {
+              "Number": {
+                "rawString": "Число",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Incremented": null
+            }
+          }
+        },
+        "maximum": {
+          "displayName": {
+            "rawString": "Максимум",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Возвращает наибольшее из двух значений.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMaximum",
+              "max",
+              "maximum",
+              "numberMax",
+              "arithmetic_maximum",
+              "number_max"
+            ],
+            "entries": {
+              "arithmeticMaximum": null,
+              "max": null,
+              "maximum": null,
+              "numberMax": null,
+              "arithmetic_maximum": null,
+              "number_max": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["maximum", "максимум", "arithmetic maximum"],
+            "entries": {
+              "maximum": null,
+              "максимум": {
+                "rawString": "максимум",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic maximum": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Max"],
+            "entries": {
+              "Number1": null,
+              "Number2": null,
+              "Max": null
+            }
+          }
+        },
+        "minimum": {
+          "displayName": {
+            "rawString": "Минимум",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Возвращает наименьшее из двух значений.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMinimum",
+              "min",
+              "minimum",
+              "numberMin",
+              "arithmetic_minimum",
+              "number_min"
+            ],
+            "entries": {
+              "arithmeticMinimum": null,
+              "min": null,
+              "minimum": null,
+              "numberMin": null,
+              "arithmetic_minimum": null,
+              "number_min": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["minimum", "минимум", "arithmetic minimum"],
+            "entries": {
+              "minimum": null,
+              "минимум": {
+                "rawString": "минимум",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic minimum": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Min"],
+            "entries": {
+              "Number1": null,
+              "Number2": null,
+              "Min": null
+            }
+          }
+        },
+        "modulus": {
+          "displayName": {
+            "rawString": "Остаток от деления",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticModulus",
+              "modulus",
+              "numberModulus",
+              "arithmetic_modulus",
+              "number_modulus",
+              "%"
+            ],
+            "entries": {
+              "arithmeticModulus": null,
+              "modulus": null,
+              "numberModulus": null,
+              "arithmetic_modulus": null,
+              "number_modulus": null,
+              "%": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["modulus", "остаток от деления", "arithmetic modulus"],
+            "entries": {
+              "modulus": null,
+              "остаток от деления": {
+                "rawString": "остаток от деления",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic modulus": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Remainder"],
+            "entries": {
+              "Dividend": null,
+              "Divisor": null,
+              "Remainder": null
+            }
+          }
+        },
+        "multiplication": {
+          "displayName": {
+            "rawString": "Умножение",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticMultiplication",
+              "multiplication",
+              "multiply",
+              "numberMultiply",
+              "arithmetic_multiplication",
+              "number_multiply",
+              "*"
+            ],
+            "entries": {
+              "arithmeticMultiplication": null,
+              "multiplication": null,
+              "multiply": null,
+              "numberMultiply": null,
+              "arithmetic_multiplication": null,
+              "number_multiply": null,
+              "*": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "multiplication",
+              "умножение",
+              "arithmetic multiplication"
+            ],
+            "entries": {
+              "multiplication": null,
+              "умножение": {
+                "rawString": "умножение",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic multiplication": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Multiplicand", "Multiplier", "Product"],
+            "entries": {
+              "Multiplicand": null,
+              "Multiplier": null,
+              "Product": null
+            }
+          }
+        },
+        "subtraction": {
+          "displayName": {
+            "rawString": "Вычитание",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticSubtraction",
+              "numberSubtract",
+              "subtract",
+              "subtraction",
+              "arithmetic_subtraction",
+              "number_subtract",
+              "minus",
+              "-"
+            ],
+            "entries": {
+              "arithmeticSubtraction": null,
+              "numberSubtract": null,
+              "subtract": null,
+              "subtraction": null,
+              "arithmetic_subtraction": null,
+              "number_subtract": null,
+              "minus": null,
+              "-": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["subtraction", "вычитание", "arithmetic subtraction"],
+            "entries": {
+              "subtraction": null,
+              "вычитание": {
+                "rawString": "вычитание",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "arithmetic subtraction": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Minuend", "Subtrahend", "Difference"],
+            "entries": {
+              "Minuend": null,
+              "Subtrahend": null,
+              "Difference": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

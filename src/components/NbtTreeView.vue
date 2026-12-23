@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { localize, tn } from "lib/i18n";
 import { Tag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/Tag";
 import { formatNbtValue, type NbtTreeNode } from "lib/transformers/nbtTools";
 import { writeKey } from "lib/transformers/SNBT";
@@ -58,10 +59,10 @@ const valueClass = computed(() => {
 
 const countLabel = computed(() => {
   const count = props.node.children.length;
-  if (props.node.container === "compound") {
-    return `${count} ${count === 1 ? "entry" : "entries"}`;
-  }
-  return `${count} ${count === 1 ? "element" : "elements"}`;
+
+  return props.node.container === "compound"
+    ? tn("ui.common.tree.entryCount", count, count)
+    : tn("ui.common.tree.elementCount", count, count);
 });
 
 const openBracket = computed(() =>
@@ -91,7 +92,9 @@ const indentStyle = computed(() => ({
         type="button"
         class="nbt-tree-arrow"
         :aria-expanded="isOpen"
-        :aria-label="isOpen ? 'Collapse' : 'Expand'"
+        :aria-label="
+          localize(isOpen ? 'ui.common.collapse' : 'ui.common.expand')
+        "
         @click.stop="emit('toggle', node.id)"
       >
         {{ isOpen ? "▾" : "▸" }}

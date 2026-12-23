@@ -1,0 +1,3967 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "Yleiskatsaus",
+          "tokens": {},
+          "method": "machine"
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "Mitä tämä ohje kattaa",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Nämä välilehdet kuvaavat jokaisen muuntimen hyväksymät syötteet. Muoto havaitaan automaattisesti kirjoittamasi perusteella, joten valitse tulostusmuoto ja napsauta Muunna, kun olet valmis. <code>{SNBT}</code> eroaa tästä: se ottaa pelinsisäistä tulostusta lausekkeen sijaan.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "Yhteinen ja yksilöllinen syntaksi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Useimmat asiat ovat yhteisiä, mutta eivät kaikki. Pääasialliset erot ovat määrittelyissä ja argumenttien ryhmittelyssä.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "Nimet ja viittaukset",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Jokaisen muodon oma välilehti näyttää, miten määrittelyt ja viittaukset kirjoitetaan siinä.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Expanded</code> määrittää muuttujien nimiä muodossa {varName} = {someValue}, ja @name selvittää aiemman määrittelyn muuttujatunnuksen.",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Code Line</code> -muodossa ei ole määrittelyjä: ylätasolla se koostuu puolipisteillä erotetuista lauseista, ja @&lt;lauseen numero&gt; selvittää aiemman lauseen viimeisen kortin muuttujatunnuksen.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "<code>Condensed</code>-muodossa ei ole määrittelyjä, mutta @&lt;lauseen numero&gt; viittaa aiemman lauseen viimeiseen korttiin aivan kuten Code Line -muodossa.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Muodossa <code>Expanded</code> lainausmerkkejä vaativa nimi kääritään muotoon Variable(\"name\") sekä määrittely- että käyttöpaikassa, ja Operator(\"name\") etsii operaattorin arvon nimellä kaikissa muodoissa.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Materialize(expression) kääritään lauseke materialisoijaan. Kaikki sen sisällä on oletusarvoisesti staattista, myös lukijat. {K}ääri lauseke muotoon Dynamic(...) tehdäksemystä sen sijaan materialisoidun operaattorin parametrin, tai muotoon Static(...) peruuttaaksesi sen ympärillä olevan Dynamic-määrityksen.",
+              "tokens": {
+                "K": "K"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "Viive",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Delay(expression, {tickInterval#1}, capacity, {freezeAt}) rakentaa viivästetyn arvon viivästimestä, jossa määritetty {tickInterval#2} (toimintoja tikkiä kohden), kapasiteetti ja vaihe, jossa pysäytetään, ovat kaikki valinnaisia, edellyttäen että myöhemmän argumentin arvoa ei käytetä.",
+            "tokens": {
+              "tickInterval#1": "tickInterval",
+              "freezeAt": "freezeAt",
+              "tickInterval#2": "tickInterval"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Kohdetikin (Target tick) asetuksella määritetään, kuinka monta tikkiä simuloidaan tikistä 0 alkaen. Liitetty viivästin alustaa luettelon jo tallentamillaan näytteillä, joten täydellä historialla liitetty viivästin näyttää tuon historian sen sijaan, että se ottaisi näytteitä alusta alkaen.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "{freezeAt#1} määrittää tikin, jolla Materialize-kutsu tulee voimaan: Delay(5, 1, 5, 3) säilyttää historian, joka sillä oli tikissä 3 kaikkia myöhempiä kohdetikkejä varten. {freezeAt#2}-argumentti on kelvollinen vain silloin, kun Materializea käytetään yhdessä.",
+              "tokens": {
+                "freezeAt#1": "freezeAt",
+                "freezeAt#2": "freezeAt"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "oletusarvot: aikaväli 1 ja kapasiteetti 5; nimi ei ole kirjainkoolle herkkä, kuten Materialize",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "{K}äänteisnimet",
+            "tokens": {
+              "K": "K"
+            },
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Rotate on nimi, joka järjestää uudelleen sille annetun operaattorin argumentit, ja se on käytettävissä ilman erillistä määrittelyä. Sanan rotate jälkeiset numerot ilmoittavat argumenttien paikat, ja jokaisen paikan 1 ja n väliltä on esiinnyttävä tasan kerran. Määrittely luodaan numeroiden perusteella, joten tarkistettavaa kiinteää luetteloa ei ole: <code>{rotate_1_2_4_3}</code>, <code>{rotate_1_2_4_3_6_5}</code> ja <code>{rotate_2_3_4_5_6_1}</code> toimivat kaikki sellaisenaan kirjoitettuina.",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_2_3_4_5_6_1": "rotate_2_3_4_5_6_1"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Jokainen numero kertoo, mikä kierron argumenteista päätyy sen käärimän operaattorin kyseiseen paikkaan: {rotate_3_1_2}(t) on operaattori, joka kutsuu metodia t(z, x, y), joten {rotate_2_1}(t) on käännös.",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Vain numeroilla on väliä. {rotate_1_3_2} ja {rotate_132} ovat saman luodun määrittelyn kaksi eri kirjoitusasua, eikä alaviivoja tai yhteenliitettyjä numeroita saa sekoittaa saman nimen sisällä.",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Nimellä voi olla mikä tahansa määrä argumentteja. Erikseen kirjoitettu muoto ottaa yhden numeron per paikka, joten {rotate_10_1_2_3_4_5_6_7_8_9} siirtää kymmenennessä paikassa olevan argumentin eteen, kun taas yhteenliitetty muoto pysähtyy yhdeksään, koska siellä jokainen paikka on yksi numero. {rotate_1_2_10} ja {rotate_12_3} hylätään edelleen: 10 ja 12 eivät ole kolmi- tai kaksargumenttisen kierron paikkoja.",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Kaikki kolme tekstimuotoa hyväksyvät rotate-määrityksen kaikkialla, missä operaattoria odotetaan, ja oma samanniminen määrittely ohittaa luodun määrittelyn.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "{pipe_N#1} on toinen ilman määrittelyä käytettävissä oleva nimi, joka luodaan mille tahansa N:lle arvosta 2 alkaen. {pipe_2}(f, g) välittää funktiolle g funktion f laajennetun tuloksen sen sijaan, että välittäisi operaattorin, jonka f palauttaa, ja jokainen myöhempi {pipe_N#2} tekee saman N argumenttia ottavalle operaattorille: {pipe_5}(f, g) on operaattori, joka kutsuu metodia g(f(x, y, z, w, v)).",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_2": "pipe_2",
+                "pipe_N#2": "pipe_N",
+                "pipe_5": "pipe_5"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "yksi paikka argumenttia kohden, kirjoitettuna {rotate_3_1_2} tai {rotate_312}",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lyhyt kirjoitusasu: {r_3_1_2} tai r312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "Asetuspaneeli",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Asetuspaneelin avulla voit hallita, miltä tuloste näyttää valitsemassasi muodossa, ja se sisältää myös asetuksia syötteille. Jokaisella asetuksella on kuvauksen antava vihjelaatikko.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "Pakolliset ja valinnaiset",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Jokainen rakenteellinen runko on koodattu väreillä:",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "pakollinen",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Tarvittava data muunnosta varten",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "valinnainen",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Lisädata, jonka voit halutessasi lisätä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "tavallinen",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Normaali syntaksi",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "Esimerkkien lukeminen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Jokainen tietovälilehti näyttää syntaksirungot ja suoritettavat esimerkit. Suoritettavan esimerkin napsautus suorittaa sen muuntimen läpi ja näyttää sen tuottaman tuloksen; pitkä komento näytetään lyhennettynä, ja sitä napsauttamalla ladataan koko teksti.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "lyhennetty",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "pitkä esimerkki, jonka keskiosa on poistettu",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "-- aloittaa kommentin, joka jatkuu rivin loppuun asti. Kaikki kolme tekstimuotoa hyväksyvät ne, ja loppukommentti kuuluu sen perässä olevaan lausekkeeseen. Ota <code>Preserve comments</code> käyttöön säilyttääksesi ne <code>Expanded</code>-tulosteessa; <code>Code Line</code>- ja <code>Condensed</code>-tulosteet eivät tällä hetkellä toista niitä.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {},
+          "method": "machine"
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "Määrittelyt",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Yksi määrittely per rivi. Lausekkeelle annetaan nimi =-merkillä, ja sille voidaan antaa ::-merkillä kirjoitettu tyyppiallekirjoitus. Tulosteessa jokainen määrittely saa myös päätellyn allekirjoitusrivin: Signature depth 0 tiivistää tyypin sen pelkkään nimeen mutta ei koskaan poista riviä, ja Signature lines sijoittaa kyseisen rivin omalle rivilleen tai rivinsisäisesti, jolloin Inline signature placement valitsee, sijoitetaanko se ennen vai jälkeen.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Anna lausekkeelle nimi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Tyypitetty määrittely",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "viittaa aiempaan määrittelyyn nimellä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "Tuloste ja luodut nimet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Nimetön lauseke saa tulosteessa luodun nimen: nimi rakennetaan lausekkeen osista ja muuttujan tunnuksesta, joten add(3, 4) muuttuu muotoon {addBy3}by4. Aaltosulkeet ovat osa nimeä, joten tuloste jäsennetään uudelleen. {K}ääreet lisäävät oman etuliitteensä, joten Materialize muuttuu muotoon Materialized{expression}, Dynamic muuttuu muotoon Dynamic{expression} ja Static muuttuu muotoon Static{expression}, ja aaltosulkeet voivat olla kaksinkertaiset. Pelkkä literaali ei ole nimi: se kirjoitetaan sellaisenaan ilman määrittelyä, joten 5 pysyy lukuna 5, vaikkakin literaali saattaa esiintyä luodun nimen sisällä ({addBy3#1}). Block, Item, Fluid tai Entity käyttää rekisterin näyttönimeä {camelCase}-muodossa (Oak Log muuttuu muotoon {oakLog}); kun rekisterissä ei ole näyttönimeä, se turvautuu arvoihin item0, block0, fluid0 tai entity0 laskien tyypin mukaan.",
+              "tokens": {
+                "K": "K",
+                "addBy3#1": "addBy3",
+                "camelCase": "camelCase",
+                "oakLog": "oakLog"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Päätelty allekirjoitus on aina laskettu tyyppi, vaikka tyypitetty määrittely määrittelisi laajemman tyypin, kuten Number.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Laajennettu tuloste voi lisätä apumäärittelyjä, joita syöte ei kirjoittanut: sisäkkäinen Materialize nostaa operandinsa ensin ({addBy1}by2 = {numberAdd}(1, 2)), ja lambda, jonka parametri abstrahoi käännön, tuottaa tuloksen {flipNumberSubtract} = {operatorFlip}({numberSubtract}). Myöhemmät rivit viittaavat näihin apureihin niiden luoduilla nimillä.",
+              "tokens": {
+                "numberAdd": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorFlip": "operatorFlip",
+                "numberSubtract": "numberSubtract"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Syöte hyväksyy @name-viittaukset (sekä @variable(\"name\") samana viittauksena) ja @calculation-viittaukset; @0 ja muut numeeriset viittaukset hylätään. @calculation on viimeisen lausekkeen viimeinen kortti, joten vain aikaisempi määrittely voi käyttää sitä; itse lopullisessa määrittelyssä se hylätään, koska kyseistä korttia ei ole vielä olemassa. Laajennettu viitemuoto valitsee arvoksi @name (oletus) tai kunkin tulosteessa olevan määrittelyn ratkaistun korttitunnuksen: Var {ID} -asetuksella b = add(a, 1) kirjoitetaan muodossa b = add(0, 1). Numeerinen tunnus luetaan takaisin literaalina viittauksen sijaan.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "Sovellus",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kutsu on operaattorin nimi, jota seuraavat sen argumentit. Sijoituksen lausekeosa voi olla joko <code>Code Line</code>- tai <code>Condensed</code>-muodossa. Operaattorille voidaan antaa mikä tahansa yksilöllinen nimi tai symboli, ja flip&lt;Nickname&gt; antaa sen käännetyn muodon; koolla on väliä, joten {flipAdd} toimii ja flipadd ei.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sulkeissa",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "välilyönneillä erotettu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kiertonimi ei vaadi määrittelyä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "Tyyppiallekirjoitukset",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Tyypitettyä määrittelyä valvotaan: ilmoitetun tyypin on vastattava lausekkeen pääteltyä tyyppiä. Tyypitetyssä määrittelyssä tyypin on oltava konkreettinen, eli sen on oltava jokin pelin sisäisistä tyypeistä (Any, Integer, Long, Double, Number, String, Boolean, Null, {NBT}, Block, Item, Fluid, Entity, Ingredients, Recipe, Operator tai List). Number hyväksyy Integer-, Long- tai Double-arvon, kun taas Integer, Long ja Double hyväksyvät vain oman tyyppinsä. List&lt;type&gt; tarkistaa jokaisen elementin eikä vain ensimmäistä, ja List&lt;Integer&gt; on kelvollinen määrittelytyyppi. Nimetty tyyppimuuttuja, kuten A tai Any&lt;A&gt;, kelpaa vain funktion allekirjoituksen sisällä: f :: A -&gt; A ja f :: List&lt;A&gt; -&gt; A jäsentyvät, kun taas x :: List&lt;A&gt; = [1] ja x :: Any&lt;A&gt; = 5 hylätään.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "allekirjoitus voi seurata myös lauseketta",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "itsenäinen rivi; nimen on oltava jo määritelty tai sisäinen operaattori, joka näkyy viitesivuilla",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tyypitetty määrittely",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "allekirjoitus lausekkeen jälkeen",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "A ja B ovat geneerisiä paikkoja",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sisäisen operaattorin itsenäinen allekirjoitus",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Arvot",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Numerot, merkkijonot, listat ja {NBT}-objektit kirjoitetaan samalla tavalla sekä <code>Code Line</code>- että <code>Condensed</code>-muodossa, mikä tarkoittaa, että ne ovat samat <code>Expanded</code>-lausekkeelle.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tavallinen luku on Integer, kun se mahtuu välille -2147483648–2147483647, Long, kun se mahtuu pitkien lukujen alueeseen, ja Double sen ulkopuolella; mikä tahansa murtoluku on Double, ja .5, 3. sekä 1e3 hyväksytään Double-luvuiksi (tallennetaan muodossa 0.5, 3.0 ja 1000.0); 5l tai 5L pakottaa Long-tyypin ja 3d tai 3D pakottaa Double-tyypin; etunollat luetaan osana lukua (03 on 3); 3f ja 1_0 eivät ole lukuja",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"teksti\"</required> / <required>'teksti'</required> / <required>\"\"\"teksti\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "jokainen lainaustyyli purkaa koodaukset \\n \\r \\t \\b \\f \\\\ \\/ sekä oman lainausmerkkinsä, ja hylkii kaikkia muita escape-merkkejä, mukaan lukien \\\" yksittäisten lainausmerkkien sisällä ja \\' kaksinkertaisten lainausmerkkien sisällä; kolmen lainausmerkin sisällä pelkkä \" on kirjaimellinen lainausmerkki missä tahansa kohdassa, jopa ensimmäisenä tai viimeisenä merkkinä, ja \\\" hyväksytään vain, jos sitä seuraa kaksi muuta lainausmerkkiä, jolloin tuloksena on kirjaimellinen kolmoislainausmerkki; kaikki muut escaped-lainausmerkit hylätään siellä.",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>arvo</required>, <required>arvo</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lista",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"avain\"</required>: <required>arvo</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT}-objekti; avaimet ovat lainattuja {JSON}-merkkijonoja, arvot voivat olla sisäkkäisiä (lista tai toinen objekti), ja {} on kelvollinen",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pitkä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "desimaaliluku",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kolmella lainausmerkillä rajattu merkkijono",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lista",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tyhjä {NBT}-objekti",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sisäkkäinen {NBT}-objekti",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "listoja {NBT}-objektin sisällä",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Pelinsisäiset arvot",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Lohkot, {ItemStackit}, nesteet ja entiteetit kirjoitetaan konstruktorikutsuna: tyypin nimi, lainattu tunniste, valinnainen kokonaislukukoko {ItemStackeille} ja lohkoille, valinnainen kokonaislukumäärä nesteille sekä valinnainen tagi- tai ominaisuusobjekti; koon tai määrän voi jättää pois, kun tagi- tai ominaisuusobjekti on annettu, kuten Block(\"{minecraft_oak_log}\", {NBT#1}). Tyypin nimellä ei ole merkitystä kirjainkoon kannalta, tunniste on lainattava, eikä ylimääräisiä argumentteja hyväksytä; Operator etsii operaattoriarvon millä tahansa sen nimellä, joka on uniikki yhdelle operaattorille. Symbolia, kuten +, voi käyttää vain silloin, kun tasan yksi operaattori vaatii sen omakseen. Entity ottaa vain tunnisteensa ja taginsa: sillä ei ole kokoa. Ingredients(items, fluids?, energies?) ottaa listan {ItemStackeja}, valinnaisia listoja nesteistä ja valinnaisia pitkinä lukuina kirjoitettuja energioita; Recipe(input, output) ottaa kaksi Ingredients-arvoa.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "ItemStackit": "ItemStackit",
+              "ItemStackeille": "ItemStackeille",
+              "minecraft_oak_log": "minecraft:oak_log",
+              "ItemStackeja": "ItemStackeja"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "esim. Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "minecraft_stone": "minecraft:stone"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "esim. Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "esim. Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "minecraft_water": "minecraft:water"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "esim. Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "minecraft_cow": "minecraft:cow"
+                },
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "itemstack koolla",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tagi-objekti ilman kokoa",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lohko koolla",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null
+            },
+            "4": {
+              "kind": null,
+              "text": null
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kutsumanimi, virallinen nimi, näyttönimi ja symboli toimivat kaikki, kunhan nimi on yksilöllinen",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lukijat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Lukijakutsu nimeää lukijan, valinnaisen osatunnuksen, aspektin, valinnaiset aspektiasetukset ja valinnaisen simuloidun tuloksen. Lukijoiden nimet eivät ole kirjainkoolle herkkiä, ja aspekti voidaan kirjoittaa sen enum-avaimena tai näyttönimenään. Osatunnus on ei-negatiivinen kokonaisluku, ja se voidaan kirjoittaa myös lainausmerkeissä olevana merkkijonona, kuten {InventoryReader}(\"0\").{slotItem}. Simuloitu tulos on välimuistiin tallennettu arvo, jonka Materialize voi leipoa korttiin.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "pisteellinen muoto; () vastaa osatunnuksen jättämistä pois, ja osatunnus voi olla lainausmerkeissä oleva merkkijono",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lukijan lyhyt nimi Reader-päätteellä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "osa tunnus 0, aspektiasetukset",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lyhyt nimi ja aspektin näyttönimi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "yleinen muoto",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt; -muoto",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Varaston lukija",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Paikkatuote-aspekti",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "Lainausmerkeissä olevat nimet ja viittaukset",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Tavallinen nimi voi käyttää kirjaimia, numeroita, alaviivoja, pisteitä, aaltosulkeita, viivoja ja useimpia välimerkkejä, mutta ei tyhjiä merkkejä, sulkeita, hakasulkeita, pilkkuja, kenoviivoja, lainausmerkkejä, @- tai ;-merkkejä eikä jonoja --, ::, =&gt; tai -&gt;. Se ei voi myöskään olla operaattorin kutsumanimi, kuten add tai apply, koska se piilottaisi operaattorin; ainoa poikkeus on määritelmä, joka määrittää kyseisen operaattorin, kuten add = Operator(\"add\"). Määritelmä voidaan nimetä kuten literaali (123 = 5), ja sen oma rivi kirjoitetaan sellaisenaan; siihen viitataan silti nimellä Variable(\"123\"), koska pelkkä 123 on luku. Mikä tahansa muu nimi, joka ei ole tavallinen tai joka sisältää merkin = tai ', kirjoitetaan muodossa Variable(\"...\") sekä siellä, missä se määritellään, että siellä, missä sitä käytetään. @name viittaa aiemman määritelmän muuttujatunnukseen ja @calculation loppulausekkeen viimeiseen korttiin, jota vain aiempi määritelmä voi käyttää; numeeriset @0-viittaukset hylätään laajennetussa tilassa, koska lausekenumeroita ei ole. @variable(\"name\") on sama viittaus kuin @name.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tavallinen tunniste, esim. picked",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "määrittele nimi, joka vaatii lainausmerkit",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "aiemman määritelmän viimeinen kortti, esim. @step0",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lainausmerkkeissä oleva nimi määritelty ja käytetty",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@name listan sisällä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambda-funktiot",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Lambda kirjoitetaan muodossa param =&gt; expression, param -&gt; expression tai \\{param.expression} tai määritelmänä, jonka parametrit nimeävät sen argumentit. Useat sulkeissa olevat parametrit ovat sallittuja, kuten (x, y) =&gt; expression, ja parametrilla voi olla tyyppi, kuten (x: integer). Määritelmä, jossa on useita parametreja, muodostaa yhden lambdan eikä sisäkkäisten lambdojen ketjua, ja tuloste käyttää aina nuolimuotoa. Lambda-määritys säilyttää nimensä vasemmalta puolelta. Nimetön ylätason lambda muuttuu nimettömäksi lambda, lambda2 jne. Sisäkkäiset lambdat pysyvät rivillä eivätkä saa omaa määritelmää, koska kaappaavan lambdan siirtäminen ulos muuttaisi sen kaapatut parametrit vapaiksi muuttujiksi.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "määritysmuoto; parametreista tulee lambdan argumentteja",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nuolimuoto",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sama asia, määrittelymuoto",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sulkeisiin laitetut parametrit",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kaksi parametria, tulostetaan yhtenä lambdana",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tyypitetty parametri",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ei parametreja",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sisäkkäinen lambda pysyy rivillä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Lukijoiden materialisointi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) asettaa materialisoijan lausekkeen ympärille. Kaikki sisällä oleva on oletusarvoisesti staattista, joten lukijat luetaan ja rakennetaan korttiin. Dynamic(expression) tekee puolestaan lausekkeesta materialisoidun operaattorin parametrin, ja Static(expression) pitää lausekkeen kiinteänä ja kumoa sen ympärillä olevan Dynamic-määreen. Parametrit nimetään Dynamic(...)-määrittelyn sisällä olevan lausekkeen mukaan ja ne noudattavat järjestystä, jossa kyseiset lausekkeet esiintyvät ensimmäisen kerran; useammin kuin kerran käytetty identtinen lauseke jakaa yhden parametrin, ja lauseke, jolla ei ole käyttökelpoista nimeä, muuttuu muotoon arg0, arg1 ja niin edelleen. Toisen Materialize-määrittelyn sisällä oleva Materialize kulutetaan sisemmän toimesta, jolloin se jää uloimman kannalta staattiseksi.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "kaikki sisällä oleva on staattista, ellei sitä ole kääritty Dynamic-määreeseen",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tee lausekkeesta materialisoidun operaattorin parametri",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "kumoa lausekkeen ympärillä oleva Dynamic ja pidä se kiinteänä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "materialisoijan tulos on lukijan yli kulkeva lambda",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lukijasta tulee parametri, luku 2 on sisäänrakennettu korttiin",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static kumoa Dynamic-määreen pitäen lukijan kortin sisällä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic lisää parametrin, joka ei sisällä lukijaa",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventariolukija",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Inventarion määrä -aspekti",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Näyttö ja kortti",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kaksi tunnistetta, jotka tekevät jotain vain tulosteen ollessa <code>{SNBT}</code>. Display(expression) sanoo \"laita tämä näyttöpaneeliin\"; Card(paste) tai Cards(paste) \"purkaa\" liittämäsi asian ja poimii kortit osista sen sijaan, että tulkitsisi itse osia.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Cardin on seisottava yksinään omana rivinään, määrittelyn arvona tai suoraan Materializen sisällä; kutsun sisään kätkettynä tai listaan sijoitettuna se hylätään. Card, Cards ja käärenimet Materialize, Dynamic, Static ja Display eivät ole kirjainkoosta riippuvaisia. Display hyväksytään missä tahansa: kutsun sisään kätkettynä se ei lähetä paneelia vaan edustaa lausekettaan täsmälleen niin kuin käärrettä ei olisikaan.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display lähettää ensin paneelin, jonka kohdalla tunniste sijaitsee, ja sen jälkeen lausekkeen tarvitsemat kortit.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize ja Display voivat olla sisäkkäin missä järjestyksessä tahansa ja tarkoittavat samaa asiaa: materialisoitua korttia näyttöpaneelissa. Tämä pätee vain arvoille, jotka tuloste pystyy leipomaan; lukija ilman välimuistiarvoa pysyy lukijana, joten Materialize ja Display eivät yhdisty sille materialisoijaksi.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "näyttöpaneeli ensin, sitten lausekkeen tarvitsemat kortit",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards hyväksytään aliaksena; tulosteena ovat sen purkamat kortit, ei koskaan Card(...) -kääre",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kommentti voi olla omalla rivillään tai määrittelyn perässä.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "oma rivi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "perässä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "Kokonaisuuden kokoaminen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Määrittely voi viitata nimellä vain sitä ennen kirjoitettuihin määrittelyihin; myöhempi määrittely ei ole vielä näkyvyysalueella.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pieni ohjelma",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "myöhemmän määrittelyn käyttämä tyypitetty määrittely",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "Koodirivi",
+          "tokens": {},
+          "method": "machine"
+        },
+        "application": {
+          "heading": {
+            "rawString": "Sovellus",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kirjoita operaattori ensin ja sen argumentit välilyönnein erotettuina. Sulkeita voidaan käyttää alikutsujen tekemiseen argumentteina kohdan Ryhmittely mukaisesti. Useampien argumenttien antaminen kuin mitä operaattori ottaa vastaan on virhe, ellei operaattorin tulos itsessään ole kutsuttava, jolloin ylimääräiset argumentit soveltuvat vasemmalta assosiatiivisesti.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "Ryhmittely",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "{K}ääri alalauseke sulkeisiin käyttääksesi sen tulosta argumenttina.",
+            "tokens": {
+              "K": "K"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Arvot",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Arvo on yksinkertaisin mahdollinen argumentti: numero, lainausmerkeissä oleva merkkijono, true, false tai null (mikä tahansa kirjoitustapa), [ ... ] -lista tai {NBT#1} {NBT}-objekti.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tavallinen numero on Integer, kun se mahtuu välille -2147483648–2147483647, Long, kun se mahtuu long-alueelle, ja Double sen ulkopuolella; mikä tahansa murtoluku on Double, ja .5, 3. sekä 1e3 hyväksytään Doubleina (kirjoitetaan takaisin muodossa 0.5, 3.0 ja 1000.0); 5l tai 5L pakottaa Longin ja 3d tai 3D pakottaa Doublen; etunollat luetaan numerona (03 on 3); 3f ja 1_0 eivät ole numeroita",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "jokainen lainausmerkkityyli purkaa koodaukset \\n \\r \\t \\b \\f \\\\ \\/ ja omat lainausmerkkinsä sekä hylkää kaikki muut koodaukset, mukaan lukien \\\" yksittäisten lainausmerkkien sisällä ja \\' kaksinkertaisten lainausmerkkien sisällä; kolmoislainausmerkkien sisällä paljas \" on literaalilainausmerkki missä tahansa, jopa ensimmäisenä tai viimeisenä merkkinä, ja \\\" hyväksytään vain, kun sitä seuraa kaksi muuta lainausmerkkiä, mikä kirjoittaa literaalisen kolmoislainausmerkin; mikä tahansa muu koodattu lainausmerkki hylätään siellä; -- merkkijonon sisällä ei ole kommentti",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lista",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pitkä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kaksinkertainen",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lista",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT}-objekti argumenttina",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "yhdysmerkkejä käyttävä merkkijono escape-merkillä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kolminkertaisesti lainattu merkkijono",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Pelin sisäiset arvot",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Lohkot, {ItemStackit}, nesteet ja entiteetit kirjoitetaan konstruktorikutsuna: tyypin nimi, lainausmerkeissä oleva tunniste, valinnainen kokonaislukukoko {ItemStackeille} ja lohkoille, valinnainen kokonaislukumäärä nesteille sekä valinnainen tägi- tai ominaisuusobjekti; koon tai määrän voi jättää pois, kun tägi tai ominaisuusobjekti on annetuttu, kuten Block(\"{minecraft_oak_log}\", {NBT#1}). Tyypin nimessä kirjainkoolla ei ole väliä, tunniste on oltava lainausmerkeissä, eikä ylimääräisiä argumentteja hyväksytä. Symbolia, kuten +, voi käyttää vain silloin, kun täsmälleen yksi operaattori vaatii sen. Entity ottaa vain tunnisteensa ja täginsä: sillä ei ole kokoa. Ingredients(items, fluids?, energies?) ottaa listan {ItemStackeja}, valinnaisia listoja nesteistä ja valinnaisia energioita pitkinä kokonaislukuina; Recipe(input, output) ottaa kaksi Ingredients-arvoa.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "ItemStackit": "ItemStackit",
+              "ItemStackeille": "ItemStackeille",
+              "minecraft_oak_log": "minecraft:oak_log",
+              "ItemStackeja": "ItemStackeja"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "viittaus, jonka nimi tarvitsee lainausmerkit",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "konstruktori argumenttipaikassa",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tägiobjektilla",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "neste määrällä",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Operaattorien nimet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Operaattori kirjoitetaan millä tahansa sen nimellä: lempinimellä, kuten add, sen virallisella nimellä, sen näytt nimellä, sen symbolilla tai sen vuorovaikutusnimellä, kunhan kyseinen nimi kuuluu vain yhdelle operaattorille. Jaettua symbolia, kuten +, sen vuoksi hylätään sen sijaan, että sitä arvattaisiin. apply, pipe ja flip ovat tavallisia operaattoreita, jotka kirjoitetaan samalla tavalla, ja käännetyillä operaattoreilla on lyhenne flip&lt;Nickname&gt;, jolla saadaan käännetty muoto; lempinimen on säilytettävä kirjainkokonsa, joten {flipAdd} toimii ja flipadd ei.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "implisiittinen flip: flip + operaattorin lempinimi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generate a rotate by its digits: {rotate_21} is {rotate_2_1}",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "käytä",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "putki",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "käännä",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lukijat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "pistemuoto; () vastaa osatunnuksen jättämistä pois, ja osatunnus voi olla lainausmerkkeihin suljettu merkkijono",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lukijan lyhyt nimi Reader-päätteellä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pistemuoto, osatunnus 0",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lyhyt nimi ja aspektin näyttönimi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "yleinen muoto",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt;-muoto",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventariolukija",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item -aspekti",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambda-funktiot",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A lambda is written param =&gt; expression; the older param -&gt; expression and \\{param.expression} spellings are also accepted, but output always uses the arrow form. The body follows Code Line's whitespace application, and several parameters can be written (x, y) =&gt; expression. A parameter may carry a type, as in (x: integer) =&gt; expression, and () =&gt; expression makes a lambda with no {parameters.A} lambda stays a lambda: it is printed back in arrow form instead of being rewritten into pipe or apply calls. Nested lambdas stay inline, and a parameter keeps its name. A function value is called with an apply operator, not by writing f x.",
+            "tokens": {
+              "param.expression": "param.expression",
+              "parameters.A": "parameters.A"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nuolimuoto",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "alias, tulostetaan muodossa =&gt;",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tyypitetyt parametrit",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ei parametreja",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lambda-argumentti on suluissa",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sisäkkäinen lambda pysyy rivillä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Muutetaan lukijoita muotoon Materialize",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) asettaa materialisoijan lausekeen ympärille. Kaikki sen sisällä on oletusarvoisesti staattista, joten lukijat luetaan ja rakennetaan korttiin. Dynamic(expression) tekee sen sijaan lausekkeesta materialisoidun operaattorin parametrin, ja Static(expression) pitää lausekken kiinteänä kumoten sen ympärillä olevan Dynamic-kutsun. {K}ääre kirjoitetaan samalla tavalla kuin kohdassa <code>Condensed</code>; sulkeiden sisällä oleva <code>Code Line</code> -lauseke pitää rivin muodossa <code>Code Line</code>, kun taas niiden sisällä oleva sulkeistettu kutsu tekee siitä muodon <code>Condensed</code>, joten Materialize({numberAdd#1} 1 2) on <code>Code Line</code> ja Materialize({numberAdd#2}(1, 2)) on <code>Condensed</code>.",
+            "tokens": {
+              "K": "K",
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "kaikki sen sisällä on staattista, ellei sitä ole kääritty Dynamic-kutsuun",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tekee lausekkeesta materialisoidun operaattorin parametrin",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "kumoaa lauseketta ympäröivän Dynamic-kutsun pitäen sen kiinteänä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sovella materialisoitua lambdaa arvoon",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "käytä materialisoitua lambdaa argumenttina",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lukija on rakennettu korttiin sisään",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static kumoaa Dynamic-kutsun ja pitää kaiken kortin sisällä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic lisää parametrin, jossa ei ole lukijaa",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Varastolukija",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Varastosisältöaspekti",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "sovella",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "4": {
+              "label": {
+                "rawString": "putki",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Lausekkeet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Erota lausekkeet puolipisteellä; viimeinen lauseke on ohjelman tulos.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Viittaukset",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Monilausekkeisessa syötteessä @&lt;statement number&gt; viittaa aiemman lausekeen viimeisen kortin muuttujatunnukseen, jossa lausekkeet on indeksoitu 0:sta alkaen, ja @calculation viittaa viimeisen lausekeen viimeiseen kortiin, jota vain aiempi lauseke voi käyttää; viimeinen lauseke itse ei voi viitata omaan viimeiseen korttiinsa. Tulosteessa oletusarvoinen numeerinen viittaustyyli tulostaa kyseisen korttitunnuksen, joka on tavallinen literaali tekstiä luettaessa takaisin; käytä muotoa @n, kun tulosteen täytyy jäsentyä uudelleen viittauksena. #&lt;statement number&gt; on arvoviittaus: se tarkoittaa kyseisen lausekeen viimeisen kortin arvoa tarkasteltavalla tikillä.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 ja @1 ovat kaksi aiempaa lauseketta",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 on ensimmäisen lausekeen kortin arvo",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Näyttö ja kortti",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kaksi tunnistetta, jotka tekevät jotain vain tulosteen ollessa <code>{SNBT}</code>. Display(expression) tarkoittaa \"laita tämä näyttöpaneeliin\"; Card(paste) tai Cards(paste) \"purkaa\" liittämäsi sisällön ja poimii kortit osista sen sijaan, että tulkitsisi osia itse.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card-osan on oltava yksinään omana rivinään, määrittelyn arvona tai suoraan Materialize-funktion sisällä; kutsun sisään kätkettynä tai listaan sijoitettuna se hylätään. Card, Cards sekä käärenimet Materialize, Dynamic, Static ja Display eivät välitä kirjainten koosta. Display hyväksytään missä tahansa: kutsun sisään kätkettynä se ei tuota paneelia, vaan edustaa lausekettaan täsmälleen niin kuin käärettä ei olisi olemassakaan.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display tuottaa ensin paneelin, jonka kohdalla tunniste sijaitsee, ja sen jälkeen lausekkeen tarvitsemat kortit.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize ja Display voidaan sisäkkäistää kummin päin tahansa, ja ne tarkoittavat samaa asiaa: materialisoitua korttia näyttöpaneelissa. Tämä pätee vain arvoihin, jotka tuloste pystyy leipomaan; lukija ilman välimuistiarvoa pysyy lukijana, joten Materialize ja Display eivät yhdisty sille materialisoijaksi.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "näyttöpaneeli ensin, sitten lausekkeen tarvitsemat kortit",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards hyväksytään aliaksena; tulosteena ovat sen purkamat kortit, ei koskaan Card(...)-käärettä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Jälkikommentti kuuluu sitä edeltävälle lausekkeelle, joten siirrä se omalle rivilleen, jos haluat liittää sen aikaisempaan argumenttiin. Kun Kommenttien säilytys on päällä, argumenttikommentit tuotetaan laajennetussa tulosteessa muodossa -- [argument N] juuri ennen kommenttia.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kommentti kuuluu numerolle 3",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kommentti kuuluu numerolle 2",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "Tiivistetty",
+          "tokens": {},
+          "method": "machine"
+        },
+        "calls": {
+          "heading": {
+            "rawString": "Kutsut",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kirjoita operaattorin nimi ja sen perään sen argumentit sulkeisiin pilkuilla erotettuina.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{operatorName}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "operatorName": "operatorName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "Sisäkkäisyys",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kutsut voidaan sisäkkäistää suoraan; ylimääräisiä ryhmittelymerkkejä ei tarvita.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>outer</required>(<required>inner</required>(x), y)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Arvot",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Samat arvot kuin muissa tekstimuodoissa pätevät muodossa <code>Condensed</code>: numerot, lainatut merkkijonot, true, false ja null millä tahansa kirjainkoolla, [ ... ] -listat sekä {NBT#1} {NBT}-objektit.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tavallinen numero on Integer, kun se mahtuu välille -2147483648–2147483647, Long, kun se mahtuu pitkien kokonaislukujen alueelle, ja Double sen ulkopuolella; mikä tahansa murtoluku on Double, ja .5, 3. sekä 1e3 hyväksytään Double-arvoina (kirjoitetaan takaisin muodossa 0.5, 3.0 ja 1000.0); 5l tai 5L pakottaa tyypiksi Long ja 3d tai 3D pakottaa tyypiksi Double; nollalla alkavat luetaan numerona (03 on 3); 3f ja 1_0 eivät ole numeroita",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "jokainen lainausmerkkityyli tulkitsee erikoismerkit \\n \\r \\t \\b \\f \\\\ \\/ sekä omat lainausmerkkinsä ja hylkii kaikkia muita escape-merkintöjä, mukaan lukien \\\" yksittäisten lainausmerkkien sisällä ja \\' kaksinkertaisten sisällä; kolmoislainausmerkit käyttävät merkkiä \\\" omina lainausmerkkeinä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lista",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT}-objekti; avaimet on lainattu ja arvot ovat sisäkkäisiä",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "desimaaliluvut",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "totuusarvot",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "listat",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT}-olio",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Pelin sisäiset arvot",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kuutiot, es {itemId}:t, nesteet ja entiteetit kirjoitetaan konstruktorikutsuna: tyypin nimi, lainausmerkeissä oleva {ID#1}, valinnainen kokonaislukukoko esineille ja kuutioille, valinnainen kokonaislukumäärä nesteille sekä valinnainen tagi- tai ominaisuusolio; koko tai määrä voidaan jättää pois, kun tagi tai ominaisuusolio annetaan, kuten Block(\"{minecraft_oak_log}\", {NBT#1}). Tyypin nimessä kirjainkoolla ei ole väliä, {ID#2}:n on oltava lainausmerkeissä, eikä ylimääräisiä argumentteja hyväksytä. Operaattori etsii operaattoriarvon millä tahansa nimellä, joka on yksilöllinen yhdelle operaattorille, symboli mukaan lukien. Entiteetti ottaa vain {ID#3}:n ja tagin: sillä ei ole kokoa. Ingredients(items, fluids?, energies?) ottaa listan esineitä, valinnaiset listat nesteitä ja valinnaiset pitkinä kokonaislukuina kirjoitetut energiat; Recipe(input, output) ottaa kaksi Ingredients-arvoa.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "itemId": "itemId",
+              "ID#1": "ID",
+              "minecraft_oak_log": "minecraft:oak_log",
+              "ID#2": "ID",
+              "ID#3": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lempinimi, virallinen nimi, näyttönimi ja symboli toimivat kaikki, kunhan nimi on yksilöllinen",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "konstruktori kutsun argumenttina",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Operaattorien nimet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Operaattori kirjoitetaan millä tahansa sen nimistä: lempinimellä, kuten add, sen virallisella nimellä, näyttönimellä, symbolilla tai vuorovaikutusnimellä, jota seuraavat sen argumentit sulkeissa; useiden operaattorien jakama nimi on moniselitteinen eikä sitä hyväksytä. flip&lt;Nickname&gt; antaa käännetyn muodon, ja lempinimi pitää kirjainkokonsa, joten {flipAdd} toimii ja flipadd ei.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "luo kierto sen numeroiden perusteella: r21 on {rotate_2_1}",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "flip",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lukijat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Lukijakutsu nimeää lukijan, valinnaisen osan {ID#1}:n, aspektin, valinnaiset aspektiasetukset ja valinnaisen simuloidun tuloksen. Lukijoiden nimissä kirjainkoolla ei ole väliä, ja aspekti voidaan kirjoittaa sen enum-avaimena tai näyttönimenä. Osan {ID#2} on ei-negatiivinen kokonaisluku, ja se voidaan kirjoittaa myös lainausmerkeissä olevana merkkijonona, kuten {InventoryReader}(\"0\").{slotItem}. Simuloitu tulos on välimuistiin tallennettu arvo, jonka Materialize voi leipoa korttiin.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID",
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lukijan lyhyt nimi Reader-päätteellä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "osa-id 0, aspektiasetukset",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lyhyt nimi ja aspektin näyttönimi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "yleinen muoto",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt;-muoto",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventaariolukija",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item -aspekti",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdafunktiot",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Lambdafunktio kirjoitetaan muodossa param =&gt; lauseke; vanhemmat muodot param -&gt; lauseke ja \\{param.expression} hyväksytään myös, mutta tuloste käyttää aina nuolimuotoa. Useita parametreja voidaan kirjoittaa muodossa (x, y) =&gt; lauseke, parametrilla voi olla tyyppi, kuten (x: integer) tai (x: List&lt;integer&gt;), ja () =&gt; lauseke luo parametrituoman lambdan. Lambda pyöristyy nyt takaisin lambdaksi: sitä ei enää tulosteta pipe- tai apply-kutsuina. Sisäkkäiset lambdat pysyvät rivillä, parametrien nimet säilytetään ja parametri tulostetaan sen sitovasta lambdasta. Funktioarvoa kutsutaan apply-operaattorilla eikä kirjoittamalla f(x).",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Kun lambdan laajennusvaiheet ovat päällä, lambdaa sisällään pitävä määrittely tulostetaan saman nimen toistuvina määrittelyinä annetusta lambdasta point-free-muotoon.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nuolimuoto kutsuparametrina",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tyypitetty parametri",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ei parametreja",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sisäkkäinen lambda pysyy rivillä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Lukijoiden materialisointi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) asettaa materialisoijan lausekkeen ympärille. Kaikki sisällä oleva on oletusarvoisesti staattista, joten lukijat luetaan ja rakennetaan korttiin. Dynamic(expression) tekee puolestaan lausekkeesta materialisoidun operaattorin parametrin, ja Static(expression) pitää lausekkeen kiinteänä ja kumoaa sitä ympäröivän Dynamic-määritteen. Parametrit nimetään Dynamic(...)-määritteen sisällä olevan lausekkeen mukaan ja noudattavat järjestystä, jossa kyseiset lausekkeet esiintyvät ensimmäisenä; useammin kuin kerran käytetty identtinen lauseke jakaa yhden parametrin, ja lauseke, jolla ei ole käyttökelpoista nimeä, muuttuu muotoon arg0, arg1 ja niin edelleen. Materialize toisen Materialize-määrittelyn sisällä kulutetaan sisemmän toimesta, jolloin se jää staattiseksi ulommalle.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "kaikki sisällä oleva on staattista, ellei sitä ole kääritty Dynamic-määritteeseen",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tehdään lausekkeesta materialisoidun operaattorin parametri",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "kumotaan lauseketta ympäröivä Dynamic ja pidetään se kiinteänä",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lukijasta tulee parametri, numero 2 rakennetaan kortin sisään",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static kumoaa Dynamic-määritteen ja pitää lukijan kortin sisällä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic lisää parametrin, jossa ei ole lukijaa",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventaariolukija",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Varastomäärä-aspekti",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "lisää / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Lausekkeet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Erota lausekkeet puolipisteellä.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>lauseke</required> ; <required>lauseke</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Viittaukset",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Monen lausekkeen syötteessä @&lt;lausekkeen numero&gt; viittaa aiemman lausekkeen viimeisen kortin muuttujatunnukseen, jossa lausekkeet on indeksoitu 0:sta alkaen, ja @calculation viittaa viimeisen lausekkeen viimeiseen korttiin, jota vain aiempi lauseke voi käyttää; viimeinen lauseke itse ei voi viitata omaan viimeiseen korttiinsa. Tulosteessa oletuksellinen numeerinen viittaustyyli tulostaa kyseisen kortin tunnuksen, joka on pelkkä literaali, kun teksti luetaan takaisin; käytä @n-merkintää, kun tulosteen on jäsennyttävä uudelleen viittauksena. #&lt;lausekkeen numero&gt; on arvoviittaus: se tarkoittaa kyseisen lausekkeen viimeisen kortin arvoa tarkasteltavalla tickillä.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 on ensimmäisen lausekkeen kortti",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 on ensimmäisen lausekkeen kortin arvo",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Näyttö ja kortti",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kaksi tunnivistetta, jotka tekevät jotain vain silloin, kun tuloste on <code>{SNBT}</code>. Display(expression) sanoo \"laita tämä näyttöpaneeliin\"; Card(paste) tai Cards(paste) \"purkaa\" liittämäsi asian ja poimii kortit osista sen sijaan, että tulkitsisi osia itse.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Kortin on oltava omana itsenään kokonaisella rivillä, määrityksen arvona tai suoraan Materialize-kääreen sisällä; kutsun sisään kätkettynä tai listaan sijoitettuna se hylätään. Card, Cards sekä käärenimet Materialize, Dynamic, Static ja Display eivät välitä kirjainkoosta. Display hyväksytään missä tahansa: kutsun sisään kätkettynä se ei tuota paneelia ja edustaa lausekettaan aivan niin kuin käärettä ei olisi olemassakaan.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display tuottaa paneelin ensin, siihen kohtaan missä tunniste sijaitsee, ja vasta sitten kortit, joita lauseke tarvitsee.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize ja Display sisäkkäistyvät kummin päin tahansa ja tarkoittavat samaa asiaa: materialisoitua korttia näyttöpaneelissa. Tämä pätee vain arvoihin, jotka tuloste pystyy leipomaan; lukija ilman välimuistiarvoa pysyy lukijana, joten Materialize ja Display eivät yhdisty sille materialisoijaksi.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>lauseke</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "näyttöpaneeli ensin, sitten kortit, joita lauseke tarvitsee",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>liitä</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards hyväksytään aliaksena; tuloste on sen purkamat kortit, ei koskaan Card(...)-kääre",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Loppukommentti jatkuu rivin loppuun asti.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "Se, minkä liität",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Liitä se, minkä peli antaa sinulle: {keybind_F3_I}, <code>data get</code> -komennon chat-tuloste tai tämän työkalun antama <code>/give</code>-rivi. Tuloste on <code>/give</code>-lista, joka luo sen uudelleen, ja esimerkin napsautus suorittaa sen ja vaihtaa tulosteeksi <code>{SNBT}</code>.",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "{keybind_F3_I} lohkon päällä antaa <code>/setblock</code>-rivin; entiteetin päällä se antaa yhdisteen, jossa on <code>Pos</code>, <code>{UUID}</code> ja <code>Item</code>.",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>data get</code> antaa lohkon sisäisen nimen ja sen jälkeen sen datat: id:n, koordinaatit ja slottiaukot. Muotoillut lohkon ja entiteetin datarivit hyväksytään, samoin sisältörivi, jonka hyötykuorma on yhdiste (Chest has the following contents: {NBT#1}); hakasulkeisiin suljettu listahyötykuorma ja raaka /data get … -komento eivät kelpaa.",
+              "tokens": {
+                "NBT#1": "{…}"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Itsenäinen {NBT#1}-olio havaitaan aina {SNBT}:ksi, joten pelkkää {NBT#2}-arvoa ei voi syöttää Expanded-, Code Line- tai Condensed-lausekkeena.",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "{K}ääreet",
+            "tokens": {
+              "K": "K"
+            },
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "{NBT}:n ympärillä oleva kääre kertoo, mikä se on, ja item id kertoo, mikä hyötykuorma on.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[tila]</optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{keybind_F3_I} lohkon päällä",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> kohteet <required>item-id</required><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Mitä tämä työkalu tuottaa ja mitä {keybind_F3_I} antaa esineelle",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Paljas yhdiste, tunnistettu omasta <code>Pos</code>- / <code>{UUID}</code>- / <code>Item</code>-kentästään; paljas korttiyhdiste skannataan korttien varalta, joten se ei tarvitse /give-riviä, mutta jokainen kortti tarvitsee silti oman <code>_id</code>-tunnuksensa ja tunnistetun <code>_type</code>-tyypinsä.",
+                "tokens": {
+                  "UUID": "UUID"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server has the following block data: </optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Esimerkki <code>data get</code> -tulosteesta",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "<code>/give</code>-tuloste",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Jokainen kortti ja sen lukijoiden tarvitsemat osat tulevat ulos <code>/give</code>-komennoina. Korttien tunnukset alkavat kohdasta <code>Initial variable {ID}</code>; <code>Output shape</code> voi sen sijaan pakata kortit varastoihin.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Duplicate conflicts</code> määrittää, mitä tapahtuu, kun kaksi liitosta määrittelee saman muuttujan eri tavalla: virhe tai säilytä ensimmäinen ja varoita.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Missing parts</code> määrittää, mitä tapahtuu, kun kortti lukee osaa, jota liitos ei sisällä.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Rajapintaosia ei koskaan tulosteta; niiden sisältämät kortit tulevat ulos erikseen. Kahdesti liitetty osa lasketaan kerran.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Viittaus (@name tai @&lt;statement&gt;) tulee ulos tavallisena korttina, jonka arvona on viitatun kortin tunnus. Tunnus on luku eikä live-linkki, joten kopio laskee kyseisen luvun eikä toisen kortin kanssa.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Korttien ja osien tunnukset numeroidaan uudelleen arvosta <code>Initial variable {ID}</code> alkaen, ellei <code>Variable IDs</code> -asetus ole päällä liitettyjen tunnusten säilyttämiseksi, jolloin liitetty kortti ja osa säilyttävät liitoksen tunnukset. Kirjoittamallesi lukijalle annetaan aina osatunnus.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "Osa, joka säilyttää inventaarionsa asetettaessa, tulee ulos yhtenä rivinä sisällä olevien korttien kanssa; liitetty paneeli, lukija, kirjoitin, viejä tai tuoja on aina yksi rivi eikä koskaan pelkkä osa, jota seuraa irralliset kortit. Kortit, joita mikään tulostettu osa ei pidä hallussaan, kuten rajapintaosan sisällä olevat kortit, tulevat ulos erikseen, koska lauseke tarvitsee kortin per vaihe ja paneelin tilan <code>inventory</code>-kentässä on yksi paikka. Kun <code>Output shape = Variable stores</code>, nämä irralliset kortit pakataankin sen sijaan varastoihin.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "yksi komento per kortti",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "varastoon mahtuu enintään 45 korttia (9x5); viimeinen varasto pitää loput",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "paneeli pelin lukemine tilakenttineen ja siinä olleine kortteineen",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "osa, jota sen aspektikortti lukee, aspektin asetuksilla",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "kirjoitin, viejä tai tuoja siinä olleiden korttien kera",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> ja materialisointi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Valitse yksi rivi kopioitavaksi ja liitettäväksi tai sennosta {NBT} luettavaksi yhdellä silmäyksellä; <code>Indentation</code> määrittää sisennyksen määrän. Materialisointi leipoo lukijan arvot korttien sisään, jolloin lukijan kortti kantaa välimuistiin tallennettua arvoaan sen lukeman aspektin sijaan. Lauseke, joka voidaan laskea, tiivistyy tuloksekseen, ja sen luomiseen ainoastaan käytetyt kortit pudotetaan pois.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Materialisoitu kortti tarvitsee välimuistiin tallennetun arvonsa: anna lukijalle simuloitu tulos lausekkeessa. Kortti, jolla sellaista ei ole, säilyttää sovelluksensa ja ilmoittaa siitä, ja Display(Materialize(reader)) Materialize päällä tulostaa silti lukija- ja aspektikortit materialisoijan sijaan. Ilman dynaamista parametria materialisoija tiivistyy itse arvoksi: Materialize(add(1, 2)) tulostetaan kokonaislukukorttina 3. Dynaamisen parametrin kanssa koko ketju säilytetään, koska tulos riippuu lukijan antamasta arvosta.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Tekstilohkosta tulee lohkotilakoodi ({NBT#1}); Properties näkyy vain silloin, kun lohkotiloja on annettu, eikä koolla ole pelin sisäistä merkitystä. Tekstientiteetistä tulee {UUID#1}-merkkijono sen kortissa, ja tuloste alkaa /summon-rivillä, ellei syötteessä ollut jo valmiiksi {UUID#2}:tä tai {NBT} {UUID#3}:tä. Entiteetin {UUID#4}-siemenasetus tekee luoduista {UUID#5}:istä toistettavia.",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "NBT": "NBT",
+                "UUID#3": "UUID",
+                "UUID#4": "UUID",
+                "UUID#5": "UUID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Lukijoiden pois jättäminen on se, mitä Materialize on tehty varten; kirjoittimella tai viejällä on sivuvaikutuksia, ja se säilytetään riippumatta.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambda",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "{SNBT}:ssä ei ole lambdakorttia, joten lambda alennetaan operaattoriketjuksi, joka laskee sen ennen kuin yhtään korttia kirjoitetaan. Parametrista tulee kyseiseen ketjuun syötettävä argumentti, ja sisäkkäinen lambda alennetaan sitä ympäröivän sisälle. Tuloste koostuu tavalliseen tapaan useasta kortista, ei koskaan yksittäisestä lambda- tai parametrikortista. Nimitetty viittaus (@name) ratkaistaan sen nimeämän määrittelyn kortiksi; viittaus nimeen, joka ei ole osa syötettä, pysäyttää tulosteen virheeseen sen sijaan, että korttia arveltaisiin. Numeeriset viittaukset (@5) säilyttävät merkityksensä korttitunnuksena 5.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lambda, Param ja ratkaisematon Variable eivät voi esiintyä {SNBT}:ssä. Alennus ilmoittaa jokaisesta havaitsemastaan esteestä eikä kirjoita mitään ennen kuin ne on korjattu.",
+              "tokens": {
+                "SNBT": "SNBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display ja Card",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Nämä on kirjoitettu lausekemuodossa (<code>Expanded</code>, <code>Code Line</code> tai <code>Condensed</code>) ja tekevät jotain vain silloin, kun tulosteena on <code>{SNBT#1}</code>. Niillä kerrotaan \"laita tämä ohjelma näyttöpaneeliin\" tai \"pura tämä liitos korteiksi\"; ne ovat <code>{SNBT#2}</code>-tulosteen ainoa osa, joka ei ole peräisin liitoksesta.",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Display antaa ensin paneelin ja sitten lausekkeen tarvitsemat kortit; kortit eivät voi mennä sen sisälle, koska paneelin tilan <code>inventory</code>-kentässä on yksi paikka ja peli pudottaa sen, mikä ei sovi.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Card purkaa liitoksen sen sisältämiin kortteihin eikä mihinkään muuhun; se ottaa paneelin, kirjoittimen, viejän, tuojan tai varaston taikka pelkän /give … {integrateddynamics_variable}{NBT#1} -kortin liitoksesta, mutta ei lukijaa, joka ei sisällä korttia.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Card-komennon on oltava yksin: kokonainen rivi, määrittelyn arvo tai suoraan Materialize-koodin sisällä; kutsun sisään kätkettynä tai listaan sijoitettuna se hylätään, koska ei ole olemassa yhtä ainoaa paneelia, johon loppuosa laitettaisiin. Card, Cards sekä käärenimet Materialize, Dynamic, Static ja Display eivät välitä kirjainkoosta. Display hyväksytään missä tahansa: kutsun sisään kätkettynä se ei tulosta paneelia ja edustaa lausekettaan, joten vain kyseisen lausekeen kortit tulevat ulos.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "näyttöpaneeli ensin, sitten lausekkeen tarvitsemat kortit",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards hyväksytään aliasnimenä; tulosteena ovat sen purkamat kortit, ei koskaan Card(...)-kääre",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "256 merkin raja",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "256 on asiakassovelluksen chat-ruudun raja, joten pidempää komentoa ei voi kirjoittaa sinne, vaikka se olisikin kelvollinen. Mikä tahansa sen ylittävä komento merkitään rivinsisäisesti sen pituudella ja muistutuksella käyttää komentolohkoa, johon mahtuu enintään 32 767 merkkiä; merkintä poistetaan taas, kun liitos luetaan takaisin.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "Visuaalinen",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "Visuaalisen tulosteen lukeminen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Jokainen vaihe on pelin sisäinen kortti, jonka asetat.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Jokaisella kortilla on hiiren osoittimen alla näkyvä työkaluohje, joka näyttää sen tyypin ja allekirjoituksen.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Korttien nimeäminen pelissä vaatii etiketöijän; ajattele niitä muuttujanniminä toisella kielellä.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Näyttöpaneelin päällä oleva punainen X-peittokuva osoittaa virheelliseen syötteeseen. Voit viedä hiiren punaisen X:n päälle nähdäksesi, mikä virhe on kyseessä.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Vasen näyttöpaneeli näkyy pelissä, oikea näyttöpaneeli käyttää tämän projektin lisälogiikkaa näyttääkseen paremmin sen, mitä todella odotetaan.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "Viittaus (@name tai @&lt;statement&gt;) näkyy tavallisena arvokorttina, joka sisältää viitatun kortin tunnuksen, eikä linkkinä toiseen korttiin.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "6": {
+              "rawString": "Materialisointivaihe näyttää rakenteilla olevan lambdan: materialisoimasi kortti on päällimmäisenä, lambdan parametrin täyttämä muuttujapaikka on vasemmalla ja tuloksena oleva lambda-kortti on oikealla. Jokainen sen abstrahoima dynaaminen reikä saa sitten oman kortinsa ja soveltamisvaiheen, joka syöttää sen kyseiselle lambdalle.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "7": {
+              "rawString": "Viivästysvaihe näyttää syötekortin päällimmäisenä, historialuettelokortin oikeassa paikassa ja itse luettelon näyttöpaneelissa nykyinen tikitys otsikon vieressä sekä aikaväli ja kapasiteetti paikkojen alla.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "Kokeile sitä",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Esimerkin napsautaminen lataa sen ja vaihtaa tulosteen itsestään Visuaaliseksi, joten sen tuottamat kortit näytetään heti.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pieni <code>Code Line</code> -ohjelma",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "Tunnus, joka annetaan tulosteen ensimmäiselle kortille",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "Rajoittaa, kuinka monta sisäkkäistä &lt;...&gt; geneeristä tasoa allekirjoitus näyttää ennen supistumista pelkäksi tyypin nimeksi. -1 säilyttää täyden, rajoittamattoman tarkkuuden.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "Renderöi {typeID}#-tunnisteet tyyppimuuttujille (nimetty a&lt;List&lt;b&gt;&gt;-muoto) pelkän Any-tyypin sijaan.",
+            "tokens": {
+              "typeID": "typeID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "Valitsee funktionuolen merkin: unicode tai {ASCII} -&gt;.",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "Näyttää kunkin määritelmän allekirjoituksen omalla rivillään tai samalla rivillä määritelmän kanssa.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "Kun allekirjoitukset ovat samalla rivillä, sijoittaa allekirjoituksen määritelmän jälkeen tai ennen sitä.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta ja vain kun Allekirjoitusrivit on Samalla rivillä.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "Yhdistää ;-merkillä erotetut lauseet yhdelle riville tai asettaa kunkin lauseen omalle rivilleen ilman puolipisteitä.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain Koodirivi- ja Tiivistetty-tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "Esittää korttiviitteet numeerisina muuttuja-{ID}:inä tai @ref-viitteinä.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain Koodirivi- ja Tiivistetty-tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "Laajennetussa tulosteessa korttiviitteet esitetään muodossa @nimi tai määritelmän selvitettynä numeerisena kortti-{ID}:nä. Laajennettu syöte hyväksyy @nimi-viitteet ja @calculation-viitteet, ei numeerisia @0-viitteitä.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "Asettaa jokaisen tekstikentän joko rivittymään pehmeästi tai vierittymään vaakasuunnassa.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "Säilyttää syötteen kommentit.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "Vanhentunut: erillinen operaattorin ilmoitus luo aina korttinsa riippumatta sen sijainnista. Vanha asetus tulkitaan edelleen vanhoista linkeistä, mutta sillä ei ole vaikutusta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "Esittää määritelmien nimet muodossa Variable(\"nimi\") pelkkien nimien sijaan.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "Kirjoittaa osittain sovelletun operaattorin inc x = ... -parametrisokerina point-free-muodon sijaan.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta ja vain point-free-operaattoriketjua. Lambda, joka on kirjoitettu lambdana, säilyttää nuolimuotonsa, vaikka tämä on käytössä.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "Tulostaa jokaisen lambdan sisältävän määritelmän toistuvien määritelmien ketjuna annetusta lambdasta lopulliseen point-free-muotoon.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "Kuinka toisella määritelmällä uudelleen määritetty nimi käsitellään: vakava virhe, tai ensimmäinen määritelmä säilytetään ja myöhemmät hylätään varoituksella.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "Mitä tapahtuu, kun muuttujan nimi vastaa sisäänrakennetun operaattorin nimeä: vakava virhe, tai varoitus, jonka jälkeen tuloste käyttää kyseiselle operaattorille toista nimeä. Operaattorin viimeistä käytettävissä olevaa nimeä ei voi koskaan peittää.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "Mitä kovetuslogiikkaa allekirjoituksen esittäminen käyttää: pelinsisäistä logiikkaa tai täyttä kovetuslogiikkaa.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "Piilottaa Operator&lt;...&gt; -kääreet paikoissa, joissa operaattorin ja funktion välinen ero ei ole olennainen.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "Ratkaisee Any-tyypin silloin kun se on mahdollista.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "Esittää operaattorin arvot käyttäjän antamalla lempinimellä kanonisen nimen sijaan.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain laajennettua tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "{K}äärii koko ohjelman Materialize(...)-kutsuun ennen lähettämistä, jotta lukijan arvot sisällytetään ja lukijat, joista ne olivat peräisin, hylätään. Arvo, joka voidaan arvioida, tiivistyy tuloksekseen, ja kortit, jotka vain rakensivat sen, hylätään; Dynamiikkaparametrit säilyttävät ketjun.",
+            "tokens": {
+              "K": "K"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain {SNBT}-tulostetta.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "Näyttää nimeämisen omana nimikointivaiheenaan lukija- ja materialisoijavaiheiden jälkeen.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain visuaalista tulostetta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "Tuottaa yhden /give-komennon muuttujakorttia kohden tai täyttää 45 paikan (9×5) muuttujavarastot siten, että viimeinen varasto sisältää loput.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain {SNBT}-tulostetta.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "Kirjoittaa kunkin komennon yhdelle riville tai jakaa {NBT}:n sisennetyille riveille.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain {SNBT}-tulostetta.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "Kuinka monta välilyöntiä kukin sisennystaso sisennetään Luettava-asettelussa.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain {SNBT}-tulostetta.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "Säilyttää liitoksen käyttämät muuttuja- ja osakohtaiset {ID#1}:t tai numeroi ne uudelleen Alkuperäisestä muuttuja-{ID#2}:stä alkaen.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain {SNBT}-tulostetta.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "Mitä tapahtuu kortille, joka lukee osaa, jota liitos ei sisällä: epäonnistuu tai jatkaa varoituksen kera.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain {SNBT}-tulostetta.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "Epäonnistu tai varoita, kun syötteessä on 2 korttia, joilla on sama {ID} ja eri arvot.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain {SNBT}-tulostetta.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "Siemen tekstimuotoisille Entity-arvoille luoduille {UUID#1}:ille. Sama siemen ja entiteetti-{ID} tuottavat aina saman {UUID#2}:n, joten summon-komento ja kortti pysyvät synkronissa.",
+            "tokens": {
+              "UUID#1": "UUID",
+              "ID": "ID",
+              "UUID#2": "UUID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Koskee vain {SNBT}-tulostetta.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "Kuinka monta tickiä simuloidaan tickistä 0 alkaen. Viiveet ottavat näytteen joka N. tick ja säilyttävät C viimeisintä näytettä.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Vaikuttaa vain viiveisiin visuaalisessa ja {SNBT}-tulosteessa.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

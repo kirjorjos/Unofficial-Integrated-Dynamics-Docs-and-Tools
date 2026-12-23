@@ -1,0 +1,290 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "recipe": {
+          "name": {
+            "rawString": "Рецепт",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "Рецепт {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "recipe": {
+        "input": {
+          "displayName": {
+            "rawString": "Входные ингредиенты рецепта",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Входные ингредиенты заданного рецепта",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["input", "recipeInput", "recipe_input"],
+            "entries": {
+              "input": null,
+              "recipeInput": null,
+              "recipe_input": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe input ingredients",
+              "входные ингредиенты рецепта",
+              "recipe recipe input ingredients"
+            ],
+            "entries": {
+              "recipe input ingredients": null,
+              "входные ингредиенты рецепта": {
+                "rawString": "входные ингредиенты рецепта",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "recipe recipe input ingredients": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Inputs"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Рецепт",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Inputs": null
+            }
+          }
+        },
+        "output": {
+          "displayName": {
+            "rawString": "Выходные ингредиенты рецепта",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Выходные ингредиенты заданного рецепта",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["output", "recipeOutput", "recipe_output"],
+            "entries": {
+              "output": null,
+              "recipeOutput": null,
+              "recipe_output": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe output ingredients",
+              "выходные ингредиенты рецепта",
+              "recipe recipe output ingredients"
+            ],
+            "entries": {
+              "recipe output ingredients": null,
+              "выходные ингредиенты рецепта": {
+                "rawString": "выходные ингредиенты рецепта",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "recipe recipe output ingredients": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Outputs"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Рецепт",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Outputs": null
+            }
+          }
+        },
+        "with_input": {
+          "displayName": {
+            "rawString": "Рецепт с входными ингредиентами",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Получить копию заданного рецепта с указанными ингредиентами в качестве входных",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "Recipe~1withIn",
+              "recipeWithInput",
+              "withInput",
+              "recipe_with_input",
+              "Recipe~1with_in",
+              "recipeWith_input",
+              "with_input"
+            ],
+            "entries": {
+              "Recipe~1withIn": null,
+              "recipeWithInput": null,
+              "withInput": null,
+              "recipe_with_input": null,
+              "Recipe~1with_in": null,
+              "recipeWith_input": null,
+              "with_input": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with input ingredients",
+              "рецепт с входными ингредиентами",
+              "recipe recipe with input ingredients"
+            ],
+            "entries": {
+              "recipe with input ingredients": null,
+              "рецепт с входными ингредиентами": {
+                "rawString": "рецепт с входными ингредиентами",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "recipe recipe with input ingredients": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Inputs", "Result"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Рецепт",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Inputs": null,
+              "Result": null
+            }
+          }
+        },
+        "with_input_output": {
+          "displayName": {
+            "rawString": "Рецепт с входными и выходными ингредиентами",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Создать рецепт с первыми ингредиентами в качестве входных и вторыми ингредиентами в качестве выходных",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "ingredientsWithInputOutput",
+              "recipeWithInputOutput",
+              "withInputOutput",
+              "ingredients_with_input_output",
+              "recipe_with_input_output",
+              "recipeWith_input_output",
+              "with_input_output"
+            ],
+            "entries": {
+              "ingredientsWithInputOutput": null,
+              "recipeWithInputOutput": null,
+              "withInputOutput": null,
+              "ingredients_with_input_output": null,
+              "recipe_with_input_output": null,
+              "recipeWith_input_output": null,
+              "with_input_output": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with input and output ingredients",
+              "рецепт с входными и выходными ингредиентами",
+              "recipe recipe with input and output ingredients"
+            ],
+            "entries": {
+              "recipe with input and output ingredients": null,
+              "рецепт с входными и выходными ингредиентами": {
+                "rawString": "рецепт с входными и выходными ингредиентами",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "recipe recipe with input and output ingredients": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Inputs", "Outputs", "Result"],
+            "entries": {
+              "Inputs": null,
+              "Outputs": null,
+              "Result": null
+            }
+          }
+        },
+        "with_output": {
+          "displayName": {
+            "rawString": "Рецепт с выходными ингредиентами",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Получить копию заданного рецепта с указанными ингредиентами в качестве входных",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "recipeWithOutput",
+              "withOutput",
+              "recipe_with_output",
+              "recipeWith_output",
+              "with_output"
+            ],
+            "entries": {
+              "recipeWithOutput": null,
+              "withOutput": null,
+              "recipe_with_output": null,
+              "recipeWith_output": null,
+              "with_output": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with output ingredients",
+              "рецепт с выходными ингредиентами",
+              "recipe recipe with output ingredients"
+            ],
+            "entries": {
+              "recipe with output ingredients": null,
+              "рецепт с выходными ингредиентами": {
+                "rawString": "рецепт с выходными ингредиентами",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "recipe recipe with output ingredients": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Outputs", "Result"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Рецепт",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Outputs": null,
+              "Result": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

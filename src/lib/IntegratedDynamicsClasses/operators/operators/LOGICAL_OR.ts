@@ -9,26 +9,10 @@ export class OPERATOR_LOGICAL_OR extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:logical_or" as const;
   static override numericID = 70;
-  static override nicknames = [
-    "||",
-    "booleanOr",
-    "logicalOr",
-    "boolean_or",
-    "logical_or",
-  ];
   static override symbol = "||";
 
   static override interactName = "booleanOr";
   static override operatorName = "or" as const;
-  static override displayName = "Or" as const;
-  static override fullDisplayName = "Logical Or" as const;
-  static override stringDisplayNames = [
-    "logical or",
-    "logical Or",
-    "Logical or",
-    "Logical Or",
-  ];
-  static override signatureNames = ["Boolean1", "Boolean2", "Result"];
 
   static override kind = "logical" as const;
   static override renderPattern = "INFIX" as const;

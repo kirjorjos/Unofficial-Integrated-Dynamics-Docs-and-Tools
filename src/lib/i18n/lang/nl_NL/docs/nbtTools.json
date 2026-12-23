@@ -1,0 +1,705 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "Het pad van die selectie, ingevoegd vóór validatie: $a wordt .{stats.health}.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "Vergeleek de waarde op dat punt met een getal: 1b indien waar, anders 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "Vergeleek de waarde met een string-literal: 1b indien gelijk, anders 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "Aantal items van de lijst of compound op dat punt.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "Behoudt alleen de kinderen die door de binnenste expressie worden gematcht.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "De node die het omliggende filter controleert.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "Wat deze tool doet",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Plak een {SNBT}-blob, inspecteer deze als een geformatteerde boomstructuur, klik op de gew」。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "{nbtPathMatchFirst} neemt een exact pad op basis van één benoemde selectie.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "{nbtPathMatchAll} neemt een minimaal exact pad op basis van meerdere benoemde selecties.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "{nbtPathTest} neemt een gevalideerd testpad. Er wordt een logicasjabloon meegeleverd om te helpen bij het samenstellen.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "{SNBT}-invoer",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} is de tekstvorm van {NBT}.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Elk formaat dat het spel geeft, zou geldige invoer moeten zijn. Als je merkt dat iets niet werkt, open dan een issue op de <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">{GitHub} issue tracker</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Gebruik bij meer dan één blob de blob-kiezer; de eerste blob is standaard actief.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Een blob die niet kan worden geparseerd, wordt overgeslagen met een waarschuwing onder de invoer, zodat de andere blobs wel kunnen worden geladen.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "Het geplakte wordt opgeslagen in de {URL} (?nbt=…) en hersteld bij opnieuw laden. Het wissen van de invoer verwijdert de parameter.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "het name-item binnen stats",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Een kale compound.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "de weergavenaam van het item",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Opdrachttekst.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "De boomstructuur en selectie",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "De boomstructuur formatteert de blob vergelijkbaar met {JSON.stringify}(value, null, 2) om het mentaal parsen te vergemakkelijken. Lege containers worden geschreven als {}. Type-achtervoegsels blijven behouden: 1b, 5s, 1L, 1.5f, 1.0d, tussen aanhalingstekens geplaatste strings en [B;…], [{I};…] en [L;…].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "De boomstructuur is alleen-lezen: door op een rij te klikken wordt deze geselecteerd en wordt het pad weergegeven onder Selectie.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Byte-, int- en long-arrays worden getoond als één literal; hun elementen zijn niet adresseerbaar.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Selecteer een waarde of key om toe te voegen, geef deze een naam en druk op Toevoegen om toe te voegen aan de selectielijst. Namen moeten uniek zijn.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Benoemde items kunnen inline worden hernoemd of verwijderd.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "een compound-kind",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "een lijstelement",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "een key die aanhalingstekens nodig heeft",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "Pad-syntaxis",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Een pad is een ketting van segmenten. $ is de root en kan worden weggelaten wanneer het pad daar begint.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Segmenten worden van links naar rechts samengesteld: .{stats.health}, .Inventory[0].Count, .stats[health,name] en .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "&amp;&amp;, ||, ! en groeperingshaken worden niet ondersteund.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Arrays worden in hun geheel geadresseerd; hun elementen zijn niet individueel adresseerbaar.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Syntaxis",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Matches",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "de root van de blob",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "een compound child met een eenvoudige naam",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "een compound child met een willekeurige naam (aanhalingstekens en backslashes escaped)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "het lijstelement op index n",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "een lijstslice; [{start_end_step}] voegt een stap toe",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "verschillende broer-zusnamen of -indices",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "het aantal ingangen in een lijst of compound",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* of .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "elk kind",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "de ouder",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "het huidige knooppunt binnen een filter",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "de kinderen waarvoor de binnennodige expressie geldt",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "numerieke vergelijking",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "tekenreeksgelijkheid",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "De drie operatoren",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "De pagina genereert alleen de gedeeltelijke toepassing: de operator en de padtekenreeks. Zorg ervoor dat je de operator kiest voordat je kopieert.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Elk onderstaand voorbeeld stelt zijn eigen operator in wanneer erop wordt geklikt.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Aanroep",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Handtekening",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Retourneert",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Gebruik dit wanneer",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "waar wanneer het pad met iets overeenkomt, anders onwaar",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "je een voorwaarde nodig hebt",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "het eerste overeenkomende knooppunt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "je één waarde nodig hebt",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "alle overeenkomende knooppunten",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "je verschillende waarden nodig hebt, inclusief een geminimiseerde broer-zusselectie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: selecteert en benoemt ook de knooppuntselectie1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: een statische referentie, opgebouwd uit twee benoemde selecties",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "Logica-sjablonen",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Logica-sjablonen zijn alleen van toepassing op {nbtPathTest}. $name wordt vervangen door het pad van een benoemde selectie, en een sjabloon zonder $name is gewoon een pad. Een ongeldig sjabloon toont een inline foutmelding, houdt de laatste geldige voorvertoning op het scherm en schakelt Logica kopiëren uit.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;, ||, ! en groeperingshaken maken geen deel uit van de grammatica.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "De $name-vormen worden weergegeven in de onderstaande tabel.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "Uitvoer en delen",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Pad kopiëren kopieert de te gebruiken string in de game.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Logica kopiëren kopieert een weergave van het toepassen van de pad-/teststring op de operator.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Openen in transformer opent de pagina Transformers met een volledige keten naar de toegepaste {NBT}-operator die is gekozen.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "Sjablonen accepteren een pad-litteral of <code>$name</code>-placeholders;",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "zie Logica-sjablonen",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "in de handleiding hierboven.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

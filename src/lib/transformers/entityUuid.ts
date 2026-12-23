@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 const UUID_PATTERN =
   /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 
@@ -48,7 +49,7 @@ export const seededUuid = (seed: number, key: string): string => {
 export const uuidToInts = (uuid: string): number[] => {
   const compact = uuid.replace(/-/g, "");
   if (!/^[0-9a-fA-F]{32}$/.test(compact)) {
-    throw new Error(`Not a UUID: ${uuid}`);
+    throw new Error(localize("message.error.parser.not-a-uuid-s", uuid));
   }
   return [0, 8, 16, 24].map((start) => {
     const unsigned = parseInt(compact.slice(start, start + 8), 16);

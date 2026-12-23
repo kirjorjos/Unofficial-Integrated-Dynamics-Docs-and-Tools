@@ -1,12 +1,13 @@
+import { localize } from "lib/i18n/messages";
 import { astChildren, mapAst } from "lib/transformers/astTraversal";
 import { evaluateStaticAst } from "lib/transformers/helpers";
 import { getRefName } from "lib/transformers/NetworkCards";
 import { StructuralParseError } from "lib/transformers/parseErrors";
 
-export const DELAY_MIN_TICK_ERROR =
-  "Unable to simulate ticks before the initial input";
-export const DELAY_FREEZE_SHAPE_ERROR =
-  "Delay(..., freezeAt) must be wrapped as Materialize(Static(Delay(...))) so the freeze point is fixed";
+export const delayMinTickError = (): string =>
+  localize("message.error.snbt.delay-min-tick");
+export const delayFreezeShapeError = (): string =>
+  localize("message.error.snbt.delay-freeze-shape");
 
 export const DEFAULT_DELAY_INTERVAL = 1;
 export const DEFAULT_DELAY_CAPACITY = 5;
@@ -106,7 +107,7 @@ const validateFreezePlacement = (
   seen.add(ast);
   if (ast.type === "Delay") {
     if (ast.freezeAt !== undefined && parent !== "staticInMaterialize") {
-      throw new StructuralParseError(DELAY_FREEZE_SHAPE_ERROR);
+      throw new StructuralParseError(delayFreezeShapeError());
     }
     validateFreezePlacement(ast.value, "other", seen);
     return;
@@ -131,11 +132,15 @@ const validateFreezePlacement = (
 const validateTargetTick = (tick: number): void => {
   if (!Number.isInteger(tick) || tick < 0) {
     throw new StructuralParseError(
-      "Target tick must be a whole number of at least 0"
+      localize(
+        "message.error.snbt.target-tick-must-be-a-whole-number-of-at-least-0"
+      )
     );
   }
   if (tick > Number.MAX_SAFE_INTEGER) {
-    throw new StructuralParseError("Target tick is too large to simulate");
+    throw new StructuralParseError(
+      localize("message.error.snbt.target-tick-is-too-large-to-simulate")
+    );
   }
 };
 
@@ -220,7 +225,7 @@ export const simulateDocument = (
     0
   );
   if (targetTick < minimumTick) {
-    throw new StructuralParseError(DELAY_MIN_TICK_ERROR);
+    throw new StructuralParseError(delayMinTickError());
   }
 
   const definitions = new Map<string, TypeAST.AST>();

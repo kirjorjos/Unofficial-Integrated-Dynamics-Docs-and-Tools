@@ -1,0 +1,1097 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "string": {
+          "name": null,
+          "basename": null
+        }
+      },
+      "string": {
+        "blocktag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "blocktag",
+              "blockTagStacks",
+              "BlockTagStacks",
+              "stringBlocksByTag",
+              "stringBlocktag",
+              "block_tag_stacks",
+              "string_blocks_by_tag",
+              "string_blocktag"
+            ],
+            "entries": {
+              "blocktag": null,
+              "blockTagStacks": null,
+              "BlockTagStacks": null,
+              "stringBlocksByTag": null,
+              "stringBlocktag": null,
+              "block_tag_stacks": null,
+              "string_blocks_by_tag": null,
+              "string_blocktag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string block tag values", "block tag values"],
+            "entries": {
+              "string block tag values": null,
+              "block tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Blocks"],
+            "entries": {
+              "Tag": null,
+              "Blocks": null
+            }
+          }
+        },
+        "concat": {
+          "displayName": {
+            "rawString": "연결",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 두개의 문자열을 연결합니다",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "stringConcat",
+              "stringConcatenate",
+              "string_concat",
+              "string_concatenate"
+            ],
+            "entries": {
+              "stringConcat": null,
+              "stringConcatenate": null,
+              "string_concat": null,
+              "string_concatenate": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string concat"],
+            "entries": {
+              "string concat": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Prefix", "Suffix", "Combined"],
+            "entries": {
+              "Prefix": null,
+              "Suffix": null,
+              "Combined": null
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "문자열 포함",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 부분 문자열이 주어진 문자열에 포함되는가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["scontains", "stringContains", "string_contains"],
+            "entries": {
+              "scontains": null,
+              "stringContains": null,
+              "string_contains": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string contains",
+              "문자열 포함",
+              "string string contains"
+            ],
+            "entries": {
+              "string contains": null,
+              "문자열 포함": {
+                "rawString": "문자열 포함",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string string contains": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Result"],
+            "entries": {
+              "Needle": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "contains_regex": {
+          "displayName": {
+            "rawString": "정규식 포함",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 정규경로 표현식이 주어진 문자열의 아무 부분 문자열과 일치하는가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "containsRegex",
+              "stringContainsRegex",
+              "stringContains_regex",
+              "contains_regex",
+              "string_contains_regex"
+            ],
+            "entries": {
+              "containsRegex": null,
+              "stringContainsRegex": null,
+              "stringContains_regex": null,
+              "contains_regex": null,
+              "string_contains_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains regex", "정규식 포함", "string contains regex"],
+            "entries": {
+              "contains regex": null,
+              "정규식 포함": {
+                "rawString": "정규식 포함",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string contains regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "ends_with": {
+          "displayName": {
+            "rawString": "끝 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열이 주어진 부분 문자열로 끝나는가.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "endsWith",
+              "stringEndsWith",
+              "ends_with",
+              "string_ends_with"
+            ],
+            "entries": {
+              "endsWith": null,
+              "stringEndsWith": null,
+              "ends_with": null,
+              "string_ends_with": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["ends with", "끝 여부", "string ends with"],
+            "entries": {
+              "ends with": null,
+              "끝 여부": {
+                "rawString": "끝 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string ends with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ending", "Haystack", "Matches"],
+            "entries": {
+              "Ending": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "fluidtag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidStackTagStacks",
+              "FluidstackTagStacks",
+              "fluidTagStacks",
+              "stringFluidsByTag",
+              "fluid_stack_tag_stacks",
+              "fluid_tag_stacks",
+              "fluidstack_tag_stacks",
+              "string_fluids_by_tag",
+              "string_fluidtag"
+            ],
+            "entries": {
+              "fluidStackTagStacks": null,
+              "FluidstackTagStacks": null,
+              "fluidTagStacks": null,
+              "stringFluidsByTag": null,
+              "fluid_stack_tag_stacks": null,
+              "fluid_tag_stacks": null,
+              "fluidstack_tag_stacks": null,
+              "string_fluids_by_tag": null,
+              "string_fluidtag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid tag values",
+              "fluidstack tag values",
+              "string fluid tag values",
+              "string fluidstack tag values"
+            ],
+            "entries": {
+              "fluid tag values": null,
+              "fluidstack tag values": null,
+              "string fluid tag values": null,
+              "string fluidstack tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Fluids"],
+            "entries": {
+              "Tag": null,
+              "Fluids": {
+                "rawString": "유체",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "index_of": {
+          "displayName": {
+            "rawString": "인덱스 찾기",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열에서 주어진 부분 문자열이 처음 일치하는 곳의 인덱스",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "indexOf",
+              "stringIndexOf",
+              "index_of",
+              "string_index_of"
+            ],
+            "entries": {
+              "indexOf": null,
+              "stringIndexOf": null,
+              "index_of": null,
+              "string_index_of": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["index of", "인덱스 찾기", "string index of"],
+            "entries": {
+              "index of": null,
+              "인덱스 찾기": {
+                "rawString": "인덱스 찾기",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string index of": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Index"],
+            "entries": {
+              "Needle": null,
+              "Haystack": null,
+              "Index": null
+            }
+          }
+        },
+        "index_of_regex": {
+          "displayName": {
+            "rawString": "정규식 인덱스 찾기",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열의 부분 문자열에서 정규식 패턴과 처음 일치하는 곳의 인덱스",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "indexOfRegex",
+              "stringIndexOfRegex",
+              "index_of_regex",
+              "string_index_of_regex"
+            ],
+            "entries": {
+              "indexOfRegex": null,
+              "stringIndexOfRegex": null,
+              "index_of_regex": null,
+              "string_index_of_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "index of regex",
+              "정규식 인덱스 찾기",
+              "string index of regex"
+            ],
+            "entries": {
+              "index of regex": null,
+              "정규식 인덱스 찾기": {
+                "rawString": "정규식 인덱스 찾기",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string index of regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Index"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Index": null
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "길이",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열의 길이",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["stringLength", "string_length", "strlen"],
+            "entries": {
+              "stringLength": null,
+              "string_length": null,
+              "strlen": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string length"],
+            "entries": {
+              "string length": null
+            }
+          },
+          "signatureNames": {
+            "order": ["String", "Length"],
+            "entries": {
+              "String": null,
+              "Length": {
+                "rawString": "길이",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "matches_regex": {
+          "displayName": {
+            "rawString": "정규식 일치",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 정규경로 표현식이 주어진 문자열과 일치하는가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "matchesRegex",
+              "stringMatchesRegex",
+              "stringMatches_regex",
+              "matches_regex",
+              "string_matches_regex"
+            ],
+            "entries": {
+              "matchesRegex": null,
+              "stringMatchesRegex": null,
+              "stringMatches_regex": null,
+              "matches_regex": null,
+              "string_matches_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["matches regex", "정규식 일치", "string matches regex"],
+            "entries": {
+              "matches regex": null,
+              "정규식 일치": {
+                "rawString": "정규식 일치",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string matches regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "name": {
+          "displayName": {
+            "rawString": "문자열 변환",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "문자열이나 이름있는 오브젝트의 이름을 얻거나 그것을 문자열로 변환합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "name",
+              "namedName",
+              "stringName",
+              "toString",
+              "named_name",
+              "string_name",
+              "to_string"
+            ],
+            "entries": {
+              "name": null,
+              "namedName": null,
+              "stringName": null,
+              "toString": null,
+              "named_name": null,
+              "string_name": null,
+              "to_string": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["to string", "문자열 변환", "string to string"],
+            "entries": {
+              "to string": null,
+              "문자열 변환": {
+                "rawString": "문자열 변환",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string to string": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Name"],
+            "entries": {
+              "Named": null,
+              "Name": null
+            }
+          }
+        },
+        "regex_group": {
+          "displayName": {
+            "rawString": "정규식 그룹",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열에서 주어진 정규식을 검색하여 주어진 인덱스에 있는 그룹과 일치하는 것을 반환합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexGroup",
+              "stringRegexGroup",
+              "regex_group",
+              "string_regex_group"
+            ],
+            "entries": {
+              "regexGroup": null,
+              "stringRegexGroup": null,
+              "regex_group": null,
+              "string_regex_group": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex group", "정규식 그룹", "string regex group"],
+            "entries": {
+              "regex group": null,
+              "정규식 그룹": {
+                "rawString": "정규식 그룹",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex group": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captured"],
+            "entries": {
+              "Pattern": null,
+              "Index": null,
+              "Haystack": null,
+              "Captured": null
+            }
+          }
+        },
+        "regex_groups": {
+          "displayName": {
+            "rawString": "정규식 그룹 리스트",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열에서 주어진 정규식을 검색하여 주어진 인덱스에 있는 모든 그룹과 일치하는 것들의 리스트를 반환합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexGroups",
+              "stringRegexGroups",
+              "regex_groups",
+              "string_regex_groups"
+            ],
+            "entries": {
+              "regexGroups": null,
+              "stringRegexGroups": null,
+              "regex_groups": null,
+              "string_regex_groups": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "regex groups",
+              "정규식 그룹 리스트",
+              "string regex groups"
+            ],
+            "entries": {
+              "regex groups": null,
+              "정규식 그룹 리스트": {
+                "rawString": "정규식 그룹 리스트",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex groups": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Captures": null
+            }
+          }
+        },
+        "regex_scan": {
+          "displayName": {
+            "rawString": "정규식 스캔",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열에서 주어진 정규식과 일치하는 모든 것들을 검색하고 주어진 인덱스에 있는 그룹을 반환합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexScan",
+              "stringRegexScan",
+              "regex_scan",
+              "string_regex_scan"
+            ],
+            "entries": {
+              "regexScan": null,
+              "stringRegexScan": null,
+              "regex_scan": null,
+              "string_regex_scan": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex scan", "정규식 스캔", "string regex scan"],
+            "entries": {
+              "regex scan": null,
+              "정규식 스캔": {
+                "rawString": "정규식 스캔",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex scan": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": null,
+              "Index": null,
+              "Haystack": null,
+              "Captures": null
+            }
+          }
+        },
+        "replace": {
+          "displayName": {
+            "rawString": "교체",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열에서 검색어와 일치하는 모든 사례들을 찾아 주어진 문자열로 교체합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["replace", "stringReplace", "string_replace"],
+            "entries": {
+              "replace": null,
+              "stringReplace": null,
+              "string_replace": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["replace", "교체", "string replace"],
+            "entries": {
+              "replace": null,
+              "교체": {
+                "rawString": "교체",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string replace": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Needle": null,
+              "Replacement": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "replace_regex": {
+          "displayName": {
+            "rawString": "교체 정규식",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열에서 검색 패턴과 일치하는 모든 사례들을 찾아 주어진 문자열로 교체합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "replaceRegex",
+              "stringReplaceRegex",
+              "replace_regex",
+              "string_replace_regex"
+            ],
+            "entries": {
+              "replaceRegex": null,
+              "stringReplaceRegex": null,
+              "replace_regex": null,
+              "string_replace_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["replace regex", "교체 정규식", "string replace regex"],
+            "entries": {
+              "replace regex": null,
+              "교체 정규식": {
+                "rawString": "교체 정규식",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string replace regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Pattern": null,
+              "Replacement": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "split_on": {
+          "displayName": {
+            "rawString": "분할",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열을 주어진 (글자)구분자로 나눈 부분들을 담고 있는 리스트",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "splitOn",
+              "stringSplitOn",
+              "split_on",
+              "string_split_on"
+            ],
+            "entries": {
+              "splitOn": null,
+              "stringSplitOn": null,
+              "split_on": null,
+              "string_split_on": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["split on", "분할", "string split on"],
+            "entries": {
+              "split on": null,
+              "분할": {
+                "rawString": "분할",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string split on": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Delimiter", "Haystack", "Elements"],
+            "entries": {
+              "Delimiter": null,
+              "Haystack": null,
+              "Elements": {
+                "rawString": "요소 수",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "split_on_regex": {
+          "displayName": {
+            "rawString": "분할 정규식",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열을 주어진 정규식으로 나눈 부분들을 담고 있는 리스트",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "splitOnRegex",
+              "stringSplitOnRegex",
+              "split_on_regex",
+              "string_split_on_regex"
+            ],
+            "entries": {
+              "splitOnRegex": null,
+              "stringSplitOnRegex": null,
+              "split_on_regex": null,
+              "string_split_on_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["split on regex", "분할 정규식", "string split on regex"],
+            "entries": {
+              "split on regex": null,
+              "분할 정규식": {
+                "rawString": "분할 정규식",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string split on regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Parts"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Parts": {
+                "rawString": "부품",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "starts_with": {
+          "displayName": {
+            "rawString": "시작 여부",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열이 주어진 부분 문자열로 시작하는가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "startsWith",
+              "stringStartsWith",
+              "starts_with",
+              "string_starts_with"
+            ],
+            "entries": {
+              "startsWith": null,
+              "stringStartsWith": null,
+              "starts_with": null,
+              "string_starts_with": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["starts with", "시작 여부", "string starts with"],
+            "entries": {
+              "starts with": null,
+              "시작 여부": {
+                "rawString": "시작 여부",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string starts with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Beginning", "Haystack", "Matches"],
+            "entries": {
+              "Beginning": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "string_error": {
+          "displayName": {
+            "rawString": "오류",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "error",
+              "stringError",
+              "stringStringError",
+              "string_error",
+              "string_string_error"
+            ],
+            "entries": {
+              "error": null,
+              "stringError": null,
+              "stringStringError": null,
+              "string_error": null,
+              "string_string_error": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["error", "오류", "string error"],
+            "entries": {
+              "error": null,
+              "오류": {
+                "rawString": "오류",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string error": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Message", "Error"],
+            "entries": {
+              "Message": null,
+              "Error": {
+                "rawString": "오류",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "substring": {
+          "displayName": {
+            "rawString": "부분 문자열",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 문자열을 주어진 인덱스(포함)에서부터 주어진 인덱스(미포함)까지 자른 부분 문자열",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "integerSubstring",
+              "stringSubstring",
+              "substring",
+              "integer_substring",
+              "string_substring"
+            ],
+            "entries": {
+              "integerSubstring": null,
+              "stringSubstring": null,
+              "substring": null,
+              "integer_substring": null,
+              "string_substring": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["substring", "부분 문자열", "string substring"],
+            "entries": {
+              "substring": null,
+              "부분 문자열": {
+                "rawString": "부분 문자열",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string substring": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "End", "String", "Substring"],
+            "entries": {
+              "Start": null,
+              "End": null,
+              "String": null,
+              "Substring": {
+                "rawString": "부분 문자열",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "ItemstackTags",
+              "itemstackTagVal",
+              "itemstackTagValues",
+              "stringTag",
+              "itemstack_tag_val",
+              "itemstack_tag_values",
+              "string_tag"
+            ],
+            "entries": {
+              "ItemstackTags": null,
+              "itemstackTagVal": null,
+              "itemstackTagValues": null,
+              "stringTag": null,
+              "itemstack_tag_val": null,
+              "itemstack_tag_values": null,
+              "string_tag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string item tag values",
+              "string itemstack tag values",
+              "item tag values",
+              "itemstack tag values"
+            ],
+            "entries": {
+              "string item tag values": null,
+              "string itemstack tag values": null,
+              "item tag values": null,
+              "itemstack tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Items"],
+            "entries": {
+              "Tag": null,
+              "Items": null
+            }
+          }
+        },
+        "unique_name": {
+          "displayName": {
+            "rawString": "고유 이름",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "오브젝트의 고유 이름을 가져옵니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "stringUniqueName",
+              "uname",
+              "uniquelynamedUniquename",
+              "uniquely_namedUniqueName",
+              "uniqueName",
+              "string_unique_name",
+              "unique_name",
+              "uniquely_named_unique_name"
+            ],
+            "entries": {
+              "stringUniqueName": null,
+              "uname": null,
+              "uniquelynamedUniquename": null,
+              "uniquely_namedUniqueName": null,
+              "uniqueName": null,
+              "string_unique_name": null,
+              "unique_name": null,
+              "uniquely_named_unique_name": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["unique name", "고유 이름", "string unique name"],
+            "entries": {
+              "unique name": null,
+              "고유 이름": {
+                "rawString": "고유 이름",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string unique name": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Unique Name"],
+            "entries": {
+              "Named": null,
+              "Unique Name": {
+                "rawString": "고유 이름",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

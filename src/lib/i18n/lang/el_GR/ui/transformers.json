@@ -1,0 +1,561 @@
+{
+  "ui": {
+    "transformers": {
+      "title": {
+        "rawString": "Μετασχηματιστές",
+        "tokens": {},
+        "method": "machine"
+      },
+      "subtitle": {
+        "rawString": "Μετασχηματισμός από την αυτόματα ανιχνευμένη μορφή εισόδου στην επιλεγμένη μορφή εξόδου.",
+        "tokens": {},
+        "method": "machine"
+      },
+      "input": {
+        "rawString": "Είσοδος",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputAria": {
+        "rawString": "Είσοδος μετασχηματιστή",
+        "tokens": {},
+        "method": "machine"
+      },
+      "outputFormat": {
+        "rawString": "Μορφή εξόδου",
+        "tokens": {},
+        "method": "machine"
+      },
+      "transform": {
+        "rawString": "Μετασχηματισμός",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputReference": {
+        "rawString": "Αναφορά εισόδου",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputSyntaxAria": {
+        "rawString": "Αναφορά σύνταξης εισόδου",
+        "tokens": {},
+        "method": "machine"
+      },
+      "formats": {
+        "condensed": {
+          "rawString": "Συμπυκνωμένο",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded": {
+          "rawString": "Εκτεταμένο",
+          "tokens": {},
+          "method": "machine"
+        },
+        "codeline": {
+          "rawString": "Γραμμή κώδικα",
+          "tokens": {},
+          "method": "machine"
+        },
+        "compressed": {
+          "rawString": "Συμπιεσμένο",
+          "tokens": {},
+          "method": "machine"
+        },
+        "snbt": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "visual": {
+          "rawString": "Οπτικό",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "label": {
+            "rawString": "Αρχικό αναγνωριστικό μεταβλητής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Αρχικό αναγνωριστικό μεταβλητής",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "label": {
+            "rawString": "Υλοποίηση",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Υλοποίηση",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "label": {
+            "rawString": "Ετικετογράφος",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Ετικετογράφος",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "label": {
+            "rawString": "Tik στόχος",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Tik στόχος",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "label": {
+            "rawString": "Σχήμα εξόδου",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Σχήμα εξόδου",
+            "tokens": {},
+            "method": "machine"
+          },
+          "cards": {
+            "rawString": "Κάρτες μεταβλητών",
+            "tokens": {},
+            "method": "machine"
+          },
+          "varstore": {
+            "rawString": "Αποθήκες μεταβλητών",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "label": {
+            "rawString": "Διάταξη",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Διάταξη",
+            "tokens": {},
+            "method": "machine"
+          },
+          "minimize": {
+            "rawString": "Μία γραμμή",
+            "tokens": {},
+            "method": "machine"
+          },
+          "readable": {
+            "rawString": "Ευανάγνωστο",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "label": {
+            "rawString": "Εσοχή",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Εσοχή",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "label": {
+            "rawString": "Σπόρος {UUID} οντότητας",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Σπόρος {UUID} οντότητας",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "label": {
+            "rawString": "Αναγνωριστικά μεταβλητών",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Αναγνωριστικά μεταβλητών",
+            "tokens": {},
+            "method": "machine"
+          },
+          "remap": {
+            "rawString": "Αριθμητική αρίθμηση από το αρχικό αναγνωριστικό",
+            "tokens": {},
+            "method": "machine"
+          },
+          "preserve": {
+            "rawString": "Διατήρηση των επικολλημένων αναγνωριστικών",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "label": {
+            "rawString": "Ελλείποντα εξαρτήματα",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Ελλείποντα εξαρτήματα",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "label": {
+            "rawString": "Διένεξη διπλότυπων",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Διένεξη διπλότυπων",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warn": {
+            "rawString": "Διατήρηση του πρώτου και προειδοποίηση",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "label": {
+            "rawString": "Βάθος υπογραφής (-1 = απεριόριστο)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Βάθος υπογραφής",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "label": {
+            "rawString": "Ετικέτες βάθους τελεστή",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Ετικέτες βάθους τελεστή",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "label": {
+            "rawString": "Γλύφος βέλους",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Γλύφος βέλους",
+            "tokens": {},
+            "method": "machine"
+          },
+          "unicode": {
+            "rawString": "→ (unicode)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ascii": {
+            "rawString": "-> (ascii)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "label": {
+            "rawString": "Γραμμές υπογραφής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Γραμμές υπογραφής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ownLine": {
+            "rawString": "Δική τους γραμμή",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inline": {
+            "rawString": "Ενσωματωμένο",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "label": {
+            "rawString": "Θέση ενσωματωμένης υπογραφής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Θέση ενσωματωμένης υπογραφής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "after": {
+            "rawString": "Μετά τον ορισμό",
+            "tokens": {},
+            "method": "machine"
+          },
+          "before": {
+            "rawString": "Πριν τον ορισμό",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "label": {
+            "rawString": "Διάταξη δήλωσης",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Διάταξη δήλωσης",
+            "tokens": {},
+            "method": "machine"
+          },
+          "sameLine": {
+            "rawString": "Ίδια γραμμή",
+            "tokens": {},
+            "method": "machine"
+          },
+          "newline": {
+            "rawString": "Μία ανά γραμμή",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "label": {
+            "rawString": "Στυλ παραπομπής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Στυλ παραπομπής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "refs": {
+            "rawString": "@refs",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "label": {
+            "rawString": "Αναπτυγμένη μορφή παραπομπής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Αναπτυγμένη μορφή παραπομπής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "name": {
+            "rawString": "@name",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "label": {
+            "rawString": "Αναδίπλωση έναντι κύλισης",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Αναδίπλωση έναντι κύλισης",
+            "tokens": {},
+            "method": "machine"
+          },
+          "scroll": {
+            "rawString": "Κύλιση",
+            "tokens": {},
+            "method": "machine"
+          },
+          "wrap": {
+            "rawString": "Αναδίπλωση",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "label": {
+            "rawString": "Διατήρηση σχολίων",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Διατήρηση σχολίων",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "label": {
+            "rawString": "Περιτύλιγμα Variable(\"name\")",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Περιτύλιγμα Variable",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "label": {
+            "rawString": "Σακχαροειδές lambda-param",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Σακχαροειδές lambda-param",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "label": {
+            "rawString": "Βήματα επέκτασης lambda",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Βήματα επέκτασης lambda",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "label": {
+            "rawString": "Διπλότυπα ονόματα",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Διπλότυπα ονόματα",
+            "tokens": {},
+            "method": "machine"
+          },
+          "allow": {
+            "rawString": "Να επιτρέπεται + προειδοποίηση",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "label": {
+            "rawString": "Σκίαση τελεστή",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Σκίαση τελεστή",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warnRename": {
+            "rawString": "Προειδοποίηση + μετονομασία",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "label": {
+            "rawString": "Λογική σκλήρυνσης",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Λογική σκλήρυνσης",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inGame": {
+            "rawString": "Εντός παιχνιδιού (lhs)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "full": {
+            "rawString": "Πλήρες (rhs)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "label": {
+            "rawString": "Απόκρυψη περιτυλιγμάτων τελεστών",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Απόκρυψη περιτυλιγμάτων τελεστών",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "label": {
+            "rawString": "Επίλυση (όψη εμφάνισης)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Επίλυση όψης εμφάνισης",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "label": {
+            "rawString": "Προτίμηση ονόματος πηγής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Προτίμηση ονόματος πηγής",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

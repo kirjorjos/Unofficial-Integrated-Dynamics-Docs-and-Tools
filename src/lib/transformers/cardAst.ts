@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { CompoundTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/CompoundTag";
 import { IntArrayTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/IntArrayTag";
 import { ListTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/ListTag";
@@ -204,7 +205,12 @@ const normaliseSerializedOperator = (
   warnings: string[]
 ): Tag<IntegratedValue> => {
   if (!(value instanceof CompoundTag)) {
-    warnings.push(`Operator serializer "${serializer}" has no payload`);
+    warnings.push(
+      localize(
+        "message.warning.parser.operator-serializer-s-has-no-payload",
+        serializer
+      )
+    );
     return new CompoundTag({});
   }
 
@@ -230,7 +236,12 @@ const normaliseSerializedOperator = (
     case SERIALIZER_FLIP: {
       const operators = value.get(new iString("operators"));
       if (!(operators instanceof ListTag)) {
-        warnings.push(`Operator serializer "${serializer}" has no operators`);
+        warnings.push(
+          localize(
+            "message.warning.parser.operator-serializer-s-has-no-operators",
+            serializer
+          )
+        );
         return new CompoundTag({});
       }
       const inner = operators
@@ -263,7 +274,10 @@ const normaliseSerializedOperator = (
     }
     default:
       warnings.push(
-        `Unsupported operator serializer "${serializer}", the operator is left out`
+        localize(
+          "message.warning.parser.unsupported-operator-serializer-s-the-operator-is-le",
+          serializer
+        )
       );
       return new CompoundTag({});
   }
@@ -287,16 +301,22 @@ export const decodeOperatorTag = (
         return { value: ast, warnings };
       default:
         return {
-          warnings: [...warnings, "Operator tag did not decode to an operator"],
+          warnings: [
+            ...warnings,
+            localize(
+              "message.warning.parser.operator-tag-did-not-decode-to-an-operator"
+            ),
+          ],
         };
     }
   } catch (e) {
     return {
       warnings: [
         ...warnings,
-        `Could not decode operator: ${
+        localize(
+          "message.warning.parser.could-not-decode-operator-s",
           e instanceof Error ? e.message : String(e)
-        }`,
+        ),
       ],
     };
   }
@@ -317,7 +337,15 @@ export const decodeValueTag = (
 
   if (typeName === VALUE_TYPE_BLOCK || typeName === VALUE_TYPE_ENTITY) {
     if (!(normalised instanceof CompoundTag)) {
-      return { warnings: [...warnings, `${typeName} value is not a compound`] };
+      return {
+        warnings: [
+          ...warnings,
+          localize(
+            "message.warning.parser.s-value-is-not-a-compound",
+            typeName
+          ),
+        ],
+      };
     }
     return {
       value:
@@ -337,9 +365,11 @@ export const decodeValueTag = (
     return {
       warnings: [
         ...warnings,
-        `Could not decode a ${typeName} value: ${
+        localize(
+          "message.warning.parser.could-not-decode-a-s-value-s",
+          typeName,
           e instanceof Error ? e.message : String(e)
-        }`,
+        ),
       ],
     };
   }
@@ -357,7 +387,9 @@ const decodeListProxy = (
     return {
       warnings: [
         ...warnings,
-        "Infinite (lazy) list values cannot be rendered, the list is left out",
+        localize(
+          "message.warning.parser.infinite-lazy-list-values-cannot-be-rendered-the-lis"
+        ),
       ],
     };
   }
@@ -368,7 +400,9 @@ const decodeListProxy = (
       return {
         warnings: [
           ...warnings,
-          "Infinite (lazy) list values cannot be rendered, the list is left out",
+          localize(
+            "message.warning.parser.infinite-lazy-list-values-cannot-be-rendered-the-lis"
+          ),
         ],
       };
     }
@@ -380,9 +414,10 @@ const decodeListProxy = (
     return {
       warnings: [
         ...warnings,
-        `Could not decode a list proxy: ${
+        localize(
+          "message.warning.parser.could-not-decode-a-list-proxy-s",
           e instanceof Error ? e.message : String(e)
-        }`,
+        ),
       ],
     };
   }
@@ -407,20 +442,36 @@ const decodeAspectCard = (
   const partId = getCardPartId(tag);
 
   if (aspectName === undefined || partId === undefined) {
-    warnings.push(`${label}: the aspect card has no aspect or part`);
+    warnings.push(
+      localize(
+        "message.warning.parser.s-the-aspect-card-has-no-aspect-or-part",
+        label
+      )
+    );
     return { warnings };
   }
 
   const aspect = getAspectId(aspectName);
   if (!aspect) {
-    warnings.push(`${label}: "${aspectName}" is not an aspect this tool knows`);
+    warnings.push(
+      localize(
+        "message.warning.parser.s-s-is-not-an-aspect-this-tool-knows",
+        label,
+        aspectName
+      )
+    );
     return { warnings };
   }
 
   const part = options.getPart?.(partId);
   if (!part) {
     warnings.push(
-      `${label}: reads aspect "${aspectName}" from part ${partId}, which is not in the paste`
+      localize(
+        "message.warning.parser.s-reads-aspect-s-from-part-s-which-is-not-in-the-pas",
+        label,
+        aspectName,
+        partId
+      )
     );
     return { warnings };
   }
@@ -428,9 +479,12 @@ const decodeAspectCard = (
   const readerClass = getReaderClassForPartType(part.partType ?? "");
   if (!readerClass) {
     warnings.push(
-      `${label}: part ${partId} is a ${
+      localize(
+        "message.warning.parser.s-part-s-is-a-s-which-does-not-read-aspects",
+        label,
+        partId,
         part.partType ?? "part of unknown type"
-      }, which does not read aspects`
+      )
     );
     return { warnings };
   }
@@ -488,7 +542,10 @@ export const cardToAST = (
 
   if (type === CARD_TYPE_DELAY) {
     warnings.push(
-      `${label}: delay parts are approximated with the identity operator`
+      localize(
+        "message.warning.parser.s-delay-parts-are-approximated-with-the-identity-ope",
+        label
+      )
     );
     const identity = operatorRegistry.find(IDENTITY_OPERATOR);
     if (!identity) return { warnings };
@@ -498,14 +555,26 @@ export const cardToAST = (
   if (type === CARD_TYPE_OPERATOR) {
     if (!hasApplication(tag)) {
       warnings.push(
-        `${label}: an operator card needs both operatorName and variableIds`
+        localize(
+          "message.warning.parser.s-an-operator-card-needs-both-operatorname-and-varia",
+          label
+        )
       );
       return { warnings };
     }
     const decoded = decodeOperatorTag(tag.get(new iString("operatorName")));
-    warnings.push(...decoded.warnings.map((warning) => `${label}: ${warning}`));
+    warnings.push(
+      ...decoded.warnings.map((warning) =>
+        localize("message.warning.parser.label-prefix", label, warning)
+      )
+    );
     if (!decoded.value) {
-      warnings.push(`${label}: the operator application could not be decoded`);
+      warnings.push(
+        localize(
+          "message.warning.parser.s-the-operator-application-could-not-be-decoded",
+          label
+        )
+      );
       return { warnings };
     }
     const args: TypeAST.AST[] = getVariableIds(tag).map((variableId) => ({
@@ -517,7 +586,12 @@ export const cardToAST = (
 
   if (type === CARD_TYPE_VALUETYPE) {
     if (!hasCachedValue(tag)) {
-      warnings.push(`${label}: a valuetype card needs both typeName and value`);
+      warnings.push(
+        localize(
+          "message.warning.parser.s-a-valuetype-card-needs-both-typename-and-value",
+          label
+        )
+      );
       return { warnings };
     }
     const decoded = decodeValueTag(
@@ -531,9 +605,11 @@ export const cardToAST = (
   }
 
   warnings.push(
-    `${label}: has no facade this tool knows${
+    localize(
+      "message.warning.parser.s-has-no-facade-this-tool-knows-s",
+      label,
       type === undefined ? "" : ` (${type})`
-    }`
+    )
   );
   return { warnings };
 };

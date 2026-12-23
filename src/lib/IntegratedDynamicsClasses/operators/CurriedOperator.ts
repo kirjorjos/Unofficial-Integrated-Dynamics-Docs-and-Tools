@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import {
   Operator,
   OperatorSerializationRegistry,
@@ -26,7 +27,11 @@ export class CurriedOperator<
     let signature = baseOperator.getSignatureNode();
     for (const arg of appliedArgs) {
       if (arg == null) {
-        throw new Error("Cannot curry operator with null/undefined argument");
+        throw new Error(
+          localize(
+            "message.error.values.cannot-curry-operator-with-null-undefined-argument"
+          )
+        );
       }
       if (signature.getRootType() === "Function") {
         signature = signature.apply(arg.getSignatureNode());
@@ -46,7 +51,10 @@ export class CurriedOperator<
             current = current.apply(a);
           } else {
             throw new Error(
-              `Unexpected type during curried evaluation: ${typeof current}`
+              localize(
+                "message.error.values.unexpected-type-during-curried-evaluation-s",
+                typeof current
+              )
             );
           }
         }
@@ -141,20 +149,28 @@ export class CurriedOperator<
   ): CurriedOperator<IntegratedValue, IntegratedValue> {
     if (!(tag instanceof CompoundTag)) {
       throw new Error(
-        "Could not deserialize curried operator: not a CompoundTag"
+        localize(
+          "message.error.values.could-not-deserialize-curried-operator-not-a-compoun"
+        )
       );
     }
     const compound = tag as CompoundTag;
     const curryNode = compound.get(new iString("curry"));
     if (!(curryNode instanceof CompoundTag)) {
-      throw new Error("Curry node missing or not a CompoundTag");
+      throw new Error(
+        localize("message.error.values.curry-node-missing-or-not-a-compoundtag")
+      );
     }
 
     const valuesNode = curryNode.get(new iString("values"));
     const baseOperatorNode = curryNode.get(new iString("baseOperator"));
 
     if (!(valuesNode instanceof ListTag)) {
-      throw new Error("Curried operator values missing or not a list");
+      throw new Error(
+        localize(
+          "message.error.values.curried-operator-values-missing-or-not-a-list"
+        )
+      );
     }
 
     const appliedArgs = valuesNode

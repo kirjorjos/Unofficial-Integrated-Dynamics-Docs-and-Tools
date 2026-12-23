@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { Operator } from "lib/IntegratedDynamicsClasses/operators/Operator";
 import { iBoolean } from "lib/IntegratedDynamicsClasses/typeWrappers/iBoolean";
 import { Integer } from "lib/JavaNumberClasses/Integer";
@@ -38,13 +39,17 @@ export class iArrayLazy<
   some(
     _fn: (value: Source, index: number, array: Source[]) => unknown
   ): iBoolean {
-    throw new Error("Some not supported on infinite list");
+    throw new Error(
+      localize("message.error.values.some-not-supported-on-infinite-list")
+    );
   }
 
   every(
     _fn: (value: Source, index: number, array: Source[]) => unknown
   ): iBoolean {
-    throw new Error("Every not supported on infinite list");
+    throw new Error(
+      localize("message.error.values.every-not-supported-on-infinite-list")
+    );
   }
 
   map<U extends IntegratedValue>(
@@ -62,7 +67,9 @@ export class iArrayLazy<
   filter(
     _fn: (value: Source, index: number, array: Source[]) => unknown
   ): iArrayLazy<Source, Result> {
-    throw new Error("Filter not supported on infinite list");
+    throw new Error(
+      localize("message.error.values.filter-not-supported-on-infinite-list")
+    );
   }
 
   size(): Integer {
@@ -89,7 +96,11 @@ export class iArrayLazy<
   }
 
   includes(_element: Source): iBoolean {
-    throw new Error("Includes not supported on an Infinite List");
+    throw new Error(
+      localize(
+        "message.error.values.includes-not-supported-on-an-infinite-list"
+      )
+    );
   }
 
   concat(_arr: iArray<Source, Result>): iArray<Source, Result> {
@@ -133,7 +144,9 @@ export class iArrayLazy<
   }
 
   valueOf(): Source[] {
-    throw new Error("Value of not supported for Infinite List");
+    throw new Error(
+      localize("message.error.values.value-of-not-supported-for-infinite-list")
+    );
   }
 
   isInfinite(): boolean {

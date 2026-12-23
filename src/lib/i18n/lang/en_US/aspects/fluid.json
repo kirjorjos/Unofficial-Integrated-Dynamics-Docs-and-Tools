@@ -1,0 +1,766 @@
+{
+  "aspect": {
+    "fluid": {
+      "BLOCK": {
+        "displayName": {
+          "rawString": "{blockFluid}",
+          "tokens": {
+            "blockFluid": "blockFluid"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Block Fluid",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The fluid in the target block",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["blockFluid", "block_fluid", "fluidBlock", "fluid_block"],
+          "entries": {
+            "blockFluid": {
+              "rawString": "{blockFluid}",
+              "tokens": {
+                "blockFluid": "blockFluid"
+              }
+            },
+            "block_fluid": {
+              "rawString": "{block_fluid}",
+              "tokens": {
+                "block_fluid": "block_fluid"
+              }
+            },
+            "fluidBlock": {
+              "rawString": "{fluidBlock}",
+              "tokens": {
+                "fluidBlock": "fluidBlock"
+              }
+            },
+            "fluid_block": {
+              "rawString": "{fluid_block}",
+              "tokens": {
+                "fluid_block": "fluid_block"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_APPLICABLE": {
+        "displayName": {
+          "rawString": "{isTank}",
+          "tokens": {
+            "isTank": "isTank"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is Tank",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target has a fluid tank",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["isTank", "is_tank", "tankApplicable", "tank_applicable"],
+          "entries": {
+            "isTank": {
+              "rawString": "{isTank}",
+              "tokens": {
+                "isTank": "isTank"
+              }
+            },
+            "is_tank": {
+              "rawString": "{is_tank}",
+              "tokens": {
+                "is_tank": "is_tank"
+              }
+            },
+            "tankApplicable": {
+              "rawString": "{tankApplicable}",
+              "tokens": {
+                "tankApplicable": "tankApplicable"
+              }
+            },
+            "tank_applicable": {
+              "rawString": "{tank_applicable}",
+              "tokens": {
+                "tank_applicable": "tank_applicable"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_EMPTY": {
+        "displayName": {
+          "rawString": "{tankEmpty}",
+          "tokens": {
+            "tankEmpty": "tankEmpty"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Tank Empty",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target fluid tank is empty",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "tankEmpty",
+            "tank_empty",
+            "isEmpty",
+            "fluidEmpty",
+            "fluid_empty"
+          ],
+          "entries": {
+            "tankEmpty": {
+              "rawString": "{tankEmpty}",
+              "tokens": {
+                "tankEmpty": "tankEmpty"
+              }
+            },
+            "tank_empty": {
+              "rawString": "{tank_empty}",
+              "tokens": {
+                "tank_empty": "tank_empty"
+              }
+            },
+            "isEmpty": {
+              "rawString": "{isEmpty}",
+              "tokens": {
+                "isEmpty": "isEmpty"
+              }
+            },
+            "fluidEmpty": {
+              "rawString": "{fluidEmpty}",
+              "tokens": {
+                "fluidEmpty": "fluidEmpty"
+              }
+            },
+            "fluid_empty": {
+              "rawString": "{fluid_empty}",
+              "tokens": {
+                "fluid_empty": "fluid_empty"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_FULL": {
+        "displayName": {
+          "rawString": "{tankFull}",
+          "tokens": {
+            "tankFull": "tankFull"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Tank Full",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target fluid tank is full",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "tankFull",
+            "tank_full",
+            "isFull",
+            "fluidFull",
+            "fluid_full"
+          ],
+          "entries": {
+            "tankFull": {
+              "rawString": "{tankFull}",
+              "tokens": {
+                "tankFull": "tankFull"
+              }
+            },
+            "tank_full": {
+              "rawString": "{tank_full}",
+              "tokens": {
+                "tank_full": "tank_full"
+              }
+            },
+            "isFull": {
+              "rawString": "{isFull}",
+              "tokens": {
+                "isFull": "isFull"
+              }
+            },
+            "fluidFull": {
+              "rawString": "{fluidFull}",
+              "tokens": {
+                "fluidFull": "fluidFull"
+              }
+            },
+            "fluid_full": {
+              "rawString": "{fluid_full}",
+              "tokens": {
+                "fluid_full": "fluid_full"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONEMPTY": {
+        "displayName": {
+          "rawString": "{tankNotEmpty}",
+          "tokens": {
+            "tankNotEmpty": "tankNotEmpty"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Tank Not Empty",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target fluid tank has something in it",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "tankNotEmpty",
+            "tank_not_empty",
+            "hasFluid",
+            "has_fluid",
+            "fluidNotEmpty",
+            "fluid_not_empty"
+          ],
+          "entries": {
+            "tankNotEmpty": {
+              "rawString": "{tankNotEmpty}",
+              "tokens": {
+                "tankNotEmpty": "tankNotEmpty"
+              }
+            },
+            "tank_not_empty": {
+              "rawString": "{tank_not_empty}",
+              "tokens": {
+                "tank_not_empty": "tank_not_empty"
+              }
+            },
+            "hasFluid": {
+              "rawString": "{hasFluid}",
+              "tokens": {
+                "hasFluid": "hasFluid"
+              }
+            },
+            "has_fluid": {
+              "rawString": "{has_fluid}",
+              "tokens": {
+                "has_fluid": "has_fluid"
+              }
+            },
+            "fluidNotEmpty": {
+              "rawString": "{fluidNotEmpty}",
+              "tokens": {
+                "fluidNotEmpty": "fluidNotEmpty"
+              }
+            },
+            "fluid_not_empty": {
+              "rawString": "{fluid_not_empty}",
+              "tokens": {
+                "fluid_not_empty": "fluid_not_empty"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_FILLRATIO": {
+        "displayName": {
+          "rawString": "{fluidFillRatio}",
+          "tokens": {
+            "fluidFillRatio": "fluidFillRatio"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Fluid Fill Ratio",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The amount of fluid in the active tank divided by its capacity",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "fluidFillRatio",
+            "fluid_fill_ratio",
+            "fillRatio",
+            "fill_ratio"
+          ],
+          "entries": {
+            "fluidFillRatio": {
+              "rawString": "{fluidFillRatio}",
+              "tokens": {
+                "fluidFillRatio": "fluidFillRatio"
+              }
+            },
+            "fluid_fill_ratio": {
+              "rawString": "{fluid_fill_ratio}",
+              "tokens": {
+                "fluid_fill_ratio": "fluid_fill_ratio"
+              }
+            },
+            "fillRatio": {
+              "rawString": "{fillRatio}",
+              "tokens": {
+                "fillRatio": "fillRatio"
+              }
+            },
+            "fill_ratio": {
+              "rawString": "{fill_ratio}",
+              "tokens": {
+                "fill_ratio": "fill_ratio"
+              }
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "Tank {ID}",
+              "tokens": {
+                "ID": "ID"
+              }
+            }
+          }
+        }
+      },
+      "FLUIDSTACK": {
+        "displayName": {
+          "rawString": "{tankFluid}",
+          "tokens": {
+            "tankFluid": "tankFluid"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Tank Fluid",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The fluid in the target tank",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "tankFluid",
+            "tank_fluid",
+            "fluidStack",
+            "fluid_stack",
+            "fluid"
+          ],
+          "entries": {
+            "tankFluid": {
+              "rawString": "{tankFluid}",
+              "tokens": {
+                "tankFluid": "tankFluid"
+              }
+            },
+            "tank_fluid": {
+              "rawString": "{tank_fluid}",
+              "tokens": {
+                "tank_fluid": "tank_fluid"
+              }
+            },
+            "fluidStack": {
+              "rawString": "{fluidStack}",
+              "tokens": {
+                "fluidStack": "fluidStack"
+              }
+            },
+            "fluid_stack": {
+              "rawString": "{fluid_stack}",
+              "tokens": {
+                "fluid_stack": "fluid_stack"
+              }
+            },
+            "fluid": {
+              "rawString": "fluid",
+              "tokens": {}
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "Tank {ID}",
+              "tokens": {
+                "ID": "ID"
+              }
+            }
+          }
+        }
+      },
+      "INTEGER_AMOUNT": {
+        "displayName": {
+          "rawString": "{fluidAmount}",
+          "tokens": {
+            "fluidAmount": "fluidAmount"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Fluid Amount",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The amount of fluid in mB in the active tank",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "fluidAmount",
+            "fluid_amount",
+            "amount",
+            "fluidLevel",
+            "fluid_level"
+          ],
+          "entries": {
+            "fluidAmount": {
+              "rawString": "{fluidAmount}",
+              "tokens": {
+                "fluidAmount": "fluidAmount"
+              }
+            },
+            "fluid_amount": {
+              "rawString": "{fluid_amount}",
+              "tokens": {
+                "fluid_amount": "fluid_amount"
+              }
+            },
+            "amount": {
+              "rawString": "amount",
+              "tokens": {}
+            },
+            "fluidLevel": {
+              "rawString": "{fluidLevel}",
+              "tokens": {
+                "fluidLevel": "fluidLevel"
+              }
+            },
+            "fluid_level": {
+              "rawString": "{fluid_level}",
+              "tokens": {
+                "fluid_level": "fluid_level"
+              }
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "Tank {ID}",
+              "tokens": {
+                "ID": "ID"
+              }
+            }
+          }
+        }
+      },
+      "INTEGER_AMOUNTTOTAL": {
+        "displayName": {
+          "rawString": "{totalFluidAmount}",
+          "tokens": {
+            "totalFluidAmount": "totalFluidAmount"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Total Fluid Amount",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The total amount of fluid in mB",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "totalFluidAmount",
+            "total_fluid_amount",
+            "totalAmount",
+            "total_amount"
+          ],
+          "entries": {
+            "totalFluidAmount": {
+              "rawString": "{totalFluidAmount}",
+              "tokens": {
+                "totalFluidAmount": "totalFluidAmount"
+              }
+            },
+            "total_fluid_amount": {
+              "rawString": "{total_fluid_amount}",
+              "tokens": {
+                "total_fluid_amount": "total_fluid_amount"
+              }
+            },
+            "totalAmount": {
+              "rawString": "{totalAmount}",
+              "tokens": {
+                "totalAmount": "totalAmount"
+              }
+            },
+            "total_amount": {
+              "rawString": "{total_amount}",
+              "tokens": {
+                "total_amount": "total_amount"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_CAPACITY": {
+        "displayName": {
+          "rawString": "{fluidCapacity}",
+          "tokens": {
+            "fluidCapacity": "fluidCapacity"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Fluid Capacity",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "Total capacity of the active tank",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "fluidCapacity",
+            "fluid_capacity",
+            "capacity",
+            "tankCapacity",
+            "tank_capacity"
+          ],
+          "entries": {
+            "fluidCapacity": {
+              "rawString": "{fluidCapacity}",
+              "tokens": {
+                "fluidCapacity": "fluidCapacity"
+              }
+            },
+            "fluid_capacity": {
+              "rawString": "{fluid_capacity}",
+              "tokens": {
+                "fluid_capacity": "fluid_capacity"
+              }
+            },
+            "capacity": {
+              "rawString": "capacity",
+              "tokens": {}
+            },
+            "tankCapacity": {
+              "rawString": "{tankCapacity}",
+              "tokens": {
+                "tankCapacity": "tankCapacity"
+              }
+            },
+            "tank_capacity": {
+              "rawString": "{tank_capacity}",
+              "tokens": {
+                "tank_capacity": "tank_capacity"
+              }
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "Tank {ID}",
+              "tokens": {
+                "ID": "ID"
+              }
+            }
+          }
+        }
+      },
+      "INTEGER_CAPACITYTOTAL": {
+        "displayName": {
+          "rawString": "{totalFluidCapacity}",
+          "tokens": {
+            "totalFluidCapacity": "totalFluidCapacity"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Total Fluid Capacity",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "Total capacity of the tank",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "totalFluidCapacity",
+            "total_fluid_capacity",
+            "totalCapacity",
+            "total_capacity"
+          ],
+          "entries": {
+            "totalFluidCapacity": {
+              "rawString": "{totalFluidCapacity}",
+              "tokens": {
+                "totalFluidCapacity": "totalFluidCapacity"
+              }
+            },
+            "total_fluid_capacity": {
+              "rawString": "{total_fluid_capacity}",
+              "tokens": {
+                "total_fluid_capacity": "total_fluid_capacity"
+              }
+            },
+            "totalCapacity": {
+              "rawString": "{totalCapacity}",
+              "tokens": {
+                "totalCapacity": "totalCapacity"
+              }
+            },
+            "total_capacity": {
+              "rawString": "{total_capacity}",
+              "tokens": {
+                "total_capacity": "total_capacity"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_TANKS": {
+        "displayName": {
+          "rawString": "tanks",
+          "tokens": {}
+        },
+        "fullDisplayName": {
+          "rawString": "Tanks",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The amount of tanks found at the target",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["tanks", "tankCount", "tank_count"],
+          "entries": {
+            "tanks": {
+              "rawString": "tanks",
+              "tokens": {}
+            },
+            "tankCount": {
+              "rawString": "{tankCount}",
+              "tokens": {
+                "tankCount": "tankCount"
+              }
+            },
+            "tank_count": {
+              "rawString": "{tank_count}",
+              "tokens": {
+                "tank_count": "tank_count"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_TANKCAPACITIES": {
+        "displayName": {
+          "rawString": "{tankCapacities}",
+          "tokens": {
+            "tankCapacities": "tankCapacities"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Tank Capacities",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The list of capacities of all tanks",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["tankCapacities", "tank_capacities", "capacities"],
+          "entries": {
+            "tankCapacities": {
+              "rawString": "{tankCapacities}",
+              "tokens": {
+                "tankCapacities": "tankCapacities"
+              }
+            },
+            "tank_capacities": {
+              "rawString": "{tank_capacities}",
+              "tokens": {
+                "tank_capacities": "tank_capacities"
+              }
+            },
+            "capacities": {
+              "rawString": "capacities",
+              "tokens": {}
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_TANKFLUIDS": {
+        "displayName": {
+          "rawString": "{tankFluids}",
+          "tokens": {
+            "tankFluids": "tankFluids"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Tank Fluids",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The list of fluids in all tanks",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "tankFluids",
+            "tank_fluids",
+            "fluids",
+            "fluidList",
+            "fluid_list"
+          ],
+          "entries": {
+            "tankFluids": {
+              "rawString": "{tankFluids}",
+              "tokens": {
+                "tankFluids": "tankFluids"
+              }
+            },
+            "tank_fluids": {
+              "rawString": "{tank_fluids}",
+              "tokens": {
+                "tank_fluids": "tank_fluids"
+              }
+            },
+            "fluids": {
+              "rawString": "fluids",
+              "tokens": {}
+            },
+            "fluidList": {
+              "rawString": "{fluidList}",
+              "tokens": {
+                "fluidList": "fluidList"
+              }
+            },
+            "fluid_list": {
+              "rawString": "{fluid_list}",
+              "tokens": {
+                "fluid_list": "fluid_list"
+              }
+            }
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}

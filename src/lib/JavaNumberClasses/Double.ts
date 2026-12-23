@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { iBoolean } from "lib/IntegratedDynamicsClasses/typeWrappers/iBoolean";
 import { Integer } from "lib/JavaNumberClasses/Integer";
 import { Long } from "lib/JavaNumberClasses/Long";
@@ -65,14 +66,14 @@ export class Double implements NumberBase<Double>, Named {
 
   divide(num: TypeNumber): Double {
     if (num.toJSNumber() === 0) {
-      throw new Error("Division by zero");
+      throw new Error(localize("message.error.values.division-by-zero"));
     }
     return new Double(this.num / num.toJSNumber());
   }
 
   mod(num: TypeNumber): Double {
     if (num.toJSNumber() === 0) {
-      throw new Error("Division by zero");
+      throw new Error(localize("message.error.values.division-by-zero"));
     }
     return new Double(this.num % num.toJSNumber());
   }
@@ -159,7 +160,7 @@ export class Double implements NumberBase<Double>, Named {
   private static parseDouble(s: string): number {
     s = s.trim();
     if (s.length === 0) {
-      throw new Error("Zero length string");
+      throw new Error(localize("message.error.values.zero-length-string"));
     }
 
     const infinityMatch = s.match(/^([+-])?\s*(Infinity|inf|\u221e)$/i);
@@ -184,7 +185,9 @@ export class Double implements NumberBase<Double>, Named {
     const result = Number(numPart);
 
     if (isNaN(result)) {
-      throw new Error(`Invalid number format for string "${s}"`);
+      throw new Error(
+        localize("message.error.values.invalid-number-format-for-string-s", s)
+      );
     }
 
     return negative ? -result : result;

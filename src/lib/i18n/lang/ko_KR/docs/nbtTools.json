@@ -1,0 +1,706 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "유효성 검사 전에 대입되는 해당 선택 항목의 경로: $a는 .{stats.health}가 됩니다.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "해당 지점의 값을 숫자와 비교합니다. 일치하면 1b, 아니면 0b입니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "값을 문자열 리터럴과 비교합니다. 같으면 1b, 아니면 0b입니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "해당 지점의 리스트 또는 컴파운드의 항목 수입니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "내부 식이 일치하는 자식만 유지합니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "주변 필터가 확인 중인 노드입니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "이 도구의 기능",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} 블롭을 붙여넣고, 포맷된 트리로 검사하고, 관심 있는 키를 클릭하고, 하나 이상의 선택 항목에 이름을 지정한 후, 경로 연산자가 기대하는 정확한 {NBT} 경로 문자열을 확인하세요.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "{nbtPathMatchFirst}는 명명된 선택 항목 하나로 구축된 정확한 경로를 취합니다.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "{nbtPathMatchAll}은 여러 명명된 선택 항목에 걸쳐 구축된 최소한의 정확한 경로를 취합니다.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "{nbtPathTest}는 검증된 테스트 경로를 취합니다. 조립을 돕기 위해 로직 템플릿이 제공됩니다.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "{SNBT} 입력",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT}는 {NBT}의 텍스트 형식입니다.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "게임이 제공하는 모든 형식은 유효한 입력이어야 합니다. 작동하지 않는 형식을 발견하면 <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">{GitHub} issue tracker</link>에 이슈를 남겨주세요.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "둘 이상의 블롭이 있는 경우 블롭 선택기를 사용하세요. 첫 번째 블롭이 기본적으로 활성화됩니다.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "파싱할 수 없는 블롭은 입력 아래에 경고와 함께 건너뛰어져 다른 블롭이 계속 로드될 수 있도록 합니다.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "붙여넣은 내용은 {URL}(?nbt=…)에 저장되며 새로고침 시 복원됩니다. 입력을 지우면 매개변수가 제거됩니다.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "stats 내부의 name 항목",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "단순 컴파운드.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "아이템의 표시 이름",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "명령어 텍스트.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "트리 및 선택 항목",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "트리는 정신적 파싱을 쉽게 하기 위해 {JSON.stringify}(value, null, 2)와 유사하게 블롭을 포맷합니다. 빈 컨테이너는 {}로 작성됩니다. 타입 접미사가 보존됩니다(1b, 5s, 1L, 1.5f, 1.0d, 따옴표로 감싸인 문자열, [B;…], [{I};…], [L;…]).",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "트리는 읽기 전용입니다. 행을 클릭하면 선택되고 선택 항목 아래에 경로가 표시됩니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "바이트, 정수 및 롱 배열은 하나의 리터럴로 표시되며 해당 요소는 주소 지정할 수 없습니다.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "추가할 값이나 키를 선택하고, 이름을 지정한 후 추가를 눌러 선택 목록에 추가합니다. 이름은 고유해야 합니다.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "명명된 항목은 인라인으로 이름을 변경하거나 제거할 수 있습니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "컴파운드 자식",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "리스트 요소",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "따옴표가 필요한 키",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "경로 문법",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "경로는 세그먼트의 체인입니다. $는 루트이며 경로가 거기서 시작할 때 생략할 수 있습니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "세그먼트는 왼쪽에서 오른쪽으로 구성됩니다: .{stats.health}, .Inventory[0].Count, .stats[health,name], .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "&amp;&amp;, ||, ! 및 그룹화 괄호는 지원되지 않습니다.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "배열은 전체로 주소 지정되며 개별 요소는 주소 지정할 수 없습니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "문법",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "일치 항목",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "블롭의 루트",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "일반 이름을 가진 컴파운드 자식",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "임의의 이름을 가진 컴파운드 자식 (따옴표와 백슬래시 이스케이프됨)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "인덱스 n의 리스트 요소",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "리스트 슬라이스; [{start_end_step}]은 스텝을 추가합니다",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "여러 형제 이름 또는 인덱스",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "리스트 또는 컴파운드의 항목 수",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* 또는 .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "모든 자식",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "부모",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "필터 내부의 현재 노드",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "내부 식이 성립하는 자식들",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "숫자 비교",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "문자열 일치",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "세 가지 연산자",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "이 페이지는 부분 적용(연산자와 그 경로 문자열)만 생성합니다. 복사하기 전에 연산자를 선택했는지 확인하세요.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "아래의 각 예제는 클릭 시 자체 연산자를 설정합니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "호출",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "시그니처",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "반환",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "사용 시기",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "경로가 무엇이든 일치하면 true, 아니면 false",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "조건이 필요할 때",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "첫 번째 일치하는 노드",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "하나의 값이 필요할 때",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "일치하는 모든 노드",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "최소화된 형제 선택을 포함하여 여러 값이 필요할 때",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: selection1이라는 이름의 노드도 선택하고 이름을 지정합니다",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: 두 개의 명명된 선택에서 빌드된 정적 참조",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "논리 템플릿",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "논리 템플릿은 {nbtPathTest}에만 적용됩니다. $name은 명명된 선택의 경로로 대체되며, $name이 없는 템플릿은 단순히 경로가 됩니다. 유효하지 않은 템플릿은 인라인 오류를 표시하고, 화면에 마지막으로 유효했던 미리보기를 유지하며, 논리 복사를 비활성화합니다.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;, ||, ! 및 그룹화 괄호는 문법에 포함되지 않습니다.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "$name 형식은 아래 표에 나와 있습니다.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "출력 및 공유",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "경로 복사는 게임 내에서 사용할 문자열을 복사합니다.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "논리 복사는 연산자에 경로/테스트 문자열을 적용한 표현을 복사합니다.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "변환기에서 열기는 선택한 적용된 {NBT} 연산자에 대한 전체 체인과 함께 Transformers 페이지를 엽니다.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "템플릿은 경로 리터럴 또는 <code>$name</code> 플레이스홀더를 허용합니다.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "논리 템플릿 참조",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "위 가이드에서.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1579 @@
+{
+  "aspect": {
+    "machine": {
+      "BOOLEAN_CANEXTRACTENERGY": {
+        "displayName": {
+          "rawString": "{canExtractEnergy}",
+          "tokens": {
+            "canExtractEnergy": "canExtractEnergy"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Can Extract {FE}",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "If {FE} can really be extracted from the target, takes into account storage",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "canExtractEnergy",
+            "can_extract_energy",
+            "canExtractFE",
+            "can_extract_fe",
+            "extractable",
+            "extractable_energy"
+          ],
+          "entries": {
+            "canExtractEnergy": {
+              "rawString": "{canExtractEnergy}",
+              "tokens": {
+                "canExtractEnergy": "canExtractEnergy"
+              }
+            },
+            "can_extract_energy": {
+              "rawString": "{can_extract_energy}",
+              "tokens": {
+                "can_extract_energy": "can_extract_energy"
+              }
+            },
+            "canExtractFE": {
+              "rawString": "{canExtractFE}",
+              "tokens": {
+                "canExtractFE": "canExtractFE"
+              }
+            },
+            "can_extract_fe": {
+              "rawString": "{can_extract_fe}",
+              "tokens": {
+                "can_extract_fe": "can_extract_fe"
+              }
+            },
+            "extractable": {
+              "rawString": "extractable",
+              "tokens": {}
+            },
+            "extractable_energy": {
+              "rawString": "{extractable_energy}",
+              "tokens": {
+                "extractable_energy": "extractable_energy"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_CANINSERTENERGY": {
+        "displayName": {
+          "rawString": "{canInsertEnergy}",
+          "tokens": {
+            "canInsertEnergy": "canInsertEnergy"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Can Insert {FE}",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "If {FE} can really be inserted into the target, takes into account storage and capacity",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "canInsertEnergy",
+            "can_insert_energy",
+            "canInsertFE",
+            "can_insert_fe",
+            "insertable",
+            "insertable_energy"
+          ],
+          "entries": {
+            "canInsertEnergy": {
+              "rawString": "{canInsertEnergy}",
+              "tokens": {
+                "canInsertEnergy": "canInsertEnergy"
+              }
+            },
+            "can_insert_energy": {
+              "rawString": "{can_insert_energy}",
+              "tokens": {
+                "can_insert_energy": "can_insert_energy"
+              }
+            },
+            "canInsertFE": {
+              "rawString": "{canInsertFE}",
+              "tokens": {
+                "canInsertFE": "canInsertFE"
+              }
+            },
+            "can_insert_fe": {
+              "rawString": "{can_insert_fe}",
+              "tokens": {
+                "can_insert_fe": "can_insert_fe"
+              }
+            },
+            "insertable": {
+              "rawString": "insertable",
+              "tokens": {}
+            },
+            "insertable_energy": {
+              "rawString": "{insertable_energy}",
+              "tokens": {
+                "insertable_energy": "insertable_energy"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_CANWORK": {
+        "displayName": {
+          "rawString": "{canWork}",
+          "tokens": {
+            "canWork": "canWork"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Can Work",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target would be able to start working in its current state",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["canWork", "can_work", "workable"],
+          "entries": {
+            "canWork": {
+              "rawString": "{canWork}",
+              "tokens": {
+                "canWork": "canWork"
+              }
+            },
+            "can_work": {
+              "rawString": "{can_work}",
+              "tokens": {
+                "can_work": "can_work"
+              }
+            },
+            "workable": {
+              "rawString": "workable",
+              "tokens": {}
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_HASWORK": {
+        "displayName": {
+          "rawString": "{hasWork}",
+          "tokens": {
+            "hasWork": "hasWork"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Has Work",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target has work to process",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["hasWork", "has_work", "workAvailable", "work_available"],
+          "entries": {
+            "hasWork": {
+              "rawString": "{hasWork}",
+              "tokens": {
+                "hasWork": "hasWork"
+              }
+            },
+            "has_work": {
+              "rawString": "{has_work}",
+              "tokens": {
+                "has_work": "has_work"
+              }
+            },
+            "workAvailable": {
+              "rawString": "{workAvailable}",
+              "tokens": {
+                "workAvailable": "workAvailable"
+              }
+            },
+            "work_available": {
+              "rawString": "{work_available}",
+              "tokens": {
+                "work_available": "work_available"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGY": {
+        "displayName": {
+          "rawString": "{isEnergyHandler}",
+          "tokens": {
+            "isEnergyHandler": "isEnergyHandler"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is {FE} Handler",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "If the target in some way handles {FE}",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "isEnergyHandler",
+            "is_energy_handler",
+            "isFEHandler",
+            "is_fe_handler",
+            "energyHandler",
+            "energy_handler"
+          ],
+          "entries": {
+            "isEnergyHandler": {
+              "rawString": "{isEnergyHandler}",
+              "tokens": {
+                "isEnergyHandler": "isEnergyHandler"
+              }
+            },
+            "is_energy_handler": {
+              "rawString": "{is_energy_handler}",
+              "tokens": {
+                "is_energy_handler": "is_energy_handler"
+              }
+            },
+            "isFEHandler": {
+              "rawString": "{isFEHandler}",
+              "tokens": {
+                "isFEHandler": "isFEHandler"
+              }
+            },
+            "is_fe_handler": {
+              "rawString": "{is_fe_handler}",
+              "tokens": {
+                "is_fe_handler": "is_fe_handler"
+              }
+            },
+            "energyHandler": {
+              "rawString": "{energyHandler}",
+              "tokens": {
+                "energyHandler": "energyHandler"
+              }
+            },
+            "energy_handler": {
+              "rawString": "{energy_handler}",
+              "tokens": {
+                "energy_handler": "energy_handler"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGYEMPTY": {
+        "displayName": {
+          "rawString": "{isEnergyBufferEmpty}",
+          "tokens": {
+            "isEnergyBufferEmpty": "isEnergyBufferEmpty"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is {FE} Buffer Empty",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "If the target's {FE} buffer is completely empty",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "isEnergyBufferEmpty",
+            "is_energy_buffer_empty",
+            "isEnergyEmpty",
+            "is_energy_empty",
+            "energyEmpty",
+            "energy_empty",
+            "isFEEmpty",
+            "is_fe_empty"
+          ],
+          "entries": {
+            "isEnergyBufferEmpty": {
+              "rawString": "{isEnergyBufferEmpty}",
+              "tokens": {
+                "isEnergyBufferEmpty": "isEnergyBufferEmpty"
+              }
+            },
+            "is_energy_buffer_empty": {
+              "rawString": "{is_energy_buffer_empty}",
+              "tokens": {
+                "is_energy_buffer_empty": "is_energy_buffer_empty"
+              }
+            },
+            "isEnergyEmpty": {
+              "rawString": "{isEnergyEmpty}",
+              "tokens": {
+                "isEnergyEmpty": "isEnergyEmpty"
+              }
+            },
+            "is_energy_empty": {
+              "rawString": "{is_energy_empty}",
+              "tokens": {
+                "is_energy_empty": "is_energy_empty"
+              }
+            },
+            "energyEmpty": {
+              "rawString": "{energyEmpty}",
+              "tokens": {
+                "energyEmpty": "energyEmpty"
+              }
+            },
+            "energy_empty": {
+              "rawString": "{energy_empty}",
+              "tokens": {
+                "energy_empty": "energy_empty"
+              }
+            },
+            "isFEEmpty": {
+              "rawString": "{isFEEmpty}",
+              "tokens": {
+                "isFEEmpty": "isFEEmpty"
+              }
+            },
+            "is_fe_empty": {
+              "rawString": "{is_fe_empty}",
+              "tokens": {
+                "is_fe_empty": "is_fe_empty"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGYFULL": {
+        "displayName": {
+          "rawString": "{isEnergyBufferFull}",
+          "tokens": {
+            "isEnergyBufferFull": "isEnergyBufferFull"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is {FE} Buffer Full",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "If the target's {FE} buffer is completely full",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "isEnergyBufferFull",
+            "is_energy_buffer_full",
+            "isEnergyFull",
+            "is_energy_full",
+            "energyFull",
+            "energy_full",
+            "isFEFull",
+            "is_fe_full"
+          ],
+          "entries": {
+            "isEnergyBufferFull": {
+              "rawString": "{isEnergyBufferFull}",
+              "tokens": {
+                "isEnergyBufferFull": "isEnergyBufferFull"
+              }
+            },
+            "is_energy_buffer_full": {
+              "rawString": "{is_energy_buffer_full}",
+              "tokens": {
+                "is_energy_buffer_full": "is_energy_buffer_full"
+              }
+            },
+            "isEnergyFull": {
+              "rawString": "{isEnergyFull}",
+              "tokens": {
+                "isEnergyFull": "isEnergyFull"
+              }
+            },
+            "is_energy_full": {
+              "rawString": "{is_energy_full}",
+              "tokens": {
+                "is_energy_full": "is_energy_full"
+              }
+            },
+            "energyFull": {
+              "rawString": "{energyFull}",
+              "tokens": {
+                "energyFull": "energyFull"
+              }
+            },
+            "energy_full": {
+              "rawString": "{energy_full}",
+              "tokens": {
+                "energy_full": "energy_full"
+              }
+            },
+            "isFEFull": {
+              "rawString": "{isFEFull}",
+              "tokens": {
+                "isFEFull": "isFEFull"
+              }
+            },
+            "is_fe_full": {
+              "rawString": "{is_fe_full}",
+              "tokens": {
+                "is_fe_full": "is_fe_full"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGYNONEMPTY": {
+        "displayName": {
+          "rawString": "{isEnergyBufferNotEmpty}",
+          "tokens": {
+            "isEnergyBufferNotEmpty": "isEnergyBufferNotEmpty"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is {FE} Buffer Not Empty",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "If the target's {FE} buffer is not empty",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "isEnergyBufferNotEmpty",
+            "is_energy_buffer_not_empty",
+            "energyNotEmpty",
+            "energy_not_empty",
+            "hasEnergy",
+            "has_energy",
+            "isFENonEmpty",
+            "is_fe_nonempty"
+          ],
+          "entries": {
+            "isEnergyBufferNotEmpty": {
+              "rawString": "{isEnergyBufferNotEmpty}",
+              "tokens": {
+                "isEnergyBufferNotEmpty": "isEnergyBufferNotEmpty"
+              }
+            },
+            "is_energy_buffer_not_empty": {
+              "rawString": "{is_energy_buffer_not_empty}",
+              "tokens": {
+                "is_energy_buffer_not_empty": "is_energy_buffer_not_empty"
+              }
+            },
+            "energyNotEmpty": {
+              "rawString": "{energyNotEmpty}",
+              "tokens": {
+                "energyNotEmpty": "energyNotEmpty"
+              }
+            },
+            "energy_not_empty": {
+              "rawString": "{energy_not_empty}",
+              "tokens": {
+                "energy_not_empty": "energy_not_empty"
+              }
+            },
+            "hasEnergy": {
+              "rawString": "{hasEnergy}",
+              "tokens": {
+                "hasEnergy": "hasEnergy"
+              }
+            },
+            "has_energy": {
+              "rawString": "{has_energy}",
+              "tokens": {
+                "has_energy": "has_energy"
+              }
+            },
+            "isFENonEmpty": {
+              "rawString": "{isFENonEmpty}",
+              "tokens": {
+                "isFENonEmpty": "isFENonEmpty"
+              }
+            },
+            "is_fe_nonempty": {
+              "rawString": "{is_fe_nonempty}",
+              "tokens": {
+                "is_fe_nonempty": "is_fe_nonempty"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGYPROVIDER": {
+        "displayName": {
+          "rawString": "{isEnergyProvider}",
+          "tokens": {
+            "isEnergyProvider": "isEnergyProvider"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is {FE} Provider",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "If the target can provide {FE}",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "isEnergyProvider",
+            "is_energy_provider",
+            "isFEProvider",
+            "is_fe_provider",
+            "energyProvider",
+            "energy_provider"
+          ],
+          "entries": {
+            "isEnergyProvider": {
+              "rawString": "{isEnergyProvider}",
+              "tokens": {
+                "isEnergyProvider": "isEnergyProvider"
+              }
+            },
+            "is_energy_provider": {
+              "rawString": "{is_energy_provider}",
+              "tokens": {
+                "is_energy_provider": "is_energy_provider"
+              }
+            },
+            "isFEProvider": {
+              "rawString": "{isFEProvider}",
+              "tokens": {
+                "isFEProvider": "isFEProvider"
+              }
+            },
+            "is_fe_provider": {
+              "rawString": "{is_fe_provider}",
+              "tokens": {
+                "is_fe_provider": "is_fe_provider"
+              }
+            },
+            "energyProvider": {
+              "rawString": "{energyProvider}",
+              "tokens": {
+                "energyProvider": "energyProvider"
+              }
+            },
+            "energy_provider": {
+              "rawString": "{energy_provider}",
+              "tokens": {
+                "energy_provider": "energy_provider"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGYRECEIVER": {
+        "displayName": {
+          "rawString": "{isEnergyReceiver}",
+          "tokens": {
+            "isEnergyReceiver": "isEnergyReceiver"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is {FE} Receiver",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "If the target can receive {FE}",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "isEnergyReceiver",
+            "is_energy_receiver",
+            "isFEReceiver",
+            "is_fe_receiver",
+            "energyReceiver",
+            "energy_receiver"
+          ],
+          "entries": {
+            "isEnergyReceiver": {
+              "rawString": "{isEnergyReceiver}",
+              "tokens": {
+                "isEnergyReceiver": "isEnergyReceiver"
+              }
+            },
+            "is_energy_receiver": {
+              "rawString": "{is_energy_receiver}",
+              "tokens": {
+                "is_energy_receiver": "is_energy_receiver"
+              }
+            },
+            "isFEReceiver": {
+              "rawString": "{isFEReceiver}",
+              "tokens": {
+                "isFEReceiver": "isFEReceiver"
+              }
+            },
+            "is_fe_receiver": {
+              "rawString": "{is_fe_receiver}",
+              "tokens": {
+                "is_fe_receiver": "is_fe_receiver"
+              }
+            },
+            "energyReceiver": {
+              "rawString": "{energyReceiver}",
+              "tokens": {
+                "energyReceiver": "energyReceiver"
+              }
+            },
+            "energy_receiver": {
+              "rawString": "{energy_receiver}",
+              "tokens": {
+                "energy_receiver": "energy_receiver"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISRECIPEHANDLER": {
+        "displayName": {
+          "rawString": "{isRecipeHandler}",
+          "tokens": {
+            "isRecipeHandler": "isRecipeHandler"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is Recipe Handler",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target can handle recipes",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "isRecipeHandler",
+            "is_recipe_handler",
+            "recipeHandler",
+            "recipe_handler"
+          ],
+          "entries": {
+            "isRecipeHandler": {
+              "rawString": "{isRecipeHandler}",
+              "tokens": {
+                "isRecipeHandler": "isRecipeHandler"
+              }
+            },
+            "is_recipe_handler": {
+              "rawString": "{is_recipe_handler}",
+              "tokens": {
+                "is_recipe_handler": "is_recipe_handler"
+              }
+            },
+            "recipeHandler": {
+              "rawString": "{recipeHandler}",
+              "tokens": {
+                "recipeHandler": "recipeHandler"
+              }
+            },
+            "recipe_handler": {
+              "rawString": "{recipe_handler}",
+              "tokens": {
+                "recipe_handler": "recipe_handler"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISTEMPERATURE": {
+        "displayName": {
+          "rawString": "{hasTemperature}",
+          "tokens": {
+            "hasTemperature": "hasTemperature"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Has Temperature",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target has a certain temperature",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "hasTemperature",
+            "has_temperature",
+            "isTemperature",
+            "is_temperature"
+          ],
+          "entries": {
+            "hasTemperature": {
+              "rawString": "{hasTemperature}",
+              "tokens": {
+                "hasTemperature": "hasTemperature"
+              }
+            },
+            "has_temperature": {
+              "rawString": "{has_temperature}",
+              "tokens": {
+                "has_temperature": "has_temperature"
+              }
+            },
+            "isTemperature": {
+              "rawString": "{isTemperature}",
+              "tokens": {
+                "isTemperature": "isTemperature"
+              }
+            },
+            "is_temperature": {
+              "rawString": "{is_temperature}",
+              "tokens": {
+                "is_temperature": "is_temperature"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISWORKER": {
+        "displayName": {
+          "rawString": "{isWorker}",
+          "tokens": {
+            "isWorker": "isWorker"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is Worker",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target is a worker machine",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["isWorker", "is_worker", "worker"],
+          "entries": {
+            "isWorker": {
+              "rawString": "{isWorker}",
+              "tokens": {
+                "isWorker": "isWorker"
+              }
+            },
+            "is_worker": {
+              "rawString": "{is_worker}",
+              "tokens": {
+                "is_worker": "is_worker"
+              }
+            },
+            "worker": {
+              "rawString": "worker",
+              "tokens": {}
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISWORKING": {
+        "displayName": {
+          "rawString": "{isWorking}",
+          "tokens": {
+            "isWorking": "isWorking"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is Working",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target is currently working",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["isWorking", "is_working", "working", "active"],
+          "entries": {
+            "isWorking": {
+              "rawString": "{isWorking}",
+              "tokens": {
+                "isWorking": "isWorking"
+              }
+            },
+            "is_working": {
+              "rawString": "{is_working}",
+              "tokens": {
+                "is_working": "is_working"
+              }
+            },
+            "working": {
+              "rawString": "working",
+              "tokens": {}
+            },
+            "active": {
+              "rawString": "active",
+              "tokens": {}
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_DEFAULTTEMPERATURE": {
+        "displayName": {
+          "rawString": "{defaultTemperature}",
+          "tokens": {
+            "defaultTemperature": "defaultTemperature"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Default Temperature",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The default temperature of the target in degrees Kelvin",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["defaultTemperature", "default_temperature"],
+          "entries": {
+            "defaultTemperature": {
+              "rawString": "{defaultTemperature}",
+              "tokens": {
+                "defaultTemperature": "defaultTemperature"
+              }
+            },
+            "default_temperature": {
+              "rawString": "{default_temperature}",
+              "tokens": {
+                "default_temperature": "default_temperature"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_ENERGYFILLRATIO": {
+        "displayName": {
+          "rawString": "{energyFillRatio}",
+          "tokens": {
+            "energyFillRatio": "energyFillRatio"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "{FE} Fill Ratio",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "The amount of {FE} in the target divided by its capacity",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "energyFillRatio",
+            "energy_fill_ratio",
+            "feFillRatio",
+            "fe_fill_ratio",
+            "fillRatio",
+            "fill_ratio"
+          ],
+          "entries": {
+            "energyFillRatio": {
+              "rawString": "{energyFillRatio}",
+              "tokens": {
+                "energyFillRatio": "energyFillRatio"
+              }
+            },
+            "energy_fill_ratio": {
+              "rawString": "{energy_fill_ratio}",
+              "tokens": {
+                "energy_fill_ratio": "energy_fill_ratio"
+              }
+            },
+            "feFillRatio": {
+              "rawString": "{feFillRatio}",
+              "tokens": {
+                "feFillRatio": "feFillRatio"
+              }
+            },
+            "fe_fill_ratio": {
+              "rawString": "{fe_fill_ratio}",
+              "tokens": {
+                "fe_fill_ratio": "fe_fill_ratio"
+              }
+            },
+            "fillRatio": {
+              "rawString": "{fillRatio}",
+              "tokens": {
+                "fillRatio": "fillRatio"
+              }
+            },
+            "fill_ratio": {
+              "rawString": "{fill_ratio}",
+              "tokens": {
+                "fill_ratio": "fill_ratio"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_MAXTEMPERATURE": {
+        "displayName": {
+          "rawString": "{maxTemperature}",
+          "tokens": {
+            "maxTemperature": "maxTemperature"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Maximum Temperature",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The maximum temperature of the target in degrees Kelvin",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "maxTemperature",
+            "max_temperature",
+            "maximumTemperature",
+            "maximum_temperature"
+          ],
+          "entries": {
+            "maxTemperature": {
+              "rawString": "{maxTemperature}",
+              "tokens": {
+                "maxTemperature": "maxTemperature"
+              }
+            },
+            "max_temperature": {
+              "rawString": "{max_temperature}",
+              "tokens": {
+                "max_temperature": "max_temperature"
+              }
+            },
+            "maximumTemperature": {
+              "rawString": "{maximumTemperature}",
+              "tokens": {
+                "maximumTemperature": "maximumTemperature"
+              }
+            },
+            "maximum_temperature": {
+              "rawString": "{maximum_temperature}",
+              "tokens": {
+                "maximum_temperature": "maximum_temperature"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_MINTEMPERATURE": {
+        "displayName": {
+          "rawString": "{minTemperature}",
+          "tokens": {
+            "minTemperature": "minTemperature"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Minimum Temperature",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The minimum temperature of the target in degrees Kelvin",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "minTemperature",
+            "min_temperature",
+            "minimumTemperature",
+            "minimum_temperature"
+          ],
+          "entries": {
+            "minTemperature": {
+              "rawString": "{minTemperature}",
+              "tokens": {
+                "minTemperature": "minTemperature"
+              }
+            },
+            "min_temperature": {
+              "rawString": "{min_temperature}",
+              "tokens": {
+                "min_temperature": "min_temperature"
+              }
+            },
+            "minimumTemperature": {
+              "rawString": "{minimumTemperature}",
+              "tokens": {
+                "minimumTemperature": "minimumTemperature"
+              }
+            },
+            "minimum_temperature": {
+              "rawString": "{minimum_temperature}",
+              "tokens": {
+                "minimum_temperature": "minimum_temperature"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_TEMPERATURE": {
+        "displayName": {
+          "rawString": "temperature",
+          "tokens": {}
+        },
+        "fullDisplayName": {
+          "rawString": "Temperature",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The current temperature of the target in degrees Kelvin",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["temperature", "machineTemperature", "machine_temperature"],
+          "entries": {
+            "temperature": {
+              "rawString": "temperature",
+              "tokens": {}
+            },
+            "machineTemperature": {
+              "rawString": "{machineTemperature}",
+              "tokens": {
+                "machineTemperature": "machineTemperature"
+              }
+            },
+            "machine_temperature": {
+              "rawString": "{machine_temperature}",
+              "tokens": {
+                "machine_temperature": "machine_temperature"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_ENERGYCAPACITY": {
+        "displayName": {
+          "rawString": "{energyCapacity}",
+          "tokens": {
+            "energyCapacity": "energyCapacity"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "{FE} Capacity",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "The {FE} capacity of the target",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "energyCapacity",
+            "energy_capacity",
+            "feCapacity",
+            "fe_capacity",
+            "capacity"
+          ],
+          "entries": {
+            "energyCapacity": {
+              "rawString": "{energyCapacity}",
+              "tokens": {
+                "energyCapacity": "energyCapacity"
+              }
+            },
+            "energy_capacity": {
+              "rawString": "{energy_capacity}",
+              "tokens": {
+                "energy_capacity": "energy_capacity"
+              }
+            },
+            "feCapacity": {
+              "rawString": "{feCapacity}",
+              "tokens": {
+                "feCapacity": "feCapacity"
+              }
+            },
+            "fe_capacity": {
+              "rawString": "{fe_capacity}",
+              "tokens": {
+                "fe_capacity": "fe_capacity"
+              }
+            },
+            "capacity": {
+              "rawString": "capacity",
+              "tokens": {}
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_ENERGYSTORED": {
+        "displayName": {
+          "rawString": "{energyStored}",
+          "tokens": {
+            "energyStored": "energyStored"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Stored {FE}",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "tooltipInfo": {
+          "rawString": "The amount of {FE} stored in the target",
+          "tokens": {
+            "FE": "FE"
+          }
+        },
+        "nicknames": {
+          "order": [
+            "energyStored",
+            "energy_stored",
+            "storedFE",
+            "stored_fe",
+            "storedEnergy",
+            "stored_energy",
+            "stored"
+          ],
+          "entries": {
+            "energyStored": {
+              "rawString": "{energyStored}",
+              "tokens": {
+                "energyStored": "energyStored"
+              }
+            },
+            "energy_stored": {
+              "rawString": "{energy_stored}",
+              "tokens": {
+                "energy_stored": "energy_stored"
+              }
+            },
+            "storedFE": {
+              "rawString": "{storedFE}",
+              "tokens": {
+                "storedFE": "storedFE"
+              }
+            },
+            "stored_fe": {
+              "rawString": "{stored_fe}",
+              "tokens": {
+                "stored_fe": "stored_fe"
+              }
+            },
+            "storedEnergy": {
+              "rawString": "{storedEnergy}",
+              "tokens": {
+                "storedEnergy": "storedEnergy"
+              }
+            },
+            "stored_energy": {
+              "rawString": "{stored_energy}",
+              "tokens": {
+                "stored_energy": "stored_energy"
+              }
+            },
+            "stored": {
+              "rawString": "stored",
+              "tokens": {}
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_GETRECIPES": {
+        "displayName": {
+          "rawString": "recipes",
+          "tokens": {}
+        },
+        "fullDisplayName": {
+          "rawString": "Recipes",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "Recipes that can be handled by the target",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "recipes",
+            "getRecipes",
+            "get_recipes",
+            "recipeList",
+            "recipe_list"
+          ],
+          "entries": {
+            "recipes": {
+              "rawString": "recipes",
+              "tokens": {}
+            },
+            "getRecipes": {
+              "rawString": "{getRecipes}",
+              "tokens": {
+                "getRecipes": "getRecipes"
+              }
+            },
+            "get_recipes": {
+              "rawString": "{get_recipes}",
+              "tokens": {
+                "get_recipes": "get_recipes"
+              }
+            },
+            "recipeList": {
+              "rawString": "{recipeList}",
+              "tokens": {
+                "recipeList": "recipeList"
+              }
+            },
+            "recipe_list": {
+              "rawString": "{recipe_list}",
+              "tokens": {
+                "recipe_list": "recipe_list"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPEBYINPUT": {
+        "displayName": {
+          "rawString": "{recipeByInput}",
+          "tokens": {
+            "recipeByInput": "recipeByInput"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Recipe By Input",
+          "tokens": {}
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipeByInput",
+            "recipe_by_input",
+            "getRecipeByInput",
+            "get_recipe_by_input"
+          ],
+          "entries": {
+            "recipeByInput": {
+              "rawString": "{recipeByInput}",
+              "tokens": {
+                "recipeByInput": "recipeByInput"
+              }
+            },
+            "recipe_by_input": {
+              "rawString": "{recipe_by_input}",
+              "tokens": {
+                "recipe_by_input": "recipe_by_input"
+              }
+            },
+            "getRecipeByInput": {
+              "rawString": "{getRecipeByInput}",
+              "tokens": {
+                "getRecipeByInput": "getRecipeByInput"
+              }
+            },
+            "get_recipe_by_input": {
+              "rawString": "{get_recipe_by_input}",
+              "tokens": {
+                "get_recipe_by_input": "get_recipe_by_input"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPEBYOUTPUT": {
+        "displayName": {
+          "rawString": "{recipeByOutput}",
+          "tokens": {
+            "recipeByOutput": "recipeByOutput"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Recipe By Output",
+          "tokens": {}
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipeByOutput",
+            "recipe_by_output",
+            "getRecipeByOutput",
+            "get_recipe_by_output"
+          ],
+          "entries": {
+            "recipeByOutput": {
+              "rawString": "{recipeByOutput}",
+              "tokens": {
+                "recipeByOutput": "recipeByOutput"
+              }
+            },
+            "recipe_by_output": {
+              "rawString": "{recipe_by_output}",
+              "tokens": {
+                "recipe_by_output": "recipe_by_output"
+              }
+            },
+            "getRecipeByOutput": {
+              "rawString": "{getRecipeByOutput}",
+              "tokens": {
+                "getRecipeByOutput": "getRecipeByOutput"
+              }
+            },
+            "get_recipe_by_output": {
+              "rawString": "{get_recipe_by_output}",
+              "tokens": {
+                "get_recipe_by_output": "get_recipe_by_output"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPEINPUTS": {
+        "displayName": {
+          "rawString": "{recipeInputsByOutput}",
+          "tokens": {
+            "recipeInputsByOutput": "recipeInputsByOutput"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Recipe Inputs By Output",
+          "tokens": {}
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipeInputsByOutput",
+            "recipe_inputs_by_output",
+            "getRecipeInputs",
+            "get_recipe_inputs"
+          ],
+          "entries": {
+            "recipeInputsByOutput": {
+              "rawString": "{recipeInputsByOutput}",
+              "tokens": {
+                "recipeInputsByOutput": "recipeInputsByOutput"
+              }
+            },
+            "recipe_inputs_by_output": {
+              "rawString": "{recipe_inputs_by_output}",
+              "tokens": {
+                "recipe_inputs_by_output": "recipe_inputs_by_output"
+              }
+            },
+            "getRecipeInputs": {
+              "rawString": "{getRecipeInputs}",
+              "tokens": {
+                "getRecipeInputs": "getRecipeInputs"
+              }
+            },
+            "get_recipe_inputs": {
+              "rawString": "{get_recipe_inputs}",
+              "tokens": {
+                "get_recipe_inputs": "get_recipe_inputs"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPEOUTPUT": {
+        "displayName": {
+          "rawString": "{recipeOutputByInput}",
+          "tokens": {
+            "recipeOutputByInput": "recipeOutputByInput"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Recipe Output By Input",
+          "tokens": {}
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipeOutputByInput",
+            "recipe_output_by_input",
+            "getRecipeOutput",
+            "get_recipe_output"
+          ],
+          "entries": {
+            "recipeOutputByInput": {
+              "rawString": "{recipeOutputByInput}",
+              "tokens": {
+                "recipeOutputByInput": "recipeOutputByInput"
+              }
+            },
+            "recipe_output_by_input": {
+              "rawString": "{recipe_output_by_input}",
+              "tokens": {
+                "recipe_output_by_input": "recipe_output_by_input"
+              }
+            },
+            "getRecipeOutput": {
+              "rawString": "{getRecipeOutput}",
+              "tokens": {
+                "getRecipeOutput": "getRecipeOutput"
+              }
+            },
+            "get_recipe_output": {
+              "rawString": "{get_recipe_output}",
+              "tokens": {
+                "get_recipe_output": "get_recipe_output"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPESBYINPUT": {
+        "displayName": {
+          "rawString": "{recipesByInput}",
+          "tokens": {
+            "recipesByInput": "recipesByInput"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Recipes By Input",
+          "tokens": {}
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipesByInput",
+            "recipes_by_input",
+            "getRecipesByInput",
+            "get_recipes_by_input"
+          ],
+          "entries": {
+            "recipesByInput": {
+              "rawString": "{recipesByInput}",
+              "tokens": {
+                "recipesByInput": "recipesByInput"
+              }
+            },
+            "recipes_by_input": {
+              "rawString": "{recipes_by_input}",
+              "tokens": {
+                "recipes_by_input": "recipes_by_input"
+              }
+            },
+            "getRecipesByInput": {
+              "rawString": "{getRecipesByInput}",
+              "tokens": {
+                "getRecipesByInput": "getRecipesByInput"
+              }
+            },
+            "get_recipes_by_input": {
+              "rawString": "{get_recipes_by_input}",
+              "tokens": {
+                "get_recipes_by_input": "get_recipes_by_input"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPESBYOUTPUT": {
+        "displayName": {
+          "rawString": "{recipesByOutput}",
+          "tokens": {
+            "recipesByOutput": "recipesByOutput"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Recipes By Output",
+          "tokens": {}
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipesByOutput",
+            "recipes_by_output",
+            "getRecipesByOutput",
+            "get_recipes_by_output"
+          ],
+          "entries": {
+            "recipesByOutput": {
+              "rawString": "{recipesByOutput}",
+              "tokens": {
+                "recipesByOutput": "recipesByOutput"
+              }
+            },
+            "recipes_by_output": {
+              "rawString": "{recipes_by_output}",
+              "tokens": {
+                "recipes_by_output": "recipes_by_output"
+              }
+            },
+            "getRecipesByOutput": {
+              "rawString": "{getRecipesByOutput}",
+              "tokens": {
+                "getRecipesByOutput": "getRecipesByOutput"
+              }
+            },
+            "get_recipes_by_output": {
+              "rawString": "{get_recipes_by_output}",
+              "tokens": {
+                "get_recipes_by_output": "get_recipes_by_output"
+              }
+            }
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}
