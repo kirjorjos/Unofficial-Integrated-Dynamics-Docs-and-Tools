@@ -108,7 +108,8 @@ describe("getDisplayPanelText", () => {
       output,
       node: makeAst.invalidFlip(),
     });
-    expect(text).toBe(output);
+    expect(text).toContain("Virtual Fliped Operator ::");
+    expect(text).not.toBe(output);
   });
 
   it("testFallsBackToStepOutputWhenNoNode", () => {

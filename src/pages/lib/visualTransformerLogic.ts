@@ -13,6 +13,10 @@ import {
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { iError } from "lib/IntegratedDynamicsClasses/typeWrappers/iError";
 import { ASTtoOperator } from "lib/transformers/Operator";
+import { resolveOpaqueOperatorKey } from "lib/transformers/opaqueOperator";
+import { ASTToCondensed } from "lib/transformers/Condensed";
+import { CodeLineToAST } from "lib/transformers/CodeLine";
+import { astChildren } from "lib/transformers/astTraversal";
 import { internalBugMessage } from "lib/transformers/parseErrors";
 import {
   setLastInternalBugDetail,
@@ -48,9 +52,9 @@ import tooltipInfo from "lib/generated/integratedDynamicsTooltipInfo.json";
 import { LOGIC_PROGRAMMER_RENDER_PATTERNS } from "pages-lib/logicProgrammerRenderPatterns";
 import { toInfoLines } from "./tooltipWidth";
 import {
+  getOpaqueAtomType,
   getValueTypeMeta,
   getValueTypeMetaForAst,
-  getOperatorOutputType,
   getStepActualOutputType,
   getReaderOutputType,
   getTypeColor,
@@ -158,6 +162,25 @@ const runtimeErrors = new WeakMap<
   TypeAST.AST,
   { message: string; isIError: boolean }
 >();
+
+const visualStepsCache = new WeakMap<TypeAST.AST, Map<string, VisualStep[]>>();
+
+export const withCachedVisualSteps = (
+  ast: TypeAST.AST,
+  key: string,
+  compute: () => VisualStep[]
+): VisualStep[] => {
+  let byKey = visualStepsCache.get(ast);
+  if (!byKey) {
+    byKey = new Map();
+    visualStepsCache.set(ast, byKey);
+  }
+  const cached = byKey.get(key);
+  if (cached) return cached;
+  const steps = compute();
+  byKey.set(key, steps);
+  return steps;
+};
 
 export const getOperatorClass = (
   opName: TypeOperatorKey
@@ -294,19 +317,22 @@ export const getValueTypeSearchLabel = (type: TypeAST.AST["type"]): string => {
       return type;
     case "Null":
       return "Any";
+    case "Variable":
+      return "Operator";
     default:
       return type;
   }
 };
 
-export const getValueTypeDisplayEntries = () =>
-  LOGIC_PROGRAMMER_DATA_TYPE_TABS.map((tab) => ({
-    symbol: tab,
-    matchString: tab.toLowerCase(),
-    registryKey: undefined as string | undefined,
-    tabKind: "type" as const,
-    color: getTypeColor(tab),
-  }));
+const valueTypeDisplayEntries = LOGIC_PROGRAMMER_DATA_TYPE_TABS.map((tab) => ({
+  symbol: tab,
+  matchString: tab.toLowerCase(),
+  registryKey: undefined as string | undefined,
+  tabKind: "type" as const,
+  color: getTypeColor(tab),
+}));
+
+export const getValueTypeDisplayEntries = () => valueTypeDisplayEntries;
 
 export const getEntryStyle = (entry: VisibleListEntry) => {
   const hexToRgb = (hex: string) => {
@@ -591,6 +617,13 @@ export const getCompactValueTextForAst = (ast: TypeAST.AST): string => {
       return ast.value === undefined
         ? ""
         : getCompactValueTextForAst(ast.value);
+    case "Variable":
+      if (ast.opaque === true) return ast.label ?? "";
+      return ast.label !== undefined
+        ? `@${ast.label}`
+        : ast.id !== undefined
+          ? `@${ast.id}`
+          : "";
   }
 
   return JSON.stringify(ast);
@@ -810,6 +843,25 @@ export const getOperatorValueSignatureText = (
     .join(" §r-> ");
 };
 
+const parseOpaqueListLiteral = (
+  node: TypeAST.Variable
+): TypeAST.List | undefined => {
+  if (node.opaque !== true) return undefined;
+  const label = (node.label ?? "").trim();
+  if (!label.startsWith("[") || !label.endsWith("]")) return undefined;
+  try {
+    const parsed = CodeLineToAST(label);
+    return parsed.type === "List" ? (parsed as TypeAST.List) : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+const astContainsOpaqueVariable = (node: TypeAST.AST): boolean => {
+  if (node.type === "Variable" && node.opaque === true) return true;
+  return astChildren(node).some(astContainsOpaqueVariable);
+};
+
 const astContainsSerializerNode = (node: TypeAST.AST): boolean => {
   switch (node.type) {
     case "Flip":
@@ -853,6 +905,7 @@ const VALUE_NODE_TYPES = new Set<string>([
   "Ingredients",
   "Recipe",
   "Reader",
+  "Variable",
 ]);
 
 const DIRECT_LIST_ELEMENT_TYPES = new Set<string>([
@@ -885,6 +938,7 @@ export const isDirectListValue = (node: TypeAST.AST): boolean => {
 export const getDisplayPanelText = (
   step: Pick<VisualStep, "output" | "node"> & {
     kind?: VisualStep["kind"];
+    sourceType?: VisualStep["sourceType"];
     delayHistory?: TypeAST.AST[];
   },
   options?: { harden?: boolean }
@@ -909,11 +963,25 @@ export const getDisplayPanelText = (
         ? ""
         : getCompactValueTextForAst(step.node.value);
     }
-    if (VALUE_NODE_TYPES.has(step.node.type)) {
+    if (step.node.type === "Variable" && step.node.opaque === true) {
+      if (getOpaqueAtomType(step.node) !== "Operator") {
+        return getCompactValueTextForAst(step.node);
+      }
+    } else if (VALUE_NODE_TYPES.has(step.node.type)) {
       return getCompactValueTextForAst(step.node);
     }
     try {
-      const op = ASTtoOperator(step.node) as any;
+      if (
+        step.node.type === "Variable" &&
+        step.node.opaque === true &&
+        getOpaqueAtomType(step.node) === "Operator" &&
+        !(step.kind === "operator" && step.sourceType === "Operator")
+      ) {
+        throw new Error(`Unsupported opaque atom: ${step.node.label ?? ""}`);
+      }
+      const op = ASTtoOperator(step.node, {
+        tolerateInvalidFlip: true,
+      }) as any;
       const name =
         typeof op.getFullDisplayName === "function"
           ? op.getFullDisplayName()
@@ -930,11 +998,20 @@ export const getDisplayPanelText = (
         .join("\n");
       return `${name} ::\n${sigLines}`;
     } catch (e) {
-      if (step.node && !astContainsSerializerNode(step.node)) {
+      const isUnknownOpaqueAtom =
+        step.node?.type === "Variable" && step.node.opaque === true;
+      if (
+        step.node &&
+        !astContainsSerializerNode(step.node) &&
+        (!astContainsOpaqueVariable(step.node) || isUnknownOpaqueAtom)
+      ) {
         runtimeErrors.set(step.node, {
           message: e instanceof Error ? e.message : String(e),
           isIError: e instanceof iError,
         });
+      }
+      if (step.node && astContainsOpaqueVariable(step.node)) {
+        return ASTToCondensed(step.node);
       }
       return step.output;
     }
@@ -1051,7 +1128,11 @@ export const buildValueCardTooltip = (
   step: Pick<VisualStep, "output" | "sourceType" | "detail" | "node">,
   variableId: number
 ): TooltipData => {
-  const typeMeta = getValueTypeMetaForAst(step.sourceType);
+  const stepType =
+    step.sourceType === "Variable" && step.node?.type === "Variable"
+      ? getOpaqueAtomType(step.node)
+      : step.sourceType;
+  const typeMeta = getValueTypeMetaForAst(stepType);
   const lines = [
     localizeUi(
       VALUE_TYPE_NAME_TEMPLATE_KEY,
@@ -1634,32 +1715,52 @@ const operatorListEntries = Object.entries(operatorRegistry).filter(
     typeof value === "function" && value.prototype instanceof BaseOperator
 ) as [string, OperatorClassLike][];
 
+interface OperatorListSearchEntry {
+  symbol: string;
+  tabKind: "operator";
+  matchString: string;
+  registryKey: string;
+  color: string;
+  searchText: string[];
+}
+
+let cachedOperatorListEntries: OperatorListSearchEntry[] | undefined;
+
+const getOperatorListEntries = (): OperatorListSearchEntry[] => {
+  if (cachedOperatorListEntries) return cachedOperatorListEntries;
+  cachedOperatorListEntries = operatorListEntries.map(
+    ([registryKey, operatorClass]) => {
+      const instance = new operatorClass(false);
+      const fullName = instance.getFullDisplayName().toLowerCase();
+      const symbol = (operatorClass.symbol ?? "").toLowerCase();
+      const operatorName = (operatorClass.operatorName ?? "").toLowerCase();
+      return {
+        symbol: operatorClass.symbol ?? "",
+        tabKind: "operator" as const,
+        matchString: operatorName,
+        registryKey,
+        color: getTypeColor(
+          instance.getParsedSignature().getOutput(-1).getRootType()
+        ),
+        searchText: [fullName, symbol, operatorName],
+      };
+    }
+  );
+  return cachedOperatorListEntries;
+};
+
 export const getVisibleListEntries = (step: VisualStep): VisibleListEntry[] => {
   const search = step.searchLabel.trim().toLowerCase();
   const valueTypeEntries = getValueTypeDisplayEntries().filter(
     (entry) => !search || entry.matchString.includes(search)
   );
 
-  const operatorEntries = operatorListEntries
-    .filter(([, operatorClass]) => {
-      const fullName = new operatorClass(false)
-        .getFullDisplayName()
-        .toLowerCase();
-      const symbol = (operatorClass.symbol ?? "").toLowerCase();
-      const operatorName = (operatorClass.operatorName ?? "").toLowerCase();
-      return (
-        fullName.includes(search) ||
-        symbol.includes(search) ||
-        operatorName.includes(search)
-      );
-    })
-    .map(([registryKey, operatorClass]) => ({
-      symbol: operatorClass.symbol ?? "",
-      tabKind: "operator" as const,
-      matchString: (operatorClass.operatorName ?? "").toLowerCase(),
-      registryKey,
-      color: getTypeColor(getOperatorOutputType(operatorClass)),
-    }));
+  const operatorEntries = getOperatorListEntries()
+    .filter(
+      (entry) =>
+        !search || entry.searchText.some((text) => text.includes(search))
+    )
+    .map(({ searchText: _searchText, ...entry }) => entry);
 
   const filtered = [...valueTypeEntries, ...operatorEntries]
     .sort((a, b) => {
@@ -1688,14 +1789,23 @@ export const getVisibleListEntries = (step: VisualStep): VisibleListEntry[] => {
             entry.registryKey === step.detail,
     }));
 
+  if (filtered.length === 0) {
+    return getValueTypeDisplayEntries()
+      .slice(0, 10)
+      .map((entry, index) => ({
+        symbol: entry.symbol,
+        tabKind: entry.tabKind,
+        color: entry.color,
+        registryKey: entry.registryKey,
+        active: index === 0,
+      }));
+  }
+
   if (filtered.some((entry) => entry.active)) {
     return filtered;
   }
 
-  if (filtered.length > 0) {
-    filtered[0]!.active = true;
-  }
-
+  filtered[0]!.active = true;
   return filtered;
 };
 
@@ -1703,7 +1813,9 @@ export const getOperatorValueSignatureTypes = (
   opName: TypeOperatorKey
 ): string[] => {
   const operatorClass = getOperatorClass(opName);
-  if (!operatorClass) return [];
+  if (!operatorClass) {
+    return String(opName ?? "").trim() ? ["Any", "Any", "Any"] : [];
+  }
 
   const operator = new operatorClass(false);
   const signature = new ParsedSignature(
@@ -1807,7 +1919,7 @@ const astContentKey = (ast: TypeAST.AST): string => {
   }
 };
 
-export const generateVisualSteps = (
+const generateVisualStepsUncached = (
   inputAst: TypeAST.AST,
   startVariableId: number,
   operatorPreviewMode?: "value" | "pattern",
@@ -1884,6 +1996,7 @@ export const generateVisualSteps = (
       case "NBT":
         return JSON.stringify(ast.value);
       case "Variable":
+        if (ast.opaque === true) return ast.label ?? "";
         return ast.label !== undefined ? `@${ast.label}` : `@${ast.id}`;
       case "Param":
         return ast.name ?? `p${ast.index}`;
@@ -2401,7 +2514,72 @@ export const generateVisualSteps = (
           typeError,
         });
       }
-      default:
+      default: {
+        if (ast.type === "Variable" && ast.opaque === true) {
+          const listNode = parseOpaqueListLiteral(ast);
+          if (listNode) {
+            const listCard = visit(listNode, forceNew);
+            seen.set(ast, listCard);
+            return listCard;
+          }
+          const opKey = resolveOpaqueOperatorKey(ast.label ?? "");
+          if (opKey) {
+            const operator = getOperatorDisplay(opKey);
+            return register({
+              title: operator.title,
+              searchLabel: "Operator",
+              panelLabel: operator.panelLabel,
+              symbol: operator.symbol,
+              kind: "operator",
+              sourceType: "Operator",
+              renderPattern: operator.renderPattern,
+              inputs: [],
+              output: nextName,
+              detail: opKey,
+              node: ast,
+              tooltipOperatorKey: opKey,
+              forceOperatorTabActive: isPatternMode ? true : undefined,
+              workspaceMode: isPatternMode ? "pattern" : "operatorValue",
+            });
+          }
+        }
+        if (ast.type === "Variable" && ast.opaque === true) {
+          const label = (ast.label ?? "").trim();
+          const opaqueType = getOpaqueAtomType(ast);
+          if (opaqueType === "Operator") {
+            return register({
+              title: label,
+              searchLabel: "Operator",
+              symbol: "#",
+              kind: "value",
+              sourceType: "Operator",
+              inputs: [],
+              output: nextName,
+              detail: label,
+              node: ast,
+            });
+          }
+          return register({
+            title: opaqueType,
+            searchLabel: getValueTypeSearchLabel(opaqueType),
+            symbol:
+              opaqueType === "String"
+                ? "S"
+                : opaqueType === "Boolean"
+                  ? "T"
+                  : opaqueType === "NBT"
+                    ? "{}"
+                    : opaqueType === "List"
+                      ? "[]"
+                      : "#",
+            kind: "value",
+            sourceType: opaqueType,
+            inputs: [],
+            output: nextName,
+            detail: primitiveDetail(ast),
+            node: ast,
+          });
+        }
         return register({
           title: ast.type,
           searchLabel: getValueTypeSearchLabel(ast.type),
@@ -2420,9 +2598,30 @@ export const generateVisualSteps = (
           detail: primitiveDetail(ast),
           node: ast,
         });
+      }
     }
   };
 
   visit(ast);
   return result;
 };
+
+export const generateVisualSteps = (
+  inputAst: TypeAST.AST,
+  startVariableId: number,
+  operatorPreviewMode?: "value" | "pattern",
+  options?: VisualStepOptions
+): VisualStep[] =>
+  withCachedVisualSteps(
+    inputAst,
+    `logic|${startVariableId}|${operatorPreviewMode ?? ""}|${
+      options?.labeller === true
+    }|${options?.targetTick ?? 0}`,
+    () =>
+      generateVisualStepsUncached(
+        inputAst,
+        startVariableId,
+        operatorPreviewMode,
+        options
+      )
+  );

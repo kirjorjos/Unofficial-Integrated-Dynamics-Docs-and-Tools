@@ -28,13 +28,76 @@ import {
   lazyValue,
 } from "lib/IntegratedDynamicsClasses/typeWrappers/ValueVariable";
 import { InternalParseError } from "lib/transformers/parseErrors";
+import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
+import { getOpaqueAtomTypeLabel } from "lib/transformers/opaqueAtomType";
+import { resolveOpaqueOperatorKey } from "lib/transformers/opaqueOperator";
+
+class OpaqueOpaqueValue implements IntegratedValue {
+  private signature = new ParsedSignature({ type: "Any", typeID: 1 }, false);
+
+  constructor(private readonly label: string) {}
+
+  getSignatureNode(): ParsedSignature {
+    return this.signature;
+  }
+
+  equals(_other: IntegratedValue): iBoolean {
+    return new iBoolean(false);
+  }
+
+  valueOf(): string {
+    return this.label;
+  }
+}
+
+const makeOpaqueOperator = (label: string): Operator<any, any> =>
+  new Operator({
+    parsedSignature: new ParsedSignature(
+      {
+        type: "Function",
+        from: { type: "Any", typeID: 1 },
+        to: {
+          type: "Function",
+          from: { type: "Any", typeID: 2 },
+          to: { type: "Any", typeID: 3 },
+        },
+      },
+      false
+    ),
+    function: (value: IntegratedValue) => value,
+    interactName: label,
+    baseDisplayName: label,
+  });
+
+interface ASTtoOperatorOptions {
+  tolerateInvalidFlip?: boolean;
+}
+
+const ensureOperator = (
+  value: IntegratedValue,
+  node: TypeAST.AST
+): Operator<IntegratedValue, IntegratedValue> => {
+  if (value instanceof Operator) {
+    return value as Operator<IntegratedValue, IntegratedValue>;
+  }
+  if (node.type === "Variable" && node.opaque === true) {
+    return makeOpaqueOperator(node.label ?? "");
+  }
+  return value as unknown as Operator<IntegratedValue, IntegratedValue>;
+};
 
 /**
  * Transforms an AST to an Operator.
  * @param ast The AST to transform.
  * @returns The Operator.
  */
-export const ASTtoOperator = (ast: TypeAST.AST): IntegratedValue => {
+export const ASTtoOperator = (
+  ast: TypeAST.AST,
+  options: ASTtoOperatorOptions = {}
+): IntegratedValue => {
+  const recurse = (node: TypeAST.AST): IntegratedValue =>
+    ASTtoOperator(node, options);
+
   switch (ast.type) {
     case "Integer":
       return new Integer(parseInt(ast.value));
@@ -64,19 +127,19 @@ export const ASTtoOperator = (ast: TypeAST.AST): IntegratedValue => {
 
     case "Ingredients": {
       const items = new iArrayEager(
-        (ast.value.items || []).map((i) => ASTtoOperator(i) as Item)
+        (ast.value.items || []).map((i) => recurse(i) as Item)
       );
       const fluids = new iArrayEager(
-        (ast.value.fluids || []).map((f) => ASTtoOperator(f) as Fluid)
+        (ast.value.fluids || []).map((f) => recurse(f) as Fluid)
       );
       const energies = new iArrayEager(
-        (ast.value.energy || []).map((e) => ASTtoOperator(e) as Long)
+        (ast.value.energy || []).map((e) => recurse(e) as Long)
       );
       return new Ingredients(items, fluids, energies);
     }
     case "Recipe": {
-      const input = ASTtoOperator(ast.value.input) as Ingredients;
-      const output = ASTtoOperator(ast.value.output) as Ingredients;
+      const input = recurse(ast.value.input) as Ingredients;
+      const output = recurse(ast.value.output) as Ingredients;
       return new Recipe(input, output, ast.value.inputReuseable);
     }
 
@@ -106,80 +169,87 @@ export const ASTtoOperator = (ast: TypeAST.AST): IntegratedValue => {
         ast.args.length >= 1 &&
         isOperatorAst(ast.args[0]!)
       ) {
-        const base = ASTtoOperator(ast.args[0]!) as Operator<
+        const base = recurse(ast.args[0]!) as Operator<
           IntegratedValue,
           IntegratedValue
         >;
-        const args = ast.args
-          .slice(1)
-          .map((a) => lazyValue(() => ASTtoOperator(a)));
+        const args = ast.args.slice(1).map((a) => lazyValue(() => recurse(a)));
         return new CurriedOperator(base, args);
       }
 
-      const base = ASTtoOperator(ast.base) as Operator<
-        IntegratedValue,
-        IntegratedValue
-      >;
-      const args = ast.args.map((a) => lazyValue(() => ASTtoOperator(a)));
+      const base = ensureOperator(recurse(ast.base), ast.base);
+      const args = ast.args.map((a) => lazyValue(() => recurse(a)));
       return new CurriedOperator(base, args);
     }
 
     case "Pipe": {
-      const op1 = ASTtoOperator(ast.op1) as Operator<
-        IntegratedValue,
-        IntegratedValue
-      >;
-      const op2 = ASTtoOperator(ast.op2) as Operator<
-        IntegratedValue,
-        IntegratedValue
-      >;
+      const op1 = ensureOperator(recurse(ast.op1), ast.op1);
+      const op2 = ensureOperator(recurse(ast.op2), ast.op2);
       return new PipeOperator(op1, op2);
     }
 
     case "Pipe2": {
-      const op1 = ASTtoOperator(ast.op1) as Operator<
-        IntegratedValue,
-        IntegratedValue
-      >;
-      const op2 = ASTtoOperator(ast.op2) as Operator<
-        IntegratedValue,
-        IntegratedValue
-      >;
-      const op3 = ASTtoOperator(ast.op3) as Operator<
-        IntegratedValue,
-        IntegratedValue
-      >;
+      const op1 = ensureOperator(recurse(ast.op1), ast.op1);
+      const op2 = ensureOperator(recurse(ast.op2), ast.op2);
+      const op3 = ensureOperator(recurse(ast.op3), ast.op3);
       return new Pipe2Operator(op1, op2, op3);
     }
 
     case "Flip": {
-      const arg = ASTtoOperator(ast.arg) as Operator<
-        IntegratedValue,
-        IntegratedValue
-      >;
-      return new FlipOperator(arg);
+      const arg = ensureOperator(recurse(ast.arg), ast.arg);
+      try {
+        return new FlipOperator(arg);
+      } catch (error) {
+        if (options.tolerateInvalidFlip) {
+          return makeOpaqueOperator("Virtual Fliped Operator");
+        }
+        throw error;
+      }
     }
 
     case "NBT":
       return new CompoundTag(ast.value as Record<string, any>);
 
     case "List":
-      return new iArrayEager(ast.value.map(ASTtoOperator));
+      return new iArrayEager(ast.value.map(recurse));
 
     case "Materialize":
     case "Dynamic":
     case "Static":
     case "Display":
     case "Card":
-      return ASTtoOperator(ast.value);
+      return recurse(ast.value);
 
     case "Proxy":
       return ast.value === undefined
-        ? ASTtoOperator({
+        ? recurse({
             type: "Operator",
             opName: "GENERAL_IDENTITY" as TypeOperatorKey,
           })
-        : ASTtoOperator(ast.value);
+        : recurse(ast.value);
+
+    case "Variable": {
+      if (ast.opaque === true) {
+        const label = (ast.label ?? "").trim();
+        const opKey = resolveOpaqueOperatorKey(label);
+        if (opKey) {
+          const op = operatorRegistry[opKey];
+          if (!op) {
+            throw new Error(
+              localize("message.error.parser.unknown-operator-s", opKey)
+            );
+          }
+          return new op();
+        }
+        if (getOpaqueAtomTypeLabel(label) !== "Operator") {
+          return new OpaqueOpaqueValue(label);
+        }
+        return makeOpaqueOperator(label);
+      }
+      throw new Error(
+        localize("message.error.parser.unsupported-ast-type-s", ast.type)
+      );
+    }
 
     case "Delay":
       throw new InternalParseError(
@@ -188,7 +258,7 @@ export const ASTtoOperator = (ast: TypeAST.AST): IntegratedValue => {
 
     case "Reader": {
       if (ast.value.simulatedOutput) {
-        return ASTtoOperator(ast.value.simulatedOutput);
+        return recurse(ast.value.simulatedOutput);
       }
       const readerClass = getReaderClassByTypeName(ast.value.reader);
       switch (readerClass?.aspects[ast.value.aspect]?.outputType) {
