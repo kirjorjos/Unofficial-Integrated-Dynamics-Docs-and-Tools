@@ -7,6 +7,7 @@ import {
   ASTToExpanded,
   ASTToExpandedWithSignatureOptions,
   CodeLineToAST,
+  MLToAST,
   CompressedToAST,
   CondensedToAST,
   ExpandedToAST,
@@ -61,7 +62,7 @@ import { InternalParseError } from "lib/transformers/parseErrors";
 import { getActiveLocale, localize } from "lib/i18n";
 
 type FormatKey = TransformerFormatKey;
-type OutputFormatKey = Exclude<FormatKey, "compressed"> | "visual";
+type OutputFormatKey = Exclude<FormatKey, "compressed" | "ml"> | "visual";
 
 const inputText = ref("");
 const outputText = ref("");
@@ -134,6 +135,11 @@ const canonicalFormatters: Record<FormatKey, FormatFormatter> = {
       }),
     fromAST: (ast) => ASTToSnbt(ast),
   },
+  ml: {
+    label: localize("ui.transformers.formats.ml"),
+    toAST: (value) => MLToAST(value, initialVariableId.value),
+    fromAST: (ast) => ASTToCondensed(ast, true, initialVariableId.value),
+  },
 };
 
 const formatters: Record<FormatKey, FormatFormatter> = {
@@ -180,6 +186,7 @@ const formatters: Record<FormatKey, FormatFormatter> = {
         ? inputToGiveCommands(inputText.value, snbtGiveOptions()).text
         : astToGiveCommands(ast, snbtGiveOptions()).text,
   },
+  ml: canonicalFormatters.ml,
 };
 
 const snbtGiveOptions = () => ({
@@ -272,6 +279,12 @@ const discoverVisualSteps = computed(
 );
 
 const onVisualSteps = (ids: string[]): void => {
+  if (
+    ids.length === visualStepIds.value.length &&
+    ids.every((id, index) => id === visualStepIds.value[index])
+  ) {
+    return;
+  }
   visualStepIds.value = ids;
 };
 
@@ -451,6 +464,7 @@ const buildInputStateSection = (
 ): InputStateSection | null => {
   if (!rawInput.trim()) return null;
   if (sourceFormat === "compressed") return null;
+  if (sourceFormat === "ml") return null;
 
   const canonicalInput = canonicalFormatters[sourceFormat].fromAST(
     stripAutoCurryVarNames(CompressedToAST(ASTToCompressed(ast)))

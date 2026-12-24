@@ -190,6 +190,7 @@ namespace TypeAST {
     valueType?: string;
     varName?: string;
     promise?: true;
+    opaque?: true;
   };
 
   interface LambdaParam {

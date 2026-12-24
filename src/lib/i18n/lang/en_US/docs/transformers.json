@@ -63,6 +63,10 @@
             "4": {
               "rawString": "Materialize(expression) wraps an expression in a materializer. Everything inside is static by default, readers included. Wrap an expression in Dynamic(...) to make it a parameter of the materialized operator instead, or in Static(...) to cancel a Dynamic around it.",
               "tokens": {}
+            },
+            "5": {
+              "rawString": "<code>ML</code> is input-only: definitions are written <code>let name = value;</code> or <code>let f x = value;</code>, and local bindings <code>let name = value in body</code>. Atoms are kept as written, and names defined earlier are copied into later definitions.",
+              "tokens": {}
             }
           }
         },
@@ -3979,6 +3983,554 @@
                 "tokens": {
                   "literal": "add(1, 2) -- \"note\""
                 }
+              }
+            }
+          }
+        }
+      },
+      "ml": {
+        "label": {
+          "rawString": "ML",
+          "tokens": {}
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "Definitions",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "An ML program is a list of definitions, each starting with <code>let</code> and ending with a semicolon. A value definition is <code>let name = expression;</code>, and a function definition adds one or more bare parameter names after the name, as in <code>let addOne n = + n 1;</code>. A name defined earlier is copied into later definitions where it is written, so redefining it later does not change earlier copies, while a forward reference that is not defined yet stays an atom. A later definition with the same name replaces the earlier one, and ML is input-only: it transforms to any output format, but ML itself is not an output.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> = <required>{expression}</required>;",
+                "tokens": {
+                  "name": "name",
+                  "expression": "expression"
+                }
+              },
+              "note": {
+                "rawString": "value definition, terminated by a semicolon",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> <required>{param}</required>... = <required>{expression}</required>;",
+                "tokens": {
+                  "name": "name",
+                  "param": "param",
+                  "expression": "expression"
+                }
+              },
+              "note": {
+                "rawString": "function definition; parameters are bare names with no parentheses or types",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let x = 1;"
+                }
+              },
+              "caption": {
+                "rawString": "a single value definition",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let addOne n = + n 1;"
+                }
+              },
+              "caption": {
+                "rawString": "a function definition",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let a = 1;\nlet b = + a 2;"
+                }
+              },
+              "caption": {
+                "rawString": "refer to an earlier definition by name",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "Application",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Write the function first, then its arguments separated by spaces: <code>+ 1 2</code> applies <code>+</code> to <code>1</code> and <code>2</code>. Application groups to the left, so <code>f x y</code> means <code>(f x) y</code>, and parentheses override that grouping. Operator names, nicknames and symbols are resolved when possible, and anything else is kept as an atom. Unresolved atoms stay in the AST and are reported when the visual output renders the card.",
+            "tokens": {}
+          },
+          "bullets": {
+            "0": {
+              "rawString": "A local <code>let</code> can also be written directly as an argument without parentheses, as in <code>f let y = 1 in y</code>.",
+              "tokens": {}
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{function}</required> <required>{argument}</required>...",
+                "tokens": {
+                  "function": "function",
+                  "argument": "argument"
+                }
+              },
+              "note": {
+                "rawString": "space-separated and left-associative",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "(<required>{expression}</required>)",
+                "tokens": {
+                  "expression": "expression"
+                }
+              },
+              "note": {
+                "rawString": "group a sub-expression",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let x = + 1 2;"
+                }
+              },
+              "caption": {
+                "rawString": "apply the addition operator",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let x = ? (eq 1 1) 2 3;"
+                }
+              },
+              "caption": {
+                "rawString": "nested application with parentheses",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let x = apply + 1 2;"
+                }
+              },
+              "caption": {
+                "rawString": "using the built-in <code>apply</code>",
+                "tokens": {}
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                }
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Anonymous functions are written <code>fun x y -> body</code>, and a local binding is written <code>let name = value in body</code>. A local binding may take parameters too, as in <code>let f x = value in body</code>. Parameters and local bindings may shadow outer names and the built-in combinators. A definition with parameters is lowered the same way as the equivalent <code>fun</code>, and lambdas are lowered to the built-in combinators the other forms use.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>fun</required> <required>{param}</required>... <required>-&gt;</required> <required>{expression}</required>",
+                "tokens": {
+                  "param": "param",
+                  "expression": "expression"
+                }
+              },
+              "note": {
+                "rawString": "anonymous function",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> = <required>{value}</required> in <required>{body}</required>",
+                "tokens": {
+                  "name": "name",
+                  "value": "value",
+                  "body": "body"
+                }
+              },
+              "note": {
+                "rawString": "local binding",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> <required>{param}</required>... = <required>{value}</required> in <required>{body}</required>",
+                "tokens": {
+                  "name": "name",
+                  "param": "param",
+                  "value": "value",
+                  "body": "body"
+                }
+              },
+              "note": {
+                "rawString": "local function binding",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let twice = fun x -> + x x;"
+                }
+              },
+              "caption": {
+                "rawString": "a lambda",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let x = let y = 1 in + y 2;"
+                }
+              },
+              "caption": {
+                "rawString": "a local binding",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let mapped = map (fun x -> + x 1) [1,2,3];"
+                }
+              },
+              "caption": {
+                "rawString": "a lambda passed to an operator",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let modifyList list num =\n    let mappedList = map (fun x -> + x num) list in\n    concat (append [] num) (append mappedList num)\n;"
+                }
+              },
+              "caption": {
+                "rawString": "a function with a local <code>let</code>",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Values",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Numbers, quoted text and list literals are not special token types in ML: they are atoms, kept exactly as written like operator names. A literal such as <code>5</code>, <code>-3</code>, <code>1.5</code>, <code>3L</code>, <code>\"text\"</code>, <code>[1,2,3]</code> or <code>[]</code> is preserved in the AST, and the visual output turns it into the matching value or list card when it can. Quotes and brackets do not protect whitespace, so <code>\"hello world\"</code> is two atoms applied together and <code>[ 1 , 2 ]</code> splits at every space, matching the legacy ML lexer. An unknown atom is kept as written and reported as an internal error when the visual output cannot resolve it.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{atom}</required>",
+                "tokens": {
+                  "atom": "atom"
+                }
+              },
+              "note": {
+                "rawString": "kept as written: operator names, numbers, quoted text or list literals",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>[1,2,3]</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "a list literal with no spaces stays one atom and renders as a list card",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let x = 5;"
+                }
+              },
+              "caption": {
+                "rawString": "an integer atom",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let x = \"hello\";"
+                }
+              },
+              "caption": {
+                "rawString": "a quoted atom",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let x = [1,2,3];"
+                }
+              },
+              "caption": {
+                "rawString": "a list atom",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "reserved": {
+          "heading": {
+            "rawString": "Reserved names",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "The combinators <code>id</code>, <code>K</code>, <code>apply</code>, <code>apply_2</code>, <code>apply_3</code>, <code>pipe</code>, <code>pipe_2</code> and <code>flip</code> are predefined and cannot be redefined at the top level; trying reports an error. Parameters and local <code>let</code> bindings may still shadow them. Contextual keywords such as <code>let</code>, <code>fun</code> and <code>in</code> can still be used as ordinary names where the legacy parser allows it.",
+            "tokens": {}
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let f K = + K 1;"
+                }
+              },
+              "caption": {
+                "rawString": "a parameter shadows <code>K</code>",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let twice = apply id 5;"
+                }
+              },
+              "caption": {
+                "rawString": "built-in combinators need no definition",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Comments",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "<code>#</code> starts a comment that runs to the end of the line. The extension comments <code>//</code> and <code>/* ... */</code> are accepted as a fallback when the legacy parse fails, so a program using them still transforms. The legacy marker is not quote-aware, so <code>\"a#b\"</code> starts a comment at the <code>#</code> and does not parse as one atom.",
+            "tokens": {}
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "# note\nlet x = 1;"
+                }
+              },
+              "caption": {
+                "rawString": "own line",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "let x = 1; # note"
+                }
+              },
+              "caption": {
+                "rawString": "trailing",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "// note\nlet x = 1;"
+                }
+              },
+              "caption": {
+                "rawString": "extension comment fallback",
+                "tokens": {}
               }
             }
           }

@@ -55,6 +55,7 @@ const COMPRESSED_VERSION = 1;
 const COMPRESSED_VERSION_WITH_CODEC = 2;
 const COMPRESSED_VERSION_LOCALE_CODEC = 3;
 const SUPPORTED_COMPRESSED_VERSIONS = "1, 2 or 3";
+const ML_OPAQUE_MARKER = "\u0000integrateddynamics:ml-opaque";
 
 export const oldCompressedCodeMessage = (): string =>
   localize("message.error.compressed.old-code");
@@ -1586,17 +1587,20 @@ const writeNode = (
       writeNodeMetadata(writer, node);
       return;
 
-    case "Variable":
+    case "Variable": {
       writer.writeBits(NodeKind.Literal, 2);
       writeLiteralKind(writer, LiteralKind.Variable);
       writer.writeBit(node.id !== undefined);
       if (node.id !== undefined) writeString(writer, node.id);
       writer.writeBit(node.label !== undefined);
       if (node.label !== undefined) writeString(writer, node.label);
-      writer.writeBit(node.valueType !== undefined);
-      if (node.valueType !== undefined) writeString(writer, node.valueType);
+      const encodedValueType =
+        node.opaque === true ? ML_OPAQUE_MARKER : node.valueType;
+      writer.writeBit(encodedValueType !== undefined);
+      if (encodedValueType !== undefined) writeString(writer, encodedValueType);
       writeNodeMetadata(writer, node);
       return;
+    }
 
     case "Param":
       writer.writeBits(NodeKind.Literal, 2);
@@ -1983,7 +1987,8 @@ const readNode = (
           node = { type: "Variable" };
           if (id !== undefined) node.id = id;
           if (label !== undefined) node.label = label;
-          if (valueType !== undefined) node.valueType = valueType;
+          if (valueType === ML_OPAQUE_MARKER) node.opaque = true;
+          else if (valueType !== undefined) node.valueType = valueType;
           try {
             assertVariableShape(node);
           } catch (error) {
