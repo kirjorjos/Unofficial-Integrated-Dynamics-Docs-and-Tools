@@ -4,6 +4,7 @@ export { fluidRegistry } from "lib/IntegratedDynamicsClasses/registries/fluidReg
 export { itemRegistry } from "lib/IntegratedDynamicsClasses/registries/itemRegistry";
 export { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
 export { ASTToCodeLine, CodeLineToAST } from "lib/transformers/CodeLine";
+export { MLToAST } from "lib/transformers/mlLowering";
 export { ASTToCompressed, CompressedToAST } from "lib/transformers/Compressed";
 export {
   DEFAULT_STRING_CODEC,

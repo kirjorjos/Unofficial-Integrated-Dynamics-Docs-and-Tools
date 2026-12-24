@@ -509,6 +509,46 @@ const rawSignatureForParamType = (
 
 type ParamBinderFrame = (ParsedSignature | undefined)[];
 
+const isOpaqueFunctionBase = (node: TypeAST.AST): boolean => {
+  if (node.type === "Variable" && node.opaque === true) return true;
+  if (node.type === "Curry") return isOpaqueFunctionBase(node.base);
+  return false;
+};
+
+const signatureInputCount = (signature: ParsedSignature): number => {
+  let count = 0;
+  let raw = signature.getAst();
+  while (raw.type === "Function") {
+    count += 1;
+    raw = raw.to;
+  }
+  return count;
+};
+
+const asPipeableSignature = (
+  node: TypeAST.AST,
+  signature: ParsedSignature,
+  arity = 1
+): ParsedSignature => {
+  if (signature.getRootType() === "Function") {
+    if (signatureInputCount(signature) >= arity) return signature;
+  } else if (!isOpaqueFunctionBase(node)) {
+    return signature;
+  }
+  let raw: TypeRawSignatureAST.RawSignatureNode = {
+    type: "Any",
+    typeID: ParsedSignature.getNewTypeID(),
+  };
+  for (let i = 0; i < arity; i++) {
+    raw = {
+      type: "Function",
+      from: { type: "Any", typeID: ParsedSignature.getNewTypeID() },
+      to: raw,
+    };
+  }
+  return new ParsedSignature(raw, false);
+};
+
 const computeSignature = (
   node: TypeAST.AST,
   scope?: Map<TypeAST.AST, ParsedSignature>,
@@ -618,11 +658,13 @@ const computeSignature = (
       break;
     }
     case "Pipe": {
-      const sig1 = unwrapOperator(
-        computeSignature(node.op1, scope, resolve, binders)
+      const sig1 = asPipeableSignature(
+        node.op1,
+        unwrapOperator(computeSignature(node.op1, scope, resolve, binders))
       );
-      const sig2 = unwrapOperator(
-        computeSignature(node.op2, scope, resolve, binders)
+      const sig2 = asPipeableSignature(
+        node.op2,
+        unwrapOperator(computeSignature(node.op2, scope, resolve, binders))
       );
       signature = wrapInOperator(sig1.pipe(sig2).rewrite(), resolve);
       // Piping INTO an apply-variant curry keeps the distinction relevant.
@@ -630,22 +672,30 @@ const computeSignature = (
       break;
     }
     case "Pipe2": {
-      const sig1 = unwrapOperator(
-        computeSignature(node.op1, scope, resolve, binders)
+      const sig1 = asPipeableSignature(
+        node.op1,
+        unwrapOperator(computeSignature(node.op1, scope, resolve, binders)),
+        1
       );
-      const sig2 = unwrapOperator(
-        computeSignature(node.op2, scope, resolve, binders)
+      const sig2 = asPipeableSignature(
+        node.op2,
+        unwrapOperator(computeSignature(node.op2, scope, resolve, binders)),
+        1
       );
-      const sig3 = unwrapOperator(
-        computeSignature(node.op3, scope, resolve, binders)
+      const sig3 = asPipeableSignature(
+        node.op3,
+        unwrapOperator(computeSignature(node.op3, scope, resolve, binders)),
+        2
       );
       signature = wrapInOperator(sig1.pipe2(sig2, sig3).rewrite(), resolve);
       signature.applyTainted = isApplyVariantNode(node.op3);
       break;
     }
     case "Flip": {
-      const innerSignature = unwrapOperator(
-        computeSignature(node.arg, scope, resolve, binders)
+      const innerSignature = asPipeableSignature(
+        node.arg,
+        unwrapOperator(computeSignature(node.arg, scope, resolve, binders)),
+        2
       );
       signature = wrapInOperator(innerSignature.flip().rewrite(), resolve);
       signature.applyTainted = isApplyVariantNode(node.arg);

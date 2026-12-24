@@ -45,6 +45,10 @@ import {
   operatorFallbackLabel,
 } from "lib/i18n/operators";
 import { ASTtoOperator } from "lib/transformers/Operator";
+import { CodeLineToAST } from "lib/transformers/CodeLine";
+import { resolveOpaqueOperatorKey } from "lib/transformers/opaqueOperator";
+import { astChildren } from "lib/transformers/astTraversal";
+import { getOpaqueAtomType } from "pages-lib/visualTransformer";
 import {
   BaseOperator,
   type LogicProgrammerRenderPatternKey,
@@ -72,6 +76,7 @@ import {
   getProxyPartIdForStep,
   getProxyResultCard,
   getReaderPartIdForStep,
+  withCachedVisualSteps,
 } from "pages-lib/visualTransformerLogic";
 
 type OperatorClassLike = {
@@ -334,7 +339,8 @@ const VALUE_TYPE_TOOLTIP_META: Record<string, ValueTypeTooltipMeta> = {
 };
 
 const getValueTypeMeta = (typeName: string): ValueTypeTooltipMeta => {
-  const meta = VALUE_TYPE_TOOLTIP_META[typeName];
+  const meta =
+    VALUE_TYPE_TOOLTIP_META[typeName === "Variable" ? "Operator" : typeName];
 
   if (!meta) {
     return { label: typeName, colorCode: "§f" };
@@ -645,6 +651,13 @@ const getCompactValueTextForAst = (ast: TypeAST.AST): string => {
       return ast.value === undefined
         ? ""
         : getCompactValueTextForAst(ast.value);
+    case "Variable":
+      if (ast.opaque === true) return ast.label ?? "";
+      return ast.label !== undefined
+        ? `@${ast.label}`
+        : ast.id !== undefined
+          ? `@${ast.id}`
+          : "";
   }
 
   return ASTToCondensed(cloneAstWithoutVarNames(ast));
@@ -742,19 +755,22 @@ const getValueTypeSearchLabel = (type: TypeAST.AST["type"]): string => {
       return type;
     case "Null":
       return "Any";
+    case "Variable":
+      return "Operator";
     default:
       return type;
   }
 };
 
-const getValueTypeDisplayEntries = () =>
-  LOGIC_PROGRAMMER_DATA_TYPE_TABS.map((tab) => ({
-    symbol: tab,
-    matchString: tab.toLowerCase(),
-    registryKey: undefined as string | undefined,
-    tabKind: "type" as const,
-    color: getTypeColor(tab),
-  }));
+const valueTypeDisplayEntries = LOGIC_PROGRAMMER_DATA_TYPE_TABS.map((tab) => ({
+  symbol: tab,
+  matchString: tab.toLowerCase(),
+  registryKey: undefined as string | undefined,
+  tabKind: "type" as const,
+  color: getTypeColor(tab),
+}));
+
+const getValueTypeDisplayEntries = () => valueTypeDisplayEntries;
 
 const getValueTypeTextureName = (type: string): string => {
   switch (type) {
@@ -823,13 +839,6 @@ const getEntryStyle = (entry: VisibleListEntry) => {
   return {
     backgroundColor: `rgba(${sr}, ${sg}, ${sb}, ${entry.active ? 0.45 : 0.28})`,
   };
-};
-
-const getOperatorOutputType = (operatorClass: OperatorClassLike): string => {
-  return new operatorClass(false)
-    .getParsedSignature()
-    .getOutput(-1)
-    .getRootType();
 };
 
 const getCardName = (ast: TypeAST.AST): string => {
@@ -902,6 +911,7 @@ const primitiveDetail = (ast: TypeAST.AST): string | undefined => {
     case "NBT":
       return JSON.stringify(ast.value);
     case "Variable":
+      if (ast.opaque === true) return ast.label ?? "";
       return ast.label !== undefined ? `@${ast.label}` : `@${ast.id}`;
     case "Param":
       return ast.name ?? `p${ast.index}`;
@@ -937,6 +947,11 @@ const runtimeErrors = new WeakMap<
  * node, either as the Curry base, in the Curry args, or nested inside a List /
  * Recipe / Ingredients value.
  */
+const astContainsOpaqueVariable = (node: TypeAST.AST): boolean => {
+  if (node.type === "Variable" && node.opaque === true) return true;
+  return astChildren(node).some(astContainsOpaqueVariable);
+};
+
 const astContainsSerializerNode = (node: TypeAST.AST): boolean => {
   switch (node.type) {
     case "Flip":
@@ -1067,6 +1082,7 @@ const VALUE_NODE_TYPES = new Set<string>([
   "Ingredients",
   "Recipe",
   "Reader",
+  "Variable",
 ]);
 
 const DIRECT_LIST_ELEMENT_TYPES = new Set<string>([
@@ -1097,6 +1113,20 @@ const isDirectListStep = (step: VisualStep): boolean => {
   return elements.every((element) => element.type === firstType);
 };
 
+const parseOpaqueListLiteral = (
+  node: TypeAST.Variable
+): TypeAST.List | undefined => {
+  if (node.opaque !== true) return undefined;
+  const label = (node.label ?? "").trim();
+  if (!label.startsWith("[") || !label.endsWith("]")) return undefined;
+  try {
+    const parsed = CodeLineToAST(label);
+    return parsed.type === "List" ? (parsed as TypeAST.List) : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 const getDisplayPanelText = (
   step: Pick<
     VisualStep,
@@ -1118,6 +1148,13 @@ const getDisplayPanelText = (
   if (step.kind === "labeller") return step.output;
   if (step.sourceType === "Delay") {
     return getDelayHistoryText(step);
+  }
+  if (
+    step.node?.type === "Variable" &&
+    step.node.opaque === true &&
+    getOpaqueAtomType(step.node) !== "Operator"
+  ) {
+    return getCompactValueTextForAst(step.node);
   }
   if (
     step.sourceType === "String" &&
@@ -1152,7 +1189,11 @@ const getDisplayPanelText = (
 
     // Plain value nodes (numbers, booleans, named values, ...) have no
     // operator instance — show the value directly instead of an empty panel.
-    if (VALUE_NODE_TYPES.has(nodeType)) {
+    if (step.node.type === "Variable" && step.node.opaque === true) {
+      if (getOpaqueAtomType(step.node) !== "Operator") {
+        return getCompactValueTextForAst(step.node);
+      }
+    } else if (VALUE_NODE_TYPES.has(nodeType)) {
       return getCompactValueTextForAst(step.node);
     }
 
@@ -1183,7 +1224,9 @@ const getDisplayPanelText = (
           // Try to get the resolved operator signature — may fail for
           // invalid Flip/Pipe/Pipe2 constructs (e.g. flipping an arity-1 op)
           try {
-            const op = ASTtoOperator(step.node) as any;
+            const op = ASTtoOperator(step.node, {
+              tolerateInvalidFlip: true,
+            }) as any;
             const resolvedSig = op.getParsedSignature();
             const flatSig = flattenSignature(resolvedSig);
             const indent = "\u00A0";
@@ -1203,7 +1246,17 @@ const getDisplayPanelText = (
     }
 
     try {
-      const op = ASTtoOperator(step.node) as any;
+      if (
+        step.node.type === "Variable" &&
+        step.node.opaque === true &&
+        getOpaqueAtomType(step.node) === "Operator" &&
+        !(step.kind === "operator" && step.sourceType === "Operator")
+      ) {
+        throw new Error(`Unsupported opaque atom: ${step.node.label ?? ""}`);
+      }
+      const op = ASTtoOperator(step.node, {
+        tolerateInvalidFlip: true,
+      }) as any;
 
       // For Curry types, show the resolved value when fully applied,
       // or operator name + signature when partially applied
@@ -1370,11 +1423,13 @@ const getDisplayPanelText = (
         return `${name} ::\n${sigLines}`;
       }
 
-      if (typeof (op as any).getFullDisplayName !== "function") {
-        return "";
-      }
-
-      const name = op.getFullDisplayName();
+      const name =
+        typeof (op as any).getFullDisplayName === "function"
+          ? op.getFullDisplayName()
+          : typeof (op as any).getName === "function"
+            ? String(op.getName().valueOf())
+            : "";
+      if (!name) return "";
       const signature = flattenSignature(op.getParsedSignature());
       const indent = "\u00A0";
       const sigLines = signature
@@ -1393,6 +1448,16 @@ const getDisplayPanelText = (
         // recording them.
         if (astContainsSerializerNode(step.node)) {
           return getSerializerFallbackText(step);
+        }
+        if (step.node.type === "Variable" && step.node.opaque === true) {
+          runtimeErrors.set(step.node, {
+            message: e instanceof Error ? e.message : String(e),
+            isIError: e instanceof iError,
+          });
+          return getCompactValueTextForAst(step.node);
+        }
+        if (astContainsOpaqueVariable(step.node)) {
+          return getCompactValueTextForAst(step.node);
         }
         runtimeErrors.set(step.node, {
           message: e instanceof Error ? e.message : String(e),
@@ -1540,6 +1605,11 @@ const getStepActualOutputType = (
     node?: TypeAST.AST;
   }
 ): string => {
+  if (step.sourceType === "Variable") {
+    return step.node?.type === "Variable"
+      ? getOpaqueAtomType(step.node)
+      : "Operator";
+  }
   if (step.sourceType === "Materialize") {
     return "Operator";
   }
@@ -1622,7 +1692,11 @@ const buildValueCardTooltip = (
   >,
   variableId: number
 ): TooltipData => {
-  const typeMeta = getValueTypeMetaForAst(step.sourceType);
+  const stepType =
+    step.sourceType === "Variable" && step.node?.type === "Variable"
+      ? getOpaqueAtomType(step.node)
+      : step.sourceType;
+  const typeMeta = getValueTypeMetaForAst(stepType);
   const lines = [
     localize(
       VALUE_TYPE_NAME_TEMPLATE_KEY,
@@ -1887,550 +1961,633 @@ const buildStepTooltip = (
   return buildValueCardTooltip(step, variableId);
 };
 
-const steps = computed<VisualStep[]>(() => {
-  resetExpandedVarCounter();
-  const ast = lowerLambdasInAst(props.ast);
+const steps = computed<VisualStep[]>(() =>
+  withCachedVisualSteps(
+    props.ast,
+    `component|${props.startVariableId}|${props.operatorPreviewMode ?? ""}|${
+      props.labeller === true
+    }|${props.targetTick ?? 0}`,
+    () => {
+      resetExpandedVarCounter();
+      const ast = lowerLambdasInAst(props.ast);
 
-  const toStepComment = (
-    comments: string[] | undefined
-  ): string | undefined => {
-    if (!comments) return undefined;
-    const text = comments
-      .map((line) => line.replace(/^--\s*/, "").trim())
-      .filter((line) => line !== "")
-      .join("\n");
-    return text === "" ? undefined : text;
-  };
-
-  const isPatternMode = props.operatorPreviewMode === "pattern";
-
-  if (isPatternMode && ast.type === "Operator") {
-    const operator = getOperatorDisplay(ast.opName);
-    const operatorMeta = getOperatorTooltipMeta(ast.opName);
-    const signatureTypes = getOperatorValueSignatureTypes(ast.opName);
-    const variableId = props.startVariableId;
-    const step: Omit<VisualStep, "variableId" | "tooltip"> = {
-      id: "operator-pattern-preview",
-      title: operator.title,
-      searchLabel: "Operator",
-      panelLabel: operator.panelLabel,
-      symbol: operator.symbol,
-      kind: "value",
-      sourceType: "Operator",
-      renderPattern: operator.renderPattern,
-      inputs: [],
-      output: getCardName(ast),
-      detail: ast.opName,
-      node: ast,
-      tooltipOperatorKey: ast.opName,
-      expectedInputTypes: operatorMeta.inputTypes,
-      expectedOutputType:
-        signatureTypes.length > 0
-          ? signatureTypes[signatureTypes.length - 1]
-          : operatorMeta.outputType,
-      forceOperatorTabActive: true,
-      workspaceMode: "pattern",
-    };
-
-    const fullStep = {
-      ...step,
-      variableId,
-      tooltip: buildStepTooltip(step, variableId),
-    };
-    const nodeComment = toStepComment(getNodeComment(ast));
-    if (nodeComment) fullStep.comment = nodeComment;
-    return [fullStep];
-  }
-
-  let delaySimulation: ReturnType<typeof simulateDocument> | undefined;
-  let delaySimulationError: string | undefined;
-  try {
-    delaySimulation = simulateDocument(ast, props.targetTick ?? 0);
-  } catch (error) {
-    delaySimulationError =
-      error instanceof Error ? error.message : String(error);
-  }
-
-  const result: VisualStep[] = [];
-  const seen = new Map<TypeAST.AST, VisualCardRef>();
-  const contentSeen = new Map<string, VisualCardRef>();
-  let cardCount = 0;
-
-  const attachDefinitionComment = (
-    card: VisualCardRef,
-    comments: string[] | undefined
-  ): void => {
-    const comment = toStepComment(comments);
-    if (!comment) return;
-    const step = result.find((s) => s.variableId === card.variableId);
-    if (step && step.comment === undefined) step.comment = comment;
-  };
-
-  const visit = (ast: TypeAST.AST, forceNew = false): VisualCardRef => {
-    if (seen.has(ast)) return seen.get(ast)!;
-
-    const contentKey = astContentKey(ast);
-    const existing = contentSeen.get(contentKey);
-    if (existing && !forceNew) {
-      seen.set(ast, existing);
-      return existing;
-    }
-
-    const nextName = getCardName(ast);
-    const register = (
-      step: Omit<VisualStep, "id" | "variableId" | "tooltip">
-    ): VisualCardRef => {
-      const stepId = `step-${result.length + 1}`;
-      const getsLabeller =
-        props.labeller === true &&
-        (step.sourceType === "Reader" ||
-          step.sourceType === "Materialize" ||
-          step.sourceType === "Proxy" ||
-          step.sourceType === "Delay");
-      const variableId = props.startVariableId + cardCount;
-      cardCount += 1;
-
-      const partId =
-        step.sourceType === "Reader"
-          ? getReaderPartIdForStep(
-              [...result, step],
-              result.length,
-              props.startVariableId
-            )
-          : step.sourceType === "Proxy"
-            ? getProxyPartIdForStep(
-                [...result, step],
-                result.length,
-                props.startVariableId
-              )
-            : undefined;
-      const tooltip = buildStepTooltip(
-        getsLabeller ? { ...step, output: "" } : step,
-        variableId,
-        partId
-      );
-      const labelTooltip = getsLabeller
-        ? buildStepTooltip(step, variableId, partId)
-        : tooltip;
-      const fullStep = {
-        ...step,
-        id: stepId,
-        variableId,
-        tooltip,
+      const toStepComment = (
+        comments: string[] | undefined
+      ): string | undefined => {
+        if (!comments) return undefined;
+        const text = comments
+          .map((line) => line.replace(/^--\s*/, "").trim())
+          .filter((line) => line !== "")
+          .join("\n");
+        return text === "" ? undefined : text;
       };
-      result.push(fullStep);
-      const nodeComment = toStepComment(getNodeComment(step.node));
-      if (nodeComment && fullStep.comment === undefined) {
-        fullStep.comment = nodeComment;
-      }
-      const card = {
-        name: fullStep.output,
-        type:
-          step.sourceType === "Operator"
-            ? "Operator"
-            : step.sourceType === "Reader" && step.node?.type === "Reader"
-              ? (getStepActualOutputType(fullStep) as TypeAST.AST["type"])
-              : step.sourceType === "Curry" && step.node
-                ? flattenAnonymousBaseOperatorApplication(step.node)
-                    ?.fullyApplied
-                  ? (getStepActualOutputType(fullStep) as TypeAST.AST["type"])
-                  : "Operator"
-                : (getStepActualOutputType(fullStep) as TypeAST.AST["type"]),
-        variableId,
-        tooltip,
-        node: step.node,
-      };
-      seen.set(ast, card);
-      contentSeen.set(contentKey, card);
-      if (getsLabeller) {
-        const resultCard =
-          step.sourceType === "Materialize"
-            ? getMaterializerResultCard(fullStep)
-            : step.sourceType === "Proxy"
-              ? getProxyResultCard(fullStep, { partId })
-              : step.sourceType === "Delay"
-                ? getDelayResultCard(fullStep)
-                : undefined;
-        const labellerCard = {
-          ...card,
-          type: (resultCard?.type ?? card.type) as TypeAST.AST["type"],
-          tooltip: resultCard?.tooltip ?? labelTooltip,
-        };
-        result.push({
-          id: `${stepId}-labeller`,
-          title: localize("ui.common.visual.labeller"),
-          searchLabel: localize("ui.common.visual.labeller"),
-          panelLabel: localize("ui.common.visual.labeller"),
-          symbol: "L",
-          kind: "labeller",
-          sourceType: labellerCard.type,
-          inputs: [labellerCard],
-          output: fullStep.output,
-          detail: step.detail,
-          node: step.node,
-          variableId,
-          tooltip: labellerCard.tooltip,
-        });
-      }
-      return card;
-    };
 
-    switch (ast.type) {
-      case "NetworkCards": {
-        let lastCard: VisualCardRef | undefined;
-        for (const def of ast.definitions) {
-          lastCard = visit(def.node, true);
-          attachDefinitionComment(lastCard, def.comment);
-        }
-        return lastCard!;
-      }
-      case "Operator": {
+      const isPatternMode = props.operatorPreviewMode === "pattern";
+
+      if (isPatternMode && ast.type === "Operator") {
         const operator = getOperatorDisplay(ast.opName);
-        return register({
+        const operatorMeta = getOperatorTooltipMeta(ast.opName);
+        const signatureTypes = getOperatorValueSignatureTypes(ast.opName);
+        const variableId = props.startVariableId;
+        const step: Omit<VisualStep, "variableId" | "tooltip"> = {
+          id: "operator-pattern-preview",
           title: operator.title,
-          searchLabel: isPatternMode ? "Operator" : operator.searchLabel,
+          searchLabel: "Operator",
           panelLabel: operator.panelLabel,
           symbol: operator.symbol,
-          kind: "operator",
-          sourceType: ast.type,
+          kind: "value",
+          sourceType: "Operator",
           renderPattern: operator.renderPattern,
           inputs: [],
-          output: nextName,
+          output: getCardName(ast),
           detail: ast.opName,
           node: ast,
           tooltipOperatorKey: ast.opName,
-          forceOperatorTabActive: isPatternMode ? true : undefined,
-          workspaceMode: isPatternMode ? "pattern" : "operatorValue",
-        });
+          expectedInputTypes: operatorMeta.inputTypes,
+          expectedOutputType:
+            signatureTypes.length > 0
+              ? signatureTypes[signatureTypes.length - 1]
+              : operatorMeta.outputType,
+          forceOperatorTabActive: true,
+          workspaceMode: "pattern",
+        };
+
+        const fullStep = {
+          ...step,
+          variableId,
+          tooltip: buildStepTooltip(step, variableId),
+        };
+        const nodeComment = toStepComment(getNodeComment(ast));
+        if (nodeComment) fullStep.comment = nodeComment;
+        return [fullStep];
       }
-      case "Curry": {
-        const virtualOperator = getVirtualOperatorDisplay("apply");
-        const flattened = flattenAnonymousBaseOperatorApplication(ast);
 
-        if (flattened?.fullyApplied && flattened.operator.type === "Operator") {
-          const argOutputs = flattened.args.map((a) => visit(a));
-          const finalVarName = ast.varName || getExpandedVarName(ast);
+      let delaySimulation: ReturnType<typeof simulateDocument> | undefined;
+      let delaySimulationError: string | undefined;
+      try {
+        delaySimulation = simulateDocument(ast, props.targetTick ?? 0);
+      } catch (error) {
+        delaySimulationError =
+          error instanceof Error ? error.message : String(error);
+      }
 
-          // Validate input types against operator's expected types
-          let typeError: string | undefined;
-          const opMeta = getOperatorTooltipMeta(flattened.operator.opName);
-          const isArityOne = opMeta.inputTypes.length === 1;
-          for (
-            let i = 0;
-            i < Math.min(opMeta.inputTypes.length, argOutputs.length);
-            i++
-          ) {
-            const expected = opMeta.inputTypes[i]!;
-            const actual: string = argOutputs[i]!.type;
+      const result: VisualStep[] = [];
+      const seen = new Map<TypeAST.AST, VisualCardRef>();
+      const contentSeen = new Map<string, VisualCardRef>();
+      let cardCount = 0;
+
+      const attachDefinitionComment = (
+        card: VisualCardRef,
+        comments: string[] | undefined
+      ): void => {
+        const comment = toStepComment(comments);
+        if (!comment) return;
+        const step = result.find((s) => s.variableId === card.variableId);
+        if (step && step.comment === undefined) step.comment = comment;
+      };
+
+      const visit = (ast: TypeAST.AST, forceNew = false): VisualCardRef => {
+        if (seen.has(ast)) return seen.get(ast)!;
+
+        const contentKey = astContentKey(ast);
+        const existing = contentSeen.get(contentKey);
+        if (existing && !forceNew) {
+          seen.set(ast, existing);
+          return existing;
+        }
+
+        const nextName = getCardName(ast);
+        const register = (
+          step: Omit<VisualStep, "id" | "variableId" | "tooltip">
+        ): VisualCardRef => {
+          const stepId = `step-${result.length + 1}`;
+          const getsLabeller =
+            props.labeller === true &&
+            (step.sourceType === "Reader" ||
+              step.sourceType === "Materialize" ||
+              step.sourceType === "Proxy" ||
+              step.sourceType === "Delay");
+          const variableId = props.startVariableId + cardCount;
+          cardCount += 1;
+
+          const partId =
+            step.sourceType === "Reader"
+              ? getReaderPartIdForStep(
+                  [...result, step],
+                  result.length,
+                  props.startVariableId
+                )
+              : step.sourceType === "Proxy"
+                ? getProxyPartIdForStep(
+                    [...result, step],
+                    result.length,
+                    props.startVariableId
+                  )
+                : undefined;
+          const tooltip = buildStepTooltip(
+            getsLabeller ? { ...step, output: "" } : step,
+            variableId,
+            partId
+          );
+          const labelTooltip = getsLabeller
+            ? buildStepTooltip(step, variableId, partId)
+            : tooltip;
+          const fullStep = {
+            ...step,
+            id: stepId,
+            variableId,
+            tooltip,
+          };
+          result.push(fullStep);
+          const nodeComment = toStepComment(getNodeComment(step.node));
+          if (nodeComment && fullStep.comment === undefined) {
+            fullStep.comment = nodeComment;
+          }
+          const card = {
+            name: fullStep.output,
+            type:
+              step.sourceType === "Operator"
+                ? "Operator"
+                : step.sourceType === "Reader" && step.node?.type === "Reader"
+                  ? (getStepActualOutputType(fullStep) as TypeAST.AST["type"])
+                  : step.sourceType === "Curry" && step.node
+                    ? flattenAnonymousBaseOperatorApplication(step.node)
+                        ?.fullyApplied
+                      ? (getStepActualOutputType(
+                          fullStep
+                        ) as TypeAST.AST["type"])
+                      : "Operator"
+                    : (getStepActualOutputType(
+                        fullStep
+                      ) as TypeAST.AST["type"]),
+            variableId,
+            tooltip,
+            node: step.node,
+          };
+          seen.set(ast, card);
+          contentSeen.set(contentKey, card);
+          if (getsLabeller) {
+            const resultCard =
+              step.sourceType === "Materialize"
+                ? getMaterializerResultCard(fullStep)
+                : step.sourceType === "Proxy"
+                  ? getProxyResultCard(fullStep, { partId })
+                  : step.sourceType === "Delay"
+                    ? getDelayResultCard(fullStep)
+                    : undefined;
+            const labellerCard = {
+              ...card,
+              type: (resultCard?.type ?? card.type) as TypeAST.AST["type"],
+              tooltip: resultCard?.tooltip ?? labelTooltip,
+            };
+            result.push({
+              id: `${stepId}-labeller`,
+              title: localize("ui.common.visual.labeller"),
+              searchLabel: localize("ui.common.visual.labeller"),
+              panelLabel: localize("ui.common.visual.labeller"),
+              symbol: "L",
+              kind: "labeller",
+              sourceType: labellerCard.type,
+              inputs: [labellerCard],
+              output: fullStep.output,
+              detail: step.detail,
+              node: step.node,
+              variableId,
+              tooltip: labellerCard.tooltip,
+            });
+          }
+          return card;
+        };
+
+        switch (ast.type) {
+          case "NetworkCards": {
+            let lastCard: VisualCardRef | undefined;
+            for (const def of ast.definitions) {
+              lastCard = visit(def.node, true);
+              attachDefinitionComment(lastCard, def.comment);
+            }
+            return lastCard!;
+          }
+          case "Operator": {
+            const operator = getOperatorDisplay(ast.opName);
+            return register({
+              title: operator.title,
+              searchLabel: isPatternMode ? "Operator" : operator.searchLabel,
+              panelLabel: operator.panelLabel,
+              symbol: operator.symbol,
+              kind: "operator",
+              sourceType: ast.type,
+              renderPattern: operator.renderPattern,
+              inputs: [],
+              output: nextName,
+              detail: ast.opName,
+              node: ast,
+              tooltipOperatorKey: ast.opName,
+              forceOperatorTabActive: isPatternMode ? true : undefined,
+              workspaceMode: isPatternMode ? "pattern" : "operatorValue",
+            });
+          }
+          case "Curry": {
+            const virtualOperator = getVirtualOperatorDisplay("apply");
+            const flattened = flattenAnonymousBaseOperatorApplication(ast);
+
             if (
-              expected !== "Any" &&
-              expected !== "Operator" &&
-              !isTypeAssignable(actual, expected)
+              flattened?.fullyApplied &&
+              flattened.operator.type === "Operator"
             ) {
-              if (actual === "Any" && isArityOne) {
-                try {
-                  const argOp = ASTtoOperator(flattened.args[i]!) as any;
-                  const sig =
-                    typeof argOp?.getParsedSignature === "function"
-                      ? argOp.getParsedSignature()
-                      : typeof argOp?.getSignatureNode === "function"
-                        ? argOp.getSignatureNode()
-                        : null;
-                  if (sig) {
-                    let hardened = sig.rewrite().getRootType();
-                    if (
-                      hardened === "Any" &&
-                      typeof argOp?.getFn === "function"
-                    ) {
-                      try {
-                        const evaluated = argOp.getFn()(null);
+              const argOutputs = flattened.args.map((a) => visit(a));
+              const finalVarName = ast.varName || getExpandedVarName(ast);
+
+              // Validate input types against operator's expected types
+              let typeError: string | undefined;
+              const opMeta = getOperatorTooltipMeta(flattened.operator.opName);
+              const isArityOne = opMeta.inputTypes.length === 1;
+              for (
+                let i = 0;
+                i < Math.min(opMeta.inputTypes.length, argOutputs.length);
+                i++
+              ) {
+                const expected = opMeta.inputTypes[i]!;
+                const actual: string = argOutputs[i]!.type;
+                if (
+                  expected !== "Any" &&
+                  expected !== "Operator" &&
+                  !isTypeAssignable(actual, expected)
+                ) {
+                  if (actual === "Any" && isArityOne) {
+                    try {
+                      const argOp = ASTtoOperator(flattened.args[i]!) as any;
+                      const sig =
+                        typeof argOp?.getParsedSignature === "function"
+                          ? argOp.getParsedSignature()
+                          : typeof argOp?.getSignatureNode === "function"
+                            ? argOp.getSignatureNode()
+                            : null;
+                      if (sig) {
+                        let hardened = sig.rewrite().getRootType();
                         if (
-                          evaluated != null &&
-                          typeof evaluated.getSignatureNode === "function"
+                          hardened === "Any" &&
+                          typeof argOp?.getFn === "function"
                         ) {
-                          const evalType = evaluated
-                            .getSignatureNode()
-                            .getRootType();
-                          if (evalType !== "Any") {
-                            hardened = evalType;
-                          }
+                          try {
+                            const evaluated = argOp.getFn()(null);
+                            if (
+                              evaluated != null &&
+                              typeof evaluated.getSignatureNode === "function"
+                            ) {
+                              const evalType = evaluated
+                                .getSignatureNode()
+                                .getRootType();
+                              if (evalType !== "Any") {
+                                hardened = evalType;
+                              }
+                            }
+                          } catch {}
                         }
-                      } catch {}
-                    }
-                    if (!isTypeAssignable(hardened, expected)) {
-                      if (hardened === "Any") {
+                        if (!isTypeAssignable(hardened, expected)) {
+                          if (hardened === "Any") {
+                            continue;
+                          }
+                          typeError = `Type mismatch: expected ${expected}, got ${hardened}`;
+                          break;
+                        }
                         continue;
                       }
-                      typeError = `Type mismatch: expected ${expected}, got ${hardened}`;
-                      break;
-                    }
-                    continue;
+                    } catch {}
                   }
-                } catch {}
+                  if (isArityOne || actual !== "Any") {
+                    typeError = `Type mismatch: expected ${expected}, got ${actual}`;
+                    break;
+                  }
+                }
               }
-              if (isArityOne || actual !== "Any") {
-                typeError = `Type mismatch: expected ${expected}, got ${actual}`;
-                break;
+
+              const step = {
+                title: getOperatorDisplay(flattened.operator.opName).title,
+                searchLabel: getOperatorDisplay(flattened.operator.opName)
+                  .searchLabel,
+                symbol: getOperatorDisplay(flattened.operator.opName).symbol,
+                kind: "operator" as const,
+                sourceType: ast.type,
+                renderPattern: getOperatorDisplay(flattened.operator.opName)
+                  .renderPattern,
+                inputs: argOutputs,
+                output: finalVarName,
+                detail: flattened.operator.opName,
+                node: ast,
+                tooltipOperatorKey: getCurryTooltipKey(flattened.args.length),
+                typeError,
+              };
+              const finalCard = register(step);
+              seen.set(ast, finalCard);
+              return finalCard;
+            }
+
+            const chunks = getExpandedCurryChunks(ast);
+
+            let currentBaseOutput = visit(ast.base);
+            let finalCard = currentBaseOutput;
+
+            for (const chunk of chunks) {
+              const stepBase = chunk.node.base;
+              const argOutputs = chunk.args.map((a) => visit(a));
+              const step = {
+                title:
+                  stepBase.type === "Operator"
+                    ? getOperatorDisplay(stepBase.opName).title
+                    : virtualOperator.title,
+                searchLabel: virtualOperator.searchLabel,
+                symbol: virtualOperator.symbol,
+                kind: "operator" as const,
+                sourceType: chunk.node.type,
+                renderPattern:
+                  stepBase.type === "Operator"
+                    ? getOperatorDisplay(stepBase.opName).renderPattern
+                    : virtualOperator.renderPattern,
+                inputs: [currentBaseOutput, ...argOutputs],
+                output: chunk.node.varName!,
+                node: chunk.node,
+                tooltipOperatorKey: getCurryTooltipKey(chunk.args.length),
+              };
+
+              finalCard = register(step);
+              currentBaseOutput = finalCard;
+            }
+
+            seen.set(ast, finalCard);
+            return finalCard;
+          }
+          case "Pipe": {
+            const virtualOperator = getVirtualOperatorDisplay("pipe");
+            return register({
+              title: virtualOperator.title,
+              searchLabel: virtualOperator.searchLabel,
+              symbol: virtualOperator.symbol,
+              kind: "operator",
+              sourceType: ast.type,
+              renderPattern: virtualOperator.renderPattern,
+              inputs: [visit(ast.op1), visit(ast.op2)],
+              output: nextName,
+              node: ast,
+              tooltipOperatorKey: "OPERATOR_PIPE",
+            });
+          }
+          case "Pipe2": {
+            const virtualOperator = getVirtualOperatorDisplay("pipe2");
+            return register({
+              title: virtualOperator.title,
+              searchLabel: virtualOperator.searchLabel,
+              symbol: virtualOperator.symbol,
+              kind: "operator",
+              sourceType: ast.type,
+              renderPattern: virtualOperator.renderPattern,
+              inputs: [visit(ast.op1), visit(ast.op2), visit(ast.op3)],
+              output: nextName,
+              node: ast,
+              tooltipOperatorKey: "OPERATOR_PIPE2",
+            });
+          }
+          case "Flip": {
+            const virtualOperator = getVirtualOperatorDisplay("flip");
+            return register({
+              title: virtualOperator.title,
+              searchLabel: virtualOperator.searchLabel,
+              symbol: virtualOperator.symbol,
+              kind: "operator",
+              sourceType: ast.type,
+              renderPattern: virtualOperator.renderPattern,
+              inputs: [visit(ast.arg)],
+              output: nextName,
+              node: ast,
+              tooltipOperatorKey: "OPERATOR_FLIP",
+            });
+          }
+          case "List": {
+            const elementCards = ast.value.map((a) => visit(a));
+            return register({
+              title: "List",
+              searchLabel: "List",
+              symbol: "[]",
+              kind: "value",
+              sourceType: ast.type,
+              inputs: elementCards,
+              output: nextName,
+              node: ast,
+            });
+          }
+          case "Dynamic":
+          case "Static":
+            return visit(ast.value);
+          case "Materialize": {
+            const abstraction = abstractDynamicParts(ast.value);
+            const lambdaCard = visit(abstraction.lambda);
+
+            let finalCard = register({
+              title: "Materialize",
+              searchLabel: "Materialize",
+              panelLabel: localize("ui.common.visual.materializer"),
+              symbol: "M",
+              kind: "value",
+              sourceType: "Materialize",
+              inputs: [lambdaCard],
+              output: nextName,
+              detail: abstraction.params.length > 0 ? "lambda" : undefined,
+              node: ast,
+            });
+
+            for (const param of abstraction.params) {
+              const leafCard = visit(param.node, true);
+              const applyDisplay = getVirtualOperatorDisplay("apply");
+              finalCard = register({
+                title: applyDisplay.title,
+                searchLabel: applyDisplay.searchLabel,
+                symbol: applyDisplay.symbol,
+                kind: "operator",
+                sourceType: "Curry",
+                renderPattern: applyDisplay.renderPattern,
+                inputs: [finalCard, leafCard],
+                output: getCardName(ast.value),
+                node: ast.value,
+                tooltipOperatorKey: getCurryTooltipKey(1),
+              });
+            }
+
+            seen.set(ast, finalCard);
+            return finalCard;
+          }
+          case "Proxy": {
+            const inputCard =
+              ast.value === undefined ? undefined : visit(ast.value);
+            return register({
+              title: localize("ui.common.visual.proxy"),
+              searchLabel: localize("ui.common.visual.proxy"),
+              panelLabel: localize("ui.common.visual.proxy"),
+              symbol: "P",
+              kind: "value",
+              sourceType: ast.type,
+              inputs: inputCard === undefined ? [] : [inputCard],
+              output: nextName,
+              node: ast,
+            });
+          }
+          case "Delay": {
+            const inputCard = visit(ast.value);
+            const simulation = delaySimulation?.byNode.get(ast);
+            const error = simulation?.error ?? delaySimulationError;
+            return register({
+              title: "Delay",
+              searchLabel: "Delay",
+              panelLabel: localize("ui.common.visual.delayer"),
+              symbol: "D",
+              kind: "value",
+              sourceType: ast.type,
+              inputs: [inputCard],
+              output: nextName,
+              node: ast,
+              typeError: error,
+              delayHistory: simulation?.history ?? [],
+              delayError: error,
+              delayTick: simulation?.tick ?? 0,
+              delayInterval: delayInterval(ast),
+              delayCapacity: delayCapacity(ast),
+              delayFrozen: simulation?.frozen ?? false,
+            });
+          }
+          case "Reader": {
+            const readerClass = getReaderClassByTypeName(ast.value.reader);
+            let typeError: string | undefined;
+            if (ast.value.simulatedOutput) {
+              const aspect = readerClass?.aspects[ast.value.aspect];
+              if (aspect?.signature && aspect.signature.length > 0) {
+                const aspectName = readerClass
+                  ? getAspectStrings(readerClass.shortName, ast.value.aspect)
+                      .fullDisplayName
+                  : ast.value.aspect;
+                typeError = `${aspectName} does not support an overridden simulatedValue.`;
+              } else {
+                const expected = aspect?.outputType ?? "Any";
+                const actual = ast.value.simulatedOutput.type;
+                if (!isTypeAssignable(actual, expected)) {
+                  typeError = `Expected output type ${expected}, got simulatedOutput type ${actual}`;
+                }
               }
             }
+            return register({
+              title: readerClass?.shortName ?? ast.value.reader,
+              searchLabel: getValueTypeSearchLabel(ast.type),
+              panelLabel: readerClass?.typeName ?? ast.value.reader,
+              symbol: readerClass?.shortName ?? "R",
+              kind: "value",
+              sourceType: ast.type,
+              inputs: [],
+              output: nextName,
+              detail: ast.value.aspect,
+              node: ast,
+              typeError,
+            });
           }
-
-          const step = {
-            title: getOperatorDisplay(flattened.operator.opName).title,
-            searchLabel: getOperatorDisplay(flattened.operator.opName)
-              .searchLabel,
-            symbol: getOperatorDisplay(flattened.operator.opName).symbol,
-            kind: "operator" as const,
-            sourceType: ast.type,
-            renderPattern: getOperatorDisplay(flattened.operator.opName)
-              .renderPattern,
-            inputs: argOutputs,
-            output: finalVarName,
-            detail: flattened.operator.opName,
-            node: ast,
-            tooltipOperatorKey: getCurryTooltipKey(flattened.args.length),
-            typeError,
-          };
-          const finalCard = register(step);
-          seen.set(ast, finalCard);
-          return finalCard;
-        }
-
-        const chunks = getExpandedCurryChunks(ast);
-
-        let currentBaseOutput = visit(ast.base);
-        let finalCard = currentBaseOutput;
-
-        for (const chunk of chunks) {
-          const stepBase = chunk.node.base;
-          const argOutputs = chunk.args.map((a) => visit(a));
-          const step = {
-            title:
-              stepBase.type === "Operator"
-                ? getOperatorDisplay(stepBase.opName).title
-                : virtualOperator.title,
-            searchLabel: virtualOperator.searchLabel,
-            symbol: virtualOperator.symbol,
-            kind: "operator" as const,
-            sourceType: chunk.node.type,
-            renderPattern:
-              stepBase.type === "Operator"
-                ? getOperatorDisplay(stepBase.opName).renderPattern
-                : virtualOperator.renderPattern,
-            inputs: [currentBaseOutput, ...argOutputs],
-            output: chunk.node.varName!,
-            node: chunk.node,
-            tooltipOperatorKey: getCurryTooltipKey(chunk.args.length),
-          };
-
-          finalCard = register(step);
-          currentBaseOutput = finalCard;
-        }
-
-        seen.set(ast, finalCard);
-        return finalCard;
-      }
-      case "Pipe": {
-        const virtualOperator = getVirtualOperatorDisplay("pipe");
-        return register({
-          title: virtualOperator.title,
-          searchLabel: virtualOperator.searchLabel,
-          symbol: virtualOperator.symbol,
-          kind: "operator",
-          sourceType: ast.type,
-          renderPattern: virtualOperator.renderPattern,
-          inputs: [visit(ast.op1), visit(ast.op2)],
-          output: nextName,
-          node: ast,
-          tooltipOperatorKey: "OPERATOR_PIPE",
-        });
-      }
-      case "Pipe2": {
-        const virtualOperator = getVirtualOperatorDisplay("pipe2");
-        return register({
-          title: virtualOperator.title,
-          searchLabel: virtualOperator.searchLabel,
-          symbol: virtualOperator.symbol,
-          kind: "operator",
-          sourceType: ast.type,
-          renderPattern: virtualOperator.renderPattern,
-          inputs: [visit(ast.op1), visit(ast.op2), visit(ast.op3)],
-          output: nextName,
-          node: ast,
-          tooltipOperatorKey: "OPERATOR_PIPE2",
-        });
-      }
-      case "Flip": {
-        const virtualOperator = getVirtualOperatorDisplay("flip");
-        return register({
-          title: virtualOperator.title,
-          searchLabel: virtualOperator.searchLabel,
-          symbol: virtualOperator.symbol,
-          kind: "operator",
-          sourceType: ast.type,
-          renderPattern: virtualOperator.renderPattern,
-          inputs: [visit(ast.arg)],
-          output: nextName,
-          node: ast,
-          tooltipOperatorKey: "OPERATOR_FLIP",
-        });
-      }
-      case "List": {
-        const elementCards = ast.value.map((a) => visit(a));
-        return register({
-          title: "List",
-          searchLabel: "List",
-          symbol: "[]",
-          kind: "value",
-          sourceType: ast.type,
-          inputs: elementCards,
-          output: nextName,
-          node: ast,
-        });
-      }
-      case "Dynamic":
-      case "Static":
-        return visit(ast.value);
-      case "Materialize": {
-        const abstraction = abstractDynamicParts(ast.value);
-        const lambdaCard = visit(abstraction.lambda);
-
-        let finalCard = register({
-          title: "Materialize",
-          searchLabel: "Materialize",
-          panelLabel: localize("ui.common.visual.materializer"),
-          symbol: "M",
-          kind: "value",
-          sourceType: "Materialize",
-          inputs: [lambdaCard],
-          output: nextName,
-          detail: abstraction.params.length > 0 ? "lambda" : undefined,
-          node: ast,
-        });
-
-        for (const param of abstraction.params) {
-          const leafCard = visit(param.node, true);
-          const applyDisplay = getVirtualOperatorDisplay("apply");
-          finalCard = register({
-            title: applyDisplay.title,
-            searchLabel: applyDisplay.searchLabel,
-            symbol: applyDisplay.symbol,
-            kind: "operator",
-            sourceType: "Curry",
-            renderPattern: applyDisplay.renderPattern,
-            inputs: [finalCard, leafCard],
-            output: getCardName(ast.value),
-            node: ast.value,
-            tooltipOperatorKey: getCurryTooltipKey(1),
-          });
-        }
-
-        seen.set(ast, finalCard);
-        return finalCard;
-      }
-      case "Proxy": {
-        const inputCard =
-          ast.value === undefined ? undefined : visit(ast.value);
-        return register({
-          title: localize("ui.common.visual.proxy"),
-          searchLabel: localize("ui.common.visual.proxy"),
-          panelLabel: localize("ui.common.visual.proxy"),
-          symbol: "P",
-          kind: "value",
-          sourceType: ast.type,
-          inputs: inputCard === undefined ? [] : [inputCard],
-          output: nextName,
-          node: ast,
-        });
-      }
-      case "Delay": {
-        const inputCard = visit(ast.value);
-        const simulation = delaySimulation?.byNode.get(ast);
-        const error = simulation?.error ?? delaySimulationError;
-        return register({
-          title: "Delay",
-          searchLabel: "Delay",
-          panelLabel: localize("ui.common.visual.delayer"),
-          symbol: "D",
-          kind: "value",
-          sourceType: ast.type,
-          inputs: [inputCard],
-          output: nextName,
-          node: ast,
-          typeError: error,
-          delayHistory: simulation?.history ?? [],
-          delayError: error,
-          delayTick: simulation?.tick ?? 0,
-          delayInterval: delayInterval(ast),
-          delayCapacity: delayCapacity(ast),
-          delayFrozen: simulation?.frozen ?? false,
-        });
-      }
-      case "Reader": {
-        const readerClass = getReaderClassByTypeName(ast.value.reader);
-        let typeError: string | undefined;
-        if (ast.value.simulatedOutput) {
-          const aspect = readerClass?.aspects[ast.value.aspect];
-          if (aspect?.signature && aspect.signature.length > 0) {
-            const aspectName = readerClass
-              ? getAspectStrings(readerClass.shortName, ast.value.aspect)
-                  .fullDisplayName
-              : ast.value.aspect;
-            typeError = `${aspectName} does not support an overridden simulatedValue.`;
-          } else {
-            const expected = aspect?.outputType ?? "Any";
-            const actual = ast.value.simulatedOutput.type;
-            if (!isTypeAssignable(actual, expected)) {
-              typeError = `Expected output type ${expected}, got simulatedOutput type ${actual}`;
+          default: {
+            if (ast.type === "Variable" && ast.opaque === true) {
+              const listNode = parseOpaqueListLiteral(ast);
+              if (listNode) {
+                const listCard = visit(listNode, forceNew);
+                seen.set(ast, listCard);
+                return listCard;
+              }
+              const opKey = resolveOpaqueOperatorKey(ast.label ?? "");
+              if (opKey) {
+                const operator = getOperatorDisplay(opKey);
+                return register({
+                  title: operator.title,
+                  searchLabel: "Operator",
+                  panelLabel: operator.panelLabel,
+                  symbol: operator.symbol,
+                  kind: "operator",
+                  sourceType: "Operator",
+                  renderPattern: operator.renderPattern,
+                  inputs: [],
+                  output: nextName,
+                  detail: opKey,
+                  node: ast,
+                  tooltipOperatorKey: opKey,
+                  forceOperatorTabActive: isPatternMode ? true : undefined,
+                  workspaceMode: isPatternMode ? "pattern" : "operatorValue",
+                });
+              }
             }
+            if (ast.type === "Variable" && ast.opaque === true) {
+              const label = (ast.label ?? "").trim();
+              const opaqueType = getOpaqueAtomType(ast);
+              if (opaqueType === "Operator") {
+                return register({
+                  title: label,
+                  searchLabel: "Operator",
+                  symbol: "#",
+                  kind: "value",
+                  sourceType: "Operator",
+                  inputs: [],
+                  output: nextName,
+                  detail: label,
+                  node: ast,
+                });
+              }
+              return register({
+                title: opaqueType,
+                searchLabel: getValueTypeSearchLabel(opaqueType),
+                symbol:
+                  opaqueType === "String"
+                    ? "S"
+                    : opaqueType === "Boolean"
+                      ? "T"
+                      : opaqueType === "NBT"
+                        ? "{}"
+                        : opaqueType === "List"
+                          ? "[]"
+                          : "#",
+                kind: "value",
+                sourceType: opaqueType,
+                inputs: [],
+                output: nextName,
+                detail: primitiveDetail(ast),
+                node: ast,
+              });
+            }
+            return register({
+              title: ast.type,
+              searchLabel: getValueTypeSearchLabel(ast.type),
+              symbol:
+                ast.type === "String"
+                  ? "S"
+                  : ast.type === "Boolean"
+                    ? "T"
+                    : ast.type === "NBT"
+                      ? "{}"
+                      : "#",
+              kind: "value",
+              sourceType: ast.type,
+              inputs: [],
+              output: nextName,
+              detail: primitiveDetail(ast),
+              node: ast,
+            });
           }
         }
-        return register({
-          title: readerClass?.shortName ?? ast.value.reader,
-          searchLabel: getValueTypeSearchLabel(ast.type),
-          panelLabel: readerClass?.typeName ?? ast.value.reader,
-          symbol: readerClass?.shortName ?? "R",
-          kind: "value",
-          sourceType: ast.type,
-          inputs: [],
-          output: nextName,
-          detail: ast.value.aspect,
-          node: ast,
-          typeError,
-        });
-      }
-      default:
-        return register({
-          title: ast.type,
-          searchLabel: getValueTypeSearchLabel(ast.type),
-          symbol:
-            ast.type === "String"
-              ? "S"
-              : ast.type === "Boolean"
-                ? "T"
-                : ast.type === "NBT"
-                  ? "{}"
-                  : "#",
-          kind: "value",
-          sourceType: ast.type,
-          inputs: [],
-          output: nextName,
-          detail: primitiveDetail(ast),
-          node: ast,
-        });
+      };
+
+      visit(ast);
+      return result;
     }
-  };
-
-  visit(ast);
-  return result;
-});
+  )
+);
 
 const getOperatorValueSignatureTypes = (opName: TypeOperatorKey): string[] => {
   const operatorClass = operatorRegistry[
     opName as keyof typeof operatorRegistry
   ] as unknown as OperatorClassLike | undefined;
 
-  if (!operatorClass) return [];
+  if (!operatorClass) {
+    return String(opName ?? "").trim() ? ["Any", "Any", "Any"] : [];
+  }
 
   const operator = new operatorClass(false);
   const signature = new ParsedSignature(
@@ -2653,32 +2810,52 @@ const operatorListEntries = Object.entries(operatorRegistry).filter(
     typeof value === "function" && value.prototype instanceof BaseOperator
 ) as [string, OperatorClassLike][];
 
+interface OperatorListSearchEntry {
+  symbol: string;
+  tabKind: "operator";
+  matchString: string;
+  registryKey: string;
+  color: string;
+  searchText: string[];
+}
+
+let cachedOperatorListEntries: OperatorListSearchEntry[] | undefined;
+
+const getOperatorListEntries = (): OperatorListSearchEntry[] => {
+  if (cachedOperatorListEntries) return cachedOperatorListEntries;
+  cachedOperatorListEntries = operatorListEntries.map(
+    ([registryKey, operatorClass]) => {
+      const instance = new operatorClass(false);
+      const fullName = instance.getFullDisplayName().toLowerCase();
+      const symbol = (operatorClass.symbol ?? "").toLowerCase();
+      const operatorName = (operatorClass.operatorName ?? "").toLowerCase();
+      return {
+        symbol: operatorClass.symbol ?? "",
+        tabKind: "operator" as const,
+        matchString: operatorName,
+        registryKey,
+        color: getTypeColor(
+          instance.getParsedSignature().getOutput(-1).getRootType()
+        ),
+        searchText: [fullName, symbol, operatorName],
+      };
+    }
+  );
+  return cachedOperatorListEntries;
+};
+
 const getVisibleListEntries = (step: VisualStep): VisibleListEntry[] => {
   const search = step.searchLabel.trim().toLowerCase();
   const valueTypeEntries = getValueTypeDisplayEntries().filter(
     (entry) => !search || entry.matchString.includes(search)
   );
 
-  const operatorEntries = operatorListEntries
-    .filter(([, operatorClass]) => {
-      const fullName = new operatorClass(false)
-        .getFullDisplayName()
-        .toLowerCase();
-      const symbol = (operatorClass.symbol ?? "").toLowerCase();
-      const operatorName = (operatorClass.operatorName ?? "").toLowerCase();
-      return (
-        fullName.includes(search) ||
-        symbol.includes(search) ||
-        operatorName.includes(search)
-      );
-    })
-    .map(([registryKey, operatorClass]) => ({
-      symbol: operatorClass.symbol ?? "",
-      tabKind: "operator" as const,
-      matchString: (operatorClass.operatorName ?? "").toLowerCase(),
-      registryKey,
-      color: getTypeColor(getOperatorOutputType(operatorClass)),
-    }));
+  const operatorEntries = getOperatorListEntries()
+    .filter(
+      (entry) =>
+        !search || entry.searchText.some((text) => text.includes(search))
+    )
+    .map(({ searchText: _searchText, ...entry }) => entry);
 
   const filtered = [...valueTypeEntries, ...operatorEntries]
     .sort((a, b) => {
@@ -2707,14 +2884,23 @@ const getVisibleListEntries = (step: VisualStep): VisibleListEntry[] => {
             entry.registryKey === step.detail,
     }));
 
+  if (filtered.length === 0) {
+    return getValueTypeDisplayEntries()
+      .slice(0, 10)
+      .map((entry, index) => ({
+        symbol: entry.symbol,
+        tabKind: entry.tabKind,
+        color: entry.color,
+        registryKey: entry.registryKey,
+        active: index === 0,
+      }));
+  }
+
   if (filtered.some((entry) => entry.active)) {
     return filtered;
   }
 
-  if (filtered.length > 0) {
-    filtered[0]!.active = true;
-  }
-
+  filtered[0]!.active = true;
   return filtered;
 };
 

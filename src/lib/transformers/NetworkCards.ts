@@ -12,6 +12,7 @@ import { StructuralParseError } from "lib/transformers/parseErrors";
 
 export const isVarRefNode = (node: TypeAST.AST): node is TypeAST.Variable =>
   node.type === "Variable" &&
+  node.opaque !== true &&
   (node.id !== undefined || node.label !== undefined);
 
 export const varRefName = (node: TypeAST.Variable): `@${string}` => {
@@ -65,7 +66,7 @@ export const astContentKey = (ast: TypeAST.AST): string => {
     case "Variable":
       return `Variable:${ast.id ?? ""}:${ast.label ?? ""}:${ast.valueType ?? ""}${
         ast.promise === true ? ":promise" : ""
-      }`;
+      }${ast.opaque === true ? ":opaque" : ""}`;
     case "String":
       return `String:${ast.value}`;
     case "Boolean":

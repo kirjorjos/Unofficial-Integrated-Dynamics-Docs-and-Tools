@@ -48,18 +48,19 @@ test.describe("transformersPageInputDocs", () => {
     }
   });
 
-  test("testSixTabsWithOverviewSelectedAndArrowKeyNavigation", async ({
+  test("testSevenTabsWithOverviewSelectedAndArrowKeyNavigation", async ({
     page,
   }) => {
     await openDocs(page);
 
     const tabs = page.locator(".input-docs-tab");
-    await expect(tabs).toHaveCount(6);
+    await expect(tabs).toHaveCount(7);
     await expect(tabs).toHaveText([
       "Overview",
       "Expanded",
       "Code Line",
       "Condensed",
+      "ML",
       "SNBT",
       "Visual",
     ]);
@@ -71,9 +72,32 @@ test.describe("transformersPageInputDocs", () => {
     await expect(tabs.nth(1)).toBeFocused();
 
     await page.keyboard.press("End");
-    await expect(tabs.nth(5)).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.nth(6)).toHaveAttribute("aria-selected", "true");
     await expect(page.locator(".input-docs-panel")).toContainText(
       "in-game card"
+    );
+  });
+
+  test("testMlTabDocumentsLegacySyntaxAndLoadsExamples", async ({ page }) => {
+    await openDocs(page, "ML");
+
+    const panel = page.locator(".input-docs-panel");
+    await expect(panel).toContainText("Definitions");
+    await expect(panel).toContainText("Application");
+    await expect(panel).toContainText("Lambdas");
+    await expect(panel).toContainText("Values");
+    await expect(panel).toContainText("Reserved names");
+    await expect(panel).toContainText("Comments");
+
+    await page
+      .locator("button.input-docs-example-concrete", {
+        hasText: "let x = 1;",
+      })
+      .first()
+      .click();
+
+    await expect(inputBox(page)).toHaveValue(
+      "# a single value definition\nlet x = 1;"
     );
   });
 
@@ -364,7 +388,7 @@ test.describe("transformersPageInputDocs", () => {
 
       await expect(page.locator(".input-docs-body")).toBeHidden();
       const tabs = page.locator(".input-docs-tab");
-      await expect(tabs).toHaveCount(6);
+      await expect(tabs).toHaveCount(7);
       await expect(tabs.first()).toHaveText("Overview");
       await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
 
@@ -374,7 +398,7 @@ test.describe("transformersPageInputDocs", () => {
         "open",
         ""
       );
-      expect(new URL(page.url()).searchParams.get("docs")).toBe("6");
+      expect(new URL(page.url()).searchParams.get("docs")).toBe("7");
     }
   });
 

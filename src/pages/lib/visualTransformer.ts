@@ -5,6 +5,7 @@ import {
   flattenAnonymousBaseOperatorApplication,
 } from "lib/transformers/helpers";
 import { ASTtoOperator } from "lib/transformers/Operator";
+import { getOpaqueAtomTypeLabel } from "lib/transformers/opaqueAtomType";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { localizeUi } from "lib/i18n/ui";
 import {
@@ -173,8 +174,13 @@ export const VALUE_TYPE_TOOLTIP_META: Record<string, ValueTypeTooltipMeta> = {
   },
 };
 
+export function getOpaqueAtomType(node: TypeAST.Variable): TypeAST.AST["type"] {
+  return getOpaqueAtomTypeLabel(node.label ?? "");
+}
+
 export function getValueTypeMeta(typeName: string): ValueTypeTooltipMeta {
-  const meta = VALUE_TYPE_TOOLTIP_META[typeName];
+  const meta =
+    VALUE_TYPE_TOOLTIP_META[typeName === "Variable" ? "Operator" : typeName];
 
   if (!meta) {
     return { label: typeName, colorCode: "§f" };
@@ -219,7 +225,9 @@ export function getOperatorValueSignatureTypes(
   opName: TypeOperatorKey
 ): string[] {
   const operatorClass = getOperatorClass(opName);
-  if (!operatorClass) return [];
+  if (!operatorClass) {
+    return String(opName ?? "").trim() ? ["Any", "Any", "Any"] : [];
+  }
 
   const operator = new operatorClass(false);
   const signature = new ParsedSignature(
@@ -258,6 +266,11 @@ export function getStepActualOutputType(step: {
   tooltipOperatorKey?: string;
   node?: TypeAST.AST;
 }): string {
+  if (step.sourceType === "Variable") {
+    return step.node?.type === "Variable"
+      ? getOpaqueAtomType(step.node)
+      : "Operator";
+  }
   if (step.sourceType === "Materialize") {
     return "Operator";
   }

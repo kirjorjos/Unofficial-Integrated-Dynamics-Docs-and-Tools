@@ -65,6 +65,13 @@ describe("TestFormatDetection", () => {
     ],
     ["Materialize(InventoryReader(0).inventoryCount)", "condensed"],
     ["Materialize(numberAdd(1, 2))\n3", "condensed"],
+    ["let x = 1;", "ml"],
+    ["let x = 1;\nlet y = 2;", "ml"],
+    ["fun", "ml"],
+    ["# comment only", "ml"],
+    ["// note\nlet x = 1;", "ml"],
+    ["/* note */ let x = 1;", "ml"],
+    ["\ufefflet x = 1;", "ml"],
   ] as const)("detectInputFormat%jReturns%s", (input, expected) => {
     expect(detectInputFormat(input)).toBe(expected);
   });
