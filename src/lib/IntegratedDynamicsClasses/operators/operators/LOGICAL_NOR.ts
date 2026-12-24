@@ -9,28 +9,9 @@ export class OPERATOR_LOGICAL_NOR extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:logical_nor" as const;
   static override numericID = 111;
-  static override nicknames = [
-    "booleanNor",
-    "logicalNor",
-    "nor",
-    "boolean_nor",
-    "logical_nor",
-    "!||",
-  ];
   static override symbol = "!||";
   static override interactName = "booleanNor";
   static override operatorName = "nor" as const;
-  static override displayName = "Nor" as const;
-  static override fullDisplayName = "Logical Nor" as const;
-  static override stringDisplayNames = [
-    "nor",
-    "Nor",
-    "logical nor",
-    "logical Nor",
-    "Logical nor",
-    "Logical Nor",
-  ];
-  static override signatureNames = ["Boolean1", "Boolean2", "Result"];
 
   static override kind = "logical" as const;
   static override renderPattern = "INFIX" as const;

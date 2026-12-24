@@ -1,0 +1,377 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "binary": {
+          "name": {
+            "rawString": "二进制运算",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "二进制{format_s}运算",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "binary": {
+        "and": {
+          "displayName": {
+            "rawString": "按位与",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryAnd",
+              "integerBinaryAnd",
+              "binary_and",
+              "integer_binary_and",
+              "&"
+            ],
+            "entries": {
+              "binaryAnd": null,
+              "integerBinaryAnd": null,
+              "binary_and": null,
+              "integer_binary_and": null,
+              "&": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["binary and"],
+            "entries": {
+              "binary and": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer1", "Integer2", "Masked"],
+            "entries": {
+              "Integer1": null,
+              "Integer2": null,
+              "Masked": null
+            }
+          }
+        },
+        "complement": {
+          "displayName": {
+            "rawString": "补码",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryComplement",
+              "complement",
+              "integerComplement",
+              "binary_complement",
+              "integer_complement",
+              "~0"
+            ],
+            "entries": {
+              "binaryComplement": null,
+              "complement": null,
+              "integerComplement": null,
+              "binary_complement": null,
+              "integer_complement": null,
+              "~0": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["complement", "补码", "binary complement"],
+            "entries": {
+              "complement": null,
+              "补码": {
+                "rawString": "补码",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "binary complement": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Value", "Complement"],
+            "entries": {
+              "Value": {
+                "rawString": "公开值",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Complement": {
+                "rawString": "补码",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "lshift": {
+          "displayName": {
+            "rawString": "左移",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryLshift",
+              "integerLeftShift",
+              "lshift",
+              "binary_lshift",
+              "integer_left_shift",
+              "leftShift",
+              "left_shift",
+              "<<"
+            ],
+            "entries": {
+              "binaryLshift": null,
+              "integerLeftShift": null,
+              "lshift": null,
+              "binary_lshift": null,
+              "integer_left_shift": null,
+              "leftShift": null,
+              "left_shift": null,
+              "<<": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["left shift", "左移", "binary left shift"],
+            "entries": {
+              "left shift": null,
+              "左移": {
+                "rawString": "左移",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "binary left shift": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Shift Amount", "Shifted"],
+            "entries": {
+              "Number": {
+                "rawString": "Number(数值)",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Shift Amount": null,
+              "Shifted": null
+            }
+          }
+        },
+        "or": {
+          "displayName": {
+            "rawString": "按位同或",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryOr",
+              "integerBinaryOr",
+              "binary_or",
+              "integer_binary_or",
+              "|"
+            ],
+            "entries": {
+              "binaryOr": null,
+              "integerBinaryOr": null,
+              "binary_or": null,
+              "integer_binary_or": null,
+              "|": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["binary or"],
+            "entries": {
+              "binary or": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer1", "Integer2", "Combined"],
+            "entries": {
+              "Integer1": null,
+              "Integer2": null,
+              "Combined": null
+            }
+          }
+        },
+        "rshift": {
+          "displayName": {
+            "rawString": "右移",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "右移补一",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "binaryRshift",
+              "integerRightShift",
+              "rshift",
+              "binary_rshift",
+              "integer_right_shift",
+              "rightShift",
+              "right_shift",
+              ">>"
+            ],
+            "entries": {
+              "binaryRshift": null,
+              "integerRightShift": null,
+              "rshift": null,
+              "binary_rshift": null,
+              "integer_right_shift": null,
+              "rightShift": null,
+              "right_shift": null,
+              ">>": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["right shift", "右移", "binary right shift"],
+            "entries": {
+              "right shift": null,
+              "右移": {
+                "rawString": "右移",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "binary right shift": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Shift Amount", "Shifted"],
+            "entries": {
+              "Number": {
+                "rawString": "Number(数值)",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Shift Amount": null,
+              "Shifted": null
+            }
+          }
+        },
+        "rzshift": {
+          "displayName": {
+            "rawString": "右补零",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "右移补零",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "binaryRzshift",
+              "binaryUnsignedRightShift",
+              "integerRzshift",
+              "integerUnsignedRightShift",
+              "rzshift",
+              "binary_rzshift",
+              "binary_unsigned_right_shift",
+              "integer_rzshift",
+              "integer_unsigned_right_shift",
+              "unsignedRightShift",
+              "unsigned_right_shift",
+              ">>>"
+            ],
+            "entries": {
+              "binaryRzshift": null,
+              "binaryUnsignedRightShift": null,
+              "integerRzshift": null,
+              "integerUnsignedRightShift": null,
+              "rzshift": null,
+              "binary_rzshift": null,
+              "binary_unsigned_right_shift": null,
+              "integer_rzshift": null,
+              "integer_unsigned_right_shift": null,
+              "unsignedRightShift": null,
+              "unsigned_right_shift": null,
+              ">>>": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["right zero shift", "右补零", "binary right zero shift"],
+            "entries": {
+              "right zero shift": null,
+              "右补零": {
+                "rawString": "右补零",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "binary right zero shift": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Shift Amount", "Shifted"],
+            "entries": {
+              "Number": {
+                "rawString": "Number(数值)",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Shift Amount": null,
+              "Shifted": null
+            }
+          }
+        },
+        "xor": {
+          "displayName": {
+            "rawString": "按位异或",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryXor",
+              "integerXor",
+              "xor",
+              "binary_xor",
+              "integer_xor",
+              "^"
+            ],
+            "entries": {
+              "binaryXor": null,
+              "integerXor": null,
+              "xor": null,
+              "binary_xor": null,
+              "integer_xor": null,
+              "^": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["xor", "按位异或", "binary xor"],
+            "entries": {
+              "xor": null,
+              "按位异或": {
+                "rawString": "按位异或",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "binary xor": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer1", "Integer2", "Differs"],
+            "entries": {
+              "Integer1": null,
+              "Integer2": null,
+              "Differs": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

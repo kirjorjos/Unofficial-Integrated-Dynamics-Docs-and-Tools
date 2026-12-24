@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
 import { astChildren, mapAst, visitAst } from "lib/transformers/astTraversal";
@@ -301,7 +302,7 @@ const abstractParam = (
   }
 
   ctx.blockers.push(
-    `cannot lower a lambda parameter through a ${body.type} node`
+    localize("message.error.parser.cannot-lower-lambda-param", body.type)
   );
   return body;
 };
@@ -391,7 +392,12 @@ const validateNodes = (node: TypeAST.AST, ctx: LoweringContext): void => {
   const binderStack: TypeAST.LambdaParam[][] = [];
   const visit = (current: TypeAST.AST): void => {
     if (binderStack.length > 0 && isBlockedInsideLambda(current)) {
-      ctx.blockers.push(`a ${current.type} node cannot appear inside a lambda`);
+      ctx.blockers.push(
+        localize(
+          "message.error.parser.node-cannot-appear-in-lambda",
+          current.type
+        )
+      );
       return;
     }
     if (current.type === "Variable") {
@@ -413,14 +419,21 @@ const validateNodes = (node: TypeAST.AST, ctx: LoweringContext): void => {
       const depth = current.binderDepth ?? 0;
       if (depth >= binderStack.length) {
         ctx.blockers.push(
-          `parameter #${current.index + 1} has no enclosing lambda for binder depth ${depth}`
+          localize(
+            "message.error.parser.param-no-enclosing-lambda-lower",
+            current.index + 1,
+            depth
+          )
         );
         return;
       }
       const binder = binderStack[binderStack.length - 1 - depth]!;
       if (current.index < 0 || current.index >= binder.length) {
         ctx.blockers.push(
-          `parameter index ${current.index} is out of range for the enclosing lambda`
+          localize(
+            "message.error.parser.param-index-out-of-range-lower",
+            current.index
+          )
         );
         return;
       }
@@ -429,7 +442,12 @@ const validateNodes = (node: TypeAST.AST, ctx: LoweringContext): void => {
         current.name !== binder[current.index]!.name
       ) {
         ctx.blockers.push(
-          `parameter #${current.index + 1} is named "${current.name}" but its binder calls it "${binder[current.index]!.name}"`
+          localize(
+            "message.error.parser.param-name-mismatch-lower",
+            current.index + 1,
+            current.name,
+            binder[current.index]!.name
+          )
         );
       }
       return;
@@ -443,12 +461,16 @@ const assertNoLambdaLeft = (ready: TypeAST.AST): void => {
   visitAst(ready, (node) => {
     if (node.type === "Lambda") {
       throw new StructuralParseError(
-        "A lambda could not be lowered and has no card representation"
+        localize(
+          "message.error.parser.a-lambda-could-not-be-lowered-and-has-no-card-repres"
+        )
       );
     }
     if (node.type === "Param") {
       throw new StructuralParseError(
-        "A lambda parameter was used outside of its lambda"
+        localize(
+          "message.error.parser.a-lambda-parameter-was-used-outside-of-its-lambda"
+        )
       );
     }
   });
@@ -460,7 +482,10 @@ export const lowerLambda = (lambda: TypeAST.Lambda): TypeAST.AST => {
   const result = lowerLambdaInternal(lambda, ctx);
   if (ctx.blockers.length > 0) {
     throw new StructuralParseError(
-      `Could not lower the lambda:\n- ${ctx.blockers.join("\n- ")}`
+      localize(
+        "message.error.parser.could-not-lower-the-lambda-s",
+        ctx.blockers.join("\n- ")
+      )
     );
   }
   assertNoLambdaLeft(result);
@@ -482,7 +507,10 @@ export const lowerLambdasInAstWithSteps = (ast: TypeAST.AST): LoweringSteps => {
     const steps = lowerLambdaToSteps(ast, ctx);
     if (ctx.blockers.length > 0) {
       throw new StructuralParseError(
-        `Could not lower the lambda:\n- ${ctx.blockers.join("\n- ")}`
+        localize(
+          "message.error.parser.could-not-lower-the-lambda-s",
+          ctx.blockers.join("\n- ")
+        )
       );
     }
     const ready = steps[steps.length - 1] ?? ast;
@@ -493,7 +521,10 @@ export const lowerLambdasInAstWithSteps = (ast: TypeAST.AST): LoweringSteps => {
   const ready = lowerNodeChildren(ast, ctx);
   if (ctx.blockers.length > 0) {
     throw new StructuralParseError(
-      `Could not lower the lambda:\n- ${ctx.blockers.join("\n- ")}`
+      localize(
+        "message.error.parser.could-not-lower-the-lambda-s",
+        ctx.blockers.join("\n- ")
+      )
     );
   }
   assertNoLambdaLeft(ready);
@@ -512,7 +543,10 @@ export const lowerLambdasInAst = (ast: TypeAST.AST): TypeAST.AST => {
   const result = lowerNodeChildren(ast, ctx);
   if (ctx.blockers.length > 0) {
     throw new StructuralParseError(
-      `Could not lower the lambda:\n- ${ctx.blockers.join("\n- ")}`
+      localize(
+        "message.error.parser.could-not-lower-the-lambda-s",
+        ctx.blockers.join("\n- ")
+      )
     );
   }
   assertNoLambdaLeft(result);
@@ -535,18 +569,27 @@ export const assertValidParamReferences = (ast: TypeAST.AST): void => {
       const depth = node.binderDepth ?? 0;
       if (depth >= binderStack.length) {
         blocker(
-          `Parameter #${node.index + 1} has no enclosing lambda for binder depth ${depth}`
+          localize(
+            "message.error.parser.param-no-enclosing-lambda",
+            node.index + 1,
+            depth
+          )
         );
       }
       const binder = binderStack[binderStack.length - 1 - depth]!;
       if (node.index < 0 || node.index >= binder.length) {
         blocker(
-          `Parameter index ${node.index} is out of range for the enclosing lambda`
+          localize("message.error.parser.param-index-out-of-range", node.index)
         );
       }
       if (node.name !== undefined && node.name !== binder[node.index]!.name) {
         blocker(
-          `Parameter #${node.index + 1} is named "${node.name}" but its binder calls it "${binder[node.index]!.name}"`
+          localize(
+            "message.error.parser.param-name-mismatch",
+            node.index + 1,
+            node.name,
+            binder[node.index]!.name
+          )
         );
       }
       return;

@@ -10,35 +10,9 @@ export class OPERATOR_OBJECT_ENTITY_INVENTORY extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:entity_inventory" as const;
   static override numericID = 22;
-  static override nicknames = [
-    "entityInventory",
-    "entityInventoryContents",
-    "EntityInventoryContents",
-    "entity_inventory",
-    "entity_inventory_contents",
-  ];
   static override symbol = "entity_inventory";
   static override interactName = "entityInventory";
   static override operatorName = "inventory" as const;
-  static override displayName = "Player Inventory" as const;
-  static override fullDisplayName = "Entity Player Inventory" as const;
-  static override stringDisplayNames = [
-    "player inventory",
-    "player Inventory",
-    "Player inventory",
-    "Player Inventory",
-    "entity player inventory",
-    "entity player Inventory",
-    "entity Player inventory",
-    "entity Player Inventory",
-    "Entity player inventory",
-    "Entity player Inventory",
-    "Entity Player inventory",
-    "Entity Player Inventory",
-  ];
-  static override signatureNames = ["Entity", "Inventory"];
-  static override tooltipInfo =
-    "The list of items the player is carrying." as const;
 
   static override kind = "entity" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

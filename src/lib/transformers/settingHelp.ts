@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/docs";
 import type { TransformerSettings } from "lib/transformers/transformerSettings";
 
 export type SettingHelpKey = keyof TransformerSettings;
@@ -9,151 +10,165 @@ export interface SettingHelp {
 
 export const SETTING_HELP: Record<SettingHelpKey, SettingHelp> = {
   initialVariableId: {
-    description: "The ID given to the first card in the output",
+    description: localize(
+      "docs.transformers.settings.initialVariableId.description"
+    ),
   },
   signatureDepth: {
-    description:
-      "Caps how many nested <...> generic levels a signature shows before collapsing to a bare type name. -1 keeps the full, unlimited resolution.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize(
+      "docs.transformers.settings.signatureDepth.description"
+    ),
+    appliesTo: localize("docs.transformers.settings.signatureDepth.appliesTo"),
   },
   depthLabels: {
-    description:
-      "Renders the typeID# labels on type variables (the labeled a<List<b>> form) instead of plain Any.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize("docs.transformers.settings.depthLabels.description"),
+    appliesTo: localize("docs.transformers.settings.depthLabels.appliesTo"),
   },
   arrowGlyph: {
-    description: "Chooses the function-arrow glyph: unicode or ASCII ->.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize("docs.transformers.settings.arrowGlyph.description"),
+    appliesTo: localize("docs.transformers.settings.arrowGlyph.appliesTo"),
   },
   signatureLayout: {
-    description:
-      "Shows each definition's signature on its own line, or inline with the definition.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize(
+      "docs.transformers.settings.signatureLayout.description"
+    ),
+    appliesTo: localize("docs.transformers.settings.signatureLayout.appliesTo"),
   },
   inlinePlacement: {
-    description:
-      "When signatures are inline, places the signature after the definition or before it.",
-    appliesTo:
-      "Only applies to Expanded output, and only when Signature lines is Inline.",
+    description: localize(
+      "docs.transformers.settings.inlinePlacement.description"
+    ),
+    appliesTo: localize("docs.transformers.settings.inlinePlacement.appliesTo"),
   },
   statementLayout: {
-    description:
-      "Joins the ;-separated statements on one line, or puts each statement on its own line with no semicolons.",
-    appliesTo: "Only applies to Code Line and Condensed output.",
+    description: localize(
+      "docs.transformers.settings.statementLayout.description"
+    ),
+    appliesTo: localize("docs.transformers.settings.statementLayout.appliesTo"),
   },
   referenceStyle: {
-    description: "Renders card references as numeric variable IDs or as @refs.",
-    appliesTo: "Only applies to Code Line and Condensed output.",
+    description: localize(
+      "docs.transformers.settings.referenceStyle.description"
+    ),
+    appliesTo: localize("docs.transformers.settings.referenceStyle.appliesTo"),
   },
   expandedRefForm: {
-    description:
-      "For Expanded output, renders card references as @name or as the resolved numeric card id of the definition. Expanded input accepts @name references and @calculation, not numeric @0 references.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize(
+      "docs.transformers.settings.expandedRefForm.description"
+    ),
+    appliesTo: localize("docs.transformers.settings.expandedRefForm.appliesTo"),
   },
   wrap: {
-    description:
-      "Makes every text box either soft-wrap or scroll horizontally.",
+    description: localize("docs.transformers.settings.wrap.description"),
   },
   comments: {
-    description: "Keeps input comments.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize("docs.transformers.settings.comments.description"),
+    appliesTo: localize("docs.transformers.settings.comments.appliesTo"),
   },
   declarationCards: {
-    description:
-      "Obsolete: a standalone operator declaration always creates its card now, wherever it sits. The old setting is still decoded from legacy links but has no effect.",
+    description: localize(
+      "docs.transformers.settings.declarationCards.description"
+    ),
   },
   variableWrapper: {
-    description:
-      'Renders definition names in Variable("name") form instead of bare names.',
-    appliesTo: "Only applies to Expanded output.",
+    description: localize(
+      "docs.transformers.settings.variableWrapper.description"
+    ),
+    appliesTo: localize("docs.transformers.settings.variableWrapper.appliesTo"),
   },
   lambdaParamSugar: {
-    description:
-      "Writes a partially applied operator as the inc x = ... param sugar instead of the point-free form.",
-    appliesTo:
-      "Only applies to Expanded output, and only to the point-free operator chain. A lambda that was written as a lambda keeps its arrow form even when this is on.",
+    description: localize(
+      "docs.transformers.settings.lambdaParamSugar.description"
+    ),
+    appliesTo: localize(
+      "docs.transformers.settings.lambdaParamSugar.appliesTo"
+    ),
   },
   lambdaExpansionSteps: {
-    description:
-      "Prints each definition that contains a lambda as a chain of repeated definitions, from the given lambda to the final point-free form.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize(
+      "docs.transformers.settings.lambdaExpansionSteps.description"
+    ),
+    appliesTo: localize(
+      "docs.transformers.settings.lambdaExpansionSteps.appliesTo"
+    ),
   },
   duplicateNames: {
-    description:
-      "How a name redefined with a different definition is handled: a hard error, or the first definition is kept and the later ones are dropped with a warning.",
+    description: localize(
+      "docs.transformers.settings.duplicateNames.description"
+    ),
   },
   operatorShadow: {
-    description:
-      "What a variable name that matches a built-in operator name does: a hard error, or a warning after which the output uses another name for that operator. The last usable name of an operator can never be shadowed.",
+    description: localize(
+      "docs.transformers.settings.operatorShadow.description"
+    ),
   },
   hardening: {
-    description:
-      "Which hardening logic the signature rendering uses: the In-game logic or the Full hardening logic.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize("docs.transformers.settings.hardening.description"),
+    appliesTo: localize("docs.transformers.settings.hardening.appliesTo"),
   },
   hideOperatorWrappers: {
-    description:
-      "Hides Operator<...> wrappers where the operator-versus-function distinction is not load-bearing.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize(
+      "docs.transformers.settings.hideOperatorWrappers.description"
+    ),
+    appliesTo: localize(
+      "docs.transformers.settings.hideOperatorWrappers.appliesTo"
+    ),
   },
   resolve: {
-    description: "Resolve an Any's type where possible.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize("docs.transformers.settings.resolve.description"),
+    appliesTo: localize("docs.transformers.settings.resolve.appliesTo"),
   },
   preferSourceNames: {
-    description:
-      "Renders operator values with the user provided nickname rahter than the canonical name.",
-    appliesTo: "Only applies to Expanded output.",
+    description: localize(
+      "docs.transformers.settings.preferSourceNames.description"
+    ),
+    appliesTo: localize(
+      "docs.transformers.settings.preferSourceNames.appliesTo"
+    ),
   },
   materialize: {
-    description:
-      "Wraps the whole program in Materialize(...) before emitting, so reader values are baked in and the readers they came from are dropped. A value that can be evaluated folds to its result and the cards that only built it are dropped; Dynamic parameters keep the chain.",
-    appliesTo: "Only applies to SNBT output.",
+    description: localize("docs.transformers.settings.materialize.description"),
+    appliesTo: localize("docs.transformers.settings.materialize.appliesTo"),
   },
   labeller: {
-    description:
-      "Shows naming as its own labeller step after reader and materializer steps.",
-    appliesTo: "Only applies to visual output.",
+    description: localize("docs.transformers.settings.labeller.description"),
+    appliesTo: localize("docs.transformers.settings.labeller.appliesTo"),
   },
   outputShape: {
-    description:
-      "Emits one /give per variable card, or fills variable stores of 45 slots (9×5) with the last store holding the remainder.",
-    appliesTo: "Only applies to SNBT output.",
+    description: localize("docs.transformers.settings.outputShape.description"),
+    appliesTo: localize("docs.transformers.settings.outputShape.appliesTo"),
   },
   layout: {
-    description:
-      "Writes each command on one line, or breaks the NBT over indented lines.",
-    appliesTo: "Only applies to SNBT output.",
+    description: localize("docs.transformers.settings.layout.description"),
+    appliesTo: localize("docs.transformers.settings.layout.appliesTo"),
   },
   indentation: {
-    description:
-      "How many spaces each nesting level is indented in Readable layout.",
-    appliesTo: "Only applies to SNBT output.",
+    description: localize("docs.transformers.settings.indentation.description"),
+    appliesTo: localize("docs.transformers.settings.indentation.appliesTo"),
   },
   cardIds: {
-    description:
-      "Keeps the variable and part ids the paste used, or renumbers them from the Initial variable ID.",
-    appliesTo: "Only applies to SNBT output.",
+    description: localize("docs.transformers.settings.cardIds.description"),
+    appliesTo: localize("docs.transformers.settings.cardIds.appliesTo"),
   },
   missingParts: {
-    description:
-      "What a card that reads a part the paste does not contain does: fail, or keep going with a warning.",
-    appliesTo: "Only applies to SNBT output.",
+    description: localize(
+      "docs.transformers.settings.missingParts.description"
+    ),
+    appliesTo: localize("docs.transformers.settings.missingParts.appliesTo"),
   },
   conflicts: {
-    description:
-      "Fail or warn when the input has 2 cards with the same ID and different values.",
-    appliesTo: "Only applies to SNBT output.",
+    description: localize("docs.transformers.settings.conflicts.description"),
+    appliesTo: localize("docs.transformers.settings.conflicts.appliesTo"),
   },
   entityUuidSeed: {
-    description:
-      "Seed for the UUIDs generated for text Entity values. The same seed and entity id always produce the same UUID, so the summon command and card stay in sync.",
-    appliesTo: "Only applies to SNBT output.",
+    description: localize(
+      "docs.transformers.settings.entityUuidSeed.description"
+    ),
+    appliesTo: localize("docs.transformers.settings.entityUuidSeed.appliesTo"),
   },
   targetTick: {
-    description:
-      "How many ticks to simulate from tick 0. Delays sample every N ticks and keep the last C samples.",
-    appliesTo: "Only affects delays in the visual and SNBT output.",
+    description: localize("docs.transformers.settings.targetTick.description"),
+    appliesTo: localize("docs.transformers.settings.targetTick.appliesTo"),
   },
 };
 

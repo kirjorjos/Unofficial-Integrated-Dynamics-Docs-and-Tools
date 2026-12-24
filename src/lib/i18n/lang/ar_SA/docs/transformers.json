@@ -1,0 +1,3932 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "نظرة عامة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "ما تغطيه هذه المستندات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تصف هذه علامات التبويب كل مدخل تقبله محولات الطاقة. يتم اكتشاف النمط تلقائياً بناءً على ما تكتبه، لذا اختر تنسيق إخراج وانقر فوق تحويل عندما تكون جاهزاً. <code>{SNBT}</code> مختلف: فهو يأخذ إخراجاً داخل لعبة Minecraft بدلاً من تعبير.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "البنية المشتركة مقابل الفريدة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "معظم الأشياء مشتركة، ولكن ليس كل شيء. الاختلافات الرئيسية هي التعريفات وتجميع الوسائط.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "الأسماء والمراجع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "توضح علامة التبويب الخاصة بكل نمط كيف يتم كتابة التعريفات والمراجع هناك.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "يعلن <code>Expanded</code> عن أسماء المتغيرات باستخدام {varName} = {someValue}، ويحل @name محل معرف المتغير لتعريف سابق.",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Code Line</code> ليس لديه تعريفات: في المستوى الأعلى، عبارة عن بيانات يفصل بينها فواصل منقوطة، و@&lt;statement number&gt; يحل محل معرف المتغير للبطاقة النهائية من بيان سابق.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "<code>Condensed</code> ليس لديه تعريفات، ولكن @&lt;statement number&gt; يشير إلى البطاقة الأخيرة لبيان سابق، تماماً كما هو الحال في Code Line.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "في <code>Expanded</code>، يتم تغليف الاسم الذي يحتاج إلى اقتباس كـ Variable(\"name\") في كل من مكان تعريفه ومكان استخدامه، ويبحث Operator(\"name\") عن قيمة مشغل (operator) بالاسم في كل نمط.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "يقوم Materialize(expression) بتغليف تعبير في أداة تجميع (materializer). كل شيء بالداخل يكون ثابتاً بشكل افتراضي، بما في ذلك القارئات. قم بتغليف تعبير في Dynamic(...) لجعله معياراً للمشغل المُجمَّع بدلاً من ذلك، أو في Static(...) لإلغاء Dynamic حوله.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "تأخير",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يقوم Delay(expression, {tickInterval#1}, capacity, {freezeAt}) بنسخ قيمة متأخرة من مؤخر مع تحديد {tickInterval#2} (العمليات لكل tick)، والسعة، والخطوة المراد التجميد عندها كخيارات اختيارية، بشرط عدم استخدام قيمة في وسيط لاحق.",
+            "tokens": {
+              "tickInterval#1": "tickInterval",
+              "freezeAt": "freezeAt",
+              "tickInterval#2": "tickInterval"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "يحدد إعداد Target tick عدد الـ ticks التي تتم محاكاتها من الـ tick 0. يقوم المؤخر الملصق بتغذية القائمة بالعينات التي خزنها مسبقاً، لذا فإن التأخير الملصق بسجل كامل يظهر هذا السجل بدلاً من أخذ عينات من الصفر.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "يحدد {freezeAt#1} الـ tick الذي يصبح عنده استدعاء Materalize سارياً: يحتفظ Delay(5, 1, 5, 3) بالسجل الذي كان لديه عند الـ tick 3 لكل tick هدف لاحق. وسيط {freezeAt#2} صالح فقط عند استخدام Materalized بالتزامن.",
+              "tokens": {
+                "freezeAt#1": "freezeAt",
+                "freezeAt#2": "freezeAt"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "الافتراضيات: الفاصل الزمني 1 والسعة 5؛ الاسم غير حساس لقصة الأحرف، تماماً مثل Materialize",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "تدوير الأسماء",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "التدوير هو اسم يعيد ترتيب وسائط المشغل الذي يتم إعطاؤه له، وهو متاح دون الحاجة إلى تعريفه في أي مكان. الأرقام التي تلي التدوير تعطي مواضع الوسائط، ويجب أن يظهر كل موضع من 1 إلى n مرة واحدة بالضبط. يتم إنشاء التعريف من الأرقام، لذلك لا توجد قائمة ثابتة للتحقق منها: <code>{rotate_1_2_4_3}</code>، و<code>{rotate_1_2_4_3_6_5}</code>، و<code>{rotate_2_3_4_5_6_1}</code> تعمل جميعها كما هي مكتوبة.",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_2_3_4_5_6_1": "rotate_2_3_4_5_6_1"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "يحدد كل رقم أي من وسائط التدوير يستقر في تلك الخانة من المشغل الذي يغلفه: {rotate_3_1_2}(t) هو المشغل الذي يستدعي t(z, x, y)، لذا فإن {rotate_2_1}(t) هو انعكاس.",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "الأرقام وحدها هي ما يهم. {rotate_1_3_2} و{rotate_132} هما طريقتان كتابة لنفس التعريف المُنشأ، وقد لا يتم خلط الشرطات السفلية أو الأرقام المدمجة داخل اسم واحد.",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "قد يصل الاسم إلى أي عدد من الوسائط. تأخذ طريقة الكتابة المنفصلة رقماً واحداً لكل موضع، لذا فإن {rotate_10_1_2_3_4_5_6_7_8_9} يجلب الوسيط العاشر إلى المقدمة، بينما تتوقف طريقة الكتابة المدمجة عند التسعة لأن كل موضع هناك هو رقم واحد. لا تزال {rotate_1_2_10} و{rotate_12_3} مرفوضتين: 10 و12 ليستا موضعي تدوير ذي ثلاثة أو وسيطين.",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "تقبل جميع أشكال النصوص الثلاثة التدوير حيثما يُتوقع وجود مشغل، ولها الأسبقية على التعريف المُنشأ إذا كان لديك تعريف خاص بك بنفس الاسم.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "{pipe_N#1} هو الاسم الآخر القابل للاستخدام بدون تعريف، ويتم إنشاؤه لأي N بدءاً من 2 فصاعداً. يقوم {pipe_N#2}(f, g) تمرير النتيجة الموسعة لـ f إلى g بدلاً من المشغل الذي يعيده f، ويقوم كل {pipe_N#3} لاحق بعمل الشيء نفسه للمشغل الذي يأخذ N من الوسائط: {pipe_5}(f, g) هو المشغل الذي يستدعي g(f(x, y, z, w, v)).",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_N#2": "pipe_N",
+                "pipe_N#3": "pipe_N",
+                "pipe_5": "pipe_5"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "موضع واحد لكل وسيط، مكتوب كـ {rotate_3_1_2} أو {rotate_312}",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "طريقة الكتابة المختصرة: {r_3_1_2} أو r312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "لوحة الإعدادات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تتيح لك لوحة الإعدادات التحكم في شكل الإخراج ضمن التنسيق الذي تختاره، وتحوي أيضاً بعض الخيارات للإدخال. يحتوي كل إعداد على تلميح أداة عند تمرير المؤشر لعرض الوصف.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "مطلوب مقابل اختياري",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "كل هيكل أساسي ملون حسب الرمز:",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "مطلوب",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "البيانات اللازمة لتكون قادراً على التحويل",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "اختياري",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "بيانات إضافية يمكنك اختيار إضافتها",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "عادي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "بنية عادية",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "قراءة الأمثلة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "توضح كل علامة تبويب معلومات الهياكل الأساسية والأمثلة القابلة للتنفيذ. يؤدي النقر فوق مثال قابل للتنفيذ إلى تشغيله عبر محول الطاقة وإظهار ما ينتجه؛ يتم عرض الأوامر الطويلة بشكل مختصر ويؤدي النقر فوقها إلى تحميل النص الكامل.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "مختصر",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "مثال طويل، يظهر مع إزالة وسطه",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "التعليقات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "-- تبدأ تعليقاً يمتد حتى نهاية السطر. تقبل جميع أشكال النصوص الثلاثة ذلك، والتعليق اللاحق ينتمي إلى التبير الذي يتبعه. قم بتشغيل <code>Preserve comments</code> للاحتفاظ بها في إخراج <code>Expanded</code>؛ لا يعيد إخراج <code>Code Line</code> و<code>Condensed</code> إرسالها حالياً.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {},
+          "method": "machine"
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "التعريفات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تعريف واحد لكل سطر. يتم إعطاء اسم لتعبير باستخدام =، ويمكن أن يحمل توقيع نوع مكتوب باستخدام ::. في الإخراج، يكتسب كل تعريف أيضاً سطر توقيع استنتاجي: يؤدي عمق التوقيع 0 إلى تقليص النوع إلى اسمه المجرد ولكن لا يحذف السطر أبداً، وتضع سطور التوقيع هذا السطر على سطر خاص به أو مضمناً، حيث يختار موضع التوقيع المضمن ما قبل أو ما بعد.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "إعطاء اسم لتعبير",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "تعريف محدد النوع",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "الإشارة إلى تعريف سابق بالاسم",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "المخرجات والأسماء المُولّدة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "يحصل التعبير غير المسمى على اسم مُولّد في المخرجات: يُبنى الاسم من أجزاء التعبير ومعرّف المتغير، لذا تصبح add(3, 4) على النحو {addBy3}by4. الأقواس جزء من الاسم، لذا تُععيد المخرجات تحليلها. تضيف المُغلفات بادئة خاصة بها، لذا يصبح Materialize كالآتي Materialized{expression}، وDynamic كالآتي Dynamic{expression}، وStatic كالآتي Static{expression}، ويمكن أن تتضاعف الأقواس. القيمة الحرفية البسيطة ليست اسمًا: فهي تُكتب مضمنة بدون تعريف، لذا يبقى 5 على حاله 5، على الرغم من أن القيمة الحرفية قد تظهر داخل اسم مُولّد ({addBy3#1}). يستخدم Block أو Item أو Fluid أو Entity اسم العرض الخاص بسجله بصيغة {camelCase} (يصبح Oak Log كالآتي {oakLog})؛ وعندما لا يكون للسجل اسم عرض، فإنه يتراجع إلى item0 أو block0 أو fluid0 أو entity0، مع العد لكل نوع.",
+              "tokens": {
+                "addBy3#1": "addBy3",
+                "camelCase": "camelCase",
+                "oakLog": "oakLog"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "التوقيع المستنتج هو دائمًا النوع المحسوب، حتى عندما يعلن تعريف محدد النوع عن نوع أوسع مثل Number.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "يمكن للمخرجات الموسعة إضافة تعريفات مساعد لم يكتبها المدخل: يقوم Materialize متداخل برفع متعامله أولاً ({addBy1}by2 = {numberAdd#1}(1, 2))، والدالة اللامدا التي يجرد معاملها عملية قلب تصدر {flipNumberSubtract} = {operatorAdd}({numberAdd#2}). تشير الأسطر اللاحقة إلى تلك المساعدات بأسمائها المُولّدة.",
+              "tokens": {
+                "numberAdd#1": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorAdd": "operatorAdd",
+                "numberAdd#2": "numberAdd"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "يقبل المدخل إشارات @name (و @variable(\"name\") كإشارة مطابقة) و@calculation؛ ويتم رفض @0 والإشارات الرقمية الأخرى. @calculation هي البطاقة الأخيرة للجملة النهائية، لذا يمكن لتعريف سابق فقط استخدامها؛ أما في التعريف النهائي نفسه فيتم رفضها، لعدم وجود تلك البطاقة بعد. تختار صيغة الإشارة الموسعة @name (الافتراضية) أو معرّف البطاقة المُحلّل لكل تعريف في المخرجات: مع معرّف المتغير Var {ID}، يُكتب b = add(a, 1) على النحو b = add(0, 1). يُقرأ المعرّف الرقمي كقيمة حرفية بدلاً من كإشارة.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "التطبيق",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "الاستدعاء هو اسم العامل متبوعاً بمعاملاته. يمكن أن يكون جزء التعبير من التعيين إما بصيغة <code>Code Line</code> أو <code>Condensed</code>. يمكن تسمية العامل بأي اسم فريد أو رمز، ويمنحه flip&lt;Nickname&gt; شكله المعكوس؛ حالة الأحرف مهمة، لذا يعمل {flipAdd} بينما لا يعمل flipadd.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "محاط بأقواس",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "مفصول بمسافات",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "اسم الدوران لا يحتاج إلى تعريف",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "توقيعات الأنواع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يتم فرض التعريف المحدد النوع: يجب أن يتطابق النوع المُعلَن مع النوع المستنتج للتعبير. في التعريف المحدد النوع، يجب أن يكون النوع فعليًا، لذا يجب أن يكون أحد أنواع اللعبة (Any أو Integer أو Long أو Double أو Number أو String أو Boolean أو Null أو {NBT} أو Block أو Item أو Fluid أو Entity أو Ingredients أو Recipe أو Operator أو List). يقبل Number قيمة من نوع Integer أو Long أو Double، بينما تقبل Integer و Long و Double أنواعها الخاصة فقط. يفحص List&lt;type&gt; كل عنصر، وليس الأول فقط، ويُعد List&lt;Integer&gt; نوع تعريف صالحًا. لا يكون متغير النوع المُسمّى مثل A أو Any&lt;A&gt; صالحًا إلا داخل توقيع الدالة: يتم تحليل f :: A -&gt; A و f :: List&lt;A&gt; -&gt; A بنجاح، بينما يتم رفض x :: List&lt;A&gt; = [1] و x :: Any&lt;A&gt; = 5.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "قد يتبع التوقيع التعبير أيضًا",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "سطر مستقل؛ يجب أن يكون الاسم معرفًا مسبقًا، أو عاملاً مدمجًا مرئيًا في صفحات المراجع",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "تعريف محدد النوع",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "التوقيع بعد التعبير",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "A و B هما خانتان عامتان",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "التوقيع المستقل لعامل مدمج",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "القيم",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تُكتب الأرقام والسلسلات النصية والقوائم وكائنات {NBT} بنفس الطريقة في كل من <code>Code Line</code> و <code>Condensed</code>، مما يعني أنها متطابقة بالنسبة لتعبير <code>Expanded</code>.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "الرقم البسيط يُعد Integer إذا كان يتسع من -2147483648 إلى 2147483647، ويُعد Long إذا كان يتسع لنطاق الأعداد الطويلة، وDouble ما وراء ذلك؛ وأي كسور تُعد Double، ويُسمح بـ .5 و 3. و 1e3 كقيم من نوع Double (ويتم كتابتها بشكل مسترجع كـ 0.5 و 3.0 و 1000.0)؛ بينما 5l أو 5L تجبر القيمة على أن تكون Long و 3d أو 3D تجبر القيمة على أن تكون Double؛ الأصفار البادئة تُقرأ كأرقام عادية (03 هي نفسها 3)؛ أما 3f و 1_0 فليست أرقاماً صحيحة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"نص\"</required> / <required>'نص'</required> / <required>\"\"\"نص\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "كل أنماط علامات التنصيص تقوم بفك ترميز \\n و \\r و \\t و \\b و \\f و \\\\ و \\/ وعلامة التنصيص الخاصة بها، وترفض أي رموز تفلت أخرى، بما في ذلك \\\" داخل علامات التنصيص المفردة و \\' داخل علامات التنصيص المزدوجة؛ وداخل علامات التنصيص الثلاثية تُعد علامة التنصيص الفردية \" علامة تنصيص حرفية في أي مكان، حتى لو كانت كحرف أول أو أخير، بينما لا يتم قبول \\\" إلا إذا تلتها علامتان تنصيص أخرتان، مما يؤدي إلى كتابة علامة تنصيص ثلاثية حرفية؛ وأي علامة تنصيص مفلتة أخرى يتم رفضها هناك.",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>قيمة</required>, <required>قيمة</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"مفتاح\"</required>: <required>قيمة</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "كائن {NBT}؛ المفاتيح هي سلاسل نصية بصيغة {JSON} محاطة بعلامات تنصيص، والقيم تتداخل (قائمة أو كائن آخر)، و {} تعتبر صالحة",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "long",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "سلسلة نصية محاطة بعلامات تنصيص ثلاثية",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "كائن {NBT} فارغ",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "كائن {NBT} متداخل",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "قوائم داخل كائن {NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "القيم داخل اللعبة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يتم كتابة الكتل، العناصر، السوائل والكيانات كدالة منشئة (constructor call): اسم النوع، معرف محاط بعلامات تنصيص، ثم حجم صحيح اختياري للعناصر والكتل، كمية صحيحة اختيارية للسوائل، وكائن علامات (tag) أو خصائص اختياري؛ يمكن ترك الحجم أو الكمية فارغاً عند توفير كائن علامات أو خصائص، كما في Block(\"{minecraft_oak_log}\", {NBT#1}). اسم النوع غير حساس لحالة الأحرف (case-insensitive)، ويجب أن يكون المعرف محاطاً بعلامات تنصيص، ولا توجد معاملات إضافية مقبولة؛ يقوم Operator بالبحث عن قيمة معامل (operator) بأي من اسمائه الفريدة لمعامل واحد. الرمز مثل + يكون قابلاً للاستخدام فقط عندما يطالب به معامل واحد بالضبط. يستقبل Entity المعرف والوسم فقط: فهو ليس له حجم. تستقبل Ingredients(items, fluids?, energies?) قائمة من العناصر، قوائم اختيارية من السوائل، وطاقات اختيارية مكتوبة كأعداد طويلة (longs)؛ وتستقبل Recipe(input, output) قيمتي Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "على سبيل المثال Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "minecraft_stone": "minecraft:stone"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "على سبيل المثال Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "على سبيل المثال Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "minecraft_water": "minecraft:water"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "على سبيل المثال Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "minecraft_cow": "minecraft:cow"
+                },
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "عنصر مع حجم",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "كائن وسم بدون حجم",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "كتلة مع حجم",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null
+            },
+            "4": {
+              "kind": null,
+              "text": null
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "اسم الشهرة، الاسم الرسمي، اسم العرض والرمز كلها تعمل، طالما أن الاسم فريد",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "القراء",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يُسمي استدعاء القارئ قارئاً، ومعرف جزء اختياري، وجانبًا، وإعدادات جانب اختيارية، ونتيجة محاكاة اختيارية. أسماء القراء غير حساسة لحالة الأحرف ويمكن كتابة الجانب بمفتاح تعدادها أو اسم عرضها. معرف الجزء هو عدد صحيح غير سالب، ويمكن كتابته أيضًا كخسارة محاطة بعلامات تنصيص، مثل {InventoryReader}(\"0\").{slotItem}. نتيجة المحاكاة هي القيمة المخبأة التي يمكن لـ Materialize تضمينها في البطاقة.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "الشكل المنقط؛ () يعادل ترك معرف الجزء فارغاً، وقد يكون معرف الجزء سلسلة محاطة بعلامات تنصيص",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "الاسم المختصر للقارئ متبوعاً باللاحقة Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "معرف الجزء 0، إعدادات الجانب",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "الاسم المختصر واسم عرض الجانب",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "الشكل العام",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "شكل readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "قارئ المخزون",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "جانب عنصر الفتحة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "الأسماء والمراجع المحاطة بعلامات تنصيص",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يمكن أن يستخدم الاسم البسيط الحروف والأرقام والشرطات السفلية والنقاط والأقواس والشرطات ومعظم علامات الترقيم، ولكن ليس المسافات البيضاء أو الأقواس الدائرية والمربعة والفواصل والشرطات المائلة العكسية وعلامات التنصيص أو @ أو ؛، ولا التسلسلات -- أو :: أو =&gt; أو -&gt;. كما لا يمكن أن يكون اسم شهرة عامل مثل add أو apply، لأنه سيخفي العامل؛ والاستثناء الوحيد هو التعريف الذي يعين نفس العامل، كما في add = Operator(\"add\"). يمكن تسمية التعريف مثل القيمة الحرفية (123 = 5) ويتم كتابة سطره الخاص مجرداً؛ ويظل مرجعه مكتوباً كـ Variable(\n123\n)، لأن الرقم 123 المجرد هو الرقم. أي اسم آخر ليس بسيطاً، أو يحتوي على = أو '، يُكتب كـ Variable(\"...\")، في موضع تعريفه وموضع استخدامه. يشير @name إلى معرف المتغير لتعريف سابق، و@calculation إلى البطاقة الأخيرة للعبارة النهائية، والتي يمكن لتعريف سابق فقط استخدامها؛ يتم رفض مراجع الرقمية @0 في Expanded، لعدم وجود أرقام عبارات. @variable(\"name\") هو نفس مرجع @name.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "معرف بسيط، مثل picked",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "إعلان اسم يحتاج إلى علامات تنصيص",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "البطاقة الأخيرة لتعريف سابق، مثل @step0",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "اسم محاط بعلامات تنصيص مُعرف ومُستخدم",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@name داخل قائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "دوال لامدا",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تُكتب دالة لامدا كـ param =&gt; expression أو param -&gt; expression أو \\{param.expression}، أو كتعريف تُسمي معاملاته وسائطها. يُسمح بعدة معاملات محاطة بأقواس، كما في (x, y) =&gt; expression، وقد يحمل المعامل نوعاً مثل (x: integer). يقوم التعريف الذي يحتوي على عدة معاملات بناء دالة لامدا واحدة، وليس سلسلة من دوال لامدا المتداخلة، ويستخدم الإخراج دائماً شكل السهم. يحتفظ تعريف دالة لامدا باسمه من الجانب الأيسر. تصبح دالة لامدا أعلى المستوى بلا اسم لامدا، لامدا2، وهكذا. تظل دوال لامدا المتداخلة ضمنية ولا تُمنح تعريفها الخاص أبداً، لأن نقل دالة لامدا ماسكة إلى الخارج سيحول معاملاتها الممسكة إلى متغيرات حرة.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "شكل التعريف؛ تصبح المعاملات وسائط لامدا",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "شكل السهم",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "نفس الشيء، صيغة التعريف",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "معاملات بين قوسين",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "معاملان، مطبوعان كدالة لاندا واحدة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "معامل محدد النوع",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "بدون معاملات",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "تظل دالة لاندا المتداخلة ضمن السطر",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "تجسيد القراء",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تضع تعبير Materialize(expression) أداة تجسيد حول التعبير. كل ما بداخله ثابت افتراضياً، لذا تتم قراءة القراء وبناؤهم داخل البطاقة. بينما يجعل تعبير Dynamic(expression) التعبير معاملاً للمشغل المجسد بدلاً من ذلك، ويحافظ تعبير Static(expression) على ثبات التعبير، ملغياً أي Dynamic تحيط به. يتم تسمية المعاملات نسبة إلى التعبير الموجود داخل Dynamic(...) وتتبع الترتيب الذي تظهر به تلك التعبيرات لأول مرة؛ التعبير المتطابق المستخدم أكثر من مرة يتشارك معاملاً واحداً، والتعبير الذي ليس له اسم قابل للاستخدام يصبح arg0 و arg1 وهكذا. يتم استهلاك تعبير Materialize داخل تعبير Materialize آخر بواسطة التعبير الداخلي، مما يتركه ثابتاً بالنسبة للخارجي.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "كل ما بداخله ثابت ما لم يتم تغليفه في Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "اجعل التعبير معاملاً للمشغل المجسد",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "إلغاء Dynamic حول التعبير والحفاظ على ثباته",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "نتيجة أداة التجسيد هي دالة لاندا فوق القارئ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "يصبح القارئ هو المعامل، ويتم بناء الرقم 2 داخل البطاقة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "يلغي Static تعبير Dynamic، محتفظاً بالقارئ داخل البطاقة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "يضيف Dynamic معاملاً لا يحتوي على قارئ بداخله",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "قارئ المخزون",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "جانب عداد المخزون",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "العرض والبطاقة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "معرّفان لا يقومان بشيء إلا عندما تكون النتيجة <code>{SNBT}</code>. تعبير Display(expression) يعني \"ضع هذا في لوحة العرض\"؛ وتعبير Card(paste) أو Cards(paste) \"يفك\" شيئاً قمت بلصقه، مستخرجاً البطاقات الموجودة في الأجزاء بدلاً من تفسير الأجزاء نفسها.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "يجب أن تكون Card قائمة بذاتها كسطر كامل، أو قيمة لتعريف، أو مباشرة داخل Materialize؛ فإذا مُرِّرت داخل استدعاء أو وُضِعت في قائمة فسيتم رفضها. أسماء Card و Cards وأسماء الغلاف Materialize و Dynamic و Static و Display غير حاسية لحالة الأحرف. يُقبَل العرض Display في أي مكان: وإذا وُضِع داخل استدعاء فلن يصدر أي لوحة ويمثل تعبيره، تماماً كما لو أن الغلاف لم يكن موجوداً.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "يصدر العرض Display اللوحة أولاً، حيث يقع المعرّف، ثم البطاقات التي يحتاجها التعبير.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "تتداخل Materialize و Display بأي ترتيب وتعنيان الشيء نفسه: البطاقة المجسّدة في لوحة عرض. وهذا ينطبق فقط على القيم التي يمكن للنتيجة خبزها؛ أما القارئ الذي ليس لديه قيمة مخزنة مؤقتاً فيظل قارئاً، لذا فإن Materialize و Display لا تمتزجان لتكوين مجسّد له.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "لوحة العرض أولاً، ثم البطاقات التي يحتاجها التعبير",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "يتم قبول Cards كاسم بديل؛ والنتيجة هي البطاقات التي تفكها، وليست أبداً غلاف Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "التعليقات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يمكن أن يوضع التعليق في سطر خاص به أو يتبع تعريفا.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "سطر خاص",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "لاحق",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "تجميع الأمور معاً",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يمكن للتعريف أن يشير بالاسم فقط إلى التعريفات المكتوبة قبله؛ فالتعريف اللاحق ليس في النطاق بعد.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "برنامج صغير",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "تعريف محدد النوع يُستخدم بواسطة تعريف لاحق",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "سطر الشفرة البرمجية",
+          "tokens": {},
+          "method": "machine"
+        },
+        "application": {
+          "heading": {
+            "rawString": "التطبيق",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "اكتب العامل أولاً، ثم معاملاتِه مفصولة بمسافات. يمكن استخدام الأقواس لإجراء استدعاءات فرعية كمعاملات كما هو موضح في التجميع. تقديم معاملات أكثر مما يقبل العامل يُعد خطأً إلا إذا كانت نتيجة العامل قابلة للاستدعاء بحد ذاتها، وفي هذه الحالة تُطبق المعاملات الإضافية بتجميع يساري.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "التجميع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "قم بتلفيف تعبير فرعي بين أقواس لاستخدام نتيجته كمعامل.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "القيم",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "القيمة هي أبسط معامل ممكن: رقم، نص محاط بعلامات اقتباس، true أو false أو null (بأي حالة للأحرف)، قائمة [ ... ] أو كائن {NBT} بصيغة {NBT#1}.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "الرقم العادي هو Integer عندما يتسع في النطاق من -2147483648 إلى 2147483647، و Long عندما يتسع في نطاق الأعداد الطويلة، و Double فيما عدا ذلك؛ وأي كسور تُعد Double، ويتم قبول .5 و 3. و 1e3 كقيم من نوع Double (ويتم كتابتها مرة أخرى كـ 0.5 و 3.0 و 1000.0)؛ و 5l أو 5L تفرض النوع Long بينما تفرض 3d أو 3D النوع Double؛ الأصفار البادئة يُقْرأ كرقَم (03 هي 3)؛ و 3f و 1_0 ليست أرقاماً",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "كل نمط اقتباس يفك رموز \\n \\r \\t \\b \\f \\\\ \\/ واقتباسه الخاص، ويرفض أي هروب آخر، بما في ذلك \\\" داخل علامات الاقتباس المفردة و \\' داخل علامات الاقتباس المزدوجة؛ وداخل علامات الاقتباس الثلاثية تُعتبر علامة \" المجردة اقتباساً حرفياً في أي مكان، حتى كحرف أول أو أخير، ولا تُقبَل \\\" إلا عندما تتبعها علامتان اقتباس أخريان، مما يكتب اقتباساً ثلاثياً حرفياً؛ وأي علامة اقتباس مهربة أخرى تُرفض هناك؛ كما أن -- داخل النص لا تُعتبر تعليقاً",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "طويل",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "مزدوج",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "كائن {NBT} كمعامل",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "نص محاط بعلامات اقتباس مفردة مع حرف هروب",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "نص محاط بثلاث علامات اقتباس",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "القيم داخل اللعبة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تُكتب الكتل، والعناصر، والسوائل، والكيانات على هيئة استدعاء مُنشئ: اسم النوع، ومعرّف محاط بعلامات اقتباس، ثم حجم صحيح اختياري للعناصر والكتل، أو كمية صحيحة اختيارية للسوائل، وكائن علامة أو خصائص اختياري؛ ويمكن ترك الحجم أو الكمية فارغين عند إعطاء كائن علامة أو خصائص، كما في Block(\"{minecraft_oak_log}\", {NBT#1}). اسم النوع غير حساس لحالة الأبجدية، ويجب أن يكون المعرّف محاطاً بعلامات اقتباس، ولا تُقبل معاملات إضافية. الرمز مثل + لا يمكن استخدامه إلا عندما يطالبه عامل واحد فقط تماماً. يأخذ Entity معرّفه وعلامته فقط: ليس له حجم. يأخذ Ingredients(items, fluids?, energies?) قائمة عناصر، وقوائم سوائل اختيارية، وطاقات اختيارية مكتوبة كأعداد صحيحة طويلة؛ ويأخذ Recipe(input, output) قيمتي Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "مرجع يحتاج اسمه إلى اقتباس",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "مُنشئ في موضع معامل",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "مع كائن علامة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "سائل مع كمية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "أسماء العوامل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يُكتب العامل بأي من أسمائه: كاسم مستعار مثل add، أو اسمه الرسمي، أو اسم عرضه، أو رمزه، أو اسم تفاعله، طالما أن هذا الاسم ينتمي إلى عامل واحد فقط. لذا يُرفض الرمز المشترك مثل + بدلاً من تخمينه. apply و pipe و flip هي عوامل عادية تكتُب بنفس الطريقة، والعوامل المعكوسة لها اختصار، flip&lt;Nickname&gt;، للحصول على الشكل المعكوس؛ يجب أن يحافظ الاسم المستعار على حالة أحرفه، لذا يعمل {flipAdd} ولا يعمل flipadd.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "عكس ضمني: flip + الاسم المستعار للعامل",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generate a rotate by its digits: {rotate_21} is {rotate_2_1}",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "تطبيق",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "أنبوب",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "قلب",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "القراء",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "dotted form; () is the same as leaving the part id out, and a part id may be a quoted string",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "the reader's short name with a Reader suffix",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "dotted form, part id 0",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "short name and aspect display name",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "الشكل العام",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt; form",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "قارئ المخزون",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "جانب عنصر الفتحة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "التوابع اللامدا",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A lambda is written param =&gt; expression; the older param -&gt; expression and \\{param.expression} spellings are also accepted, but output always uses the arrow form. The body follows Code Line's whitespace application, and several parameters can be written (x, y) =&gt; expression. A parameter may carry a type, as in (x: integer) =&gt; expression, and () =&gt; expression makes a lambda with no {parameters.A} lambda stays a lambda: it is printed back in arrow form instead of being rewritten into pipe or apply calls. Nested lambdas stay inline, and a parameter keeps its name. A function value is called with an apply operator, not by writing f x.",
+            "tokens": {
+              "param.expression": "param.expression",
+              "parameters.A": "parameters.A"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "شكل السهم",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "alias, printed as =&gt;",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "معلمات محددة النوع",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "بلا معلمات",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "وسيط لامدا محاط بأقواس",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "يبقى لامدا المتداخل ضمن السطر",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "تجسيد القارئات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) يضع مجسداً حول التعبير. كل ما بداخله ساكن افتراضياً، لذا يتم قراءة القارئات وبناؤها داخل البطاقة. بينما يجعل Dynamic(expression) التعبير وسيطاً للمعامل المجسد، ويحافظ Static(expression) على ثبات التعبير ملغياً أي Dynamic حوله. يُكتب الغلاف بنفس الطريقة كما في <code>Condensed</code>؛ التعبير من نوع <code>Code Line</code> داخل الأقواس يبقي السطر كـ <code>Code Line</code>، بينما النداء المحاط بأقواس داخله يجعله <code>Condensed</code>، لذا Materialize({numberAdd#1} 1 2) هو <code>Code Line</code> و Materialize({numberAdd#2}(1, 2)) هو <code>Condensed</code>.",
+            "tokens": {
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "كل ما بداخلي ساكن ما لم يتم تغليفه في Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "جعل التعبير وسيطاً للمعامل المجسد",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "إلغاء Dynamic حول التعبير مع إبقائه ثابتاً",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "تطبيق لامدا المجسد على قيمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "استخدام لامدا المجسد كوسيط",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "تم بناء القارئ داخل البطاقة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static يلغي Dynamic ويبقي كل ما بداخل البطاقة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "يضيف Dynamic وسيطاً لا يحتوي على قارئ بداخله",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "قارئ المخزون",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "جانب عداد المخزون",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "تطبيق",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "4": {
+              "label": {
+                "rawString": "تمرير",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "العبارات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "افصل بين العبارات بفصلة منقوطة؛ العبارة الأخيرة هي نتيجة البرنامج.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "المراجع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "داخل إدخال متعدد العبارات، يشير @&lt;statement number&gt; إلى معرف المتغير للبطاقة الأخيرة لعبارة سابقة، حيث تكون العبارات مبدوءة من الصفر، ويشير @calculation إلى البطاقة الأخيرة للعبارة النهائية، والتي يمكن للعبارة السابقة وحدها استخدامها؛ لا يمكن للعبارة النهائية نفسها الإشارة إلى بطاقتها الأخيرة. في المخرجات، يقوم نمط المرجع الرقمي الافتراضي برطب معرف البطاقة هذا، وهو حرفي بسيط عند قراءة النص مرة أخرى؛ استخدم @n عندما يجب إعادة تحليل المخرج كمرجع. #&lt;statement number&gt; هو مرجع القيمة: وهو يمثل قيمة البطاقة الأخيرة لتلك العبارة في التكتكة التي يتم عرضها.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 و @1 هما العبارتان السابقتان",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 هي قيمة بطاقة العبارة الأولى",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "عرض والبطاقة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "معرفان لا يقومان بشيء إلا عندما يكون الناتج هو <code>{SNBT}</code>. تقول Display(expression) \"ضع هذا في لوحة عرض\"؛ Card(paste) أو Cards(paste) \"تفك\" شيئاً قمت بلصقه، مستخرجاً البطاقات الموجودة في الأجزاء بدلاً من تفسير الأجزاء نفسها.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "يجب أن تقف Card بمفردها كسطر كامل، أو كقيمة لتعريف، أو مباشرة داخل Materialize؛ يتم رفضها إذا كانت مدفونة داخل استدعاء أو موضوعة في قائمة. Card و Cards وأسماء الغلاف Materialize و Dynamic و Static و Display غير حاسة لحالة الأحرف. تُقبل Display في أي مكان: إذا كانت مدفوعة داخل استدعاء فلا تصدر أي لوحة وتمثل تعبيرها، تماماً كما لو لم يكن الغلاف موجوداً.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "تصدر Display اللوحة أولاً، حيث يقع المعرف، ثم البطاقات التي يحتاجها التعبير.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "تتداخل Materialize و Display بأي ترتيب وتعنيان نفس الشيء: البطاقة المادية في لوحة عرض. ينطبق هذا فقط على القيم التي يمكن للناتج خبزها؛ القارئ الذي ليس لديه قيمة مخبأة مؤقتاً يظل قارئاً، لذا لا تمتزج Materialize و Display لتشكيل صانع مواد له.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "لوحة العرض أولاً، ثم البطاقات التي يحتاجها التعبير",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "تُقبل Cards كاسم بديل؛ الناتج هو البطاقات التي تفكها، وليس غلاف Card(...) أبداً",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "التعليقات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "التعليق اللاحق ينتمي إلى التعبير الذي يتبعه، لذا انقله إلى سطر خاص به لإرفاقه بمعامل سابق. مع تفعيل الاحتفاظ بالتعليقات، يتم إصدار تعليقات المعاملات في الناتج الموسع كـ -- [argument N] مباشرة قبل التعليق.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "التعليق ينتمي إلى الرقم 3",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "التعليق ينتمي إلى الرقم 2",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "مكثف",
+          "tokens": {},
+          "method": "machine"
+        },
+        "calls": {
+          "heading": {
+            "rawString": "الاستدعاءات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "اكتب اسم المعامل تتبعه معاملاته بين قوسين، يفصل بينها فواصل.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{operatorName}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "operatorName": "operatorName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "تطبيق",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "التداخل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تتداخل الاستدعاءات مباشرة؛ لا توجد حاجة لأحرف تجميع إضافية.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>outer</required>(<required>inner</required>(x), y)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "القيم",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تنطبق نفس القيم الخاصة بالنصوص الأخرى في <code>Condensed</code>: الأرقام، النصوص المحاطة بعلامات اقتباس، true، false و null بأي حالة أحرف، قوائم [ ... ]، وكائنات {NBT} لـ {NBT#1}.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "الرقم العادي هو Integer عندما يتراوح من -2147483648 إلى 2147483647، و Long عندما يتناسب مع النطاق الطويل، و Double بما يتجاوز ذلك؛ أي كسر هو Double، وتُقبل .5 و 3. و 1e3 كقيم Double (ويتم كتابتها كـ 0.5 و 3.0 و 1000.0)؛ 5l أو 5L تفرض نوع Long و 3d أو 3D تفرض نوع Double؛ الأصفار البادئة تُقرأ كرقم (03 هي 3)؛ 3f و 1_0 ليس أرقاماً",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "كل نمط اقتباس يفك تشفير \\n \\r \\t \\b \\f \\\\ \\/ واقتباسه الخاص، ويرفض أي هروب آخر، بما في ذلك \\\" داخل علامات الاقتباس الفردية و \\' داخل علامات الاقتباس المزدوجة؛ تستخدم علامات الاقتباس الثلاثية \\\" كعلامة اقتباس لها",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "قائمة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "كائن {NBT}؛ المفاتيح محاطة بعلامات اقتباس والقيم تتداخل",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "doubles",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "قيم منطقية",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "قوائم",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT} object",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "قيم داخل اللعبة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Blocks, items, fluids and entities are written as a constructor call: the type name, a quoted id, then an optional integer size for items and blocks, an optional integer amount for fluids, and an optional tag or properties object; the size or amount may be left out when a tag or properties object is given, as in Block(\"{minecraft_oak_log}\", {NBT#1}). The type name is case-insensitive, the id must be quoted, and no extra arguments are accepted. Operator looks up an operator value by any name that is unique to one operator, symbol included. Entity takes only its id and tag: it has no size. Ingredients(items, fluids?, energies?) takes a list of items, optional lists of fluids, and optional energies written as longs; Recipe(input, output) takes two Ingredients values.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "الاسم المستعار، الاسم الرسمي، اسم العرض والرمز كلها تعمل، طالما كان الاسم فريداً",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "الدالة البنائية كمعامل دالة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "أسماء المشغلات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "An operator is written by any of its names: a nickname such as add, its official name, its display name, its symbol or its interaction name, followed by its arguments in parentheses; a name shared by several operators is ambiguous and is not accepted. flip&lt;Nickname&gt; gives the flipped form, and the nickname keeps its capitalisation, so {flipAdd} works and flipadd does not.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "توليد دوران بواسطة أرقامه: r21 هو {rotate_2_1}",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "تطبيق",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "تدفق",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "عكس",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "القراء",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "الاسم المختصر للقارئ متبوعاً باللاحقة Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "part id 0, aspect settings",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "short name and aspect display name",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "صيغة عامة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt; form",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "قارئ المخزون",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "جانب عنصر المخزون",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "الدوال اللامدا",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تُكتب دالة لامدا كالتالي: param =&gt; expression؛ كما تُقبل الصيغتان الأقدم param -&gt; expression و \\{param.expression}، ولكن المخرجات تستخدم دائماً صيغة السهم. يمكن كتابة عدة معاملات كالتالي (x, y) =&gt; expression، وقد يحمل المعامل نوعاً مثل (x: integer) أو (x: List&lt;integer&gt;)، بينما تجعل () =&gt; expression دالة لامدا بلا معاملات. تُعالج دالة لامدا الآن ذهاباً وإياباً باعتبارها لامدا: فلم تعد تُطبع كاستدعاءات لـ pipe أو apply. تظل الدوال اللامدا المتداخلة ضمنية، وتُحفظ أسماء المعاملات، ويُطبع المعامل من دالة لامدا التي تربطه. يتم استدعاء قيمة الدالة باستخدام مُعامل apply، وليس بكتابة f(x).",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "مع تفعيل خطوات توسيع لامدا، يُطبع التعريف الذي يحتوي على دالة لامدا كتعريفات متكررة لنفس الاسم، بدءاً من دالة لامدا المعطاة وصولاً إلى الصيغة الخالية من النقاط.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "صيغة السهم كمعامل استدعاء",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "معامل محدد النوع",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "بدون معاملات",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "دالة لامدا المتداخلة تظل ضمنية",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "تجسيد القراء",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تضع Materialize(expression) مجسداً حول التعبير. كل ما بداخله ثابت افتراضياً، لذا يتم قراءة القراء وبناؤهم في البطاقة. تجعل Dynamic(expression) التعبير معاملاً للمُعامل المُجسَّد بدلاً من ذلك، بينما تحافظ Static(expression) على التعبير ثابتاً، ملغيةً أي Dynamic حوله. تكتسب المعاملات أسماءها من التعبير الموجود داخل Dynamic(...) وتتبع ترتيب ظهور تلك التعبيرات لأول مرة؛ والتعبير المتطابق المستخدم أكثر من مرة يتشارك معاملاً واحداً، بينما التعبير الذي بلا اسم صالح يصبح arg0، arg1، وهكذا. إن وجود Materialize داخل Materialize أخرى يُستهلك بواسطة الداخلية، مما يتركها ثابتة بالنسبة للخارجية.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "كل ما بداخله ثابت ما لم يتم تغليفه في Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "اجعل التعبير معاملاً للمُعامل المُجسَّد",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "إلغاء Dynamic حول التعبير مع إبقائه ثابتاً",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "يصبح القارئ معاملاً، ويتم بناء الرقم 2 داخل البطاقة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "تلغي Static دالة Dynamic، مما يبقي القارئ داخل البطاقة",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "تضيف Dynamic معاملاً لا يحتوي على قارئ بداخله",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "قارئ المخزون",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "جانب عداد المخزون",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "جمع / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "العبارات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "افصل بين العبارات بفصلة منقوطة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "المراجع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "داخل إدخال مكون من عدة عبارات، يشير @&lt;statement number&gt; إلى معرف المتغير للبطاقة الأخيرة لعبارة سابقة، حيث تكون العبارات مبدوءة بالفهرس 0، ويشير @calculation إلى البطاقة الأخيرة للعبارة النهائية، وهو ما يمكن أن تستخدمه العباراة السابقة فقط؛ ولا تستطيع العبارة النهائية نفسها الإشارة إلى بطاقتها الأخيرة. في المخرجات، يقوم نمط المرجع الرقمي الافتراضي برمجياً بطباعة معرف تلك البطاقة، وهو حرفي بسيط عند قراءة النص مرة أخرى؛ استخدم @n عندما يجب إعادة تحليل المخرجات كمرجع. #&lt;statement number&gt; هو مرجع القيمة: وهو يمثل قيمة البطاقة الأخيرة لتلك العبارة في اللحظة التي يتم عرضها.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 هي بطاقة العبارة الأولى",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 هي قيمة بطاقة العبارة الأولى",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "العرض والبطاقة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "معرفان لا يقومان بشيء إلا عندما تكون المخرجات <code>{SNBT}</code>. تقول Display(expression) \"ضع هذا في لوحة عرض\"؛ وتعمل Card(paste) أو Cards(paste) على \"فك تغليف\" شيء قمت بلصقه، مستخرجة البطاقات في الأجزاء بدلاً من تفسير الأجزاء نفسها.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "يجب أن تكون البطاقة مستقلة كسطر كامل، أو قيمة تعريف، أو مباشرة داخل Materialize؛ فإذا دُفنت داخل استدعاء أو وضعت في قائمة يتم رفضها. Card و Cards وأسماء الغلاف Materialize و Dynamic و Static و Display لا تأخذ في الاعتبار حالة الأحرف. يتم قبول Display في أي مكان: وإذا دُفنت داخل استدعاء فإنها لا تصدر أي لوحة وتمثل تعبيرها، تماماً كما لو لم يكن الغلاف موجوداً.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "تصدر Display اللوحة أولاً، حيث يقع المعرف، ومن ثم البطاقات التي يحتاجها التعبير.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "تتداخل Materialize و Display بأي ترتيب وتعنيان نفس الشيء: البطاقة المادية في لوحة عرض. ينطبق هذا فقط على القيم التي يمكن للمخرجات خبزها؛ القارئ الذي ليس لديه قيمة مخزنة مؤقتاً يظل قارئاً، لذا لا تتجمع Materialize و Display لتكوين مادي له.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "لوحة العرض أولاً، ثم البطاقات التي يحتاجها التعبير",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "يتم قبول Cards كاسم مستعار؛ والمخرجات هي البطاقات التي تفك تغليفها، وليس غلاف Card(...) أبداً",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "التعليقات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يتدفق تعليق ذيل السطر إلى نهاية السطر.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "ما تقوم بلصقـه",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "الصق ما يمنحه لك اللعبة: {keybind_F3_I}، أو مخرجات الدردشة لـ <code>data get</code>، أو سطر <code>/give</code> الذي منحك إياه هذه الأداة. المخرجات هي قائمة <code>/give</code> التي تعيد إنشائه، والنقر على مثال يشغله ويحول المخرجات إلى <code>{SNBT}</code>.",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "{keybind_F3_I} على كتلة يعطي سطر <code>/setblock</code>؛ وعلى كيان يعطي مركباً يحتوي على <code>Pos</code> و <code>{UUID}</code> و <code>Item</code>.",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>data get</code> يعطي الاسم الداخلي للكتلة، ثم بياناتها: المعرف، والإحداثيات، وفتحات الفتحات. يتم قبول خطوط بيانات الكتلة والكيان المنسقة، وكذلك سطر المحتويات الذي حمولته مركب (يحتوي الصندوق على المحتويات التالية: {NBT#1})؛ ولا يتم قبول حمولة قائمة محاطة بقواس وأمر /data get الخام ….",
+              "tokens": {
+                "NBT#1": "{…}"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "يتم اكتشاف كائن {NBT#1} مستقل دائماً على أنه {SNBT}، لذا لا يمكن إدخال قيمة {NBT#2} عارية كـ Expanded أو Code Line أو Condensed expression.",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "الأغلفة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يقول الغلاف المحيط بـ {NBT} ما هو، ويقول معرف العنصر ما هي الحمولة.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[state]</optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{keybind_F3_I} على كتلة",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> targets <required>item-id</required><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ما تصدره هذه الأداة، وما يعطيه {keybind_F3_I} على عنصر",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "مركب عارٍ، يتم التعرف عليه من خلال <code>Pos</code> / <code>{UUID}</code> / <code>Item</code> الخاص به؛ يتم مسح مركب البطاقة العاري بحثاً عن البطاقات، لذا فهو لا يحتاج إلى سطر /give، ولكن كل بطاقة لا تزال بحاجة إلى <code>_id</code> الخاص بها و <code>_type</code> معروف.",
+                "tokens": {
+                  "UUID": "UUID"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server has the following block data: </optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "مثال على مخرجات <code>data get</code>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "The <code>/give</code> output",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Every card, and the parts its readers need, comes out as <code>/give</code> commands. Card ids start at <code>Initial variable {ID}</code>; <code>Output shape</code> can pack the cards into stores instead.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Duplicate conflicts</code> decides what happens when two pastes define one variable differently: error, or keep the first and warn.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Missing parts</code> decides what happens when a card reads a part the paste does not contain.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Interface parts are never emitted; the cards they hold come out on their own. A part pasted twice counts once.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "A reference (@name or @&lt;statement&gt;) comes out as an ordinary card holding the referenced card id as its value. The id is a number, not a live link, so the copy computes with that number rather than with the other card.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Card and part ids are renumbered from <code>Initial variable {ID}</code> unless <code>Variable IDs</code> is set to keep the pasted ids, in which case a pasted card and part keep the ids from the paste. A reader you write is always given a part id.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "A part that keeps its inventory when placed comes out as one line with the cards inside; a pasted panel, reader, writer, exporter or importer is always one line, never a bare part followed by loose cards. Cards that no emitted part holds, such as the cards inside an interface part, come out on their own, because an expression needs a card per step and a panel's state <code>inventory</code> has one slot. With <code>Output shape = Variable stores</code>, those loose cards are packed into stores instead.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "one command per card",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "a store holds up to 45 cards (9x5); the last store holds the rest",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "a panel, with the state fields the game reads and the cards it held",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "the part its aspect card reads, with the aspect's settings",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "a writer, exporter or importer, with the cards it held",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> and materialize",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Pick one line to copy-paste, or indent the {NBT} to read it at a glance; <code>Indentation</code> sets how far. Materialize bakes reader values into the cards, so a reader's card carries its cached value instead of the aspect it read. An expression that can be evaluated folds to its result, and the cards that existed only to build it are dropped.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "A materialized card needs its cached value: give the reader a simulated result in the expression. A card that has none keeps its application and says so, and Display(Materialize(reader)) with Materialize switched on still emits the reader and aspect cards rather than a materializer. Without a Dynamic parameter the materializer folds to the value itself: Materialize(add(1, 2)) is emitted as the integer card 3. With a Dynamic parameter the whole chain is kept, because the result depends on a value the reader supplies.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "A text Block becomes a blockstate tag ({NBT#1}); Properties appears only when block states are supplied, and the size has no in-game meaning. A text Entity becomes a {UUID#1} string in its card, and the output starts with a /summon line unless the input already carried a {UUID#2} or {NBT} {UUID#3}. The Entity {UUID#4} seed setting makes generated UUIDs repeatable.",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "NBT": "NBT",
+                "UUID#3": "UUID",
+                "UUID#4": "UUID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Dropping the readers is what Materialize is for; a writer or exporter has side effects and is kept regardless.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "{SNBT} has no lambda card, so a lambda is lowered to the operator chain that computes it before any card is written. A parameter becomes the argument fed into that chain, and a nested lambda is lowered inside its enclosing one. The output is the usual several cards, never a single lambda or parameter {card.A} named reference (@name) is resolved to the card of the definition it names; a reference to a name that is not part of the input stops the output with an error rather than guessing a card. Numeric references (@5) keep meaning card id 5.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "card.A": "card.A"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lambda, Param and an unresolved Variable cannot appear in {SNBT}. Lowering reports every blocker it finds and writes nothing until they are fixed.",
+              "tokens": {
+                "SNBT": "SNBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display and Card",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "These are written in an expression format (<code>Expanded</code>, <code>Code Line</code> or <code>Condensed</code>) and only do something when the output is <code>{SNBT#1}</code>. They are how you say \"put this program in a display panel\" or \"unwrap this paste into cards\"; they are the one part of the <code>{SNBT#2}</code> output that does not come from a paste.",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Display gives the panel first, then the cards the expression needs; the cards cannot go inside it, because a panel's state <code>inventory</code> has one slot and the game drops what does not fit.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Card unwraps a paste into the cards it holds and nothing else; it takes a panel, writer, exporter, importer or store, or a bare /give … {integrateddynamics_variable}{NBT#1} card from the paste, but not a reader, which holds no card.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Card must stand alone: a whole line, a definition's value, or directly inside Materialize; buried inside a call or placed in a list it is rejected, because there is no single panel to put the rest in. Card, Cards and the wrapper names Materialize, Dynamic, Static and Display are case-insensitive. Display is accepted anywhere: buried inside a call it emits no panel and stands for its expression, so only that expression's cards come out.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "the display panel first, then the cards the expression needs",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards is accepted as an alias; the output is the cards it unwraps, never a Card(...) wrapper",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "The 256 character limit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "256 is the client chat box's limit, so a longer command cannot be typed there even though it is valid. Any command over it is marked inline with its length and a reminder to use a command block, which takes at most 32,767 characters; the marker is stripped again when the paste is read back.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "مرئي",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "قراءة الإخراج المرئي",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "كل خطوة هي بطاقة داخل اللعبة تقوم بوضعها.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "كل بطاقة لها تلميح تمرير يوضح نوعها وتوقيعها.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "تسمية البطاقات في اللعبة تحتاج إلى مُسمٍّ؛ فكر فيها كأسماء متغيرات في لغة أخرى.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "علامة X حمراء متراكبة على لوحة العرض تشير إلى المدخل الخاطئ. يمكنك التمرير فوق العلامة X الحمراء لمعرفة ما هو الخطأ.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "لوحة العرض اليسرى هي ما يظهر في اللعبة، أما لوحة العرض اليمنى فتستخدم منطقاً إضافياً في هذا المشروع لتميل أكثر نحو إظهار ما هو متوقع حقاً.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "المرجع (@name أو @&lt;statement&gt;) يتم إظهاره كبطاقة قيمة عادية تحمل معرف البطاقة المرجعية، وليس كرابط للبطاقة الأخرى.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "6": {
+              "rawString": "تظهر خطوة التجسيد دالة لامدا قيد الإنشاء: البطاقة التي تجسدها توضع في الأعلى، وفتحَة المتغير التي تملؤها بارامتر دالة لامدا توجد على اليسار، و بطاقة لامدا الناتجة توجد على اليمين. كل فتحة Dynamic يتم تجريدها تحصل بعد ذلك على بطاقة خاصة بها وخطوة تطبيق تغذي دالة لامدا تلك.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "7": {
+              "rawString": "تظهر خطوة التأخير بطاقة الإدخال في الأعلى، وبطاقة قائمة السجل في الفتحة اليمنى، والقائمة نفسها في لوحة العرض، مع التابع الحالي بجوار العنوان والفاصل الزمني والسعة أسفل الفتحات.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "جربه",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "النقر على المثال يقوم بتحميله ويدفع الناتج إلى الوضع المرئي تلقائياً، بحيث تظهر البطاقات التي ينتجها على الفور.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "برنامج <code>Code Line</code> صغير",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "المعَرِّف المُعطى للبطاقة الأولى في الإخراج",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "يضع حداً أقصى لعدد المستويات العامة المتداخلة &lt;...&gt; التي يظهرها التوقيع قبل الانهيار إلى اسم نوع مجرد. القيمة -1 تحافظ على الدقة الكاملة وغير المحدودة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "يرسم تسميات {typeID}# على متغيرات الأنواع (شكل a&lt;List&lt;b&gt;&gt; المُسمَّى) بدلاً من Any العادي.",
+            "tokens": {
+              "typeID": "typeID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "يختار شكل رمز سهم الدالة: unicode أو {ASCII} -&gt;.",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "يعرض توقيع كل تعريف في سطر خاص به، أو مضمناً مع التعريف.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "عندما تكون التوقيعات مضمنة، يضع التوقيع بعد التعريف أو قبله.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded)، وفقط عندما تكون أسطر التوقيع مضمنة (Inline).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "يربط البيانات المفصولة بفاصلة منقوطة (;) في سطر واحد، أو يضع كل بيان في سطر خاص به بدون فواصل منقوطة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على إخراج سطر الكود (Code Line) والإخراج المختصر (Condensed).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "يعرض مراجع البطاقات كمعرفات متغيرات رقمية أو كـ @refs.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على إخراج سطر الكود (Code Line) والإخراج المختصر (Condensed).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "بالنسبة للإخراج الموسع (Expanded)، يعرض مراجع البطاقات كـ @name أو كمعرّف بطاقة رقمي محلول للتعريف. يقبل الإدخال الموسع مراجع @name و @calculation، ولا يقبل مراجع @0 الرقمية.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "يجعل كل مربع نص إما يلتف تلقائياً أو يتمرر أفقياً.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "يحافظ على تعليقات الإدخال.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "مهمل: إعلان المشغل المستقل ينشئ دائماً بطاقته الآن، أينما كان موقعه. الإعداد القديم لا يزال يُفصَّل من الروابط القديمة ولكنه ليس له تأثير.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "يعرض أسماء التعريفات في شكل Variable(\"name\") بدلاً من الأسماء المجردة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "يكتب مشغلاً مطبقاً جزئياً كـ inc x = ... param sugar بدلاً من شكل point-free.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded)، وفقط على سلسلة المشغل من نوع point-free. دالة لامدا التي كُتبت كـ لامدا تحتفظ بشكل السهم الخاص بها حتى عندما يكون هذا الخيار مفَعَّلاً.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "يطبع كل تعريف يحتوي على لامدا كسلسلة من التعريفات المتكررة، من دالة لامدا المعطاة إلى شكل point-free النهائي.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "كيفية التعامل مع الاسم المُعاد تعريفه بتعريف مختلف: خطأ فادح، أو الاحتفاظ بالتعريف الأول وإسقاط اللاحقة مع تحذير.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "ما يفعله اسم المتغير الذي يطابق اسم مشغل مدمج: خطأ فادح، أو تحذير يستخدم بعدها الإخراجُ اسماً آخر لهذا المشغل. لا يمكن أبداً حجب (shadow) الاسم القابل للاستخدام الأخير للمشغل.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "منطق التقوية الذي يستخدمه عرض التوقيع: منطق اللعبة (In-game) أو منطق التقوية الكامل (Full hardening).",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "يخفي مغلفات Operator&lt;...&gt; حيث لا يكون التمييز بين المشغل والدالة محملاً بأعباء إضافية.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع (Expanded).",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "حل نوع Any حيثما أمكن ذلك.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "يعرض قيم المشغل باللقب الذي يوفره المستخدم بدلاً من الاسم القانوني.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج الموسع.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "يغلف البرنامج بأكمله في Materialize(...) قبل الإخراج، بحيث يتم تضمين قيم القارئ وإسقاط القراء الذين جاؤوا منهم. القيمة التي يمكن تقييمها تؤول إلى نتيجتها وإسقاط البطاقات التي أنشأتها فقط؛ المعلمات الديناميكية تحافظ على السلسلة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على إخراج {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "يعرض التسمية كخطوة تصنيف خاصة بها بعد خطوات القارئ والمدمج.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على الإخراج المرئي.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "يصدر أمراً واحداً من نوع /give لكل بطاقة متغير، أو يملأ مخازن المتغيرات المكونة من 45 خانة (9×5) مع احتواء المخزن الأخير على الباقي.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على إخراج {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "يكتب كل أمر في سطر واحد، أو يقسم {NBT} على أسطر مزاحة.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على إخراج {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "عدد المسافات التي يتم إزاحة كل مستوى تداخل بها في التنسيق المقروء.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على إخراج {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "يحافظ على معرفات المتغير والقطعة التي استخدمها اللصق، أو يعيد ترقيمها بدءاً من معرف المتغير الأولي.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على إخراج {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "ما تفعله البطاقة التي تقرأ قطعة لا يحتوي عليها اللصق: تفشل، أو تستمر مع التحذير.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على إخراج {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "تفشل أو تحذر عندما يكون للإدخال بطاقتان نفس المعرف وقيم مختلفة.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على إخراج {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "البذرة لـ UUIDs التي تم إنشاؤها لقيم كيانات النص. نفس البذرة ومعرف الكيان ينتجان دائماً نفس {UUID}، بحيث يظل أمر الاستدعاء والبطاقة متزامنين.",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "ينطبق فقط على إخراج {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "عدد التكات المراد محاكاتها من التكة 0. عينات التأخير تؤخذ كل N تكة وتحافظ على آخر C عينات.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "يؤثر فقط على التأخيرات في الإخراج المرئي و{SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

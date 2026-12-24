@@ -1,6 +1,10 @@
 import { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
+import { getOperatorStringsForClass } from "lib/i18n/operators";
 import { getNicknameRegex } from "lib/transformers/helpers";
+
+const stringsFor = (opClass: typeof BaseOperator) =>
+  getOperatorStringsForClass(opClass);
 
 /**
  * Miscellaneous validation tests for operators.
@@ -50,7 +54,7 @@ describe("MiscellaneousTests", () => {
       for (const opClass of operatorClasses) {
         const uniqueName = opClass.internalName;
         const seenNicknames = new Set<string>();
-        for (const nickname of opClass.nicknames) {
+        for (const nickname of stringsFor(opClass).nicknames) {
           if (seenNicknames.has(nickname)) {
             throw new Error(
               `Duplicate nickname "${nickname}" found within operator "${uniqueName}"`
@@ -74,7 +78,7 @@ describe("MiscellaneousTests", () => {
           continue;
         }
 
-        if (opClass.nicknames.includes("concat")) {
+        if (stringsFor(opClass).nicknames.includes("concat")) {
           concatOwners.push(key);
         }
       }
@@ -92,8 +96,9 @@ describe("MiscellaneousTests", () => {
       ][]) {
         if (key2 <= key1) continue; // Avoid duplicate pairs and self-comparison
         it(`nicknameUniqueness-${key1}-${key2}`, () => {
-          const mutualNickname = opClass1.nicknames.filter((nickname: string) =>
-            opClass2.nicknames.includes(nickname)
+          const mutualNickname = stringsFor(opClass1).nicknames.filter(
+            (nickname: string) =>
+              stringsFor(opClass2).nicknames.includes(nickname)
           );
           expect(mutualNickname).toHaveLength(0);
         });
@@ -103,22 +108,27 @@ describe("MiscellaneousTests", () => {
     it("testResolvableNameCrossOperatorUniqueness", () => {
       const fullOwners = new Map<string, number>();
       operatorClasses.forEach((c, i) => {
-        if (c.fullDisplayName) {
-          if (!fullOwners.has(c.fullDisplayName))
-            fullOwners.set(c.fullDisplayName, i);
-          else fullOwners.set(c.fullDisplayName, -1);
+        const fullDisplayName = stringsFor(c).fullDisplayName;
+        if (fullDisplayName) {
+          if (!fullOwners.has(fullDisplayName))
+            fullOwners.set(fullDisplayName, i);
+          else fullOwners.set(fullDisplayName, -1);
         }
       });
 
       const owner = new Map<string, string>();
       const dupes: string[] = [];
       operatorClasses.forEach((c, i) => {
+        const strings = stringsFor(c);
         const names = new Set<string>([
-          ...c.nicknames,
-          ...c.stringDisplayNames,
+          ...strings.nicknames,
+          ...strings.stringDisplayNames,
         ]);
-        if (c.fullDisplayName && fullOwners.get(c.fullDisplayName) === i) {
-          names.add(c.fullDisplayName);
+        if (
+          strings.fullDisplayName &&
+          fullOwners.get(strings.fullDisplayName) === i
+        ) {
+          names.add(strings.fullDisplayName);
         }
         for (const n of names) {
           if (!n) continue;
@@ -139,7 +149,7 @@ describe("MiscellaneousTests", () => {
     it("testNicknameRegex", () => {
       for (const opClass of operatorClasses) {
         const uniqueName = opClass.internalName;
-        for (const nickname of opClass.nicknames) {
+        for (const nickname of stringsFor(opClass).nicknames) {
           if (!getNicknameRegex().test(nickname)) {
             throw new Error(
               `Nickname "${nickname}" in operator "${uniqueName}" matches regex blacklist`
@@ -159,9 +169,10 @@ describe("MiscellaneousTests", () => {
     it("testNicknameCountLimit", () => {
       for (const opClass of operatorClasses) {
         const uniqueName = opClass.internalName;
-        if (opClass.nicknames.length > 32) {
+        const nicknames = stringsFor(opClass).nicknames;
+        if (nicknames.length > 32) {
           throw new Error(
-            `Operator "${uniqueName}" has ${opClass.nicknames.length} nicknames, exceeding the 32-name limit of the 5-bit compressed encoding`
+            `Operator "${uniqueName}" has ${nicknames.length} nicknames, exceeding the 32-name limit of the 5-bit compressed encoding`
           );
         }
       }

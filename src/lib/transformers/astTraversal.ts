@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import {
   getSourceCards,
   isSourceNode,
@@ -6,7 +7,10 @@ import {
 
 const assertNever = (node: never): never => {
   throw new Error(
-    `Unhandled AST node type: ${(node as { type?: string }).type ?? String(node)}`
+    localize(
+      "message.error.parser.unhandled-ast-node-type-s",
+      (node as { type?: string }).type ?? String(node)
+    )
   );
 };
 

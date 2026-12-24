@@ -1,0 +1,1837 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "string": {
+          "name": {
+            "rawString": "String",
+            "tokens": {}
+          },
+          "basename": {
+            "rawString": "String {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            }
+          }
+        }
+      },
+      "string": {
+        "blocktag": {
+          "displayName": {
+            "rawString": "Block Tag Values",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "blocktag",
+              "blockTagStacks",
+              "BlockTagStacks",
+              "stringBlocksByTag",
+              "stringBlocktag",
+              "block_tag_stacks",
+              "string_blocks_by_tag",
+              "string_blocktag"
+            ],
+            "entries": {
+              "blocktag": {
+                "rawString": "blocktag",
+                "tokens": {}
+              },
+              "blockTagStacks": {
+                "rawString": "{blockTagStacks}",
+                "tokens": {
+                  "blockTagStacks": "blockTagStacks"
+                }
+              },
+              "BlockTagStacks": {
+                "rawString": "{BlockTagStacks}",
+                "tokens": {
+                  "BlockTagStacks": "BlockTagStacks"
+                }
+              },
+              "stringBlocksByTag": {
+                "rawString": "{stringBlocksByTag}",
+                "tokens": {
+                  "stringBlocksByTag": "stringBlocksByTag"
+                }
+              },
+              "stringBlocktag": {
+                "rawString": "{stringBlocktag}",
+                "tokens": {
+                  "stringBlocktag": "stringBlocktag"
+                }
+              },
+              "block_tag_stacks": {
+                "rawString": "{block_tag_stacks}",
+                "tokens": {
+                  "block_tag_stacks": "block_tag_stacks"
+                }
+              },
+              "string_blocks_by_tag": {
+                "rawString": "{string_blocks_by_tag}",
+                "tokens": {
+                  "string_blocks_by_tag": "string_blocks_by_tag"
+                }
+              },
+              "string_blocktag": {
+                "rawString": "{string_blocktag}",
+                "tokens": {
+                  "string_blocktag": "string_blocktag"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string block tag values", "block tag values"],
+            "entries": {
+              "string block tag values": {
+                "rawString": "string block tag values",
+                "tokens": {}
+              },
+              "block tag values": {
+                "rawString": "block tag values",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Blocks"],
+            "entries": {
+              "Tag": {
+                "rawString": "Tag",
+                "tokens": {}
+              },
+              "Blocks": {
+                "rawString": "Blocks",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "concat": {
+          "displayName": {
+            "rawString": "Concat",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Concatenate the two given Strings to one",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "stringConcat",
+              "stringConcatenate",
+              "string_concat",
+              "string_concatenate"
+            ],
+            "entries": {
+              "stringConcat": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                }
+              },
+              "stringConcatenate": {
+                "rawString": "{stringConcatenate}",
+                "tokens": {
+                  "stringConcatenate": "stringConcatenate"
+                }
+              },
+              "string_concat": {
+                "rawString": "{string_concat}",
+                "tokens": {
+                  "string_concat": "string_concat"
+                }
+              },
+              "string_concatenate": {
+                "rawString": "{string_concatenate}",
+                "tokens": {
+                  "string_concatenate": "string_concatenate"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string concat"],
+            "entries": {
+              "string concat": {
+                "rawString": "string concat",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Prefix", "Suffix", "Combined"],
+            "entries": {
+              "Prefix": {
+                "rawString": "Prefix",
+                "tokens": {}
+              },
+              "Suffix": {
+                "rawString": "Suffix",
+                "tokens": {}
+              },
+              "Combined": {
+                "rawString": "Combined",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "String Contains",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the given substring is contained within the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["scontains", "stringContains", "string_contains"],
+            "entries": {
+              "scontains": {
+                "rawString": "scontains",
+                "tokens": {}
+              },
+              "stringContains": {
+                "rawString": "{stringContains}",
+                "tokens": {
+                  "stringContains": "stringContains"
+                }
+              },
+              "string_contains": {
+                "rawString": "{string_contains}",
+                "tokens": {
+                  "string_contains": "string_contains"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string contains", "string string contains"],
+            "entries": {
+              "string contains": {
+                "rawString": "string contains",
+                "tokens": {}
+              },
+              "string string contains": {
+                "rawString": "string string contains",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Result"],
+            "entries": {
+              "Needle": {
+                "rawString": "Needle",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "contains_regex": {
+          "displayName": {
+            "rawString": "Contains Regex",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the regular expression given matches any substring of the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "containsRegex",
+              "stringContainsRegex",
+              "stringContains_regex",
+              "contains_regex",
+              "string_contains_regex"
+            ],
+            "entries": {
+              "containsRegex": {
+                "rawString": "{containsRegex}",
+                "tokens": {
+                  "containsRegex": "containsRegex"
+                }
+              },
+              "stringContainsRegex": {
+                "rawString": "{stringContainsRegex}",
+                "tokens": {
+                  "stringContainsRegex": "stringContainsRegex"
+                }
+              },
+              "stringContains_regex": {
+                "rawString": "{stringContains_regex}",
+                "tokens": {
+                  "stringContains_regex": "stringContains_regex"
+                }
+              },
+              "contains_regex": {
+                "rawString": "{contains_regex}",
+                "tokens": {
+                  "contains_regex": "contains_regex"
+                }
+              },
+              "string_contains_regex": {
+                "rawString": "{string_contains_regex}",
+                "tokens": {
+                  "string_contains_regex": "string_contains_regex"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains regex", "string contains regex"],
+            "entries": {
+              "contains regex": {
+                "rawString": "contains regex",
+                "tokens": {}
+              },
+              "string contains regex": {
+                "rawString": "string contains regex",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": {
+                "rawString": "Pattern",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Matches": {
+                "rawString": "Matches",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "ends_with": {
+          "displayName": {
+            "rawString": "Ends With",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the string given matches the end of the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "endsWith",
+              "stringEndsWith",
+              "ends_with",
+              "string_ends_with"
+            ],
+            "entries": {
+              "endsWith": {
+                "rawString": "{endsWith}",
+                "tokens": {
+                  "endsWith": "endsWith"
+                }
+              },
+              "stringEndsWith": {
+                "rawString": "{stringEndsWith}",
+                "tokens": {
+                  "stringEndsWith": "stringEndsWith"
+                }
+              },
+              "ends_with": {
+                "rawString": "{ends_with}",
+                "tokens": {
+                  "ends_with": "ends_with"
+                }
+              },
+              "string_ends_with": {
+                "rawString": "{string_ends_with}",
+                "tokens": {
+                  "string_ends_with": "string_ends_with"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["ends with", "string ends with"],
+            "entries": {
+              "ends with": {
+                "rawString": "ends with",
+                "tokens": {}
+              },
+              "string ends with": {
+                "rawString": "string ends with",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Ending", "Haystack", "Matches"],
+            "entries": {
+              "Ending": {
+                "rawString": "Ending",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Matches": {
+                "rawString": "Matches",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "fluidtag": {
+          "displayName": {
+            "rawString": "Fluid Tag Values",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidStackTagStacks",
+              "FluidstackTagStacks",
+              "fluidTagStacks",
+              "stringFluidsByTag",
+              "fluid_stack_tag_stacks",
+              "fluid_tag_stacks",
+              "fluidstack_tag_stacks",
+              "string_fluids_by_tag",
+              "string_fluidtag"
+            ],
+            "entries": {
+              "fluidStackTagStacks": {
+                "rawString": "{fluidStackTagStacks}",
+                "tokens": {
+                  "fluidStackTagStacks": "fluidStackTagStacks"
+                }
+              },
+              "FluidstackTagStacks": {
+                "rawString": "{FluidstackTagStacks}",
+                "tokens": {
+                  "FluidstackTagStacks": "FluidstackTagStacks"
+                }
+              },
+              "fluidTagStacks": {
+                "rawString": "{fluidTagStacks}",
+                "tokens": {
+                  "fluidTagStacks": "fluidTagStacks"
+                }
+              },
+              "stringFluidsByTag": {
+                "rawString": "{stringFluidsByTag}",
+                "tokens": {
+                  "stringFluidsByTag": "stringFluidsByTag"
+                }
+              },
+              "fluid_stack_tag_stacks": {
+                "rawString": "{fluid_stack_tag_stacks}",
+                "tokens": {
+                  "fluid_stack_tag_stacks": "fluid_stack_tag_stacks"
+                }
+              },
+              "fluid_tag_stacks": {
+                "rawString": "{fluid_tag_stacks}",
+                "tokens": {
+                  "fluid_tag_stacks": "fluid_tag_stacks"
+                }
+              },
+              "fluidstack_tag_stacks": {
+                "rawString": "{fluidstack_tag_stacks}",
+                "tokens": {
+                  "fluidstack_tag_stacks": "fluidstack_tag_stacks"
+                }
+              },
+              "string_fluids_by_tag": {
+                "rawString": "{string_fluids_by_tag}",
+                "tokens": {
+                  "string_fluids_by_tag": "string_fluids_by_tag"
+                }
+              },
+              "string_fluidtag": {
+                "rawString": "{string_fluidtag}",
+                "tokens": {
+                  "string_fluidtag": "string_fluidtag"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid tag values",
+              "fluidstack tag values",
+              "string fluid tag values",
+              "string fluidstack tag values"
+            ],
+            "entries": {
+              "fluid tag values": {
+                "rawString": "fluid tag values",
+                "tokens": {}
+              },
+              "fluidstack tag values": {
+                "rawString": "fluidstack tag values",
+                "tokens": {}
+              },
+              "string fluid tag values": {
+                "rawString": "string fluid tag values",
+                "tokens": {}
+              },
+              "string fluidstack tag values": {
+                "rawString": "string fluidstack tag values",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Fluids"],
+            "entries": {
+              "Tag": {
+                "rawString": "Tag",
+                "tokens": {}
+              },
+              "Fluids": {
+                "rawString": "Fluids",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "index_of": {
+          "displayName": {
+            "rawString": "Index Of",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get the index of the first occurrence of a substring matching the search term in the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "indexOf",
+              "stringIndexOf",
+              "index_of",
+              "string_index_of"
+            ],
+            "entries": {
+              "indexOf": {
+                "rawString": "{indexOf}",
+                "tokens": {
+                  "indexOf": "indexOf"
+                }
+              },
+              "stringIndexOf": {
+                "rawString": "{stringIndexOf}",
+                "tokens": {
+                  "stringIndexOf": "stringIndexOf"
+                }
+              },
+              "index_of": {
+                "rawString": "{index_of}",
+                "tokens": {
+                  "index_of": "index_of"
+                }
+              },
+              "string_index_of": {
+                "rawString": "{string_index_of}",
+                "tokens": {
+                  "string_index_of": "string_index_of"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["index of", "string index of"],
+            "entries": {
+              "index of": {
+                "rawString": "index of",
+                "tokens": {}
+              },
+              "string index of": {
+                "rawString": "string index of",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Index"],
+            "entries": {
+              "Needle": {
+                "rawString": "Needle",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Index": {
+                "rawString": "Index",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "index_of_regex": {
+          "displayName": {
+            "rawString": "Index Of Regex",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get the index of the first occurrence of a substring matching the pattern in the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "indexOfRegex",
+              "stringIndexOfRegex",
+              "index_of_regex",
+              "string_index_of_regex"
+            ],
+            "entries": {
+              "indexOfRegex": {
+                "rawString": "{indexOfRegex}",
+                "tokens": {
+                  "indexOfRegex": "indexOfRegex"
+                }
+              },
+              "stringIndexOfRegex": {
+                "rawString": "{stringIndexOfRegex}",
+                "tokens": {
+                  "stringIndexOfRegex": "stringIndexOfRegex"
+                }
+              },
+              "index_of_regex": {
+                "rawString": "{index_of_regex}",
+                "tokens": {
+                  "index_of_regex": "index_of_regex"
+                }
+              },
+              "string_index_of_regex": {
+                "rawString": "{string_index_of_regex}",
+                "tokens": {
+                  "string_index_of_regex": "string_index_of_regex"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["index of regex", "string index of regex"],
+            "entries": {
+              "index of regex": {
+                "rawString": "index of regex",
+                "tokens": {}
+              },
+              "string index of regex": {
+                "rawString": "string index of regex",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Index"],
+            "entries": {
+              "Pattern": {
+                "rawString": "Pattern",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Index": {
+                "rawString": "Index",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "Length",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The length of the given String",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["stringLength", "string_length", "strlen"],
+            "entries": {
+              "stringLength": {
+                "rawString": "{stringLength}",
+                "tokens": {
+                  "stringLength": "stringLength"
+                }
+              },
+              "string_length": {
+                "rawString": "{string_length}",
+                "tokens": {
+                  "string_length": "string_length"
+                }
+              },
+              "strlen": {
+                "rawString": "strlen",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string length"],
+            "entries": {
+              "string length": {
+                "rawString": "string length",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["String", "Length"],
+            "entries": {
+              "String": {
+                "rawString": "String",
+                "tokens": {}
+              },
+              "Length": {
+                "rawString": "Length",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "matches_regex": {
+          "displayName": {
+            "rawString": "Matches Regex",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the regular expression given matches the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "matchesRegex",
+              "stringMatchesRegex",
+              "stringMatches_regex",
+              "matches_regex",
+              "string_matches_regex"
+            ],
+            "entries": {
+              "matchesRegex": {
+                "rawString": "{matchesRegex}",
+                "tokens": {
+                  "matchesRegex": "matchesRegex"
+                }
+              },
+              "stringMatchesRegex": {
+                "rawString": "{stringMatchesRegex}",
+                "tokens": {
+                  "stringMatchesRegex": "stringMatchesRegex"
+                }
+              },
+              "stringMatches_regex": {
+                "rawString": "{stringMatches_regex}",
+                "tokens": {
+                  "stringMatches_regex": "stringMatches_regex"
+                }
+              },
+              "matches_regex": {
+                "rawString": "{matches_regex}",
+                "tokens": {
+                  "matches_regex": "matches_regex"
+                }
+              },
+              "string_matches_regex": {
+                "rawString": "{string_matches_regex}",
+                "tokens": {
+                  "string_matches_regex": "string_matches_regex"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["matches regex", "string matches regex"],
+            "entries": {
+              "matches regex": {
+                "rawString": "matches regex",
+                "tokens": {}
+              },
+              "string matches regex": {
+                "rawString": "string matches regex",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": {
+                "rawString": "Pattern",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Matches": {
+                "rawString": "Matches",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "name": {
+          "displayName": {
+            "rawString": "To String",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get the string or name of a named object or converts it to a string",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "name",
+              "namedName",
+              "stringName",
+              "toString",
+              "named_name",
+              "string_name",
+              "to_string"
+            ],
+            "entries": {
+              "name": {
+                "rawString": "name",
+                "tokens": {}
+              },
+              "namedName": {
+                "rawString": "{namedName}",
+                "tokens": {
+                  "namedName": "namedName"
+                }
+              },
+              "stringName": {
+                "rawString": "{stringName}",
+                "tokens": {
+                  "stringName": "stringName"
+                }
+              },
+              "toString": {
+                "rawString": "{toString}",
+                "tokens": {
+                  "toString": "toString"
+                }
+              },
+              "named_name": {
+                "rawString": "{named_name}",
+                "tokens": {
+                  "named_name": "named_name"
+                }
+              },
+              "string_name": {
+                "rawString": "{string_name}",
+                "tokens": {
+                  "string_name": "string_name"
+                }
+              },
+              "to_string": {
+                "rawString": "{to_string}",
+                "tokens": {
+                  "to_string": "to_string"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["to string", "string to string"],
+            "entries": {
+              "to string": {
+                "rawString": "to string",
+                "tokens": {}
+              },
+              "string to string": {
+                "rawString": "string to string",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Name"],
+            "entries": {
+              "Named": {
+                "rawString": "Named",
+                "tokens": {}
+              },
+              "Name": {
+                "rawString": "Name",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "regex_group": {
+          "displayName": {
+            "rawString": "Regex Group",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Search for the given regular expression and return in that match the group at the given index, in the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "regexGroup",
+              "stringRegexGroup",
+              "regex_group",
+              "string_regex_group"
+            ],
+            "entries": {
+              "regexGroup": {
+                "rawString": "{regexGroup}",
+                "tokens": {
+                  "regexGroup": "regexGroup"
+                }
+              },
+              "stringRegexGroup": {
+                "rawString": "{stringRegexGroup}",
+                "tokens": {
+                  "stringRegexGroup": "stringRegexGroup"
+                }
+              },
+              "regex_group": {
+                "rawString": "{regex_group}",
+                "tokens": {
+                  "regex_group": "regex_group"
+                }
+              },
+              "string_regex_group": {
+                "rawString": "{string_regex_group}",
+                "tokens": {
+                  "string_regex_group": "string_regex_group"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex group", "string regex group"],
+            "entries": {
+              "regex group": {
+                "rawString": "regex group",
+                "tokens": {}
+              },
+              "string regex group": {
+                "rawString": "string regex group",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captured"],
+            "entries": {
+              "Pattern": {
+                "rawString": "Pattern",
+                "tokens": {}
+              },
+              "Index": {
+                "rawString": "Index",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Captured": {
+                "rawString": "Captured",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "regex_groups": {
+          "displayName": {
+            "rawString": "Regex Groups",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Search for the given regular expression and return in that match a list of all its groups, in the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "regexGroups",
+              "stringRegexGroups",
+              "regex_groups",
+              "string_regex_groups"
+            ],
+            "entries": {
+              "regexGroups": {
+                "rawString": "{regexGroups}",
+                "tokens": {
+                  "regexGroups": "regexGroups"
+                }
+              },
+              "stringRegexGroups": {
+                "rawString": "{stringRegexGroups}",
+                "tokens": {
+                  "stringRegexGroups": "stringRegexGroups"
+                }
+              },
+              "regex_groups": {
+                "rawString": "{regex_groups}",
+                "tokens": {
+                  "regex_groups": "regex_groups"
+                }
+              },
+              "string_regex_groups": {
+                "rawString": "{string_regex_groups}",
+                "tokens": {
+                  "string_regex_groups": "string_regex_groups"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex groups", "string regex groups"],
+            "entries": {
+              "regex groups": {
+                "rawString": "regex groups",
+                "tokens": {}
+              },
+              "string regex groups": {
+                "rawString": "string regex groups",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": {
+                "rawString": "Pattern",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Captures": {
+                "rawString": "Captures",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "regex_scan": {
+          "displayName": {
+            "rawString": "Regex Scan",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Search for all matches of the given regular expression and return the group at the given index, in the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "regexScan",
+              "stringRegexScan",
+              "regex_scan",
+              "string_regex_scan"
+            ],
+            "entries": {
+              "regexScan": {
+                "rawString": "{regexScan}",
+                "tokens": {
+                  "regexScan": "regexScan"
+                }
+              },
+              "stringRegexScan": {
+                "rawString": "{stringRegexScan}",
+                "tokens": {
+                  "stringRegexScan": "stringRegexScan"
+                }
+              },
+              "regex_scan": {
+                "rawString": "{regex_scan}",
+                "tokens": {
+                  "regex_scan": "regex_scan"
+                }
+              },
+              "string_regex_scan": {
+                "rawString": "{string_regex_scan}",
+                "tokens": {
+                  "string_regex_scan": "string_regex_scan"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex scan", "string regex scan"],
+            "entries": {
+              "regex scan": {
+                "rawString": "regex scan",
+                "tokens": {}
+              },
+              "string regex scan": {
+                "rawString": "string regex scan",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": {
+                "rawString": "Pattern",
+                "tokens": {}
+              },
+              "Index": {
+                "rawString": "Index",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Captures": {
+                "rawString": "Captures",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "replace": {
+          "displayName": {
+            "rawString": "Replace",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Find all instances of the search term and replace them with the given string, in the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["replace", "stringReplace", "string_replace"],
+            "entries": {
+              "replace": {
+                "rawString": "replace",
+                "tokens": {}
+              },
+              "stringReplace": {
+                "rawString": "{stringReplace}",
+                "tokens": {
+                  "stringReplace": "stringReplace"
+                }
+              },
+              "string_replace": {
+                "rawString": "{string_replace}",
+                "tokens": {
+                  "string_replace": "string_replace"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["replace", "string replace"],
+            "entries": {
+              "replace": {
+                "rawString": "replace",
+                "tokens": {}
+              },
+              "string replace": {
+                "rawString": "string replace",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Needle": {
+                "rawString": "Needle",
+                "tokens": {}
+              },
+              "Replacement": {
+                "rawString": "Replacement",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "replace_regex": {
+          "displayName": {
+            "rawString": "Replace Regex",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Find all matches of the search pattern and replace them with the given string, in the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "replaceRegex",
+              "stringReplaceRegex",
+              "replace_regex",
+              "string_replace_regex"
+            ],
+            "entries": {
+              "replaceRegex": {
+                "rawString": "{replaceRegex}",
+                "tokens": {
+                  "replaceRegex": "replaceRegex"
+                }
+              },
+              "stringReplaceRegex": {
+                "rawString": "{stringReplaceRegex}",
+                "tokens": {
+                  "stringReplaceRegex": "stringReplaceRegex"
+                }
+              },
+              "replace_regex": {
+                "rawString": "{replace_regex}",
+                "tokens": {
+                  "replace_regex": "replace_regex"
+                }
+              },
+              "string_replace_regex": {
+                "rawString": "{string_replace_regex}",
+                "tokens": {
+                  "string_replace_regex": "string_replace_regex"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["replace regex", "string replace regex"],
+            "entries": {
+              "replace regex": {
+                "rawString": "replace regex",
+                "tokens": {}
+              },
+              "string replace regex": {
+                "rawString": "string replace regex",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Pattern": {
+                "rawString": "Pattern",
+                "tokens": {}
+              },
+              "Replacement": {
+                "rawString": "Replacement",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "split_on": {
+          "displayName": {
+            "rawString": "Split On",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get a list containing pieces, split on the given (literal) delimiter, of the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "splitOn",
+              "stringSplitOn",
+              "split_on",
+              "string_split_on"
+            ],
+            "entries": {
+              "splitOn": {
+                "rawString": "{splitOn}",
+                "tokens": {
+                  "splitOn": "splitOn"
+                }
+              },
+              "stringSplitOn": {
+                "rawString": "{stringSplitOn}",
+                "tokens": {
+                  "stringSplitOn": "stringSplitOn"
+                }
+              },
+              "split_on": {
+                "rawString": "{split_on}",
+                "tokens": {
+                  "split_on": "split_on"
+                }
+              },
+              "string_split_on": {
+                "rawString": "{string_split_on}",
+                "tokens": {
+                  "string_split_on": "string_split_on"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["split on", "string split on"],
+            "entries": {
+              "split on": {
+                "rawString": "split on",
+                "tokens": {}
+              },
+              "string split on": {
+                "rawString": "string split on",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Delimiter", "Haystack", "Elements"],
+            "entries": {
+              "Delimiter": {
+                "rawString": "Delimiter",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Elements": {
+                "rawString": "Elements",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "split_on_regex": {
+          "displayName": {
+            "rawString": "Split On Regex",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get a list containing pieces, split on the given regular expression, of the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "splitOnRegex",
+              "stringSplitOnRegex",
+              "split_on_regex",
+              "string_split_on_regex"
+            ],
+            "entries": {
+              "splitOnRegex": {
+                "rawString": "{splitOnRegex}",
+                "tokens": {
+                  "splitOnRegex": "splitOnRegex"
+                }
+              },
+              "stringSplitOnRegex": {
+                "rawString": "{stringSplitOnRegex}",
+                "tokens": {
+                  "stringSplitOnRegex": "stringSplitOnRegex"
+                }
+              },
+              "split_on_regex": {
+                "rawString": "{split_on_regex}",
+                "tokens": {
+                  "split_on_regex": "split_on_regex"
+                }
+              },
+              "string_split_on_regex": {
+                "rawString": "{string_split_on_regex}",
+                "tokens": {
+                  "string_split_on_regex": "string_split_on_regex"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["split on regex", "string split on regex"],
+            "entries": {
+              "split on regex": {
+                "rawString": "split on regex",
+                "tokens": {}
+              },
+              "string split on regex": {
+                "rawString": "string split on regex",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Parts"],
+            "entries": {
+              "Pattern": {
+                "rawString": "Pattern",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Parts": {
+                "rawString": "Parts",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "starts_with": {
+          "displayName": {
+            "rawString": "Starts With",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the given substring matches the start of the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "startsWith",
+              "stringStartsWith",
+              "starts_with",
+              "string_starts_with"
+            ],
+            "entries": {
+              "startsWith": {
+                "rawString": "{startsWith}",
+                "tokens": {
+                  "startsWith": "startsWith"
+                }
+              },
+              "stringStartsWith": {
+                "rawString": "{stringStartsWith}",
+                "tokens": {
+                  "stringStartsWith": "stringStartsWith"
+                }
+              },
+              "starts_with": {
+                "rawString": "{starts_with}",
+                "tokens": {
+                  "starts_with": "starts_with"
+                }
+              },
+              "string_starts_with": {
+                "rawString": "{string_starts_with}",
+                "tokens": {
+                  "string_starts_with": "string_starts_with"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["starts with", "string starts with"],
+            "entries": {
+              "starts with": {
+                "rawString": "starts with",
+                "tokens": {}
+              },
+              "string starts with": {
+                "rawString": "string starts with",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Beginning", "Haystack", "Matches"],
+            "entries": {
+              "Beginning": {
+                "rawString": "Beginning",
+                "tokens": {}
+              },
+              "Haystack": {
+                "rawString": "Haystack",
+                "tokens": {}
+              },
+              "Matches": {
+                "rawString": "Matches",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "string_error": {
+          "displayName": {
+            "rawString": "Error",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "error",
+              "stringError",
+              "stringStringError",
+              "string_error",
+              "string_string_error"
+            ],
+            "entries": {
+              "error": {
+                "rawString": "error",
+                "tokens": {}
+              },
+              "stringError": {
+                "rawString": "{stringError}",
+                "tokens": {
+                  "stringError": "stringError"
+                }
+              },
+              "stringStringError": {
+                "rawString": "{stringStringError}",
+                "tokens": {
+                  "stringStringError": "stringStringError"
+                }
+              },
+              "string_error": {
+                "rawString": "{string_error}",
+                "tokens": {
+                  "string_error": "string_error"
+                }
+              },
+              "string_string_error": {
+                "rawString": "{string_string_error}",
+                "tokens": {
+                  "string_string_error": "string_string_error"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["error", "string error"],
+            "entries": {
+              "error": {
+                "rawString": "error",
+                "tokens": {}
+              },
+              "string error": {
+                "rawString": "string error",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Message", "Error"],
+            "entries": {
+              "Message": {
+                "rawString": "Message",
+                "tokens": {}
+              },
+              "Error": {
+                "rawString": "Error",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "substring": {
+          "displayName": {
+            "rawString": "Substring",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get a substring, from the given index (inclusive) to the given index (exclusive), of the given string.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "integerSubstring",
+              "stringSubstring",
+              "substring",
+              "integer_substring",
+              "string_substring"
+            ],
+            "entries": {
+              "integerSubstring": {
+                "rawString": "{integerSubstring}",
+                "tokens": {
+                  "integerSubstring": "integerSubstring"
+                }
+              },
+              "stringSubstring": {
+                "rawString": "{stringSubstring}",
+                "tokens": {
+                  "stringSubstring": "stringSubstring"
+                }
+              },
+              "substring": {
+                "rawString": "substring",
+                "tokens": {}
+              },
+              "integer_substring": {
+                "rawString": "{integer_substring}",
+                "tokens": {
+                  "integer_substring": "integer_substring"
+                }
+              },
+              "string_substring": {
+                "rawString": "{string_substring}",
+                "tokens": {
+                  "string_substring": "string_substring"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["substring", "string substring"],
+            "entries": {
+              "substring": {
+                "rawString": "substring",
+                "tokens": {}
+              },
+              "string substring": {
+                "rawString": "string substring",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "End", "String", "Substring"],
+            "entries": {
+              "Start": {
+                "rawString": "Start",
+                "tokens": {}
+              },
+              "End": {
+                "rawString": "End",
+                "tokens": {}
+              },
+              "String": {
+                "rawString": "String",
+                "tokens": {}
+              },
+              "Substring": {
+                "rawString": "Substring",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": {
+            "rawString": "Item Tag Values",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The Tag values (items) of the given name",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "ItemstackTags",
+              "itemstackTagVal",
+              "itemstackTagValues",
+              "stringTag",
+              "itemstack_tag_val",
+              "itemstack_tag_values",
+              "string_tag"
+            ],
+            "entries": {
+              "ItemstackTags": {
+                "rawString": "{ItemstackTags}",
+                "tokens": {
+                  "ItemstackTags": "ItemstackTags"
+                }
+              },
+              "itemstackTagVal": {
+                "rawString": "{itemstackTagVal}",
+                "tokens": {
+                  "itemstackTagVal": "itemstackTagVal"
+                }
+              },
+              "itemstackTagValues": {
+                "rawString": "{itemstackTagValues}",
+                "tokens": {
+                  "itemstackTagValues": "itemstackTagValues"
+                }
+              },
+              "stringTag": {
+                "rawString": "{stringTag}",
+                "tokens": {
+                  "stringTag": "stringTag"
+                }
+              },
+              "itemstack_tag_val": {
+                "rawString": "{itemstack_tag_val}",
+                "tokens": {
+                  "itemstack_tag_val": "itemstack_tag_val"
+                }
+              },
+              "itemstack_tag_values": {
+                "rawString": "{itemstack_tag_values}",
+                "tokens": {
+                  "itemstack_tag_values": "itemstack_tag_values"
+                }
+              },
+              "string_tag": {
+                "rawString": "{string_tag}",
+                "tokens": {
+                  "string_tag": "string_tag"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string item tag values",
+              "string itemstack tag values",
+              "item tag values",
+              "itemstack tag values"
+            ],
+            "entries": {
+              "string item tag values": {
+                "rawString": "string item tag values",
+                "tokens": {}
+              },
+              "string itemstack tag values": {
+                "rawString": "string itemstack tag values",
+                "tokens": {}
+              },
+              "item tag values": {
+                "rawString": "item tag values",
+                "tokens": {}
+              },
+              "itemstack tag values": {
+                "rawString": "itemstack tag values",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Items"],
+            "entries": {
+              "Tag": {
+                "rawString": "Tag",
+                "tokens": {}
+              },
+              "Items": {
+                "rawString": "Items",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "unique_name": {
+          "displayName": {
+            "rawString": "Unique Name",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get the unique name of an object",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "stringUniqueName",
+              "uname",
+              "uniquelynamedUniquename",
+              "uniquely_namedUniqueName",
+              "uniqueName",
+              "string_unique_name",
+              "unique_name",
+              "uniquely_named_unique_name"
+            ],
+            "entries": {
+              "stringUniqueName": {
+                "rawString": "{stringUniqueName}",
+                "tokens": {
+                  "stringUniqueName": "stringUniqueName"
+                }
+              },
+              "uname": {
+                "rawString": "uname",
+                "tokens": {}
+              },
+              "uniquelynamedUniquename": {
+                "rawString": "{uniquelynamedUniquename}",
+                "tokens": {
+                  "uniquelynamedUniquename": "uniquelynamedUniquename"
+                }
+              },
+              "uniquely_namedUniqueName": {
+                "rawString": "{uniquely_namedUniqueName}",
+                "tokens": {
+                  "uniquely_namedUniqueName": "uniquely_namedUniqueName"
+                }
+              },
+              "uniqueName": {
+                "rawString": "{uniqueName}",
+                "tokens": {
+                  "uniqueName": "uniqueName"
+                }
+              },
+              "string_unique_name": {
+                "rawString": "{string_unique_name}",
+                "tokens": {
+                  "string_unique_name": "string_unique_name"
+                }
+              },
+              "unique_name": {
+                "rawString": "{unique_name}",
+                "tokens": {
+                  "unique_name": "unique_name"
+                }
+              },
+              "uniquely_named_unique_name": {
+                "rawString": "{uniquely_named_unique_name}",
+                "tokens": {
+                  "uniquely_named_unique_name": "uniquely_named_unique_name"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["unique name", "string unique name"],
+            "entries": {
+              "unique name": {
+                "rawString": "unique name",
+                "tokens": {}
+              },
+              "string unique name": {
+                "rawString": "string unique name",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Unique Name"],
+            "entries": {
+              "Named": {
+                "rawString": "Named",
+                "tokens": {}
+              },
+              "Unique Name": {
+                "rawString": "Unique Name",
+                "tokens": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

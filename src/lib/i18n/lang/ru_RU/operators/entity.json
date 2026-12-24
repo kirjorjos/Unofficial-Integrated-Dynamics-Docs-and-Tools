@@ -1,0 +1,2202 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "entity": {
+          "name": {
+            "rawString": "Сущность",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "Сущность {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "entity": {
+        "age": {
+          "displayName": {
+            "rawString": "Возраст сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Возраст данной сущности.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["age", "entityAge", "EntityAge", "entity_age"],
+            "entries": {
+              "age": null,
+              "entityAge": null,
+              "EntityAge": null,
+              "entity_age": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity age", "возраст сущности", "entity entity age"],
+            "entries": {
+              "entity age": null,
+              "возраст сущности": {
+                "rawString": "возраст сущности",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity age": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Age"],
+            "entries": {
+              "Entity": null,
+              "Age": null
+            }
+          }
+        },
+        "armorinventory": {
+          "displayName": {
+            "rawString": "Инвентарь брони",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Список предметов, которые сущность носит в качестве брони.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "armorinventory",
+              "armorInventory",
+              "entityArmor",
+              "entityArmorinventory",
+              "entityArmorInventory",
+              "EntityArmorinventory",
+              "armor_inventory",
+              "entity_armor",
+              "entity_armor_inventory",
+              "entity_armorinventory"
+            ],
+            "entries": {
+              "armorinventory": null,
+              "armorInventory": null,
+              "entityArmor": null,
+              "entityArmorinventory": null,
+              "entityArmorInventory": null,
+              "EntityArmorinventory": null,
+              "armor_inventory": null,
+              "entity_armor": null,
+              "entity_armor_inventory": null,
+              "entity_armorinventory": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "armor inventory",
+              "инвентарь брони",
+              "entity armor inventory"
+            ],
+            "entries": {
+              "armor inventory": null,
+              "инвентарь брони": {
+                "rawString": "инвентарь брони",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity armor inventory": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Armor"],
+            "entries": {
+              "Entity": null,
+              "Armor": null
+            }
+          }
+        },
+        "canbreed": {
+          "displayName": {
+            "rawString": "Сущность может размножаться",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если данная сущность готова к размножению.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "canbreed",
+              "canBreed",
+              "entityCanbreed",
+              "entityCanBreed",
+              "EntityCanbreed",
+              "can_breed",
+              "entity_can_breed",
+              "entity_canbreed"
+            ],
+            "entries": {
+              "canbreed": null,
+              "canBreed": null,
+              "entityCanbreed": null,
+              "entityCanBreed": null,
+              "EntityCanbreed": null,
+              "can_breed": null,
+              "entity_can_breed": null,
+              "entity_canbreed": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity can breed",
+              "сущность может размножаться",
+              "entity entity can breed"
+            ],
+            "entries": {
+              "entity can breed": null,
+              "сущность может размножаться": {
+                "rawString": "сущность может размножаться",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity can breed": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Breedable"],
+            "entries": {
+              "Entity": null,
+              "Breedable": null
+            }
+          }
+        },
+        "canbreedwith": {
+          "displayName": {
+            "rawString": "Сущность может размножаться с помощью",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "canbreedwith",
+              "canBreedWith",
+              "entityCanbreedwith",
+              "entityCanBreedWith",
+              "EntityCanbreedwith",
+              "can_breed_with",
+              "entity_can_breed_with",
+              "entity_canbreedwith"
+            ],
+            "entries": {
+              "canbreedwith": null,
+              "canBreedWith": null,
+              "entityCanbreedwith": null,
+              "entityCanBreedWith": null,
+              "EntityCanbreedwith": null,
+              "can_breed_with": null,
+              "entity_can_breed_with": null,
+              "entity_canbreedwith": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity can breed with",
+              "сущность может размножаться с помощью",
+              "entity entity can breed with"
+            ],
+            "entries": {
+              "entity can breed with": null,
+              "сущность может размножаться с помощью": {
+                "rawString": "сущность может размножаться с помощью",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity can breed with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item", "Breedable"],
+            "entries": {
+              "Entity": null,
+              "Item": {
+                "rawString": "Предмет",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Breedable": null
+            }
+          }
+        },
+        "deathsound": {
+          "displayName": {
+            "rawString": "Звук смерти сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Звук смерти данной сущности.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "deathsound",
+              "entityDeathsound",
+              "entityDeathSound",
+              "EntityDeathsound",
+              "entity_death_sound",
+              "entity_deathsound"
+            ],
+            "entries": {
+              "deathsound": null,
+              "entityDeathsound": null,
+              "entityDeathSound": null,
+              "EntityDeathsound": null,
+              "entity_death_sound": null,
+              "entity_deathsound": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity death sound",
+              "звук смерти сущности",
+              "entity entity death sound"
+            ],
+            "entries": {
+              "entity death sound": null,
+              "звук смерти сущности": {
+                "rawString": "звук смерти сущности",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity death sound": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Sound"],
+            "entries": {
+              "Entity": null,
+              "Sound": {
+                "rawString": "Звук",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityenergycapacity": {
+          "displayName": {
+            "rawString": "Вместимость энергии сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Вместимость энергии этой сущности.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityenergycapacity",
+              "entityEnergyCapacity",
+              "EntityEnergyCapacity",
+              "entityEntityenergycapacity",
+              "entity_energy_capacity",
+              "entity_entityenergycapacity"
+            ],
+            "entries": {
+              "entityenergycapacity": null,
+              "entityEnergyCapacity": null,
+              "EntityEnergyCapacity": null,
+              "entityEntityenergycapacity": null,
+              "entity_energy_capacity": null,
+              "entity_entityenergycapacity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity energy capacity",
+              "вместимость энергии сущности",
+              "entity entity energy capacity"
+            ],
+            "entries": {
+              "entity energy capacity": null,
+              "вместимость энергии сущности": {
+                "rawString": "вместимость энергии сущности",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity energy capacity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Capacity"],
+            "entries": {
+              "Entity": null,
+              "Capacity": {
+                "rawString": "Вместимость",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityenergystored": {
+          "displayName": {
+            "rawString": "Накопленная энергия сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Количество энергии, накопленной в этой сущности.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEnergy",
+              "entityenergystored",
+              "entityEnergyStored",
+              "EntityEnergyStored",
+              "entityEntityenergystored",
+              "entity_energy",
+              "entity_energy_stored",
+              "entity_entityenergystored"
+            ],
+            "entries": {
+              "entityEnergy": null,
+              "entityenergystored": null,
+              "entityEnergyStored": null,
+              "EntityEnergyStored": null,
+              "entityEntityenergystored": null,
+              "entity_energy": null,
+              "entity_energy_stored": null,
+              "entity_entityenergystored": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity energy stored",
+              "накопленная энергия сущности",
+              "entity entity energy stored"
+            ],
+            "entries": {
+              "entity energy stored": null,
+              "накопленная энергия сущности": {
+                "rawString": "накопленная энергия сущности",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity energy stored": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Stored"],
+            "entries": {
+              "Entity": null,
+              "Stored": null
+            }
+          }
+        },
+        "entityfluids": {
+          "displayName": {
+            "rawString": "Жидкости сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Жидкости, содержащиеся в этой сущности.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntityfluids",
+              "entityfluids",
+              "entityFluids",
+              "EntityFluids",
+              "entity_entityfluids",
+              "entity_fluids"
+            ],
+            "entries": {
+              "entityEntityfluids": null,
+              "entityfluids": null,
+              "entityFluids": null,
+              "EntityFluids": null,
+              "entity_entityfluids": null,
+              "entity_fluids": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity fluids",
+              "жидкости сущности",
+              "entity entity fluids"
+            ],
+            "entries": {
+              "entity fluids": null,
+              "жидкости сущности": {
+                "rawString": "жидкости сущности",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity fluids": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Fluids"],
+            "entries": {
+              "Entity": null,
+              "Fluids": {
+                "rawString": "Жидкости",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityitems": {
+          "displayName": {
+            "rawString": "Предметы сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Предметы, содержащиеся в этой сущности.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntityitems",
+              "entityItemList",
+              "entityitems",
+              "entityItems",
+              "EntityItems",
+              "entity_entityitems",
+              "entity_item_list",
+              "entity_items"
+            ],
+            "entries": {
+              "entityEntityitems": null,
+              "entityItemList": null,
+              "entityitems": null,
+              "entityItems": null,
+              "EntityItems": null,
+              "entity_entityitems": null,
+              "entity_item_list": null,
+              "entity_items": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity items",
+              "предметы сущности",
+              "entity entity items"
+            ],
+            "entries": {
+              "entity items": null,
+              "предметы сущности": {
+                "rawString": "предметы сущности",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity items": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Items"],
+            "entries": {
+              "Entity": null,
+              "Items": {
+                "rawString": "Предметы",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityitemtooltip": {
+          "displayName": {
+            "rawString": "Подсказка сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "entityEntityitemtooltip",
+              "entityEntityItemTooltip",
+              "entityitemtooltip",
+              "itemEntityTooltip",
+              "itemstackEntityTooltip",
+              "ItemstackEntityTooltip",
+              "entity_entity_item_tooltip",
+              "entity_entityitemtooltip",
+              "item_entity_tooltip",
+              "itemstack_entity_tooltip"
+            ],
+            "entries": {
+              "entityEntityitemtooltip": null,
+              "entityEntityItemTooltip": null,
+              "entityitemtooltip": null,
+              "itemEntityTooltip": null,
+              "itemstackEntityTooltip": null,
+              "ItemstackEntityTooltip": null,
+              "entity_entity_item_tooltip": null,
+              "entity_entityitemtooltip": null,
+              "item_entity_tooltip": null,
+              "itemstack_entity_tooltip": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity tooltip",
+              "подсказка сущности",
+              "entity entity tooltip"
+            ],
+            "entries": {
+              "entity tooltip": null,
+              "подсказка сущности": {
+                "rawString": "подсказка сущности",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity tooltip": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item", "Tooltip"],
+            "entries": {
+              "Entity": null,
+              "Item": {
+                "rawString": "Предмет",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Tooltip": {
+                "rawString": "Подсказка",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entitytype": {
+          "displayName": {
+            "rawString": "Тип сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Имя типа сущности.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntitytype",
+              "entitytype",
+              "entityType",
+              "EntityType",
+              "entity_entitytype",
+              "entity_type"
+            ],
+            "entries": {
+              "entityEntitytype": null,
+              "entitytype": null,
+              "entityType": null,
+              "EntityType": null,
+              "entity_entitytype": null,
+              "entity_type": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity type", "тип сущности", "entity entity type"],
+            "entries": {
+              "entity type": null,
+              "тип сущности": {
+                "rawString": "тип сущности",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity type": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Type"],
+            "entries": {
+              "Entity": null,
+              "Type": null
+            }
+          }
+        },
+        "hasguiopen": {
+          "displayName": {
+            "rawString": "Открыт интерфейс",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если у данного игрока открыт внешний графический интерфейс.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHasguiopen",
+              "entityHasGuiOpen",
+              "hasguiopen",
+              "hasGuiOpen",
+              "playerHasGuiOpen",
+              "PlayerHasguiopen",
+              "entity_has_gui_open",
+              "entity_hasguiopen",
+              "has_gui_open",
+              "player_has_gui_open",
+              "player_hasguiopen"
+            ],
+            "entries": {
+              "entityHasguiopen": null,
+              "entityHasGuiOpen": null,
+              "hasguiopen": null,
+              "hasGuiOpen": null,
+              "playerHasGuiOpen": null,
+              "PlayerHasguiopen": null,
+              "entity_has_gui_open": null,
+              "entity_hasguiopen": null,
+              "has_gui_open": null,
+              "player_has_gui_open": null,
+              "player_hasguiopen": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "has gui open",
+              "открыт интерфейс",
+              "entity has gui open"
+            ],
+            "entries": {
+              "has gui open": null,
+              "открыт интерфейс": {
+                "rawString": "открыт интерфейс",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity has gui open": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Has GUI"],
+            "entries": {
+              "Entity": null,
+              "Has GUI": null
+            }
+          }
+        },
+        "health": {
+          "displayName": {
+            "rawString": "Здоровье",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Здоровье сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHealth",
+              "EntityHealth",
+              "entityHealthValue",
+              "health",
+              "entity_health",
+              "entity_health_value",
+              "hp"
+            ],
+            "entries": {
+              "entityHealth": null,
+              "EntityHealth": null,
+              "entityHealthValue": null,
+              "health": null,
+              "entity_health": null,
+              "entity_health_value": null,
+              "hp": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["health", "здоровье", "entity health"],
+            "entries": {
+              "health": null,
+              "здоровье": {
+                "rawString": "здоровье",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity health": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Health"],
+            "entries": {
+              "Entity": null,
+              "Health": {
+                "rawString": "Здоровье",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "height": {
+          "displayName": {
+            "rawString": "Высота",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Высота сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHeight",
+              "EntityHeight",
+              "height",
+              "entity_height"
+            ],
+            "entries": {
+              "entityHeight": null,
+              "EntityHeight": null,
+              "height": null,
+              "entity_height": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["height", "высота", "entity height"],
+            "entries": {
+              "height": null,
+              "высота": {
+                "rawString": "высота",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity height": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Height"],
+            "entries": {
+              "Entity": null,
+              "Height": {
+                "rawString": "Высота",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "helditem": {
+          "displayName": {
+            "rawString": "Предмет в основной руке",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Предмет, который данная сущность в данный момент держит в основной руке.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHelditem",
+              "entityHeldItem",
+              "entityHeldItemMain",
+              "EntityHelditemMain",
+              "helditem",
+              "heldItemMain",
+              "entity_held_item",
+              "entity_held_item_main",
+              "entity_helditem",
+              "entity_helditem_main",
+              "held_item_1",
+              "held_item_main"
+            ],
+            "entries": {
+              "entityHelditem": null,
+              "entityHeldItem": null,
+              "entityHeldItemMain": null,
+              "EntityHelditemMain": null,
+              "helditem": null,
+              "heldItemMain": null,
+              "entity_held_item": null,
+              "entity_held_item_main": null,
+              "entity_helditem": null,
+              "entity_helditem_main": null,
+              "held_item_1": null,
+              "held_item_main": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "held item mainhand",
+              "предмет в основной руке",
+              "held itemstack mainhand",
+              "entity held item mainhand",
+              "entity held itemstack mainhand"
+            ],
+            "entries": {
+              "held item mainhand": null,
+              "предмет в основной руке": {
+                "rawString": "предмет в основной руке",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "held itemstack mainhand": null,
+              "entity held item mainhand": null,
+              "entity held itemstack mainhand": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Main Hand"],
+            "entries": {
+              "Entity": null,
+              "Main Hand": null
+            }
+          }
+        },
+        "helditemoffhand": {
+          "displayName": {
+            "rawString": "Предмет в побочной руке",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "entityHeldItemOff",
+              "EntityHelditemOff",
+              "entityHelditemoffhand",
+              "entityHeldItemOffHand",
+              "heldItemOff",
+              "helditemoffhand",
+              "entity_held_item_off",
+              "entity_held_item_off_hand",
+              "entity_helditem_off",
+              "entity_helditemoffhand",
+              "held_item_2",
+              "held_item_off"
+            ],
+            "entries": {
+              "entityHeldItemOff": null,
+              "EntityHelditemOff": null,
+              "entityHelditemoffhand": null,
+              "entityHeldItemOffHand": null,
+              "heldItemOff": null,
+              "helditemoffhand": null,
+              "entity_held_item_off": null,
+              "entity_held_item_off_hand": null,
+              "entity_helditem_off": null,
+              "entity_helditemoffhand": null,
+              "held_item_2": null,
+              "held_item_off": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "held item offhand",
+              "предмет в побочной руке",
+              "held itemstack offhand",
+              "entity held item offhand",
+              "entity held itemstack offhand"
+            ],
+            "entries": {
+              "held item offhand": null,
+              "предмет в побочной руке": {
+                "rawString": "предмет в побочной руке",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "held itemstack offhand": null,
+              "entity held item offhand": null,
+              "entity held itemstack offhand": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Off Hand"],
+            "entries": {
+              "Entity": null,
+              "Off Hand": null
+            }
+          }
+        },
+        "hurtsound": {
+          "displayName": {
+            "rawString": "Звук боли сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Звук боли данной сущности.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHurtsound",
+              "entityHurtSound",
+              "EntityHurtsound",
+              "hurtsound",
+              "entity_hurt_sound",
+              "entity_hurtsound"
+            ],
+            "entries": {
+              "entityHurtsound": null,
+              "entityHurtSound": null,
+              "EntityHurtsound": null,
+              "hurtsound": null,
+              "entity_hurt_sound": null,
+              "entity_hurtsound": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity hurt sound",
+              "звук боли сущности",
+              "entity entity hurt sound"
+            ],
+            "entries": {
+              "entity hurt sound": null,
+              "звук боли сущности": {
+                "rawString": "звук боли сущности",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity hurt sound": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Hurt Sound"],
+            "entries": {
+              "Entity": null,
+              "Hurt Sound": null
+            }
+          }
+        },
+        "inventory": {
+          "displayName": {
+            "rawString": "Инвентарь игрока",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Список предметов, которые игрок носит с собой.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityInventory",
+              "entityInventoryContents",
+              "EntityInventoryContents",
+              "entity_inventory",
+              "entity_inventory_contents"
+            ],
+            "entries": {
+              "entityInventory": null,
+              "entityInventoryContents": null,
+              "EntityInventoryContents": null,
+              "entity_inventory": null,
+              "entity_inventory_contents": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "player inventory",
+              "инвентарь игрока",
+              "entity player inventory"
+            ],
+            "entries": {
+              "player inventory": null,
+              "инвентарь игрока": {
+                "rawString": "инвентарь игрока",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity player inventory": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Inventory"],
+            "entries": {
+              "Entity": null,
+              "Inventory": {
+                "rawString": "Инвентарь",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "isanimal": {
+          "displayName": {
+            "rawString": "Это животное",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если сущность является животным",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsanimal",
+              "entityIsAnimal",
+              "EntityIsanimal",
+              "isanimal",
+              "isAnimal",
+              "entity_is_animal",
+              "entity_isanimal",
+              "is_animal"
+            ],
+            "entries": {
+              "entityIsanimal": null,
+              "entityIsAnimal": null,
+              "EntityIsanimal": null,
+              "isanimal": null,
+              "isAnimal": null,
+              "entity_is_animal": null,
+              "entity_isanimal": null,
+              "is_animal": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is animal", "это животное", "entity is animal"],
+            "entries": {
+              "is animal": null,
+              "это животное": {
+                "rawString": "это животное",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is animal": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Animal"],
+            "entries": {
+              "Entity": null,
+              "Animal": null
+            }
+          }
+        },
+        "isburning": {
+          "displayName": {
+            "rawString": "Горит",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если сущность горит",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsburning",
+              "entityIsBurning",
+              "EntityIsburning",
+              "isburning",
+              "isBurning",
+              "entity_is_burning",
+              "entity_isburning",
+              "is_burning"
+            ],
+            "entries": {
+              "entityIsburning": null,
+              "entityIsBurning": null,
+              "EntityIsburning": null,
+              "isburning": null,
+              "isBurning": null,
+              "entity_is_burning": null,
+              "entity_isburning": null,
+              "is_burning": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is burning", "горит", "entity is burning"],
+            "entries": {
+              "is burning": null,
+              "горит": {
+                "rawString": "горит",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is burning": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Burning"],
+            "entries": {
+              "Entity": null,
+              "Burning": null
+            }
+          }
+        },
+        "ischild": {
+          "displayName": {
+            "rawString": "Сущность является ребенком",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если данная сущность является ребенком.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIschild",
+              "entityIsChild",
+              "EntityIschild",
+              "ischild",
+              "isChild",
+              "entity_is_child",
+              "entity_ischild",
+              "is_child"
+            ],
+            "entries": {
+              "entityIschild": null,
+              "entityIsChild": null,
+              "EntityIschild": null,
+              "ischild": null,
+              "isChild": null,
+              "entity_is_child": null,
+              "entity_ischild": null,
+              "is_child": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is child",
+              "сущность является ребенком",
+              "entity entity is child"
+            ],
+            "entries": {
+              "entity is child": null,
+              "сущность является ребенком": {
+                "rawString": "сущность является ребенком",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity is child": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Child"],
+            "entries": {
+              "Entity": null,
+              "Child": null
+            }
+          }
+        },
+        "iscrouching": {
+          "displayName": {
+            "rawString": "Приседает",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если сущность приседает",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIscrouching",
+              "entityIsCrouching",
+              "EntityIscrouching",
+              "iscrouching",
+              "isCrouching",
+              "entity_is_crouching",
+              "entity_iscrouching",
+              "is_crouching"
+            ],
+            "entries": {
+              "entityIscrouching": null,
+              "entityIsCrouching": null,
+              "EntityIscrouching": null,
+              "iscrouching": null,
+              "isCrouching": null,
+              "entity_is_crouching": null,
+              "entity_iscrouching": null,
+              "is_crouching": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is crouching", "приседает", "entity is crouching"],
+            "entries": {
+              "is crouching": null,
+              "приседает": {
+                "rawString": "приседает",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is crouching": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Crouching"],
+            "entries": {
+              "Entity": null,
+              "Crouching": null
+            }
+          }
+        },
+        "iseating": {
+          "displayName": {
+            "rawString": "Ест",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если сущность ест",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIseating",
+              "entityIsEating",
+              "EntityIseating",
+              "iseating",
+              "isEating",
+              "entity_is_eating",
+              "entity_iseating",
+              "is_eating"
+            ],
+            "entries": {
+              "entityIseating": null,
+              "entityIsEating": null,
+              "EntityIseating": null,
+              "iseating": null,
+              "isEating": null,
+              "entity_is_eating": null,
+              "entity_iseating": null,
+              "is_eating": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is eating", "ест", "entity is eating"],
+            "entries": {
+              "is eating": null,
+              "ест": {
+                "rawString": "ест",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is eating": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Eating"],
+            "entries": {
+              "Entity": null,
+              "Eating": null
+            }
+          }
+        },
+        "isinlove": {
+          "displayName": {
+            "rawString": "Сущность влюблена",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если данная сущность влюблена и готова к размножению.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsinlove",
+              "entityIsInLove",
+              "EntityIsinlove",
+              "isinlove",
+              "isInLove",
+              "entity_is_in_love",
+              "entity_isinlove",
+              "is_in_love"
+            ],
+            "entries": {
+              "entityIsinlove": null,
+              "entityIsInLove": null,
+              "EntityIsinlove": null,
+              "isinlove": null,
+              "isInLove": null,
+              "entity_is_in_love": null,
+              "entity_isinlove": null,
+              "is_in_love": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is in love",
+              "сущность влюблена",
+              "entity entity is in love"
+            ],
+            "entries": {
+              "entity is in love": null,
+              "сущность влюблена": {
+                "rawString": "сущность влюблена",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity is in love": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "In Love"],
+            "entries": {
+              "Entity": null,
+              "In Love": null
+            }
+          }
+        },
+        "isitem": {
+          "displayName": {
+            "rawString": "Это предмет",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если сущность является предметом",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsitem",
+              "entityIsItem",
+              "EntityIsitem",
+              "isitem",
+              "isItem",
+              "entity_is_item",
+              "entity_isitem",
+              "is_item"
+            ],
+            "entries": {
+              "entityIsitem": null,
+              "entityIsItem": null,
+              "EntityIsitem": null,
+              "isitem": null,
+              "isItem": null,
+              "entity_is_item": null,
+              "entity_isitem": null,
+              "is_item": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "is item",
+              "это предмет",
+              "is itemstack",
+              "entity is item",
+              "entity is itemstack"
+            ],
+            "entries": {
+              "is item": null,
+              "это предмет": {
+                "rawString": "это предмет",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "is itemstack": null,
+              "entity is item": null,
+              "entity is itemstack": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item"],
+            "entries": {
+              "Entity": null,
+              "Item": {
+                "rawString": "Предмет",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "isminecart": {
+          "displayName": {
+            "rawString": "Это вагонетка",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если сущность является вагонеткой",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsminecart",
+              "entityIsMinecart",
+              "EntityIsminecart",
+              "isminecart",
+              "isMinecart",
+              "entity_is_minecart",
+              "entity_isminecart",
+              "is_minecart"
+            ],
+            "entries": {
+              "entityIsminecart": null,
+              "entityIsMinecart": null,
+              "EntityIsminecart": null,
+              "isminecart": null,
+              "isMinecart": null,
+              "entity_is_minecart": null,
+              "entity_isminecart": null,
+              "is_minecart": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is minecart", "это вагонетка", "entity is minecart"],
+            "entries": {
+              "is minecart": null,
+              "это вагонетка": {
+                "rawString": "это вагонетка",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is minecart": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Is Minecart"],
+            "entries": {
+              "Entity": null,
+              "Is Minecart": {
+                "rawString": "Это вагонетка",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "ismob": {
+          "displayName": {
+            "rawString": "Это моб",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если сущность является мобом",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsmob",
+              "entityIsMob",
+              "EntityIsmob",
+              "ismob",
+              "isMob",
+              "entity_is_mob",
+              "entity_ismob",
+              "is_mob"
+            ],
+            "entries": {
+              "entityIsmob": null,
+              "entityIsMob": null,
+              "EntityIsmob": null,
+              "ismob": null,
+              "isMob": null,
+              "entity_is_mob": null,
+              "entity_ismob": null,
+              "is_mob": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is mob", "это моб", "entity is mob"],
+            "entries": {
+              "is mob": null,
+              "это моб": {
+                "rawString": "это моб",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is mob": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mob"],
+            "entries": {
+              "Entity": null,
+              "Mob": null
+            }
+          }
+        },
+        "isplayer": {
+          "displayName": {
+            "rawString": "Это игрок",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если сущность является игроком",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsplayer",
+              "entityIsPlayer",
+              "EntityIsplayer",
+              "isplayer",
+              "isPlayer",
+              "entity_is_player",
+              "entity_isplayer",
+              "is_player"
+            ],
+            "entries": {
+              "entityIsplayer": null,
+              "entityIsPlayer": null,
+              "EntityIsplayer": null,
+              "isplayer": null,
+              "isPlayer": null,
+              "entity_is_player": null,
+              "entity_isplayer": null,
+              "is_player": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is player", "это игрок", "entity is player"],
+            "entries": {
+              "is player": null,
+              "это игрок": {
+                "rawString": "это игрок",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is player": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Player"],
+            "entries": {
+              "Entity": null,
+              "Player": null
+            }
+          }
+        },
+        "isshearable": {
+          "displayName": {
+            "rawString": "Сущность поддается стрижке",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если данную сущность можно стричь.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsshearable",
+              "entityIsShearable",
+              "EntityIsshearable",
+              "entity_is_shearable",
+              "entity_isshearable"
+            ],
+            "entries": {
+              "entityIsshearable": null,
+              "entityIsShearable": null,
+              "EntityIsshearable": null,
+              "entity_is_shearable": null,
+              "entity_isshearable": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is shearable",
+              "сущность поддается стрижке",
+              "entity entity is shearable"
+            ],
+            "entries": {
+              "entity is shearable": null,
+              "сущность поддается стрижке": {
+                "rawString": "сущность поддается стрижке",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity is shearable": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Shearable"],
+            "entries": {
+              "Entity": null,
+              "Shearable": null
+            }
+          }
+        },
+        "iswet": {
+          "displayName": {
+            "rawString": "Мокрая",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Если сущность мокрая",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIswet",
+              "entityIsWet",
+              "EntityIswet",
+              "iswet",
+              "isWet",
+              "entity_is_wet",
+              "entity_iswet",
+              "is_wet"
+            ],
+            "entries": {
+              "entityIswet": null,
+              "entityIsWet": null,
+              "EntityIswet": null,
+              "iswet": null,
+              "isWet": null,
+              "entity_is_wet": null,
+              "entity_iswet": null,
+              "is_wet": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is wet", "мокрая", "entity is wet"],
+            "entries": {
+              "is wet": null,
+              "мокрая": {
+                "rawString": "мокрая",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is wet": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Wet"],
+            "entries": {
+              "Entity": null,
+              "Wet": null
+            }
+          }
+        },
+        "item": {
+          "displayName": {
+            "rawString": "Предмет",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Предмет из сущности-предмета",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityItem",
+              "entityItemstack",
+              "entityItemStack",
+              "EntityItemstack",
+              "item",
+              "entity_item",
+              "entity_item_stack",
+              "entity_itemstack"
+            ],
+            "entries": {
+              "entityItem": null,
+              "entityItemstack": null,
+              "entityItemStack": null,
+              "EntityItemstack": null,
+              "item": null,
+              "entity_item": null,
+              "entity_item_stack": null,
+              "entity_itemstack": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity item", "entity itemstack"],
+            "entries": {
+              "entity item": null,
+              "entity itemstack": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item"],
+            "entries": {
+              "Entity": null,
+              "Item": {
+                "rawString": "Предмет",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "itemframecontents": {
+          "displayName": {
+            "rawString": "Содержимое рамки предметов",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Содержимое данной рамки предметов.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityItemframecontents",
+              "entityItemFrameContents",
+              "itemframecontents",
+              "itemframeContents",
+              "itemFrameContents",
+              "ItemframeContents",
+              "entity_item_frame_contents",
+              "entity_itemframecontents",
+              "item_frame_contents",
+              "itemframe_contents"
+            ],
+            "entries": {
+              "entityItemframecontents": null,
+              "entityItemFrameContents": null,
+              "itemframecontents": null,
+              "itemframeContents": null,
+              "itemFrameContents": null,
+              "ItemframeContents": null,
+              "entity_item_frame_contents": null,
+              "entity_itemframecontents": null,
+              "item_frame_contents": null,
+              "itemframe_contents": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity item frame contents",
+              "entity itemstack frame contents",
+              "item frame contents",
+              "содержимое рамки предметов",
+              "itemstack frame contents"
+            ],
+            "entries": {
+              "entity item frame contents": null,
+              "entity itemstack frame contents": null,
+              "item frame contents": null,
+              "содержимое рамки предметов": {
+                "rawString": "содержимое рамки предметов",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack frame contents": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item Frame", "Contents"],
+            "entries": {
+              "Item Frame": {
+                "rawString": "Рамка предмета",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Contents": null
+            }
+          }
+        },
+        "itemframerotation": {
+          "displayName": {
+            "rawString": "Вращение рамки предметов",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Вращение данной рамки предметов.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityItemframerotation",
+              "entityItemFrameRotation",
+              "itemframerotation",
+              "itemframeRotation",
+              "itemFrameRotation",
+              "ItemframeRotation",
+              "entity_item_frame_rotation",
+              "entity_itemframerotation",
+              "item_frame_rotation",
+              "itemframe_rotation"
+            ],
+            "entries": {
+              "entityItemframerotation": null,
+              "entityItemFrameRotation": null,
+              "itemframerotation": null,
+              "itemframeRotation": null,
+              "itemFrameRotation": null,
+              "ItemframeRotation": null,
+              "entity_item_frame_rotation": null,
+              "entity_itemframerotation": null,
+              "item_frame_rotation": null,
+              "itemframe_rotation": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity item frame rotation",
+              "entity itemstack frame rotation",
+              "item frame rotation",
+              "itemstack frame rotation"
+            ],
+            "entries": {
+              "entity item frame rotation": null,
+              "entity itemstack frame rotation": null,
+              "item frame rotation": null,
+              "itemstack frame rotation": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item Frame", "Rotation"],
+            "entries": {
+              "Item Frame": {
+                "rawString": "Рамка предмета",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Rotation": null
+            }
+          }
+        },
+        "mod": {
+          "displayName": {
+            "rawString": "Мод",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Имя мода, которому принадлежит данная сущность",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityMod",
+              "EntityMod",
+              "entityModName",
+              "entity_mod",
+              "entity_mod_name"
+            ],
+            "entries": {
+              "entityMod": null,
+              "EntityMod": null,
+              "entityModName": null,
+              "entity_mod": null,
+              "entity_mod_name": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity mod"],
+            "entries": {
+              "entity mod": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mod"],
+            "entries": {
+              "Entity": null,
+              "Mod": {
+                "rawString": "Мод",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "mounted": {
+          "displayName": {
+            "rawString": "Сидящие сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Сущности, которые в данный момент находятся на данной сущности.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityMounted",
+              "EntityMounted",
+              "entitysMounted",
+              "mounted",
+              "entity_mounted",
+              "entitys_mounted"
+            ],
+            "entries": {
+              "entityMounted": null,
+              "EntityMounted": null,
+              "entitysMounted": null,
+              "mounted": null,
+              "entity_mounted": null,
+              "entitys_mounted": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "mounted entities",
+              "сидящие сущности",
+              "entity mounted entities"
+            ],
+            "entries": {
+              "mounted entities": null,
+              "сидящие сущности": {
+                "rawString": "сидящие сущности",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity mounted entities": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mounted"],
+            "entries": {
+              "Entity": null,
+              "Mounted": null
+            }
+          }
+        },
+        "nbt": {
+          "displayName": {
+            "rawString": "{NBT} сущности",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Получить данную сущность в виде {NBT}.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityNbt",
+              "entityNBT",
+              "EntityNbt",
+              "entity_n_b_t",
+              "entity_nbt"
+            ],
+            "entries": {
+              "entityNbt": null,
+              "entityNBT": null,
+              "EntityNbt": null,
+              "entity_n_b_t": null,
+              "entity_nbt": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity nbt", "nbt сущности", "entity entity nbt"],
+            "entries": {
+              "entity nbt": null,
+              "nbt сущности": {
+                "rawString": "{nbt} сущности",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "upstream"
+              },
+              "entity entity nbt": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "NBT"],
+            "entries": {
+              "Entity": null,
+              "NBT": null
+            }
+          }
+        },
+        "targetblock": {
+          "displayName": {
+            "rawString": "Целевой блок",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Блок, на который в данный момент смотрит сущность.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityTargetblock",
+              "entityTargetBlock",
+              "playerTargetBlock",
+              "PlayerTargetblock",
+              "targetblock",
+              "entity_target_block",
+              "entity_targetblock",
+              "player_target_block",
+              "player_targetblock"
+            ],
+            "entries": {
+              "entityTargetblock": null,
+              "entityTargetBlock": null,
+              "playerTargetBlock": null,
+              "PlayerTargetblock": null,
+              "targetblock": null,
+              "entity_target_block": null,
+              "entity_targetblock": null,
+              "player_target_block": null,
+              "player_targetblock": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["target block", "целевой блок", "entity target block"],
+            "entries": {
+              "target block": null,
+              "целевой блок": {
+                "rawString": "целевой блок",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity target block": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Target"],
+            "entries": {
+              "Entity": null,
+              "Target": null
+            }
+          }
+        },
+        "targetentity": {
+          "displayName": {
+            "rawString": "Целевая сущность",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Сущность, на которую в данный момент смотрит данная сущность.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityTargetentity",
+              "entityTargetEntity",
+              "EntityTargetentity",
+              "playerTargetEntity",
+              "targetentity",
+              "entity_target_entity",
+              "entity_targetentity",
+              "player_target_entity"
+            ],
+            "entries": {
+              "entityTargetentity": null,
+              "entityTargetEntity": null,
+              "EntityTargetentity": null,
+              "playerTargetEntity": null,
+              "targetentity": null,
+              "entity_target_entity": null,
+              "entity_targetentity": null,
+              "player_target_entity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "target entity",
+              "целевая сущность",
+              "entity target entity"
+            ],
+            "entries": {
+              "target entity": null,
+              "целевая сущность": {
+                "rawString": "целевая сущность",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity target entity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Target"],
+            "entries": {
+              "Entity": null,
+              "Target": null
+            }
+          }
+        },
+        "width": {
+          "displayName": {
+            "rawString": "Ширина",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Ширина сущности",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["entityWidth", "EntityWidth", "width", "entity_width"],
+            "entries": {
+              "entityWidth": null,
+              "EntityWidth": null,
+              "width": null,
+              "entity_width": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["width", "ширина", "entity width"],
+            "entries": {
+              "width": null,
+              "ширина": {
+                "rawString": "ширина",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity width": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Width"],
+            "entries": {
+              "Entity": null,
+              "Width": {
+                "rawString": "Ширина",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

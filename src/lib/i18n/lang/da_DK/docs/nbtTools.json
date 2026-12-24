@@ -1,0 +1,706 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "Stiforbindelsen for det valg, der indættes før validering: $a bliver til .{stats.health}.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "Sammenligner værdien på det punkt med et tal: 1b når det gælder, ellers 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "Sammenligner værdien med en streng-literal: 1b når de er ens, ellers 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "Antal elementer i listen eller sammensætningen på det punkt.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "Beholder kun de underordnede elementer, som det indre udtryk matcher.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "Den knude, som det omgivende filter tjekker.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "Hvad dette værktøj gør",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Indsæt en {SNBT}-blob, inspicer den som et formateret træ, klik på den nøgle, du er interesseret i, navngiv et eller flere valg, og aflæs den nøjagtige {NBT}-stistreng, som stioperatørerne forventer.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "{nbtPathMatchFirst} tager en nøjagtig sti bygget af et enkelt navngivet valg.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "{nbtPathMatchAll} tager en minimal nøjagtig sti bygget på tværs af flere navngivne valg.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "{nbtPathTest} tager en valideret teststi. En logikskabelon stilles til rådighed som en hjælp til samling.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "{SNBT}-input",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} er tekstformen af {NBT}.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Enhver formatering, som spillet leverer, bør være gyldigt input. Hvis du finder en, der ikke virker, bedes du oprette et ærind på <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">{GitHub}-fejlsporingen</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Ved mere end én blob bruges blob-vælgeren; den første blob er aktiv som standard.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "En blob, der ikke kan parses, springes over med en advarsel under input, hvilket gør det muligt for de andre blobe stadig at indlæse.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "Indsætningen gemmes i {URL}'en (?nbt=…) og gendannes ved genindlæsning. Rydning af input fjerner parameteren.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "navne-elementet inde i stats",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "En ubeskyttet sammensætning.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "genstandens visningsnavn",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Kommandotekst.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "Træet og valget",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Træet formaterer bloben svarende til {JSON.stringify}(value, null, 2) for at gøre mental parsing lettere. Tomme beholdere skrives {}. Typeruffixer bevares: 1b, 5s, 1L, 1.5f, 1.0d, citerede strenge og [B;…], [{I};…] samt [L;…].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Træet er skrivebeskyttet: ved at klikke på en række vælges den, og dens sti vises under Valg.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Byte-, heltal- og long-arrays vises som én literal; deres elementer kan ikke adresseres.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Vælg en værdi eller nøgle der skal tilføjes, giv den et navn, og tryk på Tilføj for at føje den til valglisten. Navne skal være unikke.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Navngivne elementer kan omdøbes direkte eller fjernes.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "et sammensat underordnet element",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "et listeelement",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "en nøgle der kræver anførelsestegn",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "Stisyntax",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "En sti er en kæde af segmenter. $ er roden og kan udelades, når stien starter der.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Segmenter sammensættes fra venstre mod højre: .{stats.health}, .Inventory[0].Count, .stats[health,name] og .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "&amp;&amp;, ||, ! og grupperingsparanteser understøttes ikke.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Arrays adresseres som en helhed; deres elementer kan ikke adresseres individuelt.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Syntaks",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Matcher",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "roden af bloben",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "et compound-barn med et enkelt navn",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "et compound-barn med et vilkårligt navn (anførelsestegn og backslashes undtaget)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "listeelementet ved indeks n",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "et listesnit; [{start_end_step}] tilføjer et trin",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "flere søskendenavne eller -indekser",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "antallet af poster i en liste eller et compound",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* eller .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "hvert barn",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "forælderen",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "den aktuelle node inde i et filter",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "de børn, for hvilke det indre udtryk gælder",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "numerisk sammenligning",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "strenglighed",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "De tre operatorer",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Siden genererer kun den delvise anvendelse: operatoren og dens stistreng. Sørg for at vælge operatoren før kopiering.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Hvert eksempel nedenfor indstiller sin egen operator, når der klikkes på det.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Kald",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Signatur",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Returnerer",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Brug den når",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "sand, når stien matcher noget, falsk ellers",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "du har brug for en betingelse",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "den første matchende node",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "du har brug for én værdi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "alle matchende noder",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "du har brug for flere værdier, herunder et minimeret søskendevalg",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: vælger og navngiver også noden selection1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: en statisk reference bygget af to navngivne markeringer",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "Logikskabeloner",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Logikskabeloner gælder kun for {nbtPathTest}. $name erstattes af stien for en navngivet markering, og en skabelon uden $name er blot en sti. En ugyldig skabelon viser en indbygget fejl, beholder den sidst gyldige forhåndsvisning på skærmen og deaktiverer Kopier logik.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;, ||, ! og gruppering af parenteser er ikke en del af grammatikken.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "$name-formerne vises i tabellen nedenfor.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "Resultater og deling",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Kopier sti kopierer strengen til brug i spillet.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Kopier logik kopierer en repræsentation af anvendelsen af sti-/teststrengen på operatoren.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Åbn i transformer åbner Transformers-siden med en fuld kæde til den valgte anvendte {NBT}-operator.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "Skabeloner accepterer et stilitteral eller <code>$name</code>-pladsholdere;",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "se Logikskabeloner",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "i guiden ovenfor.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

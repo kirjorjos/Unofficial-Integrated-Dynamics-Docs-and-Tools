@@ -8,25 +8,9 @@ export class OPERATOR_BINARY_OR extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:binary_or" as const;
   static override numericID = 9;
-  static override nicknames = [
-    "binaryOr",
-    "integerBinaryOr",
-    "binary_or",
-    "integer_binary_or",
-    "|",
-  ];
   static override symbol = "|";
   static override interactName = "integerBinaryOr";
   static override operatorName = "or" as const;
-  static override displayName = "Or" as const;
-  static override fullDisplayName = "Binary Or" as const;
-  static override stringDisplayNames = [
-    "binary or",
-    "binary Or",
-    "Binary or",
-    "Binary Or",
-  ];
-  static override signatureNames = ["Integer1", "Integer2", "Combined"];
 
   static override kind = "binary" as const;
   static override renderPattern = "INFIX" as const;

@@ -8,6 +8,8 @@ import Tile from "../../components/Tile.vue";
 import TileGrid from "../../components/TileGrid.vue";
 import { FULL_TILE_SPAN, assignOperatorRows } from "pages-lib/tileLayout";
 import type { VisualStep } from "pages-lib/visualTransformerLogic";
+import { localize } from "lib/i18n";
+import { tryGetOperatorStringsForClass } from "lib/i18n/operators";
 
 const props = defineProps<{
   operatorKey: string;
@@ -20,12 +22,10 @@ type OperatorPageInstance = {
 type OperatorPageClass = {
   new (normalizeSignature?: boolean): OperatorPageInstance;
   internalName: string;
-  nicknames: string[];
   interactName: string;
-  displayName?: string;
-  fullDisplayName?: string;
-  signatureNames?: string[];
-  tooltipInfo?: string;
+  kind: string;
+  operatorName: string;
+  stringsKey?: string;
 };
 
 const operatorClass = computed(() => {
@@ -33,6 +33,10 @@ const operatorClass = computed(() => {
     props.operatorKey as keyof typeof operatorRegistry
   ] as unknown as OperatorPageClass;
 });
+
+const operatorStrings = computed(() =>
+  tryGetOperatorStringsForClass(operatorClass.value)
+);
 
 const SIGNATURE_ARROW = "\u2192";
 const SIGNATURE_ARROW_PAD = "   ";
@@ -204,7 +208,7 @@ const operatorSignature = computed<OperatorSignatureDisplay | null>(() => {
     const operator = new operatorClass.value(false);
     return buildOperatorSignature(
       operator.getParsedSignature().getAst(),
-      operatorClass.value.signatureNames ?? []
+      operatorStrings.value?.signatureNames ?? []
     );
   } catch {
     return null;
@@ -271,7 +275,7 @@ const operatorRows = (cols: number) =>
           </div>
           <div class="tile-actions">
             <button type="button" class="tile-reset" @click="resetLayout">
-              Reset layout
+              {{ localize("ui.common.resetLayout") }}
             </button>
           </div>
         </div>
@@ -280,22 +284,22 @@ const operatorRows = (cols: number) =>
       <Tile id="info" :span="FULL_TILE_SPAN" :default-col="0" :default-row="1">
         <dl class="operator-meta">
           <div class="operator-meta-card">
-            <dt>Internal name</dt>
+            <dt>{{ localize("ui.operators.internalName") }}</dt>
             <dd>{{ operatorClass.internalName }}</dd>
 
-            <dt>Nicknames</dt>
-            <dd v-if="operatorClass.nicknames.length">
-              {{ operatorClass.nicknames.join(", ") }}
+            <dt>{{ localize("ui.operators.nicknames") }}</dt>
+            <dd v-if="operatorStrings?.nicknames.length">
+              {{ operatorStrings.nicknames.join(", ") }}
             </dd>
-            <dd v-else>None</dd>
+            <dd v-else>{{ localize("ui.common.none") }}</dd>
 
-            <template v-if="operatorClass.tooltipInfo">
-              <dt>Description</dt>
-              <dd>{{ operatorClass.tooltipInfo }}</dd>
+            <template v-if="operatorStrings?.tooltipInfo">
+              <dt>{{ localize("ui.operators.description") }}</dt>
+              <dd>{{ operatorStrings.tooltipInfo }}</dd>
             </template>
 
             <template v-if="operatorSignature">
-              <dt>Signature</dt>
+              <dt>{{ localize("ui.common.signature") }}</dt>
               <dd class="operator-signature">
                 <div
                   v-if="operatorSignature.named"
@@ -326,26 +330,26 @@ const operatorRows = (cols: number) =>
 
       <Tile id="variableId" :span="1" :default-col="0" :default-row="2">
         <label class="field">
-          <span>Variable ID</span>
+          <span>{{ localize("ui.operators.variableId") }}</span>
           <input
             v-model.number="variableId"
             class="select"
             type="number"
             min="0"
             step="1"
-            aria-label="Variable ID"
+            :aria-label="localize('ui.operators.variableId')"
           />
         </label>
       </Tile>
 
       <Tile id="variableName" :span="1" :default-col="1" :default-row="2">
         <label class="field">
-          <span>Variable name</span>
+          <span>{{ localize("ui.operators.variableName") }}</span>
           <input
             v-model="variableName"
             class="select"
             type="text"
-            aria-label="Variable name"
+            :aria-label="localize('ui.operators.variableName')"
           />
         </label>
       </Tile>
@@ -356,7 +360,7 @@ const operatorRows = (cols: number) =>
         :default-col="0"
         :default-row="operatorRows(cols).operatorTab - 1"
       >
-        <h3>Operator Tab</h3>
+        <h3>{{ localize("ui.operators.operatorTab") }}</h3>
         <LogicProgrammerVisualOutput
           ref="operatorTabRef"
           :ast="operatorAst"
@@ -374,7 +378,7 @@ const operatorRows = (cols: number) =>
         :default-col="1"
         :default-row="operatorRows(cols).patternTab - 1"
       >
-        <h3>Pattern Tab</h3>
+        <h3>{{ localize("ui.operators.patternTab") }}</h3>
         <LogicProgrammerVisualOutput
           ref="patternTabRef"
           :ast="operatorAst"

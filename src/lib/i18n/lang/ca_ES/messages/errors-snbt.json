@@ -1,0 +1,260 @@
+{
+  "message": {
+    "error": {
+      "snbt": {
+        "s-found-s-at-line-s-column-s": {
+          "rawString": "{format_s#1}, s'ha trobat {format_s#2} a la línia {format_s#3}, columna {format_s#4}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          },
+          "method": "machine"
+        },
+        "cannot-write-a-nulltag-as-snbt-nbt-has-no-null-repre": {
+          "rawString": "No es pot escriure un {NullTag} com a {SNBT}: {NBT} no té cap representació nul·la",
+          "tokens": {
+            "NullTag": "NullTag",
+            "SNBT": "SNBT",
+            "NBT": "NBT"
+          },
+          "method": "machine"
+        },
+        "cannot-write-a-tag-of-type-s-as-snbt": {
+          "rawString": "No es pot escriure una etiqueta de tipus {format_s} com a {SNBT}",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expected-a-compound-as-the-root-of-the-snbt-value-fo": {
+          "rawString": "S'esperava un compost com a arrel del valor {SNBT}, s'ha trobat {format_s}",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "target-tick-must-be-a-whole-number-of-at-least-0": {
+          "rawString": "El tic objectiu ha de ser un nombre enter d'almenys 0",
+          "tokens": {},
+          "method": "machine"
+        },
+        "target-tick-is-too-large-to-simulate": {
+          "rawString": "El tic objectiu és massa gran per simular-lo",
+          "tokens": {},
+          "method": "machine"
+        },
+        "invalid-escape-sequence-s-at-position-s": {
+          "rawString": "Seqüència d'escapament \"\\{format_s#1}\" no vàlida a la posició {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "unexpected-character-s-at-position-s": {
+          "rawString": "Caràcter \"\"{format_s#1}\"\" inesperat a la posició {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "expanded-overlay-has-a-canonical-signature-item-but-": {
+          "rawString": "La superposició expandida té un element de signatura canònica però cap botó de signatura emmagatzemat",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unknown-signature-for-definition-s": {
+          "rawString": "Signatura desconeguda per a la definició \"{format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expanded-overlay-has-a-kind-7-def-preceding-matched-": {
+          "rawString": "La superposició expandida té una definició de tipus 7 (signatura coincident precedent) però cap botó de signatura emmagatzemat",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded-overlay-references-unknown-definition-s": {
+          "rawString": "La superposició expandida fa referència a la definició desconeguda \"{format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expanded-overlay-references-unknown-name-index-s": {
+          "rawString": "La superposició expandida fa referència a l'índex de nom desconegut {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unterminated-snbt-string-at-position-s": {
+          "rawString": "Cadena {SNBT} no terminada a la posició {format_s}",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "no-decodable-variable-cards-were-found-in-the-input": {
+          "rawString": "No s'ha trobat cap targeta de variable decodificable a l'entrada",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delay-interval": {
+          "rawString": "L'interval de tics del retard ha de ser un nombre enter positiu diferent de zero",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delay-capacity": {
+          "rawString": "La capacitat del retard ha de ser un nombre enter d'1 a {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "delay-freeze-tick": {
+          "rawString": "El tic de congelació del retard ha de ser un nombre enter positiu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delay-min-tick": {
+          "rawString": "No es poden simular tics anteriors a l'entrada inicial",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delay-freeze-shape": {
+          "rawString": "Delay(..., {freezeAt}) s'ha d'embolicar com a Materialize(Static(Delay(...))) perquè el punt de congelació sigui fix",
+          "tokens": {
+            "freezeAt": "freezeAt"
+          },
+          "method": "machine"
+        },
+        "the-generated-path-s-is-not-a-valid-1-19-2-path": {
+          "rawString": "El camí generat \"{format_s}\" no és un camí de 1.19.2 vàlid.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-shortest-path-also-matches-s-other-s-so-it-was-n": {
+          "rawString": "El camí més curt també coincideix amb {format_s#1} {format_s#2} més, per la qual cosa no s'ha utilitzat.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "the-shortest-path-does-not-match-exactly-the-selecte": {
+          "rawString": "El camí més curt no coincideix exactament amb els nodes seleccionats.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "the-key-s-cannot-be-written-in-a-a-b-union-1-19-2-sp": {
+          "rawString": "La clau \"{format_s}\" no es pot escriure en una unió [a,b] (1.19.2 divideix la unió per comes i llegeix els noms numèrics com a índexs).",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "these-selections-mix-keys-and-list-indexes-so-one-pa": {
+          "rawString": " Aquestes seleccions barregen claus i índexs de llistes, de manera que un sol camí no hi pot coincidir exactament.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "select-a-key-in-the-tree-and-name-it-first": {
+          "rawString": "Selecciona una clau a l'arbre i posa-li nom primer.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "this-node-cannot-be-addressed-by-a-1-19-2-path": {
+          "rawString": "Aquest node no pot ser adreçat per un camí de 1.19.2.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "these-selections-do-not-share-a-parent-so-one-path-c": {
+          "rawString": "Aquestes seleccions no comparteixen cap pare, de manera que un sol camí no hi pot coincidir exactament.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "the-selections-parent-is-not-in-the-active-blob": {
+          "rawString": "El pare de les seleccions no es troba al blob actiu.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unknown-path-name-s": {
+          "rawString": "Nom de camí desconegut \"${format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "1-19-2-nbt-paths-do-not-support-s": {
+          "rawString": "Els camins {NBT} de 1.19.2 no admeten \"{format_s}\"",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "not-a-valid-1-19-2-nbt-path-s": {
+          "rawString": "No és un camí {NBT} de 1.19.2 vàlid ({format_s})",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "nbt-select-key": {
+          "rawString": "Selecciona primer una clau a l'arbre.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nbt-node-not-addressable": {
+          "rawString": "Aquest node no pot ser adreçat per un camí de 1.19.2.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nbt-invalid-name": {
+          "rawString": "Els noms han de coincidir amb [A-Za-z_][A-Za-z0-9_]*.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nbt-name-used": {
+          "rawString": "El nom \"{format_s}\" ja s'està utilitzant.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "nbt-dropped-one": {
+          "rawString": "S'ha descartat {format_s#1} nom que ja no es resol: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "nbt-dropped-other": {
+          "rawString": "S'han descartat {format_s#1} noms que ja no es resolen: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "nbt-template-empty": {
+          "rawString": "Escriu una plantilla lògica, per exemple $a > 5.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

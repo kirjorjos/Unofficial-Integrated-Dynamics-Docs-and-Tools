@@ -1,5 +1,6 @@
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import type { AspectStatic } from "lib/IntegratedDynamicsClasses/readers/AspectBase";
+import { getAspectStrings } from "lib/i18n/aspects";
 import { CodeLineToAST } from "lib/transformers/CodeLine";
 import { CondensedToAST } from "lib/transformers/Condensed";
 import { AudioReader } from "lib/IntegratedDynamicsClasses/readers/AudioReader/AudioReader";
@@ -81,12 +82,15 @@ export const getReaderAspectKey = (
   if (aspectName in readerClass.aspects) return aspectName;
 
   const lower = aspectName.toLowerCase();
-  for (const [key, aspect] of Object.entries(readerClass.aspects)) {
+  for (const key of Object.keys(readerClass.aspects)) {
     if (key.toLowerCase() === lower) return key;
-    if (aspect.displayName?.toLowerCase() === lower) return key;
-    if (aspect.fullDisplayName?.toLowerCase() === lower) return key;
+
+    const strings = getAspectStrings(readerClass.shortName, key);
+
+    if (strings.displayName.toLowerCase() === lower) return key;
+    if (strings.fullDisplayName.toLowerCase() === lower) return key;
     if (
-      aspect.nicknames?.some((nickname) => nickname.toLowerCase() === lower)
+      strings.nicknames.some((nickname) => nickname.toLowerCase() === lower)
     ) {
       return key;
     }
@@ -98,7 +102,7 @@ export const getReaderAspectDisplayName = (
   readerClass: ReaderClass,
   aspectKey: string
 ): string => {
-  return readerClass.aspects[aspectKey]?.displayName ?? aspectKey;
+  return getAspectStrings(readerClass.shortName, aspectKey).displayName;
 };
 
 export const getReaderAspect = (
@@ -116,7 +120,7 @@ export const getReaderAspectSignature = (
 };
 
 export const getReaderAspectOperatorDisplayText = (
-  readerClass: Pick<ReaderClass, "aspects">,
+  readerClass: Pick<ReaderClass, "aspects" | "shortName">,
   aspectKey: string
 ): string | undefined => {
   const aspect = readerClass.aspects[aspectKey];
@@ -126,7 +130,7 @@ export const getReaderAspectOperatorDisplayText = (
   const sigLines = signature
     .map((type, i) => (i === 0 ? type : `${indent}-> ${type}`))
     .join("\n");
-  return `${aspect!.fullDisplayName} ::\n${sigLines}`;
+  return `${getAspectStrings(readerClass.shortName, aspectKey).fullDisplayName} ::\n${sigLines}`;
 };
 
 export const getReaderAspectDefaultValue = (
@@ -203,15 +207,21 @@ export const getReaderSimulatedValueTypeError = (
 };
 
 export const getAspectSettingsEntries = (
-  aspect: AspectStatic
+  readerClass: Pick<ReaderClass, "aspects" | "shortName">,
+  aspectKey: string
 ): {
   key: string;
   displayName: string;
   value: string;
   description?: string;
 }[] => {
+  const aspect = readerClass.aspects[aspectKey];
+  if (!aspect) return [];
+
+  const strings = getAspectStrings(readerClass.shortName, aspectKey);
+
   return Object.entries(aspect.settings).map(([key, value]) => {
-    const info = aspect.settingsInfo?.[key];
+    const info = strings.settings[key];
     return {
       key,
       displayName: info?.displayName ?? key,

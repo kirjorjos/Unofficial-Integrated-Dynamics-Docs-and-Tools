@@ -1,0 +1,769 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "arithmetic": {
+          "name": {
+            "rawString": "Arithmetic",
+            "tokens": {}
+          },
+          "basename": {
+            "rawString": "Arithmetic {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            }
+          }
+        }
+      },
+      "arithmetic": {
+        "addition": {
+          "displayName": {
+            "rawString": "Addition",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "add",
+              "addition",
+              "arithmeticAddition",
+              "numberAdd",
+              "arithmetic_addition",
+              "number_add",
+              "+"
+            ],
+            "entries": {
+              "add": {
+                "rawString": "add",
+                "tokens": {}
+              },
+              "addition": {
+                "rawString": "addition",
+                "tokens": {}
+              },
+              "arithmeticAddition": {
+                "rawString": "{arithmeticAddition}",
+                "tokens": {
+                  "arithmeticAddition": "arithmeticAddition"
+                }
+              },
+              "numberAdd": {
+                "rawString": "{numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                }
+              },
+              "arithmetic_addition": {
+                "rawString": "{arithmetic_addition}",
+                "tokens": {
+                  "arithmetic_addition": "arithmetic_addition"
+                }
+              },
+              "number_add": {
+                "rawString": "{number_add}",
+                "tokens": {
+                  "number_add": "number_add"
+                }
+              },
+              "+": {
+                "rawString": "+",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["addition", "arithmetic addition"],
+            "entries": {
+              "addition": {
+                "rawString": "addition",
+                "tokens": {}
+              },
+              "arithmetic addition": {
+                "rawString": "arithmetic addition",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Augend", "Addend", "Sum"],
+            "entries": {
+              "Augend": {
+                "rawString": "Augend",
+                "tokens": {}
+              },
+              "Addend": {
+                "rawString": "Addend",
+                "tokens": {}
+              },
+              "Sum": {
+                "rawString": "Sum",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "decrement": {
+          "displayName": {
+            "rawString": "Decrement",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDecrement",
+              "decrement",
+              "numberDecrement",
+              "arithmetic_decrement",
+              "number_decrement"
+            ],
+            "entries": {
+              "arithmeticDecrement": {
+                "rawString": "{arithmeticDecrement}",
+                "tokens": {
+                  "arithmeticDecrement": "arithmeticDecrement"
+                }
+              },
+              "decrement": {
+                "rawString": "decrement",
+                "tokens": {}
+              },
+              "numberDecrement": {
+                "rawString": "{numberDecrement}",
+                "tokens": {
+                  "numberDecrement": "numberDecrement"
+                }
+              },
+              "arithmetic_decrement": {
+                "rawString": "{arithmetic_decrement}",
+                "tokens": {
+                  "arithmetic_decrement": "arithmetic_decrement"
+                }
+              },
+              "number_decrement": {
+                "rawString": "{number_decrement}",
+                "tokens": {
+                  "number_decrement": "number_decrement"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["decrement", "arithmetic decrement"],
+            "entries": {
+              "decrement": {
+                "rawString": "decrement",
+                "tokens": {}
+              },
+              "arithmetic decrement": {
+                "rawString": "arithmetic decrement",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Decremented"],
+            "entries": {
+              "Number": {
+                "rawString": "Number",
+                "tokens": {}
+              },
+              "Decremented": {
+                "rawString": "Decremented",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "division": {
+          "displayName": {
+            "rawString": "Division",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDivision",
+              "divide",
+              "division",
+              "numberDivide",
+              "arithmetic_division",
+              "number_divide",
+              "/"
+            ],
+            "entries": {
+              "arithmeticDivision": {
+                "rawString": "{arithmeticDivision}",
+                "tokens": {
+                  "arithmeticDivision": "arithmeticDivision"
+                }
+              },
+              "divide": {
+                "rawString": "divide",
+                "tokens": {}
+              },
+              "division": {
+                "rawString": "division",
+                "tokens": {}
+              },
+              "numberDivide": {
+                "rawString": "{numberDivide}",
+                "tokens": {
+                  "numberDivide": "numberDivide"
+                }
+              },
+              "arithmetic_division": {
+                "rawString": "{arithmetic_division}",
+                "tokens": {
+                  "arithmetic_division": "arithmetic_division"
+                }
+              },
+              "number_divide": {
+                "rawString": "{number_divide}",
+                "tokens": {
+                  "number_divide": "number_divide"
+                }
+              },
+              "/": {
+                "rawString": "/",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["division", "arithmetic division"],
+            "entries": {
+              "division": {
+                "rawString": "division",
+                "tokens": {}
+              },
+              "arithmetic division": {
+                "rawString": "arithmetic division",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Quotient"],
+            "entries": {
+              "Dividend": {
+                "rawString": "Dividend",
+                "tokens": {}
+              },
+              "Divisor": {
+                "rawString": "Divisor",
+                "tokens": {}
+              },
+              "Quotient": {
+                "rawString": "Quotient",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "increment": {
+          "displayName": {
+            "rawString": "Increment",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticIncrement",
+              "increment",
+              "numberIncrement",
+              "arithmetic_increment",
+              "number_increment",
+              "++"
+            ],
+            "entries": {
+              "arithmeticIncrement": {
+                "rawString": "{arithmeticIncrement}",
+                "tokens": {
+                  "arithmeticIncrement": "arithmeticIncrement"
+                }
+              },
+              "increment": {
+                "rawString": "increment",
+                "tokens": {}
+              },
+              "numberIncrement": {
+                "rawString": "{numberIncrement}",
+                "tokens": {
+                  "numberIncrement": "numberIncrement"
+                }
+              },
+              "arithmetic_increment": {
+                "rawString": "{arithmetic_increment}",
+                "tokens": {
+                  "arithmetic_increment": "arithmetic_increment"
+                }
+              },
+              "number_increment": {
+                "rawString": "{number_increment}",
+                "tokens": {
+                  "number_increment": "number_increment"
+                }
+              },
+              "++": {
+                "rawString": "++",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["increment", "arithmetic increment"],
+            "entries": {
+              "increment": {
+                "rawString": "increment",
+                "tokens": {}
+              },
+              "arithmetic increment": {
+                "rawString": "arithmetic increment",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Incremented"],
+            "entries": {
+              "Number": {
+                "rawString": "Number",
+                "tokens": {}
+              },
+              "Incremented": {
+                "rawString": "Incremented",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "maximum": {
+          "displayName": {
+            "rawString": "Maximum",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Takes the largest of two values.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMaximum",
+              "max",
+              "maximum",
+              "numberMax",
+              "arithmetic_maximum",
+              "number_max"
+            ],
+            "entries": {
+              "arithmeticMaximum": {
+                "rawString": "{arithmeticMaximum}",
+                "tokens": {
+                  "arithmeticMaximum": "arithmeticMaximum"
+                }
+              },
+              "max": {
+                "rawString": "max",
+                "tokens": {}
+              },
+              "maximum": {
+                "rawString": "maximum",
+                "tokens": {}
+              },
+              "numberMax": {
+                "rawString": "{numberMax}",
+                "tokens": {
+                  "numberMax": "numberMax"
+                }
+              },
+              "arithmetic_maximum": {
+                "rawString": "{arithmetic_maximum}",
+                "tokens": {
+                  "arithmetic_maximum": "arithmetic_maximum"
+                }
+              },
+              "number_max": {
+                "rawString": "{number_max}",
+                "tokens": {
+                  "number_max": "number_max"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["maximum", "arithmetic maximum"],
+            "entries": {
+              "maximum": {
+                "rawString": "maximum",
+                "tokens": {}
+              },
+              "arithmetic maximum": {
+                "rawString": "arithmetic maximum",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Max"],
+            "entries": {
+              "Number1": {
+                "rawString": "Number1",
+                "tokens": {}
+              },
+              "Number2": {
+                "rawString": "Number2",
+                "tokens": {}
+              },
+              "Max": {
+                "rawString": "Max",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "minimum": {
+          "displayName": {
+            "rawString": "Minimum",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Takes the smallest of two values.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMinimum",
+              "min",
+              "minimum",
+              "numberMin",
+              "arithmetic_minimum",
+              "number_min"
+            ],
+            "entries": {
+              "arithmeticMinimum": {
+                "rawString": "{arithmeticMinimum}",
+                "tokens": {
+                  "arithmeticMinimum": "arithmeticMinimum"
+                }
+              },
+              "min": {
+                "rawString": "min",
+                "tokens": {}
+              },
+              "minimum": {
+                "rawString": "minimum",
+                "tokens": {}
+              },
+              "numberMin": {
+                "rawString": "{numberMin}",
+                "tokens": {
+                  "numberMin": "numberMin"
+                }
+              },
+              "arithmetic_minimum": {
+                "rawString": "{arithmetic_minimum}",
+                "tokens": {
+                  "arithmetic_minimum": "arithmetic_minimum"
+                }
+              },
+              "number_min": {
+                "rawString": "{number_min}",
+                "tokens": {
+                  "number_min": "number_min"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["minimum", "arithmetic minimum"],
+            "entries": {
+              "minimum": {
+                "rawString": "minimum",
+                "tokens": {}
+              },
+              "arithmetic minimum": {
+                "rawString": "arithmetic minimum",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Min"],
+            "entries": {
+              "Number1": {
+                "rawString": "Number1",
+                "tokens": {}
+              },
+              "Number2": {
+                "rawString": "Number2",
+                "tokens": {}
+              },
+              "Min": {
+                "rawString": "Min",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "modulus": {
+          "displayName": {
+            "rawString": "Modulus",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticModulus",
+              "modulus",
+              "numberModulus",
+              "arithmetic_modulus",
+              "number_modulus",
+              "%"
+            ],
+            "entries": {
+              "arithmeticModulus": {
+                "rawString": "{arithmeticModulus}",
+                "tokens": {
+                  "arithmeticModulus": "arithmeticModulus"
+                }
+              },
+              "modulus": {
+                "rawString": "modulus",
+                "tokens": {}
+              },
+              "numberModulus": {
+                "rawString": "{numberModulus}",
+                "tokens": {
+                  "numberModulus": "numberModulus"
+                }
+              },
+              "arithmetic_modulus": {
+                "rawString": "{arithmetic_modulus}",
+                "tokens": {
+                  "arithmetic_modulus": "arithmetic_modulus"
+                }
+              },
+              "number_modulus": {
+                "rawString": "{number_modulus}",
+                "tokens": {
+                  "number_modulus": "number_modulus"
+                }
+              },
+              "%": {
+                "rawString": "%",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["modulus", "arithmetic modulus"],
+            "entries": {
+              "modulus": {
+                "rawString": "modulus",
+                "tokens": {}
+              },
+              "arithmetic modulus": {
+                "rawString": "arithmetic modulus",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Remainder"],
+            "entries": {
+              "Dividend": {
+                "rawString": "Dividend",
+                "tokens": {}
+              },
+              "Divisor": {
+                "rawString": "Divisor",
+                "tokens": {}
+              },
+              "Remainder": {
+                "rawString": "Remainder",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "multiplication": {
+          "displayName": {
+            "rawString": "Multiplication",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticMultiplication",
+              "multiplication",
+              "multiply",
+              "numberMultiply",
+              "arithmetic_multiplication",
+              "number_multiply",
+              "*"
+            ],
+            "entries": {
+              "arithmeticMultiplication": {
+                "rawString": "{arithmeticMultiplication}",
+                "tokens": {
+                  "arithmeticMultiplication": "arithmeticMultiplication"
+                }
+              },
+              "multiplication": {
+                "rawString": "multiplication",
+                "tokens": {}
+              },
+              "multiply": {
+                "rawString": "multiply",
+                "tokens": {}
+              },
+              "numberMultiply": {
+                "rawString": "{numberMultiply}",
+                "tokens": {
+                  "numberMultiply": "numberMultiply"
+                }
+              },
+              "arithmetic_multiplication": {
+                "rawString": "{arithmetic_multiplication}",
+                "tokens": {
+                  "arithmetic_multiplication": "arithmetic_multiplication"
+                }
+              },
+              "number_multiply": {
+                "rawString": "{number_multiply}",
+                "tokens": {
+                  "number_multiply": "number_multiply"
+                }
+              },
+              "*": {
+                "rawString": "*",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["multiplication", "arithmetic multiplication"],
+            "entries": {
+              "multiplication": {
+                "rawString": "multiplication",
+                "tokens": {}
+              },
+              "arithmetic multiplication": {
+                "rawString": "arithmetic multiplication",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Multiplicand", "Multiplier", "Product"],
+            "entries": {
+              "Multiplicand": {
+                "rawString": "Multiplicand",
+                "tokens": {}
+              },
+              "Multiplier": {
+                "rawString": "Multiplier",
+                "tokens": {}
+              },
+              "Product": {
+                "rawString": "Product",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "subtraction": {
+          "displayName": {
+            "rawString": "Subtraction",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticSubtraction",
+              "numberSubtract",
+              "subtract",
+              "subtraction",
+              "arithmetic_subtraction",
+              "number_subtract",
+              "minus",
+              "-"
+            ],
+            "entries": {
+              "arithmeticSubtraction": {
+                "rawString": "{arithmeticSubtraction}",
+                "tokens": {
+                  "arithmeticSubtraction": "arithmeticSubtraction"
+                }
+              },
+              "numberSubtract": {
+                "rawString": "{numberSubtract}",
+                "tokens": {
+                  "numberSubtract": "numberSubtract"
+                }
+              },
+              "subtract": {
+                "rawString": "subtract",
+                "tokens": {}
+              },
+              "subtraction": {
+                "rawString": "subtraction",
+                "tokens": {}
+              },
+              "arithmetic_subtraction": {
+                "rawString": "{arithmetic_subtraction}",
+                "tokens": {
+                  "arithmetic_subtraction": "arithmetic_subtraction"
+                }
+              },
+              "number_subtract": {
+                "rawString": "{number_subtract}",
+                "tokens": {
+                  "number_subtract": "number_subtract"
+                }
+              },
+              "minus": {
+                "rawString": "minus",
+                "tokens": {}
+              },
+              "-": {
+                "rawString": "-",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["subtraction", "arithmetic subtraction"],
+            "entries": {
+              "subtraction": {
+                "rawString": "subtraction",
+                "tokens": {}
+              },
+              "arithmetic subtraction": {
+                "rawString": "arithmetic subtraction",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Minuend", "Subtrahend", "Difference"],
+            "entries": {
+              "Minuend": {
+                "rawString": "Minuend",
+                "tokens": {}
+              },
+              "Subtrahend": {
+                "rawString": "Subtrahend",
+                "tokens": {}
+              },
+              "Difference": {
+                "rawString": "Difference",
+                "tokens": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

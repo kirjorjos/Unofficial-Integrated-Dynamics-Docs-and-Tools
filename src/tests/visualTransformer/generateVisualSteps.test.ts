@@ -116,8 +116,8 @@ describe("generateVisualSteps", () => {
   it("testSharedCardUsedTwiceIsNotRecreated", () => {
     const result = steps(makeAst.pipe2());
     expect(result.map((s) => s.title)).toEqual([
-      "numberIncrement",
-      "numberAdd",
+      getOperatorDisplay("ARITHMETIC_INCREMENT").title,
+      getOperatorDisplay("ARITHMETIC_ADDITION").title,
       getVirtualOperatorDisplay("pipe2").title,
     ]);
     expect(result[2]!.inputs.map((i) => i.variableId)).toEqual([0, 0, 1]);
@@ -315,9 +315,9 @@ describe("generateVisualSteps", () => {
     const ast = CodeLineToAST("[1, 2, (add 5 1), 5, 6]");
     const result = steps(ast);
     expect(
-      result.map((s) => s.title).filter((t) => t === "listConcat")
+      result.map((s) => s.detail).filter((d) => d === "LIST_CONCAT")
     ).toHaveLength(2);
-    const appendIdx = result.findIndex((s) => s.title === "listAppend");
+    const appendIdx = result.findIndex((s) => s.detail === "LIST_APPEND");
     expect(result[appendIdx]!.inputs.map((i) => i.variableId)).toEqual([3, 5]);
   });
 
@@ -333,10 +333,10 @@ describe("generateVisualSteps", () => {
     expect(result[5]!.inputs.map((i) => i.variableId)).toEqual([3, 4]);
     expect(result[8]!.output).toBe("list");
     expect(result[8]!.inputs.map((i) => i.variableId)).toEqual([3, 0]);
-    const mapIdx = result.findIndex((s) => s.title === "operatorMap");
+    const mapIdx = result.findIndex((s) => s.detail === "OPERATOR_MAP");
     expect(mapIdx).toBe(9);
     expect(result[mapIdx]!.inputs.map((i) => i.variableId)).toEqual([7, 8]);
-    const concatIdx = result.findIndex((s) => s.title === "listConcat");
+    const concatIdx = result.findIndex((s) => s.detail === "LIST_CONCAT");
     expect(concatIdx).toBe(10);
     expect(result[concatIdx]!.inputs.map((i) => i.variableId)).toEqual([6, 9]);
   });

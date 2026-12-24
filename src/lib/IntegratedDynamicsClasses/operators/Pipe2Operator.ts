@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import {
   Operator,
   OperatorSerializationRegistry,
@@ -64,13 +65,17 @@ export class Pipe2Operator<
   ): Pipe2Operator<IntegratedValue, IntegratedValue> {
     if (!(tag instanceof CompoundTag)) {
       throw new Error(
-        "Could not deserialize pipe2 operator: not a CompoundTag"
+        localize(
+          "message.error.values.could-not-deserialize-pipe2-operator-not-a-compoundt"
+        )
       );
     }
     const compound = tag as CompoundTag;
     const pipe2Node = compound.get(new iString("pipe2"));
     if (!(pipe2Node instanceof CompoundTag)) {
-      throw new Error("Pipe2 node missing or not a CompoundTag");
+      throw new Error(
+        localize("message.error.values.pipe2-node-missing-or-not-a-compoundtag")
+      );
     }
 
     const op1Node = pipe2Node.get(new iString("op1"));

@@ -5,6 +5,7 @@
  */
 
 import { INbtPathExpression } from "lib/IntegratedDynamicsClasses/NBTFunctions/INbtPathExpression";
+import { localize } from "lib/i18n/messages";
 import { NbtPathExpressionList } from "lib/IntegratedDynamicsClasses/NBTFunctions/NbtPathExpressionList";
 import {
   HandleResult,
@@ -76,7 +77,11 @@ export class NbtPath {
 
       if (!handled) {
         throw new Error(
-          `Failed to parse expression at pos '${pos}': ${nbtPathExpression}`
+          localize(
+            "message.error.values.failed-to-parse-expression-at-pos-s-s",
+            pos,
+            nbtPathExpression
+          )
         );
       }
     }

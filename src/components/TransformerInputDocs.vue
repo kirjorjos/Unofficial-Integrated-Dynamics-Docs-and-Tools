@@ -13,6 +13,7 @@ import {
   type InputDocExample,
   type InputDocTabId,
 } from "lib/transformers/inputDocs";
+import { localize } from "lib/i18n";
 import BreakableText from "./BreakableText.vue";
 import DocSpans from "./DocSpans.vue";
 
@@ -327,13 +328,13 @@ const loadExample = (example: InputDocExample): void => {
 <template>
   <details class="input-docs" :open="docsPanelOpen">
     <summary class="input-docs-summary" @click="togglePanel">
-      Input reference
+      {{ localize("ui.transformers.inputReference") }}
     </summary>
     <div class="input-docs-body">
       <div
         class="input-docs-tablist"
         role="tablist"
-        aria-label="Input syntax reference"
+        :aria-label="localize('ui.transformers.inputSyntaxAria')"
       >
         <button
           v-for="(tab, index) in tabs"

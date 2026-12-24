@@ -1,0 +1,424 @@
+{
+  "message": {
+    "error": {
+      "parser": {
+        "malformed-function-node-in-remap": {
+          "rawString": "Malformed Function node in remap",
+          "tokens": {}
+        },
+        "cannot-get-input-of-a-non-function-signature-got-s": {
+          "rawString": "Cannot get input of a non-function signature. Got {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "no-input-at-index-s-in-signature-s": {
+          "rawString": "No input at index {format_s#1} in signature: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "cannot-get-output-of-a-non-function-signature-got-s": {
+          "rawString": "Cannot get output of a non-function signature. Got {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "expected-index-less-than-arity-got-index-s-and-arity": {
+          "rawString": "Expected index less than arity, got index {format_s#1} and arity {format_s#2} in signature: {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          }
+        },
+        "flip-needs-at-least-2-inputs": {
+          "rawString": "Flip needs at least 2 \"inputs\".",
+          "tokens": {}
+        },
+        "can-t-get-the-type-id-of-a-non-any-node": {
+          "rawString": "Can't get the type {ID} of a non-Any node",
+          "tokens": {
+            "ID": "ID"
+          }
+        },
+        "type-error-during-rewrite-s": {
+          "rawString": "Type error during rewrite: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "a-variable-node-requires-an-id-or-a-label": {
+          "rawString": "A Variable node requires an id or a label",
+          "tokens": {}
+        },
+        "invalid-variable-id-s-expected-a-decimal-id": {
+          "rawString": "Invalid variable id \"{format_s}\": expected a decimal id",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "networkcards-must-contain-at-least-one-definition": {
+          "rawString": "{NetworkCards} must contain at least one definition",
+          "tokens": {
+            "NetworkCards": "NetworkCards"
+          }
+        },
+        "calculation-with-index-s-does-not-exist": {
+          "rawString": "Calculation with index {format_s} does not exist",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "card-reference-calculation-points-at-the-definition-": {
+          "rawString": "Card reference @calculation points at the definition it is used in, so it has no card to refer to (definition {format_s})",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "unknown-card-reference-s": {
+          "rawString": "Unknown card reference: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "card-reference-s-points-to-a-card-that-is-not-create": {
+          "rawString": "Card reference {format_s#1} points to a card that is not created yet (referenced from definition {format_s#2})",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "references-are-only-valid-inside-a-multi-statement-n": {
+          "rawString": "@-references are only valid inside a multi-statement (network) input",
+          "tokens": {}
+        },
+        "unknown-operator-s": {
+          "rawString": "Unknown operator: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "unsupported-ast-type-s": {
+          "rawString": "Unsupported {AST} type: {format_s}",
+          "tokens": {
+            "AST": "AST",
+            "format_s": "%s"
+          }
+        },
+        "could-not-find-registry-key-for-operator-s": {
+          "rawString": "Could not find registry key for operator: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "cannot-transform-unknown-integratedvalue-type-s": {
+          "rawString": "Cannot transform unknown {IntegratedValue} type: {format_s}",
+          "tokens": {
+            "IntegratedValue": "IntegratedValue",
+            "format_s": "%s"
+          }
+        },
+        "the-card-refers-to-s-which-is-not-part-of-this-input": {
+          "rawString": "The card refers to @{format_s}, which is not part of this input",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "entity-needs-a-quoted-entity-id-or-a-uuid": {
+          "rawString": "Entity(...) needs a quoted entity id or a {UUID}",
+          "tokens": {
+            "UUID": "UUID"
+          }
+        },
+        "the-aspect-s-of-s-is-not-one-this-tool-knows": {
+          "rawString": "The aspect \"{format_s#1}\" of {format_s#2} is not one this tool knows",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "card-cannot-be-used-inside-a-call-give-it-a-name-of-": {
+          "rawString": "Card(...) cannot be used inside a call; give it a name of its own",
+          "tokens": {}
+        },
+        "s-is-not-an-item-this-tool-knows": {
+          "rawString": "{format_s} is not an item this tool knows",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "card-holds-no-cards": {
+          "rawString": "Card(...) holds no cards",
+          "tokens": {}
+        },
+        "unhandled-ast-node-type-s": {
+          "rawString": "Unhandled {AST} node type: {format_s}",
+          "tokens": {
+            "AST": "AST",
+            "format_s": "%s"
+          }
+        },
+        "card-needs-a-pasted-card-or-source": {
+          "rawString": "Card(...) needs a pasted card or source",
+          "tokens": {}
+        },
+        "card-could-not-read-its-operand-s": {
+          "rawString": "Card(...) could not read its operand: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "card-holds-a-card-it-cannot-decode-s": {
+          "rawString": "Card(...) holds a card it cannot decode{format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-expects-a-quoted-id-as-its-first-argument": {
+          "rawString": "{format_s}(...) expects a quoted id as its first argument",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-expects-at-most-s-arguments": {
+          "rawString": "{format_s#1}(...) expects at most {format_s#2} arguments",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "entity-accepts-only-a-quoted-id-and-an-optional-nbt-": {
+          "rawString": "Entity(...) accepts only a quoted id and an optional {NBT} tag",
+          "tokens": {
+            "NBT": "NBT"
+          }
+        },
+        "s-expects-an-nbt-object-as-its-third-argument": {
+          "rawString": "{format_s}(...) expects an {NBT} object as its third argument",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          }
+        },
+        "s-accepts-at-most-an-id-a-size-and-an-nbt-object": {
+          "rawString": "{format_s}(...) accepts at most an id, a size and an {NBT} object",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          }
+        },
+        "s-expects-its-second-argument-to-be-an-integer-size-": {
+          "rawString": "{format_s}(...) expects its second argument to be an integer size or an {NBT} object",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          }
+        },
+        "ingredients-expects-a-list-of-item-as-its-first-argu": {
+          "rawString": "Ingredients(...) expects a list of Item(...) as its first argument",
+          "tokens": {}
+        },
+        "ingredients-expects-at-most-three-arguments-items-fl": {
+          "rawString": "Ingredients(...) expects at most three arguments: items, fluids and energies",
+          "tokens": {}
+        },
+        "ingredients-expects-a-list-of-fluid-as-its-second-ar": {
+          "rawString": "Ingredients(...) expects a list of Fluid(...) as its second argument",
+          "tokens": {}
+        },
+        "ingredients-expects-a-list-of-long-values-as-its-thi": {
+          "rawString": "Ingredients(...) expects a list of Long values as its third argument",
+          "tokens": {}
+        },
+        "recipe-expects-exactly-two-arguments-an-input-and-an": {
+          "rawString": "Recipe(...) expects exactly two arguments: an input and an output Ingredients(...)",
+          "tokens": {}
+        },
+        "recipe-expects-an-ingredients-as-its-first-argument": {
+          "rawString": "Recipe(...) expects an Ingredients(...) as its first argument",
+          "tokens": {}
+        },
+        "recipe-expects-an-ingredients-as-its-second-argument": {
+          "rawString": "Recipe(...) expects an Ingredients(...) as its second argument",
+          "tokens": {}
+        },
+        "not-a-uuid-s": {
+          "rawString": "Not a {UUID}: {format_s}",
+          "tokens": {
+            "UUID": "UUID",
+            "format_s": "%s"
+          }
+        },
+        "numeric-literal-s-is-too-large-to-be-represented-as-": {
+          "rawString": "Numeric literal {format_s} is too large to be represented as a Double",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "variable-with-id-s-is-not-in-the-network": {
+          "rawString": "Variable with id {format_s} is not in the network",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "a-lambda-could-not-be-lowered-and-has-no-card-repres": {
+          "rawString": "A lambda could not be lowered and has no card representation",
+          "tokens": {}
+        },
+        "a-lambda-parameter-was-used-outside-of-its-lambda": {
+          "rawString": "A lambda parameter was used outside of its lambda",
+          "tokens": {}
+        },
+        "could-not-lower-the-lambda-s": {
+          "rawString": "Could not lower the lambda:\n- {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "unexpected-character-s-in-parameter-type-s": {
+          "rawString": "Unexpected character \"{format_s#1}\" in parameter type \"{format_s#2}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "missing-type-for-parameter-s-s": {
+          "rawString": "Missing type for parameter {format_s#1} (\"{format_s#2}\")",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "invalid-type-s-for-parameter-s-s-s": {
+          "rawString": "Invalid type \"{format_s#1}\" for parameter {format_s#2} (\"{format_s#3}\"): {format_s#4}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          }
+        },
+        "missing-parameter-name-at-position-s": {
+          "rawString": "Missing parameter name at position {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "trailing-non-zero-bits-in-opts-param": {
+          "rawString": "Trailing non-zero bits in opts param",
+          "tokens": {}
+        },
+        "reserved-name": {
+          "rawString": "\"{format_s}\" is a reserved name and cannot be defined.",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "shadow-operator-error": {
+          "rawString": "Variable name \"{format_s#1}\" overshadows an operator nickname ({format_s#2}). Rename it, or set \"Operator shadow\" to Warn.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "shadow-operator-last": {
+          "rawString": "Variable name \"{format_s#1}\" would shadow the last remaining name of operator {format_s#2}. Rename the variable.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "duplicate-variable": {
+          "rawString": "Variable _id:{format_s} is defined twice with different values; refusing to guess which one to use",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "duplicate-part": {
+          "rawString": "Part {format_s} is present twice with different contents; refusing to guess which one to use",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "broken-promise": {
+          "rawString": "\"{format_s}\" is promised, but the input never defines it",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "direct-self-reference": {
+          "rawString": "Delay \"{format_s#1}\" cannot take its own value directly; read it through a card instead, such as {getOrDefault}({format_s#2}, ...)",
+          "tokens": {
+            "getOrDefault": "getOrDefault",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "internal-bug": {
+          "rawString": "This is an internal bug, please report to the github",
+          "tokens": {}
+        },
+        "no-variable-cards": {
+          "rawString": "No variable cards were found in the input",
+          "tokens": {}
+        },
+        "cannot-lower-lambda-param": {
+          "rawString": "cannot lower a lambda parameter through a {format_s} node",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "node-cannot-appear-in-lambda": {
+          "rawString": "a {format_s} node cannot appear inside a lambda",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "param-no-enclosing-lambda": {
+          "rawString": "Parameter #{format_s#1} has no enclosing lambda for binder depth {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "param-index-out-of-range": {
+          "rawString": "Parameter index {format_s} is out of range for the enclosing lambda",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "param-name-mismatch": {
+          "rawString": "Parameter #{format_s#1} is named \"{format_s#2}\" but its binder calls it \"{format_s#3}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          }
+        },
+        "param-no-enclosing-lambda-lower": {
+          "rawString": "parameter #{format_s#1} has no enclosing lambda for binder depth {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "param-index-out-of-range-lower": {
+          "rawString": "parameter index {format_s} is out of range for the enclosing lambda",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "param-name-mismatch-lower": {
+          "rawString": "parameter #{format_s#1} is named \"{format_s#2}\" but its binder calls it \"{format_s#3}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          }
+        }
+      }
+    }
+  }
+}

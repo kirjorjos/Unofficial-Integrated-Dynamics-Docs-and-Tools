@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { StructuralParseError } from "lib/transformers/parseErrors";
 import { Tag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/Tag";
 import { CompoundTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/CompoundTag";
@@ -81,7 +82,13 @@ class SNBTReader {
     const column = this.index - consumed.lastIndexOf("\n");
     const found = this.canRead() ? `'${this.peek()}'` : "the end of the input";
     throw new StructuralParseError(
-      `${message}, found ${found} at line ${line}, column ${column}`
+      localize(
+        "message.error.snbt.s-found-s-at-line-s-column-s",
+        message,
+        found,
+        line,
+        column
+      )
     );
   }
 }
@@ -429,11 +436,16 @@ const writeTagValue = (
     }
     case Tag.TAG_NULL:
       throw new StructuralParseError(
-        "Cannot write a NullTag as SNBT: NBT has no null representation"
+        localize(
+          "message.error.snbt.cannot-write-a-nulltag-as-snbt-nbt-has-no-null-repre"
+        )
       );
     default:
       throw new StructuralParseError(
-        `Cannot write a tag of type ${tag.getType()} as SNBT`
+        localize(
+          "message.error.snbt.cannot-write-a-tag-of-type-s-as-snbt",
+          tag.getType()
+        )
       );
   }
 };
@@ -451,9 +463,10 @@ export const SNBTToCompoundTag = (text: string): CompoundTag => {
   const tag = SNBTToTag(text);
   if (!(tag instanceof CompoundTag)) {
     throw new StructuralParseError(
-      `Expected a compound as the root of the SNBT value, found ${tag
-        .getTypeAsString()
-        .valueOf()}`
+      localize(
+        "message.error.snbt.expected-a-compound-as-the-root-of-the-snbt-value-fo",
+        tag.getTypeAsString().valueOf()
+      )
     );
   }
   return tag;

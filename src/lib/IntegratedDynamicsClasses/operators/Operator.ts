@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { iBoolean } from "lib/IntegratedDynamicsClasses/typeWrappers/iBoolean";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { globalMap } from "lib/HelperClasses/TypeMap";
@@ -101,14 +102,22 @@ export class Operator<I extends IntegratedValue, O extends IntegratedValue>
   evaluate(...args: IntegratedValue[]) {
     const arity = this.parsedSignature.getArity();
     if (args.length !== arity) {
-      throw new Error(`Operator expected ${arity} args, got ${args.length}`);
+      throw new Error(
+        localize(
+          "message.error.values.operator-expected-s-args-got-s",
+          arity,
+          args.length
+        )
+      );
     }
 
     let result: IntegratedValue = this;
     for (let i = 0; i < args.length; i++) {
       if (!(result instanceof Operator)) {
         throw new Error(
-          "Evaluation reached a non-operator before exhausting arguments"
+          localize(
+            "message.error.values.evaluation-reached-a-non-operator-before-exhausting-"
+          )
         );
       }
       result = result.apply(args[i]);
@@ -118,16 +127,26 @@ export class Operator<I extends IntegratedValue, O extends IntegratedValue>
   }
 
   apply(arg: I, updateSignature = true): O {
-    if (arg == null) throw new Error("Cannot apply operator to null/undefined");
+    if (arg == null)
+      throw new Error(
+        localize("message.error.values.cannot-apply-operator-to-null-undefined")
+      );
     if (arg instanceof Operator && arg.varID === this.varID)
-      throw new Error("Tried to apply operator to it's self");
+      throw new Error(
+        localize("message.error.values.tried-to-apply-operator-to-it-s-self")
+      );
 
     let parsedSignature = this.parsedSignature;
     if (updateSignature && parsedSignature.getRootType() === "Function") {
       parsedSignature = parsedSignature.apply(arg.getSignatureNode());
 
       if (parsedSignature.errorInfo) {
-        throw new Error(`Type mismatch: ${parsedSignature.errorInfo.message}`);
+        throw new Error(
+          localize(
+            "message.error.values.type-mismatch-s",
+            parsedSignature.errorInfo.message
+          )
+        );
       }
     }
 
@@ -155,7 +174,11 @@ export class Operator<I extends IntegratedValue, O extends IntegratedValue>
 
   pipe<V extends IntegratedValue>(otherOp: Operator<O, V>): Operator<I, V> {
     if (otherOp.varID === this.varID)
-      throw new Error("Tried to pipe an operator into it's self");
+      throw new Error(
+        localize(
+          "message.error.values.tried-to-pipe-an-operator-into-it-s-self"
+        )
+      );
     return OperatorSerializationRegistry.pipe(this, otherOp) as Operator<I, V>;
   }
 
@@ -164,7 +187,11 @@ export class Operator<I extends IntegratedValue, O extends IntegratedValue>
     op2: Operator<O, Operator<O2, V>>
   ): IntegratedValue {
     if (op1.varID === this.varID || op2.varID === this.varID)
-      throw new Error("Tried to pipe an operator into it's self");
+      throw new Error(
+        localize(
+          "message.error.values.tried-to-pipe-an-operator-into-it-s-self"
+        )
+      );
     return OperatorSerializationRegistry.pipe2(this, op1, op2);
   }
 

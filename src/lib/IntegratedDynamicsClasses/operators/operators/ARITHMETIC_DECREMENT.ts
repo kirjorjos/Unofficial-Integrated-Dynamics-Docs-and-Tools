@@ -9,27 +9,9 @@ export class OPERATOR_ARITHMETIC_DECREMENT extends BaseOperator<
   static override internalName =
     "integrateddynamics:arithmetic_decrement" as const;
   static override numericID = 82;
-  static override nicknames = [
-    "arithmeticDecrement",
-    "decrement",
-    "numberDecrement",
-    "arithmetic_decrement",
-    "number_decrement",
-  ];
   static override symbol = "--";
   static override interactName = "numberDecrement";
   static override operatorName = "decrement" as const;
-  static override displayName = "Decrement" as const;
-  static override fullDisplayName = "Arithmetic Decrement" as const;
-  static override stringDisplayNames = [
-    "decrement",
-    "Decrement",
-    "arithmetic decrement",
-    "arithmetic Decrement",
-    "Arithmetic decrement",
-    "Arithmetic Decrement",
-  ];
-  static override signatureNames = ["Number", "Decremented"];
 
   static override kind = "arithmetic" as const;
   static override renderPattern = "SUFFIX_1" as const;

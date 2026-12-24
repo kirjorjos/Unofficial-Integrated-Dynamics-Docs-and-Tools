@@ -7,35 +7,9 @@ export class OPERATOR_OBJECT_ENTITY_TYPE extends BaseOperator<Entity, iString> {
   static override internalName =
     "integrateddynamics:entity_entitytype" as const;
   static override numericID = 170;
-  static override nicknames = [
-    "entityEntitytype",
-    "entitytype",
-    "entityType",
-    "EntityType",
-    "entity_entitytype",
-    "entity_type",
-  ];
   static override symbol = "entity_type";
   static override interactName = "entityType";
   static override operatorName = "entitytype" as const;
-  static override displayName = "Entity Type" as const;
-  static override fullDisplayName = "Entity Entity Type" as const;
-  static override stringDisplayNames = [
-    "entity type",
-    "entity Type",
-    "Entity type",
-    "Entity Type",
-    "entity entity type",
-    "entity entity Type",
-    "entity Entity type",
-    "entity Entity Type",
-    "Entity entity type",
-    "Entity entity Type",
-    "Entity Entity type",
-    "Entity Entity Type",
-  ];
-  static override signatureNames = ["Entity", "Type"];
-  static override tooltipInfo = "The entity type name." as const;
 
   static override kind = "entity" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

@@ -1,0 +1,1118 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "string": {
+          "name": {
+            "rawString": "Sträng",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "{format_s} (sträng)",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "string": {
+        "blocktag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "blocktag",
+              "blockTagStacks",
+              "BlockTagStacks",
+              "stringBlocksByTag",
+              "stringBlocktag",
+              "block_tag_stacks",
+              "string_blocks_by_tag",
+              "string_blocktag"
+            ],
+            "entries": {
+              "blocktag": null,
+              "blockTagStacks": null,
+              "BlockTagStacks": null,
+              "stringBlocksByTag": null,
+              "stringBlocktag": null,
+              "block_tag_stacks": null,
+              "string_blocks_by_tag": null,
+              "string_blocktag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string block tag values", "block tag values"],
+            "entries": {
+              "string block tag values": null,
+              "block tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Blocks"],
+            "entries": {
+              "Tag": null,
+              "Blocks": null
+            }
+          }
+        },
+        "concat": {
+          "displayName": {
+            "rawString": "Sammanfoga",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Sammanfogar två angivna strängen till en sträng",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "stringConcat",
+              "stringConcatenate",
+              "string_concat",
+              "string_concatenate"
+            ],
+            "entries": {
+              "stringConcat": null,
+              "stringConcatenate": null,
+              "string_concat": null,
+              "string_concatenate": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string concat"],
+            "entries": {
+              "string concat": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Prefix", "Suffix", "Combined"],
+            "entries": {
+              "Prefix": null,
+              "Suffix": null,
+              "Combined": null
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "Innehåller sträng",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Om den angivna understrängen finns inom den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["scontains", "stringContains", "string_contains"],
+            "entries": {
+              "scontains": null,
+              "stringContains": null,
+              "string_contains": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string contains",
+              "innehåller sträng",
+              "string string contains"
+            ],
+            "entries": {
+              "string contains": null,
+              "innehåller sträng": {
+                "rawString": "innehåller sträng",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string string contains": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Result"],
+            "entries": {
+              "Needle": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "contains_regex": {
+          "displayName": {
+            "rawString": "Innehåller regex",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Om det angivna reguljära uttrycket matchar någon understräng i den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "containsRegex",
+              "stringContainsRegex",
+              "stringContains_regex",
+              "contains_regex",
+              "string_contains_regex"
+            ],
+            "entries": {
+              "containsRegex": null,
+              "stringContainsRegex": null,
+              "stringContains_regex": null,
+              "contains_regex": null,
+              "string_contains_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "contains regex",
+              "innehåller regex",
+              "string contains regex"
+            ],
+            "entries": {
+              "contains regex": null,
+              "innehåller regex": {
+                "rawString": "innehåller regex",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string contains regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "ends_with": {
+          "displayName": {
+            "rawString": "Slutar med",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Om den angivna strängen matchar slutet på den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "endsWith",
+              "stringEndsWith",
+              "ends_with",
+              "string_ends_with"
+            ],
+            "entries": {
+              "endsWith": null,
+              "stringEndsWith": null,
+              "ends_with": null,
+              "string_ends_with": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["ends with", "slutar med", "string ends with"],
+            "entries": {
+              "ends with": null,
+              "slutar med": {
+                "rawString": "slutar med",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string ends with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ending", "Haystack", "Matches"],
+            "entries": {
+              "Ending": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "fluidtag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidStackTagStacks",
+              "FluidstackTagStacks",
+              "fluidTagStacks",
+              "stringFluidsByTag",
+              "fluid_stack_tag_stacks",
+              "fluid_tag_stacks",
+              "fluidstack_tag_stacks",
+              "string_fluids_by_tag",
+              "string_fluidtag"
+            ],
+            "entries": {
+              "fluidStackTagStacks": null,
+              "FluidstackTagStacks": null,
+              "fluidTagStacks": null,
+              "stringFluidsByTag": null,
+              "fluid_stack_tag_stacks": null,
+              "fluid_tag_stacks": null,
+              "fluidstack_tag_stacks": null,
+              "string_fluids_by_tag": null,
+              "string_fluidtag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid tag values",
+              "fluidstack tag values",
+              "string fluid tag values",
+              "string fluidstack tag values"
+            ],
+            "entries": {
+              "fluid tag values": null,
+              "fluidstack tag values": null,
+              "string fluid tag values": null,
+              "string fluidstack tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Fluids"],
+            "entries": {
+              "Tag": null,
+              "Fluids": {
+                "rawString": "Vätskor",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "index_of": {
+          "displayName": {
+            "rawString": "Index för",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Hämtar index för den första förekomsten av en understräng som matchar söktermen i den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "indexOf",
+              "stringIndexOf",
+              "index_of",
+              "string_index_of"
+            ],
+            "entries": {
+              "indexOf": null,
+              "stringIndexOf": null,
+              "index_of": null,
+              "string_index_of": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["index of", "index för", "string index of"],
+            "entries": {
+              "index of": null,
+              "index för": {
+                "rawString": "index för",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string index of": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Index"],
+            "entries": {
+              "Needle": null,
+              "Haystack": null,
+              "Index": null
+            }
+          }
+        },
+        "index_of_regex": {
+          "displayName": {
+            "rawString": "Index för regex",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Hämtar index för den första förekomsten av en understräng som matchar mönstret i den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "indexOfRegex",
+              "stringIndexOfRegex",
+              "index_of_regex",
+              "string_index_of_regex"
+            ],
+            "entries": {
+              "indexOfRegex": null,
+              "stringIndexOfRegex": null,
+              "index_of_regex": null,
+              "string_index_of_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "index of regex",
+              "index för regex",
+              "string index of regex"
+            ],
+            "entries": {
+              "index of regex": null,
+              "index för regex": {
+                "rawString": "index för regex",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string index of regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Index"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Index": null
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "Längd",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Längden på den angivna strängen",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["stringLength", "string_length", "strlen"],
+            "entries": {
+              "stringLength": null,
+              "string_length": null,
+              "strlen": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string length"],
+            "entries": {
+              "string length": null
+            }
+          },
+          "signatureNames": {
+            "order": ["String", "Length"],
+            "entries": {
+              "String": {
+                "rawString": "Sträng",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Length": {
+                "rawString": "Längd",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "matches_regex": {
+          "displayName": {
+            "rawString": "Matchar regex",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Om det angivna reguljära uttrycket matchar den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "matchesRegex",
+              "stringMatchesRegex",
+              "stringMatches_regex",
+              "matches_regex",
+              "string_matches_regex"
+            ],
+            "entries": {
+              "matchesRegex": null,
+              "stringMatchesRegex": null,
+              "stringMatches_regex": null,
+              "matches_regex": null,
+              "string_matches_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["matches regex", "matchar regex", "string matches regex"],
+            "entries": {
+              "matches regex": null,
+              "matchar regex": {
+                "rawString": "matchar regex",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string matches regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "name": {
+          "displayName": {
+            "rawString": "Namn",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Hämtar namnet på ett namngivet objekt eller omvandlar det till e sträng",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "name",
+              "namedName",
+              "stringName",
+              "toString",
+              "named_name",
+              "string_name",
+              "to_string"
+            ],
+            "entries": {
+              "name": null,
+              "namedName": null,
+              "stringName": null,
+              "toString": null,
+              "named_name": null,
+              "string_name": null,
+              "to_string": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["to string", "namn", "string to string"],
+            "entries": {
+              "to string": null,
+              "namn": {
+                "rawString": "namn",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string to string": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Name"],
+            "entries": {
+              "Named": {
+                "rawString": "Till sträng",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Name": null
+            }
+          }
+        },
+        "regex_group": {
+          "displayName": {
+            "rawString": "Regex-grupp",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Söker efter det angivna reguljära uttrycket och returnera gruppen i denna matchning vid angivet index i den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexGroup",
+              "stringRegexGroup",
+              "regex_group",
+              "string_regex_group"
+            ],
+            "entries": {
+              "regexGroup": null,
+              "stringRegexGroup": null,
+              "regex_group": null,
+              "string_regex_group": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex group", "regex-grupp", "string regex group"],
+            "entries": {
+              "regex group": null,
+              "regex-grupp": {
+                "rawString": "regex-grupp",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex group": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captured"],
+            "entries": {
+              "Pattern": null,
+              "Index": null,
+              "Haystack": null,
+              "Captured": null
+            }
+          }
+        },
+        "regex_groups": {
+          "displayName": {
+            "rawString": "Regex-grupper",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Söker efter det angivna reguljära uttrycket och returnera en lista över alla dess grupper i denna matchning i den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexGroups",
+              "stringRegexGroups",
+              "regex_groups",
+              "string_regex_groups"
+            ],
+            "entries": {
+              "regexGroups": null,
+              "stringRegexGroups": null,
+              "regex_groups": null,
+              "string_regex_groups": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex groups", "regex-grupper", "string regex groups"],
+            "entries": {
+              "regex groups": null,
+              "regex-grupper": {
+                "rawString": "regex-grupper",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex groups": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Captures": null
+            }
+          }
+        },
+        "regex_scan": {
+          "displayName": {
+            "rawString": "Sök efter regex",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Söker efter alla matchningar för det angivna reguljära uttrycket och returnera gruppen vid angivet index i den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexScan",
+              "stringRegexScan",
+              "regex_scan",
+              "string_regex_scan"
+            ],
+            "entries": {
+              "regexScan": null,
+              "stringRegexScan": null,
+              "regex_scan": null,
+              "string_regex_scan": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex scan", "sök efter regex", "string regex scan"],
+            "entries": {
+              "regex scan": null,
+              "sök efter regex": {
+                "rawString": "sök efter regex",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex scan": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": null,
+              "Index": null,
+              "Haystack": null,
+              "Captures": null
+            }
+          }
+        },
+        "replace": {
+          "displayName": {
+            "rawString": "Ersätt",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Hittar alla instanser av söktermen och ersätt dem med den angivna strängen i den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["replace", "stringReplace", "string_replace"],
+            "entries": {
+              "replace": null,
+              "stringReplace": null,
+              "string_replace": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["replace", "ersätt", "string replace"],
+            "entries": {
+              "replace": null,
+              "ersätt": {
+                "rawString": "ersätt",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string replace": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Needle": null,
+              "Replacement": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "replace_regex": {
+          "displayName": {
+            "rawString": "Ersätt regex",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Hittar alla matchningar av sökmönstret och ersätt dem med den angivna strängen i den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "replaceRegex",
+              "stringReplaceRegex",
+              "replace_regex",
+              "string_replace_regex"
+            ],
+            "entries": {
+              "replaceRegex": null,
+              "stringReplaceRegex": null,
+              "replace_regex": null,
+              "string_replace_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["replace regex", "ersätt regex", "string replace regex"],
+            "entries": {
+              "replace regex": null,
+              "ersätt regex": {
+                "rawString": "ersätt regex",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string replace regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Pattern": null,
+              "Replacement": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "split_on": {
+          "displayName": {
+            "rawString": "Dela vid",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Hämtar en lista som innehåller delar, som är uppdelade vid den angivna avgränsaren, av den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "splitOn",
+              "stringSplitOn",
+              "split_on",
+              "string_split_on"
+            ],
+            "entries": {
+              "splitOn": null,
+              "stringSplitOn": null,
+              "split_on": null,
+              "string_split_on": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["split on", "dela vid", "string split on"],
+            "entries": {
+              "split on": null,
+              "dela vid": {
+                "rawString": "dela vid",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string split on": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Delimiter", "Haystack", "Elements"],
+            "entries": {
+              "Delimiter": null,
+              "Haystack": null,
+              "Elements": {
+                "rawString": "Element",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "split_on_regex": {
+          "displayName": {
+            "rawString": "Dela vid regex",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Hämtar en lista som innehåller delar, som har delats upp med det angivna reguljära uttrycket, av den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "splitOnRegex",
+              "stringSplitOnRegex",
+              "split_on_regex",
+              "string_split_on_regex"
+            ],
+            "entries": {
+              "splitOnRegex": null,
+              "stringSplitOnRegex": null,
+              "split_on_regex": null,
+              "string_split_on_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "split on regex",
+              "dela vid regex",
+              "string split on regex"
+            ],
+            "entries": {
+              "split on regex": null,
+              "dela vid regex": {
+                "rawString": "dela vid regex",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string split on regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Parts"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Parts": {
+                "rawString": "Delar",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "starts_with": {
+          "displayName": {
+            "rawString": "Börjar med",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Om den angivna understrängen matchar början på den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "startsWith",
+              "stringStartsWith",
+              "starts_with",
+              "string_starts_with"
+            ],
+            "entries": {
+              "startsWith": null,
+              "stringStartsWith": null,
+              "starts_with": null,
+              "string_starts_with": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["starts with", "börjar med", "string starts with"],
+            "entries": {
+              "starts with": null,
+              "börjar med": {
+                "rawString": "börjar med",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string starts with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Beginning", "Haystack", "Matches"],
+            "entries": {
+              "Beginning": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "string_error": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "error",
+              "stringError",
+              "stringStringError",
+              "string_error",
+              "string_string_error"
+            ],
+            "entries": {
+              "error": null,
+              "stringError": null,
+              "stringStringError": null,
+              "string_error": null,
+              "string_string_error": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["error", "string error"],
+            "entries": {
+              "error": null,
+              "string error": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Message", "Error"],
+            "entries": {
+              "Message": null,
+              "Error": null
+            }
+          }
+        },
+        "substring": {
+          "displayName": {
+            "rawString": "Understräng",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Hämtar en understräng, från det angivna indexet (inkluderas) till det angivna indexet (exkluderas), av den angivna strängen.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "integerSubstring",
+              "stringSubstring",
+              "substring",
+              "integer_substring",
+              "string_substring"
+            ],
+            "entries": {
+              "integerSubstring": null,
+              "stringSubstring": null,
+              "substring": null,
+              "integer_substring": null,
+              "string_substring": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["substring", "understräng", "string substring"],
+            "entries": {
+              "substring": null,
+              "understräng": {
+                "rawString": "understräng",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string substring": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "End", "String", "Substring"],
+            "entries": {
+              "Start": null,
+              "End": null,
+              "String": {
+                "rawString": "Sträng",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Substring": {
+                "rawString": "Understräng",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "ItemstackTags",
+              "itemstackTagVal",
+              "itemstackTagValues",
+              "stringTag",
+              "itemstack_tag_val",
+              "itemstack_tag_values",
+              "string_tag"
+            ],
+            "entries": {
+              "ItemstackTags": null,
+              "itemstackTagVal": null,
+              "itemstackTagValues": null,
+              "stringTag": null,
+              "itemstack_tag_val": null,
+              "itemstack_tag_values": null,
+              "string_tag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string item tag values",
+              "string itemstack tag values",
+              "item tag values",
+              "itemstack tag values"
+            ],
+            "entries": {
+              "string item tag values": null,
+              "string itemstack tag values": null,
+              "item tag values": null,
+              "itemstack tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Items"],
+            "entries": {
+              "Tag": null,
+              "Items": {
+                "rawString": "Föremål",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "unique_name": {
+          "displayName": {
+            "rawString": "Unikt namn",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "Hämtar det unika namnet för ett objekt",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "stringUniqueName",
+              "uname",
+              "uniquelynamedUniquename",
+              "uniquely_namedUniqueName",
+              "uniqueName",
+              "string_unique_name",
+              "unique_name",
+              "uniquely_named_unique_name"
+            ],
+            "entries": {
+              "stringUniqueName": null,
+              "uname": null,
+              "uniquelynamedUniquename": null,
+              "uniquely_namedUniqueName": null,
+              "uniqueName": null,
+              "string_unique_name": null,
+              "unique_name": null,
+              "uniquely_named_unique_name": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["unique name", "unikt namn", "string unique name"],
+            "entries": {
+              "unique name": null,
+              "unikt namn": {
+                "rawString": "unikt namn",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string unique name": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Unique Name"],
+            "entries": {
+              "Named": {
+                "rawString": "Till sträng",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Unique Name": {
+                "rawString": "Unikt namn",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

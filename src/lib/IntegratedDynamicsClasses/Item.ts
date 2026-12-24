@@ -1,3 +1,9 @@
+import { localize } from "lib/i18n/messages";
+import {
+  localizeRegistryModName,
+  localizeRegistryName,
+  localizeRegistryTooltip,
+} from "lib/i18n/registry";
 import { Integer } from "lib/JavaNumberClasses/Integer";
 import { Double } from "lib/JavaNumberClasses/Double";
 import { UniquelyNamed } from "lib/IntegratedDynamicsClasses/UniquelyNamed";
@@ -151,7 +157,14 @@ export class Item implements UniquelyNamed, Named, IntegratedValue {
   }
 
   getModName(): iString {
-    return this.props.get("modName");
+    const fallback = this.props.get("modName") as iString;
+    return new iString(
+      localizeRegistryModName(
+        "item",
+        this.getUniqueName().valueOf(),
+        fallback.valueOf()
+      )
+    );
   }
 
   getFuelBurnTime(): Integer {
@@ -187,11 +200,20 @@ export class Item implements UniquelyNamed, Named, IntegratedValue {
   }
 
   getTooltip(_player?: Entity): iArray<iString> {
-    return this.props.get("tooltip");
+    const fallback = this.props.get("tooltip") as iArray<iString>;
+    const lines = fallback.valueOf().map((line) => line.valueOf());
+
+    return new iArrayEager(
+      localizeRegistryTooltip(
+        "item",
+        this.getUniqueName().valueOf(),
+        lines
+      ).map((line) => new iString(line))
+    );
   }
 
   getItemName(): iString {
-    return this.props.get("itemName");
+    return this.getName();
   }
 
   getEfficiency(): Double {
@@ -279,7 +301,7 @@ export class Item implements UniquelyNamed, Named, IntegratedValue {
 
   getStrengthVsBlock(block: Block): Double {
     if (block.getSignatureNode().getRootType() !== "Block")
-      throw new Error("block is not a Block");
+      throw new Error(localize("message.error.values.block-is-not-a-block"));
 
     const blockTags = block
       .getTagNames()
@@ -399,10 +421,17 @@ export class Item implements UniquelyNamed, Named, IntegratedValue {
   }
 
   toString(): iString {
-    return this.props.get("itemName");
+    return this.getName();
   }
 
   getName(): iString {
-    return this.props.get("itemName");
+    const fallback = this.props.get("itemName") as iString;
+    return new iString(
+      localizeRegistryName(
+        "item",
+        this.getUniqueName().valueOf(),
+        fallback.valueOf()
+      )
+    );
   }
 }

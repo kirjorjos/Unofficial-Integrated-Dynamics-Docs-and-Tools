@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { Block } from "lib/IntegratedDynamicsClasses/Block";
 import { Entity } from "lib/IntegratedDynamicsClasses/Entity";
 import { Fluid } from "lib/IntegratedDynamicsClasses/Fluid";
@@ -81,7 +82,10 @@ export const ASTtoOperator = (ast: TypeAST.AST): IntegratedValue => {
 
     case "Operator": {
       const op = operatorRegistry[ast.opName];
-      if (!op) throw new Error(`Unknown operator: ${ast.opName}`);
+      if (!op)
+        throw new Error(
+          localize("message.error.parser.unknown-operator-s", ast.opName)
+        );
       return new op();
     }
 
@@ -204,7 +208,12 @@ export const ASTtoOperator = (ast: TypeAST.AST): IntegratedValue => {
     }
 
     default:
-      throw new Error(`Unsupported AST type: ${(ast as any).type}`);
+      throw new Error(
+        localize(
+          "message.error.parser.unsupported-ast-type-s",
+          (ast as any).type
+        )
+      );
   }
 };
 
@@ -306,7 +315,10 @@ export const OperatortoAST = (val: IntegratedValue): TypeAST.AST => {
       }
     }
     throw new Error(
-      `Could not find registry key for operator: ${internalName}`
+      localize(
+        "message.error.parser.could-not-find-registry-key-for-operator-s",
+        internalName
+      )
     );
   }
 
@@ -322,6 +334,9 @@ export const OperatortoAST = (val: IntegratedValue): TypeAST.AST => {
   }
 
   throw new Error(
-    `Cannot transform unknown IntegratedValue type: ${val.constructor.name}`
+    localize(
+      "message.error.parser.cannot-transform-unknown-integratedvalue-type-s",
+      val.constructor.name
+    )
   );
 };

@@ -1,0 +1,834 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "arithmetic": {
+          "name": {
+            "rawString": "Aritmètica",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Aritmètica {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "arithmetic": {
+        "addition": {
+          "displayName": {
+            "rawString": "Sumar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "add",
+              "addition",
+              "arithmeticAddition",
+              "numberAdd",
+              "arithmetic_addition",
+              "number_add",
+              "+"
+            ],
+            "entries": {
+              "add": {
+                "rawString": "suma",
+                "tokens": {},
+                "method": "machine"
+              },
+              "addition": {
+                "rawString": "suma",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmeticAddition": {
+                "rawString": "{arithmeticAddition}",
+                "tokens": {
+                  "arithmeticAddition": "arithmeticAddition"
+                },
+                "method": "machine"
+              },
+              "numberAdd": {
+                "rawString": "{numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "arithmetic_addition": {
+                "rawString": "{arithmetic_addition}",
+                "tokens": {
+                  "arithmetic_addition": "arithmetic_addition"
+                },
+                "method": "machine"
+              },
+              "number_add": {
+                "rawString": "{number_add}",
+                "tokens": {
+                  "number_add": "number_add"
+                },
+                "method": "machine"
+              },
+              "+": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["addition", "sumar", "arithmetic addition"],
+            "entries": {
+              "addition": {
+                "rawString": "suma",
+                "tokens": {},
+                "method": "machine"
+              },
+              "sumar": {
+                "rawString": "sumar",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic addition": {
+                "rawString": "suma aritmètica",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Augend", "Addend", "Sum"],
+            "entries": {
+              "Augend": {
+                "rawString": "Primer sumand",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Addend": {
+                "rawString": "Segon sumand",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sum": {
+                "rawString": "Suma",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "decrement": {
+          "displayName": {
+            "rawString": "Disminuir",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDecrement",
+              "decrement",
+              "numberDecrement",
+              "arithmetic_decrement",
+              "number_decrement"
+            ],
+            "entries": {
+              "arithmeticDecrement": {
+                "rawString": "{arithmeticDecrement}",
+                "tokens": {
+                  "arithmeticDecrement": "arithmeticDecrement"
+                },
+                "method": "machine"
+              },
+              "decrement": {
+                "rawString": "disminueix",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberDecrement": {
+                "rawString": "{numberDecrement}",
+                "tokens": {
+                  "numberDecrement": "numberDecrement"
+                },
+                "method": "machine"
+              },
+              "arithmetic_decrement": {
+                "rawString": "{arithmetic_decrement}",
+                "tokens": {
+                  "arithmetic_decrement": "arithmetic_decrement"
+                },
+                "method": "machine"
+              },
+              "number_decrement": {
+                "rawString": "{number_decrement}",
+                "tokens": {
+                  "number_decrement": "number_decrement"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["decrement", "arithmetic decrement"],
+            "entries": {
+              "decrement": {
+                "rawString": "disminució",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic decrement": {
+                "rawString": "disminució aritmètica",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Decremented"],
+            "entries": {
+              "Number": {
+                "rawString": "Nombre",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Decremented": {
+                "rawString": "Disminuït",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "division": {
+          "displayName": {
+            "rawString": "Divisió",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDivision",
+              "divide",
+              "division",
+              "numberDivide",
+              "arithmetic_division",
+              "number_divide",
+              "/"
+            ],
+            "entries": {
+              "arithmeticDivision": {
+                "rawString": "{arithmeticDivision}",
+                "tokens": {
+                  "arithmeticDivision": "arithmeticDivision"
+                },
+                "method": "machine"
+              },
+              "divide": {
+                "rawString": "divideix",
+                "tokens": {},
+                "method": "machine"
+              },
+              "division": {
+                "rawString": "divisió",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberDivide": {
+                "rawString": "{numberDivide}",
+                "tokens": {
+                  "numberDivide": "numberDivide"
+                },
+                "method": "machine"
+              },
+              "arithmetic_division": {
+                "rawString": "{arithmetic_division}",
+                "tokens": {
+                  "arithmetic_division": "arithmetic_division"
+                },
+                "method": "machine"
+              },
+              "number_divide": {
+                "rawString": "{number_divide}",
+                "tokens": {
+                  "number_divide": "number_divide"
+                },
+                "method": "machine"
+              },
+              "/": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["division", "arithmetic division"],
+            "entries": {
+              "division": {
+                "rawString": "divisió",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic division": {
+                "rawString": "divisió aritmètica",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Quotient"],
+            "entries": {
+              "Dividend": {
+                "rawString": "Divisiend",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Divisor": {
+                "rawString": "Divisor",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Quotient": {
+                "rawString": "Quocient",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "increment": {
+          "displayName": {
+            "rawString": "Incrementar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticIncrement",
+              "increment",
+              "numberIncrement",
+              "arithmetic_increment",
+              "number_increment",
+              "++"
+            ],
+            "entries": {
+              "arithmeticIncrement": {
+                "rawString": "{arithmeticIncrement}",
+                "tokens": {
+                  "arithmeticIncrement": "arithmeticIncrement"
+                },
+                "method": "machine"
+              },
+              "increment": {
+                "rawString": "incrementar",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberIncrement": {
+                "rawString": "increment de nombre",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_increment": {
+                "rawString": "increment aritmètic",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_increment": {
+                "rawString": "increment de nombre",
+                "tokens": {},
+                "method": "machine"
+              },
+              "++": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["increment", "arithmetic increment"],
+            "entries": {
+              "increment": {
+                "rawString": "incrementar",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic increment": {
+                "rawString": "increment aritmètic",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Incremented"],
+            "entries": {
+              "Number": {
+                "rawString": "Nombre",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Incremented": {
+                "rawString": "Incrementat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "maximum": {
+          "displayName": {
+            "rawString": "Màxim",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": " Agafa el més gran de dos valors.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMaximum",
+              "max",
+              "maximum",
+              "numberMax",
+              "arithmetic_maximum",
+              "number_max"
+            ],
+            "entries": {
+              "arithmeticMaximum": {
+                "rawString": "màxim aritmètic",
+                "tokens": {},
+                "method": "machine"
+              },
+              "max": {
+                "rawString": "màx",
+                "tokens": {},
+                "method": "machine"
+              },
+              "maximum": {
+                "rawString": "màxim",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberMax": {
+                "rawString": "màx de nombre",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_maximum": {
+                "rawString": "màxim aritmètic",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_max": {
+                "rawString": "màx de nombre",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["maximum", "arithmetic maximum"],
+            "entries": {
+              "maximum": {
+                "rawString": "màxim",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic maximum": {
+                "rawString": "màxim aritmètic",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Max"],
+            "entries": {
+              "Number1": {
+                "rawString": "Nombre1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Number2": {
+                "rawString": "Nombre2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Max": {
+                "rawString": "Màx",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "minimum": {
+          "displayName": {
+            "rawString": "Mínim",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": " Agafa el més petit de dos valors.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMinimum",
+              "min",
+              "minimum",
+              "numberMin",
+              "arithmetic_minimum",
+              "number_min"
+            ],
+            "entries": {
+              "arithmeticMinimum": {
+                "rawString": "mínim aritmètic",
+                "tokens": {},
+                "method": "machine"
+              },
+              "min": {
+                "rawString": "mín",
+                "tokens": {},
+                "method": "machine"
+              },
+              "minimum": {
+                "rawString": "mínim",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberMin": {
+                "rawString": "mín de nombre",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_minimum": {
+                "rawString": "mínim aritmètic",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_min": {
+                "rawString": "mín de nombre",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["minimum", "arithmetic minimum"],
+            "entries": {
+              "minimum": {
+                "rawString": "mínim",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic minimum": {
+                "rawString": "mínim aritmètic",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Min"],
+            "entries": {
+              "Number1": {
+                "rawString": "Nombre1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Number2": {
+                "rawString": "Nombre2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Min": {
+                "rawString": "Mín",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "modulus": {
+          "displayName": {
+            "rawString": "Mòdul",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticModulus",
+              "modulus",
+              "numberModulus",
+              "arithmetic_modulus",
+              "number_modulus",
+              "%"
+            ],
+            "entries": {
+              "arithmeticModulus": {
+                "rawString": "mòdul aritmètic",
+                "tokens": {},
+                "method": "machine"
+              },
+              "modulus": {
+                "rawString": "mòdul",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberModulus": {
+                "rawString": "mòdul de nombre",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_modulus": {
+                "rawString": "càlcul del mòdul",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_modulus": {
+                "rawString": "mòdul del nombre",
+                "tokens": {},
+                "method": "machine"
+              },
+              "%": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["modulus", "arithmetic modulus"],
+            "entries": {
+              "modulus": {
+                "rawString": "mòdul",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic modulus": {
+                "rawString": "càlcul del mòdul",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Remainder"],
+            "entries": {
+              "Dividend": {
+                "rawString": "Dividend",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Divisor": {
+                "rawString": "Divisor",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Remainder": {
+                "rawString": "Residu",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "multiplication": {
+          "displayName": {
+            "rawString": "Multiplicació",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticMultiplication",
+              "multiplication",
+              "multiply",
+              "numberMultiply",
+              "arithmetic_multiplication",
+              "number_multiply",
+              "*"
+            ],
+            "entries": {
+              "arithmeticMultiplication": {
+                "rawString": "{multiplicacioAritmetica}",
+                "tokens": {
+                  "multiplicacioAritmetica": "multiplicacioAritmetica"
+                },
+                "method": "machine"
+              },
+              "multiplication": {
+                "rawString": "multiplicació",
+                "tokens": {},
+                "method": "machine"
+              },
+              "multiply": {
+                "rawString": "multiplica",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberMultiply": {
+                "rawString": "{multiplicaNombre}",
+                "tokens": {
+                  "multiplicaNombre": "multiplicaNombre"
+                },
+                "method": "machine"
+              },
+              "arithmetic_multiplication": {
+                "rawString": "cà{lcul_multiplicacio}",
+                "tokens": {
+                  "lcul_multiplicacio": "lcul_multiplicacio"
+                },
+                "method": "machine"
+              },
+              "number_multiply": {
+                "rawString": "{multiplica_nombre}",
+                "tokens": {
+                  "multiplica_nombre": "multiplica_nombre"
+                },
+                "method": "machine"
+              },
+              "*": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["multiplication", "arithmetic multiplication"],
+            "entries": {
+              "multiplication": {
+                "rawString": "multiplicació",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic multiplication": {
+                "rawString": "càlcul de multiplicació",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Multiplicand", "Multiplier", "Product"],
+            "entries": {
+              "Multiplicand": {
+                "rawString": "Multiplicand",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Multiplier": {
+                "rawString": "Multiplicador",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Product": {
+                "rawString": "Producte",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "subtraction": {
+          "displayName": {
+            "rawString": "Sostracció",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticSubtraction",
+              "numberSubtract",
+              "subtract",
+              "subtraction",
+              "arithmetic_subtraction",
+              "number_subtract",
+              "minus",
+              "-"
+            ],
+            "entries": {
+              "arithmeticSubtraction": {
+                "rawString": "{sostraccioAritmetica}",
+                "tokens": {
+                  "sostraccioAritmetica": "sostraccioAritmetica"
+                },
+                "method": "machine"
+              },
+              "numberSubtract": {
+                "rawString": "{restaNombre}",
+                "tokens": {
+                  "restaNombre": "restaNombre"
+                },
+                "method": "machine"
+              },
+              "subtract": {
+                "rawString": "resta",
+                "tokens": {},
+                "method": "machine"
+              },
+              "subtraction": {
+                "rawString": "sostracció",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_subtraction": {
+                "rawString": "cà{lcul_sostraccio}",
+                "tokens": {
+                  "lcul_sostraccio": "lcul_sostraccio"
+                },
+                "method": "machine"
+              },
+              "number_subtract": {
+                "rawString": "{resta_nombre}",
+                "tokens": {
+                  "resta_nombre": "resta_nombre"
+                },
+                "method": "machine"
+              },
+              "minus": {
+                "rawString": "menys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "-": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["subtraction", "arithmetic subtraction"],
+            "entries": {
+              "subtraction": {
+                "rawString": "sostracció",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic subtraction": {
+                "rawString": "càlcul de sostracció",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Minuend", "Subtrahend", "Difference"],
+            "entries": {
+              "Minuend": {
+                "rawString": "Minuend",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Subtrahend": {
+                "rawString": "Subtrahend",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Difference": {
+                "rawString": "Diferència",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

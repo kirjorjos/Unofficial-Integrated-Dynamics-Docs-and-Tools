@@ -1,0 +1,396 @@
+{
+  "ui": {
+    "common": {
+      "resetLayout": {
+        "rawString": "Reset layout",
+        "tokens": {}
+      },
+      "clear": {
+        "rawString": "Clear",
+        "tokens": {}
+      },
+      "visual": {
+        "apply": {
+          "rawString": "Apply",
+          "tokens": {}
+        },
+        "pipe": {
+          "rawString": "Pipe",
+          "tokens": {}
+        },
+        "pipe2": {
+          "rawString": "Pipe2",
+          "tokens": {}
+        },
+        "flip": {
+          "rawString": "Flip",
+          "tokens": {}
+        },
+        "list": {
+          "rawString": "List",
+          "tokens": {}
+        },
+        "variable": {
+          "rawString": "Variable",
+          "tokens": {}
+        },
+        "variableCard": {
+          "rawString": "Variable Card",
+          "tokens": {}
+        },
+        "proxy": {
+          "rawString": "Proxy",
+          "tokens": {}
+        },
+        "delayer": {
+          "rawString": "Delayer",
+          "tokens": {}
+        },
+        "materializer": {
+          "rawString": "Materializer",
+          "tokens": {}
+        },
+        "labeller": {
+          "rawString": "Labeller",
+          "tokens": {}
+        },
+        "ticksPerOperation": {
+          "rawString": "Ticks/Operation",
+          "tokens": {}
+        },
+        "capacity": {
+          "rawString": "Capacity",
+          "tokens": {}
+        },
+        "any": {
+          "rawString": "Any",
+          "tokens": {}
+        },
+        "named": {
+          "rawString": "Named",
+          "tokens": {}
+        },
+        "uniquelyNamed": {
+          "rawString": "Uniquely Named",
+          "tokens": {}
+        },
+        "variableIdLine": {
+          "rawString": "{color_e}{color_o#1}Variable {ID}: {color_r}{color_o#2}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o#1": "§o",
+            "color_r": "§r",
+            "color_o#2": "§o",
+            "ID": "ID",
+            "format_s": "%s"
+          }
+        },
+        "typeLine": {
+          "rawString": "{color_e}Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          }
+        },
+        "valueLine": {
+          "rawString": "{color_e}{color_o}Value: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o": "§o",
+            "color_r": "§r",
+            "format_s": "%s"
+          }
+        },
+        "operatorLine": {
+          "rawString": "{color_e}Operator: {color_r}{format_s#1} ({format_s#2})",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "categoryLine": {
+          "rawString": "{color_e}Category: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          }
+        },
+        "outputTypeLine": {
+          "rawString": "{color_e}Output Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          }
+        },
+        "variableIdsLine": {
+          "rawString": "{color_e}Variable IDs: {color_r}{color_o}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "color_o": "§o",
+            "format_s": "%s"
+          }
+        },
+        "aspectLine": {
+          "rawString": "{color_e}Aspect: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          }
+        },
+        "partIdLine": {
+          "rawString": "{color_e}Part {ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          }
+        },
+        "proxyIdLine": {
+          "rawString": "{color_e}Proxy {ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          }
+        },
+        "signatureLine": {
+          "rawString": "{color_e}Signature: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          }
+        },
+        "inputTypeLine": {
+          "rawString": "{color_e}Input Type {format_s#1}: {color_r}{format_s#2}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "expectedInputLine": {
+          "rawString": "{color_e}Expected Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          }
+        },
+        "expectedOutputLine": {
+          "rawString": "{color_e}Expected Output: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          }
+        },
+        "expectedTypeLinePlain": {
+          "rawString": "{color_e}Expected Type: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          }
+        },
+        "expectedOutputLinePlain": {
+          "rawString": "{color_e}Expected Output: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          }
+        },
+        "expectedInput": {
+          "rawString": "Expected Input",
+          "tokens": {}
+        },
+        "expectedOutput": {
+          "rawString": "Expected Output",
+          "tokens": {}
+        }
+      },
+      "add": {
+        "rawString": "Add",
+        "tokens": {}
+      },
+      "remove": {
+        "rawString": "Remove",
+        "tokens": {}
+      },
+      "none": {
+        "rawString": "None",
+        "tokens": {}
+      },
+      "search": {
+        "rawString": "Search...",
+        "tokens": {}
+      },
+      "selectPage": {
+        "rawString": "Select a page",
+        "tokens": {}
+      },
+      "settings": {
+        "rawString": "Settings",
+        "tokens": {}
+      },
+      "signature": {
+        "rawString": "Signature",
+        "tokens": {}
+      },
+      "copyOutput": {
+        "rawString": "Copy output",
+        "tokens": {}
+      },
+      "copyPath": {
+        "rawString": "Copy path",
+        "tokens": {}
+      },
+      "copyLogic": {
+        "rawString": "Copy logic",
+        "tokens": {}
+      },
+      "openInTransformer": {
+        "rawString": "Open in transformer",
+        "tokens": {}
+      },
+      "expandAll": {
+        "rawString": "Expand all",
+        "tokens": {}
+      },
+      "collapseAll": {
+        "rawString": "Collapse all",
+        "tokens": {}
+      },
+      "expand": {
+        "rawString": "Expand",
+        "tokens": {}
+      },
+      "collapse": {
+        "rawString": "Collapse",
+        "tokens": {}
+      },
+      "detected": {
+        "rawString": "Detected: {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        }
+      },
+      "step": {
+        "rawString": "Step {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        }
+      },
+      "move": {
+        "rawString": "Move",
+        "tokens": {}
+      },
+      "dragTile": {
+        "rawString": "Drag to rearrange tile",
+        "tokens": {}
+      },
+      "options": {
+        "error": {
+          "rawString": "Error",
+          "tokens": {}
+        },
+        "warn": {
+          "rawString": "Warn",
+          "tokens": {}
+        },
+        "hardError": {
+          "rawString": "Hard error",
+          "tokens": {}
+        },
+        "varId": {
+          "rawString": "Var {ID}",
+          "tokens": {
+            "ID": "ID"
+          }
+        }
+      },
+      "tree": {
+        "entryCount": {
+          "one": {
+            "rawString": "{format_s} entry",
+            "tokens": {
+              "format_s": "%s"
+            }
+          },
+          "other": {
+            "rawString": "{format_s} entries",
+            "tokens": {
+              "format_s": "%s"
+            }
+          }
+        },
+        "elementCount": {
+          "one": {
+            "rawString": "{format_s} element",
+            "tokens": {
+              "format_s": "%s"
+            }
+          },
+          "other": {
+            "rawString": "{format_s} elements",
+            "tokens": {
+              "format_s": "%s"
+            }
+          }
+        }
+      },
+      "status": {
+        "copiedPath": {
+          "rawString": "Copied path.",
+          "tokens": {}
+        },
+        "copiedLogic": {
+          "rawString": "Copied logic.",
+          "tokens": {}
+        },
+        "copiedOutput": {
+          "rawString": "Copied output.",
+          "tokens": {}
+        },
+        "detected": {
+          "rawString": "Detected {format_s#1}. Output as {format_s#2}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "loadedState": {
+          "rawString": "Loaded state from {URL}.",
+          "tokens": {
+            "URL": "URL"
+          }
+        },
+        "loadedOutput": {
+          "rawString": "Loaded output from {URL}.",
+          "tokens": {
+            "URL": "URL"
+          }
+        }
+      },
+      "confirm": {
+        "replaceInput": {
+          "rawString": "Replace the current input with this example?",
+          "tokens": {}
+        },
+        "expandLarge": {
+          "rawString": "This blob is very large; expanding everything may be slow. Continue?",
+          "tokens": {}
+        }
+      }
+    }
+  }
+}

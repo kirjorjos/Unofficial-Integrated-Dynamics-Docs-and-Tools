@@ -1,0 +1,221 @@
+{
+  "message": {
+    "error": {
+      "snbt": {
+        "s-found-s-at-line-s-column-s": {
+          "rawString": "{format_s#1}, found {format_s#2} at line {format_s#3}, column {format_s#4}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          }
+        },
+        "cannot-write-a-nulltag-as-snbt-nbt-has-no-null-repre": {
+          "rawString": "Cannot write a {NullTag} as {SNBT}: {NBT} has no null representation",
+          "tokens": {
+            "NullTag": "NullTag",
+            "SNBT": "SNBT",
+            "NBT": "NBT"
+          }
+        },
+        "cannot-write-a-tag-of-type-s-as-snbt": {
+          "rawString": "Cannot write a tag of type {format_s} as {SNBT}",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s": "%s"
+          }
+        },
+        "expected-a-compound-as-the-root-of-the-snbt-value-fo": {
+          "rawString": "Expected a compound as the root of the {SNBT} value, found {format_s}",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s": "%s"
+          }
+        },
+        "target-tick-must-be-a-whole-number-of-at-least-0": {
+          "rawString": "Target tick must be a whole number of at least 0",
+          "tokens": {}
+        },
+        "target-tick-is-too-large-to-simulate": {
+          "rawString": "Target tick is too large to simulate",
+          "tokens": {}
+        },
+        "invalid-escape-sequence-s-at-position-s": {
+          "rawString": "Invalid escape sequence \"\\{format_s#1}\" at position {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "unexpected-character-s-at-position-s": {
+          "rawString": "Unexpected character \"{format_s#1}\" at position {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "expanded-overlay-has-a-canonical-signature-item-but-": {
+          "rawString": "Expanded overlay has a canonical-signature item but no sig knobs stored",
+          "tokens": {}
+        },
+        "unknown-signature-for-definition-s": {
+          "rawString": "Unknown signature for definition \"{format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "expanded-overlay-has-a-kind-7-def-preceding-matched-": {
+          "rawString": "Expanded overlay has a kind-7 def (preceding matched sig) but no sig knobs stored",
+          "tokens": {}
+        },
+        "expanded-overlay-references-unknown-definition-s": {
+          "rawString": "Expanded overlay references unknown definition \"{format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "expanded-overlay-references-unknown-name-index-s": {
+          "rawString": "Expanded overlay references unknown name index {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "unterminated-snbt-string-at-position-s": {
+          "rawString": "Unterminated {SNBT} string at position {format_s}",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s": "%s"
+          }
+        },
+        "no-decodable-variable-cards-were-found-in-the-input": {
+          "rawString": "No decodable variable cards were found in the input",
+          "tokens": {}
+        },
+        "delay-interval": {
+          "rawString": "Delay's tick interval must be a positive non-zero integer",
+          "tokens": {}
+        },
+        "delay-capacity": {
+          "rawString": "Delay's capacity must be a whole number from 1 to {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "delay-freeze-tick": {
+          "rawString": "Delay's freeze tick must be a positive integer",
+          "tokens": {}
+        },
+        "delay-min-tick": {
+          "rawString": "Unable to simulate ticks before the initial input",
+          "tokens": {}
+        },
+        "delay-freeze-shape": {
+          "rawString": "Delay(..., {freezeAt}) must be wrapped as Materialize(Static(Delay(...))) so the freeze point is fixed",
+          "tokens": {
+            "freezeAt": "freezeAt"
+          }
+        },
+        "the-generated-path-s-is-not-a-valid-1-19-2-path": {
+          "rawString": "The generated path \"{format_s}\" is not a valid 1.19.2 path.",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "the-shortest-path-also-matches-s-other-s-so-it-was-n": {
+          "rawString": "The shortest path also matches {format_s#1} other {format_s#2}, so it was not used.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "the-shortest-path-does-not-match-exactly-the-selecte": {
+          "rawString": "The shortest path does not match exactly the selected nodes.",
+          "tokens": {}
+        },
+        "the-key-s-cannot-be-written-in-a-a-b-union-1-19-2-sp": {
+          "rawString": "The key \"{format_s}\" cannot be written in a [a,b] union (1.19.2 splits the union on commas and reads numeric names as indexes).",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "these-selections-mix-keys-and-list-indexes-so-one-pa": {
+          "rawString": "These selections mix keys and list indexes, so one path cannot match exactly them.",
+          "tokens": {}
+        },
+        "select-a-key-in-the-tree-and-name-it-first": {
+          "rawString": "Select a key in the tree and name it first.",
+          "tokens": {}
+        },
+        "this-node-cannot-be-addressed-by-a-1-19-2-path": {
+          "rawString": "This node cannot be addressed by a 1.19.2 path.",
+          "tokens": {}
+        },
+        "these-selections-do-not-share-a-parent-so-one-path-c": {
+          "rawString": "These selections do not share a parent, so one path cannot match exactly them.",
+          "tokens": {}
+        },
+        "the-selections-parent-is-not-in-the-active-blob": {
+          "rawString": "The selections' parent is not in the active blob.",
+          "tokens": {}
+        },
+        "unknown-path-name-s": {
+          "rawString": "Unknown path name \"${format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "1-19-2-nbt-paths-do-not-support-s": {
+          "rawString": "1.19.2 {NBT} paths do not support \"{format_s}\"",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          }
+        },
+        "not-a-valid-1-19-2-nbt-path-s": {
+          "rawString": "Not a valid 1.19.2 {NBT} path ({format_s})",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          }
+        },
+        "nbt-select-key": {
+          "rawString": "Select a key in the tree first.",
+          "tokens": {}
+        },
+        "nbt-node-not-addressable": {
+          "rawString": "This node cannot be addressed by a 1.19.2 path.",
+          "tokens": {}
+        },
+        "nbt-invalid-name": {
+          "rawString": "Names must match [A-Za-z_][A-Za-z0-9_]*.",
+          "tokens": {}
+        },
+        "nbt-name-used": {
+          "rawString": "The name \"{format_s}\" is already used.",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "nbt-dropped-one": {
+          "rawString": "Dropped {format_s#1} name that no longer resolves: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "nbt-dropped-other": {
+          "rawString": "Dropped {format_s#1} names that no longer resolve: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "nbt-template-empty": {
+          "rawString": "Write a logic template, for example $a > 5.",
+          "tokens": {}
+        }
+      }
+    }
+  }
+}

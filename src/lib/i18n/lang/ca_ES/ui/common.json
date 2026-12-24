@@ -1,0 +1,464 @@
+{
+  "ui": {
+    "common": {
+      "resetLayout": {
+        "rawString": "Restableix el disseny",
+        "tokens": {},
+        "method": "machine"
+      },
+      "clear": {
+        "rawString": "Neteja",
+        "tokens": {},
+        "method": "machine"
+      },
+      "visual": {
+        "apply": {
+          "rawString": "Aplica",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe": {
+          "rawString": "Canonada",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe2": {
+          "rawString": "Canonada2",
+          "tokens": {},
+          "method": "machine"
+        },
+        "flip": {
+          "rawString": "Capgira",
+          "tokens": {},
+          "method": "machine"
+        },
+        "list": {
+          "rawString": "Llista",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variable": {
+          "rawString": "Variable",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableCard": {
+          "rawString": "Targeta de variable",
+          "tokens": {},
+          "method": "machine"
+        },
+        "proxy": {
+          "rawString": "Proxy",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delayer": {
+          "rawString": "Retardador",
+          "tokens": {},
+          "method": "machine"
+        },
+        "materializer": {
+          "rawString": "Materialitzador",
+          "tokens": {},
+          "method": "machine"
+        },
+        "labeller": {
+          "rawString": "Etiquetador",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ticksPerOperation": {
+          "rawString": "Ticks/operació",
+          "tokens": {},
+          "method": "machine"
+        },
+        "capacity": {
+          "rawString": "Capacitat",
+          "tokens": {},
+          "method": "machine"
+        },
+        "any": {
+          "rawString": "Qualsevol",
+          "tokens": {},
+          "method": "machine"
+        },
+        "named": {
+          "rawString": "Amb nom",
+          "tokens": {},
+          "method": "machine"
+        },
+        "uniquelyNamed": {
+          "rawString": "Amb nom únic",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableIdLine": {
+          "rawString": "{color_e}{color_o#1}ID de variable: {color_r}{color_o#2}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o#1": "§o",
+            "color_r": "§r",
+            "color_o#2": "§o",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "typeLine": {
+          "rawString": "{color_e}Tipus: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "valueLine": {
+          "rawString": "{color_e}{color_o}Valor: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o": "§o",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operatorLine": {
+          "rawString": "{color_e}Operador: {color_r}{format_s#1} ({format_s#2})",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "categoryLine": {
+          "rawString": "{color_e}Categoria: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "outputTypeLine": {
+          "rawString": "{color_e}Tipus de sortida: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variableIdsLine": {
+          "rawString": "{color_e}IDs de variable: {color_r}{color_o}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "color_o": "§o",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "aspectLine": {
+          "rawString": "{color_e}Aspecte: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "partIdLine": {
+          "rawString": "{color_e}ID de peça: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "proxyIdLine": {
+          "rawString": "{color_e}ID de proxy: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "signatureLine": {
+          "rawString": "{color_e}Signatura: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "inputTypeLine": {
+          "rawString": "{color_e}Tipus d'entrada {format_s#1}: {color_r}{format_s#2}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInputLine": {
+          "rawString": "{color_e}Tipus esperat: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLine": {
+          "rawString": "{color_e}Sortida esperada: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedTypeLinePlain": {
+          "rawString": "{color_e}Tipus esperat: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLinePlain": {
+          "rawString": "{color_e}Sortida esperada: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInput": {
+          "rawString": "Entrada esperada",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expectedOutput": {
+          "rawString": "Sortida esperada",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "add": {
+        "rawString": "Afegeix",
+        "tokens": {},
+        "method": "machine"
+      },
+      "remove": {
+        "rawString": "Elimina",
+        "tokens": {},
+        "method": "machine"
+      },
+      "none": {
+        "rawString": "Cap",
+        "tokens": {},
+        "method": "machine"
+      },
+      "search": {
+        "rawString": "Cerca...",
+        "tokens": {},
+        "method": "machine"
+      },
+      "selectPage": {
+        "rawString": "Selecciona una pàgina",
+        "tokens": {},
+        "method": "machine"
+      },
+      "settings": {
+        "rawString": "Configuració",
+        "tokens": {},
+        "method": "machine"
+      },
+      "signature": {
+        "rawString": "Signatura",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyOutput": {
+        "rawString": "Copia la sortida",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyPath": {
+        "rawString": "Copia el camí",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyLogic": {
+        "rawString": "Copia la lògica",
+        "tokens": {},
+        "method": "machine"
+      },
+      "openInTransformer": {
+        "rawString": "Obre al transformador",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expandAll": {
+        "rawString": "Desplega-ho tot",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapseAll": {
+        "rawString": "Replega-ho tot",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expand": {
+        "rawString": "Desplega",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapse": {
+        "rawString": "Replega",
+        "tokens": {},
+        "method": "machine"
+      },
+      "detected": {
+        "rawString": "Detectat: {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "step": {
+        "rawString": "Pas {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "move": {
+        "rawString": "Mou",
+        "tokens": {},
+        "method": "machine"
+      },
+      "dragTile": {
+        "rawString": "Arrossega per reordenar la casella",
+        "tokens": {},
+        "method": "machine"
+      },
+      "options": {
+        "error": {
+          "rawString": "Error",
+          "tokens": {},
+          "method": "machine"
+        },
+        "warn": {
+          "rawString": "Avís",
+          "tokens": {},
+          "method": "machine"
+        },
+        "hardError": {
+          "rawString": "Error greu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "varId": {
+          "rawString": "{ID} de var",
+          "tokens": {
+            "ID": "ID"
+          },
+          "method": "machine"
+        }
+      },
+      "tree": {
+        "entryCount": {
+          "one": {
+            "rawString": "{format_s} entrada",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "{format_s} entrades",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        },
+        "elementCount": {
+          "one": {
+            "rawString": "{format_s} element",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "{format_s} elements",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "status": {
+        "copiedPath": {
+          "rawString": "S'ha copiat el camí.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedLogic": {
+          "rawString": "S'ha copiat la lògica.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedOutput": {
+          "rawString": "S'ha copiat la sortida.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "detected": {
+          "rawString": "S'ha detectat {format_s#1}. Sortida com a {format_s#2}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "loadedState": {
+          "rawString": "S'ha carregat l'estat des de l'{URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        },
+        "loadedOutput": {
+          "rawString": "S'ha carregat la sortida des de l'{URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        }
+      },
+      "confirm": {
+        "replaceInput": {
+          "rawString": "Vols substituir l'entrada actual amb aquest exemple?",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expandLarge": {
+          "rawString": "Aquest bloc de dades és molt gran; desplegar-ho tot pot ser lent. Vols continuar?",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

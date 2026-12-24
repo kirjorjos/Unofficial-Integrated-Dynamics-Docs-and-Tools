@@ -1,0 +1,643 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "binary": {
+          "name": {
+            "rawString": "Binary",
+            "tokens": {}
+          },
+          "basename": {
+            "rawString": "Binary {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            }
+          }
+        }
+      },
+      "binary": {
+        "and": {
+          "displayName": {
+            "rawString": "And",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryAnd",
+              "integerBinaryAnd",
+              "binary_and",
+              "integer_binary_and",
+              "&"
+            ],
+            "entries": {
+              "binaryAnd": {
+                "rawString": "{binaryAnd}",
+                "tokens": {
+                  "binaryAnd": "binaryAnd"
+                }
+              },
+              "integerBinaryAnd": {
+                "rawString": "{integerBinaryAnd}",
+                "tokens": {
+                  "integerBinaryAnd": "integerBinaryAnd"
+                }
+              },
+              "binary_and": {
+                "rawString": "{binary_and}",
+                "tokens": {
+                  "binary_and": "binary_and"
+                }
+              },
+              "integer_binary_and": {
+                "rawString": "{integer_binary_and}",
+                "tokens": {
+                  "integer_binary_and": "integer_binary_and"
+                }
+              },
+              "&": {
+                "rawString": "&",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["binary and"],
+            "entries": {
+              "binary and": {
+                "rawString": "binary and",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer1", "Integer2", "Masked"],
+            "entries": {
+              "Integer1": {
+                "rawString": "Integer1",
+                "tokens": {}
+              },
+              "Integer2": {
+                "rawString": "Integer2",
+                "tokens": {}
+              },
+              "Masked": {
+                "rawString": "Masked",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "complement": {
+          "displayName": {
+            "rawString": "Complement",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryComplement",
+              "complement",
+              "integerComplement",
+              "binary_complement",
+              "integer_complement",
+              "~0"
+            ],
+            "entries": {
+              "binaryComplement": {
+                "rawString": "{binaryComplement}",
+                "tokens": {
+                  "binaryComplement": "binaryComplement"
+                }
+              },
+              "complement": {
+                "rawString": "complement",
+                "tokens": {}
+              },
+              "integerComplement": {
+                "rawString": "{integerComplement}",
+                "tokens": {
+                  "integerComplement": "integerComplement"
+                }
+              },
+              "binary_complement": {
+                "rawString": "{binary_complement}",
+                "tokens": {
+                  "binary_complement": "binary_complement"
+                }
+              },
+              "integer_complement": {
+                "rawString": "{integer_complement}",
+                "tokens": {
+                  "integer_complement": "integer_complement"
+                }
+              },
+              "~0": {
+                "rawString": "~",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["complement", "binary complement"],
+            "entries": {
+              "complement": {
+                "rawString": "complement",
+                "tokens": {}
+              },
+              "binary complement": {
+                "rawString": "binary complement",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Value", "Complement"],
+            "entries": {
+              "Value": {
+                "rawString": "Value",
+                "tokens": {}
+              },
+              "Complement": {
+                "rawString": "Complement",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "lshift": {
+          "displayName": {
+            "rawString": "Left Shift",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryLshift",
+              "integerLeftShift",
+              "lshift",
+              "binary_lshift",
+              "integer_left_shift",
+              "leftShift",
+              "left_shift",
+              "<<"
+            ],
+            "entries": {
+              "binaryLshift": {
+                "rawString": "{binaryLshift}",
+                "tokens": {
+                  "binaryLshift": "binaryLshift"
+                }
+              },
+              "integerLeftShift": {
+                "rawString": "{integerLeftShift}",
+                "tokens": {
+                  "integerLeftShift": "integerLeftShift"
+                }
+              },
+              "lshift": {
+                "rawString": "lshift",
+                "tokens": {}
+              },
+              "binary_lshift": {
+                "rawString": "{binary_lshift}",
+                "tokens": {
+                  "binary_lshift": "binary_lshift"
+                }
+              },
+              "integer_left_shift": {
+                "rawString": "{integer_left_shift}",
+                "tokens": {
+                  "integer_left_shift": "integer_left_shift"
+                }
+              },
+              "leftShift": {
+                "rawString": "{leftShift}",
+                "tokens": {
+                  "leftShift": "leftShift"
+                }
+              },
+              "left_shift": {
+                "rawString": "{left_shift}",
+                "tokens": {
+                  "left_shift": "left_shift"
+                }
+              },
+              "<<": {
+                "rawString": "<<",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["left shift", "binary left shift"],
+            "entries": {
+              "left shift": {
+                "rawString": "left shift",
+                "tokens": {}
+              },
+              "binary left shift": {
+                "rawString": "binary left shift",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Shift Amount", "Shifted"],
+            "entries": {
+              "Number": {
+                "rawString": "Number",
+                "tokens": {}
+              },
+              "Shift Amount": {
+                "rawString": "Shift Amount",
+                "tokens": {}
+              },
+              "Shifted": {
+                "rawString": "Shifted",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "or": {
+          "displayName": {
+            "rawString": "Or",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryOr",
+              "integerBinaryOr",
+              "binary_or",
+              "integer_binary_or",
+              "|"
+            ],
+            "entries": {
+              "binaryOr": {
+                "rawString": "{binaryOr}",
+                "tokens": {
+                  "binaryOr": "binaryOr"
+                }
+              },
+              "integerBinaryOr": {
+                "rawString": "{integerBinaryOr}",
+                "tokens": {
+                  "integerBinaryOr": "integerBinaryOr"
+                }
+              },
+              "binary_or": {
+                "rawString": "{binary_or}",
+                "tokens": {
+                  "binary_or": "binary_or"
+                }
+              },
+              "integer_binary_or": {
+                "rawString": "{integer_binary_or}",
+                "tokens": {
+                  "integer_binary_or": "integer_binary_or"
+                }
+              },
+              "|": {
+                "rawString": "|",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["binary or"],
+            "entries": {
+              "binary or": {
+                "rawString": "binary or",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer1", "Integer2", "Combined"],
+            "entries": {
+              "Integer1": {
+                "rawString": "Integer1",
+                "tokens": {}
+              },
+              "Integer2": {
+                "rawString": "Integer2",
+                "tokens": {}
+              },
+              "Combined": {
+                "rawString": "Combined",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "rshift": {
+          "displayName": {
+            "rawString": "Right Shift",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Right Shift with ones fill",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "binaryRshift",
+              "integerRightShift",
+              "rshift",
+              "binary_rshift",
+              "integer_right_shift",
+              "rightShift",
+              "right_shift",
+              ">>"
+            ],
+            "entries": {
+              "binaryRshift": {
+                "rawString": "{binaryRshift}",
+                "tokens": {
+                  "binaryRshift": "binaryRshift"
+                }
+              },
+              "integerRightShift": {
+                "rawString": "{integerRightShift}",
+                "tokens": {
+                  "integerRightShift": "integerRightShift"
+                }
+              },
+              "rshift": {
+                "rawString": "rshift",
+                "tokens": {}
+              },
+              "binary_rshift": {
+                "rawString": "{binary_rshift}",
+                "tokens": {
+                  "binary_rshift": "binary_rshift"
+                }
+              },
+              "integer_right_shift": {
+                "rawString": "{integer_right_shift}",
+                "tokens": {
+                  "integer_right_shift": "integer_right_shift"
+                }
+              },
+              "rightShift": {
+                "rawString": "{rightShift}",
+                "tokens": {
+                  "rightShift": "rightShift"
+                }
+              },
+              "right_shift": {
+                "rawString": "{right_shift}",
+                "tokens": {
+                  "right_shift": "right_shift"
+                }
+              },
+              ">>": {
+                "rawString": ">>",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["right shift", "binary right shift"],
+            "entries": {
+              "right shift": {
+                "rawString": "right shift",
+                "tokens": {}
+              },
+              "binary right shift": {
+                "rawString": "binary right shift",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Shift Amount", "Shifted"],
+            "entries": {
+              "Number": {
+                "rawString": "Number",
+                "tokens": {}
+              },
+              "Shift Amount": {
+                "rawString": "Shift Amount",
+                "tokens": {}
+              },
+              "Shifted": {
+                "rawString": "Shifted",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "rzshift": {
+          "displayName": {
+            "rawString": "Right Zero Shift",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Right Shift with zeros fill",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "binaryRzshift",
+              "binaryUnsignedRightShift",
+              "integerRzshift",
+              "integerUnsignedRightShift",
+              "rzshift",
+              "binary_rzshift",
+              "binary_unsigned_right_shift",
+              "integer_rzshift",
+              "integer_unsigned_right_shift",
+              "unsignedRightShift",
+              "unsigned_right_shift",
+              ">>>"
+            ],
+            "entries": {
+              "binaryRzshift": {
+                "rawString": "{binaryRzshift}",
+                "tokens": {
+                  "binaryRzshift": "binaryRzshift"
+                }
+              },
+              "binaryUnsignedRightShift": {
+                "rawString": "{binaryUnsignedRightShift}",
+                "tokens": {
+                  "binaryUnsignedRightShift": "binaryUnsignedRightShift"
+                }
+              },
+              "integerRzshift": {
+                "rawString": "{integerRzshift}",
+                "tokens": {
+                  "integerRzshift": "integerRzshift"
+                }
+              },
+              "integerUnsignedRightShift": {
+                "rawString": "{integerUnsignedRightShift}",
+                "tokens": {
+                  "integerUnsignedRightShift": "integerUnsignedRightShift"
+                }
+              },
+              "rzshift": {
+                "rawString": "rzshift",
+                "tokens": {}
+              },
+              "binary_rzshift": {
+                "rawString": "{binary_rzshift}",
+                "tokens": {
+                  "binary_rzshift": "binary_rzshift"
+                }
+              },
+              "binary_unsigned_right_shift": {
+                "rawString": "{binary_unsigned_right_shift}",
+                "tokens": {
+                  "binary_unsigned_right_shift": "binary_unsigned_right_shift"
+                }
+              },
+              "integer_rzshift": {
+                "rawString": "{integer_rzshift}",
+                "tokens": {
+                  "integer_rzshift": "integer_rzshift"
+                }
+              },
+              "integer_unsigned_right_shift": {
+                "rawString": "{integer_unsigned_right_shift}",
+                "tokens": {
+                  "integer_unsigned_right_shift": "integer_unsigned_right_shift"
+                }
+              },
+              "unsignedRightShift": {
+                "rawString": "{unsignedRightShift}",
+                "tokens": {
+                  "unsignedRightShift": "unsignedRightShift"
+                }
+              },
+              "unsigned_right_shift": {
+                "rawString": "{unsigned_right_shift}",
+                "tokens": {
+                  "unsigned_right_shift": "unsigned_right_shift"
+                }
+              },
+              ">>>": {
+                "rawString": ">>>",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["right zero shift", "binary right zero shift"],
+            "entries": {
+              "right zero shift": {
+                "rawString": "right zero shift",
+                "tokens": {}
+              },
+              "binary right zero shift": {
+                "rawString": "binary right zero shift",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Shift Amount", "Shifted"],
+            "entries": {
+              "Number": {
+                "rawString": "Number",
+                "tokens": {}
+              },
+              "Shift Amount": {
+                "rawString": "Shift Amount",
+                "tokens": {}
+              },
+              "Shifted": {
+                "rawString": "Shifted",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "xor": {
+          "displayName": {
+            "rawString": "Xor",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryXor",
+              "integerXor",
+              "xor",
+              "binary_xor",
+              "integer_xor",
+              "^"
+            ],
+            "entries": {
+              "binaryXor": {
+                "rawString": "{binaryXor}",
+                "tokens": {
+                  "binaryXor": "binaryXor"
+                }
+              },
+              "integerXor": {
+                "rawString": "{integerXor}",
+                "tokens": {
+                  "integerXor": "integerXor"
+                }
+              },
+              "xor": {
+                "rawString": "xor",
+                "tokens": {}
+              },
+              "binary_xor": {
+                "rawString": "{binary_xor}",
+                "tokens": {
+                  "binary_xor": "binary_xor"
+                }
+              },
+              "integer_xor": {
+                "rawString": "{integer_xor}",
+                "tokens": {
+                  "integer_xor": "integer_xor"
+                }
+              },
+              "^": {
+                "rawString": "^",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["xor", "binary xor"],
+            "entries": {
+              "xor": {
+                "rawString": "xor",
+                "tokens": {}
+              },
+              "binary xor": {
+                "rawString": "binary xor",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer1", "Integer2", "Differs"],
+            "entries": {
+              "Integer1": {
+                "rawString": "Integer1",
+                "tokens": {}
+              },
+              "Integer2": {
+                "rawString": "Integer2",
+                "tokens": {}
+              },
+              "Differs": {
+                "rawString": "Differs",
+                "tokens": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

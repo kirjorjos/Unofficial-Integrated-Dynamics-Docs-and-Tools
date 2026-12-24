@@ -1,0 +1,740 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "number": {
+          "name": {
+            "rawString": "Number",
+            "tokens": {}
+          },
+          "basename": {
+            "rawString": "Number {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            }
+          }
+        }
+      },
+      "number": {
+        "cast_double__integer_to_double": {
+          "displayName": {
+            "rawString": "Cast Number to Double",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "integerIntegerToDouble",
+              "integerToDouble",
+              "intToDouble",
+              "int_to_double",
+              "integer_integer_to_double",
+              "integer_to_double"
+            ],
+            "entries": {
+              "integerIntegerToDouble": {
+                "rawString": "{integerIntegerToDouble}",
+                "tokens": {
+                  "integerIntegerToDouble": "integerIntegerToDouble"
+                }
+              },
+              "integerToDouble": {
+                "rawString": "{integerToDouble}",
+                "tokens": {
+                  "integerToDouble": "integerToDouble"
+                }
+              },
+              "intToDouble": {
+                "rawString": "{intToDouble}",
+                "tokens": {
+                  "intToDouble": "intToDouble"
+                }
+              },
+              "int_to_double": {
+                "rawString": "{int_to_double}",
+                "tokens": {
+                  "int_to_double": "int_to_double"
+                }
+              },
+              "integer_integer_to_double": {
+                "rawString": "{integer_integer_to_double}",
+                "tokens": {
+                  "integer_integer_to_double": "integer_integer_to_double"
+                }
+              },
+              "integer_to_double": {
+                "rawString": "{integer_to_double}",
+                "tokens": {
+                  "integer_to_double": "integer_to_double"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast integer to double"],
+            "entries": {
+              "number cast integer to double": {
+                "rawString": "number cast integer to double",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer", "Double"],
+            "entries": {
+              "Integer": {
+                "rawString": "Integer",
+                "tokens": {}
+              },
+              "Double": {
+                "rawString": "Double",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "cast_double__long_to_double": {
+          "displayName": {
+            "rawString": "Cast Number to Double",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "longDouble",
+              "longLongToDouble",
+              "longToDouble",
+              "long_double",
+              "long_long_to_double",
+              "long_to_double"
+            ],
+            "entries": {
+              "longDouble": {
+                "rawString": "{longDouble}",
+                "tokens": {
+                  "longDouble": "longDouble"
+                }
+              },
+              "longLongToDouble": {
+                "rawString": "{longLongToDouble}",
+                "tokens": {
+                  "longLongToDouble": "longLongToDouble"
+                }
+              },
+              "longToDouble": {
+                "rawString": "{longToDouble}",
+                "tokens": {
+                  "longToDouble": "longToDouble"
+                }
+              },
+              "long_double": {
+                "rawString": "{long_double}",
+                "tokens": {
+                  "long_double": "long_double"
+                }
+              },
+              "long_long_to_double": {
+                "rawString": "{long_long_to_double}",
+                "tokens": {
+                  "long_long_to_double": "long_long_to_double"
+                }
+              },
+              "long_to_double": {
+                "rawString": "{long_to_double}",
+                "tokens": {
+                  "long_to_double": "long_to_double"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast long to double"],
+            "entries": {
+              "number cast long to double": {
+                "rawString": "number cast long to double",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Long", "Double"],
+            "entries": {
+              "Long": {
+                "rawString": "Long",
+                "tokens": {}
+              },
+              "Double": {
+                "rawString": "Double",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "cast_integer__double_to_integer": {
+          "displayName": {
+            "rawString": "Cast Number to Integer",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "doubleDoubleToInteger",
+              "doubleInteger",
+              "doubleToInt",
+              "doubleToInteger",
+              "double_double_to_integer",
+              "double_integer",
+              "double_to_int",
+              "double_to_integer"
+            ],
+            "entries": {
+              "doubleDoubleToInteger": {
+                "rawString": "{doubleDoubleToInteger}",
+                "tokens": {
+                  "doubleDoubleToInteger": "doubleDoubleToInteger"
+                }
+              },
+              "doubleInteger": {
+                "rawString": "{doubleInteger}",
+                "tokens": {
+                  "doubleInteger": "doubleInteger"
+                }
+              },
+              "doubleToInt": {
+                "rawString": "{doubleToInt}",
+                "tokens": {
+                  "doubleToInt": "doubleToInt"
+                }
+              },
+              "doubleToInteger": {
+                "rawString": "{doubleToInteger}",
+                "tokens": {
+                  "doubleToInteger": "doubleToInteger"
+                }
+              },
+              "double_double_to_integer": {
+                "rawString": "{double_double_to_integer}",
+                "tokens": {
+                  "double_double_to_integer": "double_double_to_integer"
+                }
+              },
+              "double_integer": {
+                "rawString": "{double_integer}",
+                "tokens": {
+                  "double_integer": "double_integer"
+                }
+              },
+              "double_to_int": {
+                "rawString": "{double_to_int}",
+                "tokens": {
+                  "double_to_int": "double_to_int"
+                }
+              },
+              "double_to_integer": {
+                "rawString": "{double_to_integer}",
+                "tokens": {
+                  "double_to_integer": "double_to_integer"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast double to integer"],
+            "entries": {
+              "number cast double to integer": {
+                "rawString": "number cast double to integer",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Double", "Integer"],
+            "entries": {
+              "Double": {
+                "rawString": "Double",
+                "tokens": {}
+              },
+              "Integer": {
+                "rawString": "Integer",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "cast_integer__long_to_integer": {
+          "displayName": {
+            "rawString": "Cast Number to Integer",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "longInteger",
+              "longLongToInteger",
+              "longToInt",
+              "longToInteger",
+              "long_integer",
+              "long_long_to_integer",
+              "long_to_int",
+              "long_to_integer"
+            ],
+            "entries": {
+              "longInteger": {
+                "rawString": "{longInteger}",
+                "tokens": {
+                  "longInteger": "longInteger"
+                }
+              },
+              "longLongToInteger": {
+                "rawString": "{longLongToInteger}",
+                "tokens": {
+                  "longLongToInteger": "longLongToInteger"
+                }
+              },
+              "longToInt": {
+                "rawString": "{longToInt}",
+                "tokens": {
+                  "longToInt": "longToInt"
+                }
+              },
+              "longToInteger": {
+                "rawString": "{longToInteger}",
+                "tokens": {
+                  "longToInteger": "longToInteger"
+                }
+              },
+              "long_integer": {
+                "rawString": "{long_integer}",
+                "tokens": {
+                  "long_integer": "long_integer"
+                }
+              },
+              "long_long_to_integer": {
+                "rawString": "{long_long_to_integer}",
+                "tokens": {
+                  "long_long_to_integer": "long_long_to_integer"
+                }
+              },
+              "long_to_int": {
+                "rawString": "{long_to_int}",
+                "tokens": {
+                  "long_to_int": "long_to_int"
+                }
+              },
+              "long_to_integer": {
+                "rawString": "{long_to_integer}",
+                "tokens": {
+                  "long_to_integer": "long_to_integer"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast long to integer"],
+            "entries": {
+              "number cast long to integer": {
+                "rawString": "number cast long to integer",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Long", "Integer"],
+            "entries": {
+              "Long": {
+                "rawString": "Long",
+                "tokens": {}
+              },
+              "Integer": {
+                "rawString": "Integer",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "cast_long__double_to_long": {
+          "displayName": {
+            "rawString": "Cast Number to Long",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "doubleDoubleToLong",
+              "doubleToLong",
+              "double_double_to_long",
+              "double_to_long"
+            ],
+            "entries": {
+              "doubleDoubleToLong": {
+                "rawString": "{doubleDoubleToLong}",
+                "tokens": {
+                  "doubleDoubleToLong": "doubleDoubleToLong"
+                }
+              },
+              "doubleToLong": {
+                "rawString": "{doubleToLong}",
+                "tokens": {
+                  "doubleToLong": "doubleToLong"
+                }
+              },
+              "double_double_to_long": {
+                "rawString": "{double_double_to_long}",
+                "tokens": {
+                  "double_double_to_long": "double_double_to_long"
+                }
+              },
+              "double_to_long": {
+                "rawString": "{double_to_long}",
+                "tokens": {
+                  "double_to_long": "double_to_long"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast double to long"],
+            "entries": {
+              "number cast double to long": {
+                "rawString": "number cast double to long",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Double", "Long"],
+            "entries": {
+              "Double": {
+                "rawString": "Double",
+                "tokens": {}
+              },
+              "Long": {
+                "rawString": "Long",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "cast_long__integer_to_long": {
+          "displayName": {
+            "rawString": "Cast Number to Long",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "integerIntegerToLong",
+              "integerLong",
+              "intToLong",
+              "integerToLong",
+              "int_to_long",
+              "integer_integer_to_long",
+              "integer_long",
+              "integer_to_long"
+            ],
+            "entries": {
+              "integerIntegerToLong": {
+                "rawString": "{integerIntegerToLong}",
+                "tokens": {
+                  "integerIntegerToLong": "integerIntegerToLong"
+                }
+              },
+              "integerLong": {
+                "rawString": "{integerLong}",
+                "tokens": {
+                  "integerLong": "integerLong"
+                }
+              },
+              "intToLong": {
+                "rawString": "{intToLong}",
+                "tokens": {
+                  "intToLong": "intToLong"
+                }
+              },
+              "integerToLong": {
+                "rawString": "{integerToLong}",
+                "tokens": {
+                  "integerToLong": "integerToLong"
+                }
+              },
+              "int_to_long": {
+                "rawString": "{int_to_long}",
+                "tokens": {
+                  "int_to_long": "int_to_long"
+                }
+              },
+              "integer_integer_to_long": {
+                "rawString": "{integer_integer_to_long}",
+                "tokens": {
+                  "integer_integer_to_long": "integer_integer_to_long"
+                }
+              },
+              "integer_long": {
+                "rawString": "{integer_long}",
+                "tokens": {
+                  "integer_long": "integer_long"
+                }
+              },
+              "integer_to_long": {
+                "rawString": "{integer_to_long}",
+                "tokens": {
+                  "integer_to_long": "integer_to_long"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["number cast integer to long"],
+            "entries": {
+              "number cast integer to long": {
+                "rawString": "number cast integer to long",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer", "Long"],
+            "entries": {
+              "Integer": {
+                "rawString": "Integer",
+                "tokens": {}
+              },
+              "Long": {
+                "rawString": "Long",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "ceil": {
+          "displayName": {
+            "rawString": "Ceil",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["ceil", "numberCeil", "number_ceil", "ceiling", "⌈⌉"],
+            "entries": {
+              "ceil": {
+                "rawString": "ceil",
+                "tokens": {}
+              },
+              "numberCeil": {
+                "rawString": "{numberCeil}",
+                "tokens": {
+                  "numberCeil": "numberCeil"
+                }
+              },
+              "number_ceil": {
+                "rawString": "{number_ceil}",
+                "tokens": {
+                  "number_ceil": "number_ceil"
+                }
+              },
+              "ceiling": {
+                "rawString": "ceiling",
+                "tokens": {}
+              },
+              "⌈⌉": {
+                "rawString": "⌈⌉",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["ceil", "number ceil"],
+            "entries": {
+              "ceil": {
+                "rawString": "ceil",
+                "tokens": {}
+              },
+              "number ceil": {
+                "rawString": "number ceil",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Ceiled"],
+            "entries": {
+              "Number": {
+                "rawString": "Number",
+                "tokens": {}
+              },
+              "Ceiled": {
+                "rawString": "Ceiled",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "compact": {
+          "displayName": {
+            "rawString": "Compact",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["compact", "numberCompact", "number_compact"],
+            "entries": {
+              "compact": {
+                "rawString": "compact",
+                "tokens": {}
+              },
+              "numberCompact": {
+                "rawString": "{numberCompact}",
+                "tokens": {
+                  "numberCompact": "numberCompact"
+                }
+              },
+              "number_compact": {
+                "rawString": "{number_compact}",
+                "tokens": {
+                  "number_compact": "number_compact"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["compact", "number compact"],
+            "entries": {
+              "compact": {
+                "rawString": "compact",
+                "tokens": {}
+              },
+              "number compact": {
+                "rawString": "number compact",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Compacted"],
+            "entries": {
+              "Number": {
+                "rawString": "Number",
+                "tokens": {}
+              },
+              "Compacted": {
+                "rawString": "Compacted",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "floor": {
+          "displayName": {
+            "rawString": "Floor",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["floor", "numberFloor", "number_floor", "⌊⌋"],
+            "entries": {
+              "floor": {
+                "rawString": "floor",
+                "tokens": {}
+              },
+              "numberFloor": {
+                "rawString": "{numberFloor}",
+                "tokens": {
+                  "numberFloor": "numberFloor"
+                }
+              },
+              "number_floor": {
+                "rawString": "{number_floor}",
+                "tokens": {
+                  "number_floor": "number_floor"
+                }
+              },
+              "⌊⌋": {
+                "rawString": "⌊⌋",
+                "tokens": {}
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["floor", "number floor"],
+            "entries": {
+              "floor": {
+                "rawString": "floor",
+                "tokens": {}
+              },
+              "number floor": {
+                "rawString": "number floor",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Floored"],
+            "entries": {
+              "Number": {
+                "rawString": "Number",
+                "tokens": {}
+              },
+              "Floored": {
+                "rawString": "Floored",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "round": {
+          "displayName": {
+            "rawString": "Round",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["numberRound", "round", "number_round"],
+            "entries": {
+              "numberRound": {
+                "rawString": "{numberRound}",
+                "tokens": {
+                  "numberRound": "numberRound"
+                }
+              },
+              "round": {
+                "rawString": "round",
+                "tokens": {}
+              },
+              "number_round": {
+                "rawString": "{number_round}",
+                "tokens": {
+                  "number_round": "number_round"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["round", "number round"],
+            "entries": {
+              "round": {
+                "rawString": "round",
+                "tokens": {}
+              },
+              "number round": {
+                "rawString": "number round",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Rounded"],
+            "entries": {
+              "Number": {
+                "rawString": "Number",
+                "tokens": {}
+              },
+              "Rounded": {
+                "rawString": "Rounded",
+                "tokens": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

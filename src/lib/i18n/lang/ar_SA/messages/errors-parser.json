@@ -1,0 +1,215 @@
+{
+  "message": {
+    "error": {
+      "parser": {
+        "malformed-function-node-in-remap": null,
+        "cannot-get-input-of-a-non-function-signature-got-s": null,
+        "no-input-at-index-s-in-signature-s": null,
+        "cannot-get-output-of-a-non-function-signature-got-s": null,
+        "expected-index-less-than-arity-got-index-s-and-arity": null,
+        "flip-needs-at-least-2-inputs": null,
+        "can-t-get-the-type-id-of-a-non-any-node": null,
+        "type-error-during-rewrite-s": null,
+        "a-variable-node-requires-an-id-or-a-label": null,
+        "invalid-variable-id-s-expected-a-decimal-id": null,
+        "networkcards-must-contain-at-least-one-definition": null,
+        "calculation-with-index-s-does-not-exist": null,
+        "card-reference-calculation-points-at-the-definition-": null,
+        "unknown-card-reference-s": null,
+        "card-reference-s-points-to-a-card-that-is-not-create": null,
+        "references-are-only-valid-inside-a-multi-statement-n": null,
+        "unknown-operator-s": null,
+        "unsupported-ast-type-s": null,
+        "could-not-find-registry-key-for-operator-s": null,
+        "cannot-transform-unknown-integratedvalue-type-s": null,
+        "the-card-refers-to-s-which-is-not-part-of-this-input": null,
+        "entity-needs-a-quoted-entity-id-or-a-uuid": null,
+        "the-aspect-s-of-s-is-not-one-this-tool-knows": null,
+        "card-cannot-be-used-inside-a-call-give-it-a-name-of-": null,
+        "s-is-not-an-item-this-tool-knows": null,
+        "card-holds-no-cards": null,
+        "unhandled-ast-node-type-s": null,
+        "card-needs-a-pasted-card-or-source": null,
+        "card-could-not-read-its-operand-s": null,
+        "card-holds-a-card-it-cannot-decode-s": null,
+        "s-expects-a-quoted-id-as-its-first-argument": null,
+        "s-expects-at-most-s-arguments": null,
+        "entity-accepts-only-a-quoted-id-and-an-optional-nbt-": null,
+        "s-expects-an-nbt-object-as-its-third-argument": null,
+        "s-accepts-at-most-an-id-a-size-and-an-nbt-object": null,
+        "s-expects-its-second-argument-to-be-an-integer-size-": null,
+        "ingredients-expects-a-list-of-item-as-its-first-argu": null,
+        "ingredients-expects-at-most-three-arguments-items-fl": null,
+        "ingredients-expects-a-list-of-fluid-as-its-second-ar": null,
+        "ingredients-expects-a-list-of-long-values-as-its-thi": null,
+        "recipe-expects-exactly-two-arguments-an-input-and-an": null,
+        "recipe-expects-an-ingredients-as-its-first-argument": null,
+        "recipe-expects-an-ingredients-as-its-second-argument": null,
+        "not-a-uuid-s": null,
+        "numeric-literal-s-is-too-large-to-be-represented-as-": null,
+        "variable-with-id-s-is-not-in-the-network": null,
+        "a-lambda-could-not-be-lowered-and-has-no-card-repres": null,
+        "a-lambda-parameter-was-used-outside-of-its-lambda": null,
+        "could-not-lower-the-lambda-s": null,
+        "unexpected-character-s-in-parameter-type-s": null,
+        "missing-type-for-parameter-s-s": {
+          "rawString": "النوع مفقود للمعلمة {format_s#1} (\"{format_s#2}\")",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-type-s-for-parameter-s-s-s": {
+          "rawString": "نوع غير صالح \"{format_s#1}\" للمعلمة {format_s#2} (\"{format_s#3}\"): {format_s#4}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          },
+          "method": "machine"
+        },
+        "missing-parameter-name-at-position-s": {
+          "rawString": "اسم المعلمة مفقود في الموضع {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "trailing-non-zero-bits-in-opts-param": {
+          "rawString": "بتات لا صغرية لاحقة في معامل الخيارات opts",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reserved-name": {
+          "rawString": "\"{format_s}\" اسم محجوز ولا يمكن تعريفه.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "shadow-operator-error": {
+          "rawString": "اسم المتغير \"{format_s#1}\" يحجب لقباً لعامل ({format_s#2}). قم بتغيير اسمه، أو اضبط \"Operator shadow\" على تحذير.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "shadow-operator-last": {
+          "rawString": "اسم المتغير \"{format_s#1}\" سيحجب آخر اسم متبقٍ للعامل {format_s#2}. قم بتغيير اسم المتغير.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "duplicate-variable": {
+          "rawString": "المتغير _id:{format_s} مُعرف مرتين بقيم مختلفة؛ نرفض تخمين أي منها يجب استخدامه",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "duplicate-part": {
+          "rawString": "الجزء {format_s} موجود مرتين بمحتويات مختلفة؛ نرفض تخمين أي منها يجب استخدامه",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "broken-promise": {
+          "rawString": "\"{format_s}\" مُتعهد به، لكن الإدخال لا يفرضه أبداً",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "direct-self-reference": {
+          "rawString": "التأخير \"{format_s#1}\" لا يمكنه أخذ قيمته مباشرة؛ اقرأه عبر بطاقة بدلاً من ذلك، مثل {getOrDefault}({format_s#2}, ...)",
+          "tokens": {
+            "getOrDefault": "getOrDefault",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "internal-bug": {
+          "rawString": "هذا خطأ داخلي، يرجى الإبلاغ عنه في {GitHub}",
+          "tokens": {
+            "GitHub": "GitHub"
+          },
+          "method": "machine"
+        },
+        "no-variable-cards": {
+          "rawString": "لم يتم العثور على بطاقات متغيرات في المدخلات",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-lower-lambda-param": {
+          "rawString": "لا يمكن خفض معامل لامدا عبر عقدة {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "node-cannot-appear-in-lambda": {
+          "rawString": "عقدة {format_s} لا يمكن أن تظهر داخل لامدا",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "param-no-enclosing-lambda": {
+          "rawString": "المعلمة #{format_s#1} ليس لها لامدا محيطة لعمق الرابط {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "param-index-out-of-range": {
+          "rawString": "فهرس المعلمة {format_s} خارج النطاق لل لامدا المحيطة",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "param-name-mismatch": {
+          "rawString": "المعلمة #{format_s#1} مسماة \"{format_s#2}\" ولكن رابطها يسميها \"{format_s#3}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "param-no-enclosing-lambda-lower": {
+          "rawString": "المعلمة #{format_s#1} ليس لها لامدا محيطة لعمق الرابط {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "param-index-out-of-range-lower": {
+          "rawString": "فهرس المعلمة {format_s} خارج النطاق لل لامدا المحيطة",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "param-name-mismatch-lower": {
+          "rawString": "المعلمة #{format_s#1} مسماة \"{format_s#2}\" ولكن رابطها يسميها \"{format_s#3}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

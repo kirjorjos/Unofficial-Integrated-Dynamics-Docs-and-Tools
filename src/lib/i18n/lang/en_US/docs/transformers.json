@@ -1,0 +1,4826 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "Overview",
+          "tokens": {}
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "What these docs cover",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "These tabs describe every input each of the transformers accepts. The form is detected automatically from what you type, so choose an output format and click transform when you're ready. <code>{SNBT}</code> is different: it takes in-game output rather than an expression.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "Shared vs Unique syntax",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Most things are shared, but not everything. The main differences are definitions and argument grouping.",
+            "tokens": {}
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "Names and references",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Every form's own tab shows how definitions and references are written there.",
+            "tokens": {}
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Expanded</code> declares variable names with {varName} = {someValue}, and @name resolves to the variable {ID} for an earlier definition.",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue",
+                "ID": "ID"
+              }
+            },
+            "1": {
+              "rawString": "<code>Code Line</code> has no definitions: at the top level it is statements separated by semicolons, and @&lt;statement number&gt; resolves to the variable {ID} of the final card from an earlier statement.",
+              "tokens": {
+                "ID": "ID"
+              }
+            },
+            "2": {
+              "rawString": "<code>Condensed</code> has no definitions, but @&lt;statement number&gt; refers to the last card of an earlier statement, the same as in Code Line.",
+              "tokens": {}
+            },
+            "3": {
+              "rawString": "In <code>Expanded</code> a name that needs quoting is wrapped as Variable(\"name\") both where it is defined and where it is used, and Operator(\"name\") looks up an operator value by name in every form.",
+              "tokens": {}
+            },
+            "4": {
+              "rawString": "Materialize(expression) wraps an expression in a materializer. Everything inside is static by default, readers included. Wrap an expression in Dynamic(...) to make it a parameter of the materialized operator instead, or in Static(...) to cancel a Dynamic around it.",
+              "tokens": {}
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "Delay",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Delay(expression, {tickInterval#1}, capacity, {freezeAt}) builds a delayed value from a delayer with the set {tickInterval#2} (operations per tick), capacity, and step to freeze at all being optional, provided no value at a later arg is used.",
+            "tokens": {
+              "tickInterval#1": "tickInterval",
+              "freezeAt": "freezeAt",
+              "tickInterval#2": "tickInterval"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "The Target tick setting decides how many ticks are simulated from tick 0. A pasted delayer seeds the list with the samples it already stored, so a delay pasted with a full history shows that history instead of sampling from scratch.",
+              "tokens": {}
+            },
+            "1": {
+              "rawString": "{freezeAt} specifies the tick at which a Materalize call takes effect: Delay(5, 1, 5, 3) holds the history it had at tick 3 for every later target tick. The {freeAt} argument is only valid when Materalized is used in conjunction.",
+              "tokens": {
+                "freezeAt": "freezeAt",
+                "freeAt": "freeAt"
+              }
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                }
+              },
+              "note": {
+                "rawString": "defaults: interval 1 and capacity 5; the name is case-insensitive, like Materialize",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "Rotate names",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A rotate is a name that reorders the arguments of the operator it is given, and it is available without being defined anywhere. The digits after rotate give argument positions, and each position from 1 to n must appear exactly once. The definition is generated from the digits, so there is no fixed list to check: <code>{rotate_1_2_4_3}</code>, <code>{rotate_1_2_4_3_6_5}</code> and <code>{rotate_2_3_4_5_6_1}</code> all work as written.",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_2_3_4_5_6_1": "rotate_2_3_4_5_6_1"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Each digit says which of the rotation's arguments lands in that slot of the operator it wraps: {rotate_3_1_2}(t) is the operator that calls t(z, x, y), so {rotate_2_1}(t) is a flip.",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              }
+            },
+            "1": {
+              "rawString": "Only the digits matter. {rotate_1_3_2} and {rotate_132} are two spellings of the same generated definition, and the underscores or the collapsed digits may not be mixed within one name.",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              }
+            },
+            "2": {
+              "rawString": "A name may reach any number of arguments. The separated spelling takes one number per position, so {rotate_10_1_2_3_4_5_6_7_8_9} brings the tenth argument to the front, while the collapsed spelling stops at nine because each position there is a single digit. {rotate_1_2_10} and {rotate_12_3} are still rejected: 10 and 12 are not positions of a three- or two-argument rotation.",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              }
+            },
+            "3": {
+              "rawString": "All three text forms accept a rotate wherever an operator is expected, and a definition of your own with the same name takes precedence over the generated one.",
+              "tokens": {}
+            },
+            "4": {
+              "rawString": "{pipe_N#1} is the other name usable without a definition, generated for any N from 2 up. {pipe_2}(f, g) passes g the expanded result of f instead of the operator f returns, and every later {pipe_N#2} does the same for an operator that takes N arguments: {pipe_5}(f, g) is the operator that calls g(f(x, y, z, w, v)).",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_2": "pipe_2",
+                "pipe_N#2": "pipe_N",
+                "pipe_5": "pipe_5"
+              }
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "one position per argument, written {rotate_3_1_2} or {rotate_312}",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                }
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "the short spelling: {r_3_1_2} or r312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                }
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "The settings panel",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "The settings panel allows you to control how the output looks within the form you choose, and also has some options for input.  Each setting has a hover tooltip for a description.",
+            "tokens": {}
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "Required vs optional",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Every structural skeleton is colour-coded:",
+            "tokens": {}
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "required",
+                "tokens": {}
+              },
+              "description": {
+                "rawString": "Needed data to be able to transform",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "optional",
+                "tokens": {}
+              },
+              "description": {
+                "rawString": "Extra data you may choose to add",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "plain",
+                "tokens": {}
+              },
+              "description": {
+                "rawString": "Normal syntax",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "Reading the examples",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Each information tab shows syntax skeletons and runnable examples. Clicking a runnable example runs it through the transformer and shows what it produces; a long command is shown shortened and clicking it loads the full text.",
+            "tokens": {}
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "shortened",
+                "tokens": {}
+              },
+              "description": {
+                "rawString": "a long example, shown with its middle removed",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Comments",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "-- starts a comment that runs to the end of the line. All three text forms accept them, and a trailing comment belongs to the expression it follows. Turn on <code>Preserve comments</code> to keep them in <code>Expanded</code> output; <code>Code Line</code> and <code>Condensed</code> output don't currently re-emit them.",
+            "tokens": {}
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {}
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "Definitions",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "One definition per line. A name is given to an expression with =, and can carry a type signature written with ::. In output every definition also gains an inferred signature line: Signature depth 0 collapses the type to its bare name but never removes the line, and Signature lines puts that line on its own line or inline, where Inline signature placement chooses before or after.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "Give a name to an expression",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "Typed definition",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "x = 5"
+                }
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "a = 5\nb = add(a, 1)"
+                }
+              },
+              "caption": {
+                "rawString": "refer to an earlier definition by name",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "Output and generated names",
+            "tokens": {}
+          },
+          "bullets": {
+            "0": {
+              "rawString": "An unnamed expression gets a generated name in the output: the name is built from the pieces of the expression and the variable {ID}, so add(3, 4) becomes {addBy3}by4. The braces are part of the name, so the output re-parses. Wrappers add their own prefix, so Materialize becomes Materialized{expression}, Dynamic becomes Dynamic{expression} and Static becomes Static{expression}, and the braces can double up. A bare literal is not a name: it is written inline with no definition, so 5 stays 5, although a literal may appear inside a generated name ({addBy3#1}). A Block, Item, Fluid or Entity uses its registry display name in {camelCase} (Oak Log becomes {oakLog}); when the registry has no display name it falls back to item0, block0, fluid0 or entity0, counting per kind.",
+              "tokens": {
+                "ID": "ID",
+                "addBy3#1": "addBy3",
+                "camelCase": "camelCase",
+                "oakLog": "oakLog"
+              }
+            },
+            "1": {
+              "rawString": "An inferred signature is always the computed type, even when a typed definition declares a wider type such as Number.",
+              "tokens": {}
+            },
+            "2": {
+              "rawString": "Expanded output can add helper definitions that the input did not write: a nested Materialize hoists its operand first ({addBy1}by2 = {numberAdd}(1, 2)), and a lambda whose parameter abstracts a flip emits {flipNumberSubtract} = {operatorFlip}({numberSubtract}). Later lines refer to those helpers by their generated names.",
+              "tokens": {
+                "numberAdd": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorFlip": "operatorFlip",
+                "numberSubtract": "numberSubtract"
+              }
+            },
+            "3": {
+              "rawString": "Input accepts @name references (and @variable(\"name\") as the same reference) and @calculation; @0 and other numeric references are rejected. @calculation is the last card of the final statement, so only an earlier definition can use it; in the final definition itself it is rejected, because that card does not exist yet. Expanded ref form chooses @name (the default) or the resolved card id of each definition in output: with Var {ID}, b = add(a, 1) is written b = add(0, 1). A numeric id is read back as a literal rather than a reference.",
+              "tokens": {
+                "ID": "ID"
+              }
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "Application",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A call is the operator name followed by its arguments. The expression part of an assignment can be either <code>Code Line</code> or <code>Condensed</code> form. An operator can be named by any unique name or symbol, and flip&lt;Nickname&gt; gives its flipped form; capitalisation matters, so {flipAdd} works and flipadd does not.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "a = add(1, 2)"
+                }
+              },
+              "caption": {
+                "rawString": "parenthesized",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "a = numberAdd 1 2"
+                }
+              },
+              "caption": {
+                "rawString": "space-separated",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "flippedAdd = rotate_2_1(numberAdd)"
+                }
+              },
+              "caption": {
+                "rawString": "a rotate name needs no definition",
+                "tokens": {}
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-ARITHMETIC_ADDITION"
+                }
+              }
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "Type signatures",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A typed definition is enforced: the declared type must match the expression's inferred type. In a typed definition the type must be concrete, so it must be one of the in-game types (Any, Integer, Long, Double, Number, String, Boolean, Null, {NBT}, Block, Item, Fluid, Entity, Ingredients, Recipe, Operator or List). Number accepts an Integer, Long or Double value, while Integer, Long and Double accept only their own kind. List&lt;type&gt; checks every element, not just the first, and List&lt;Integer&gt; is a valid definition type. A named type variable such as A or Any&lt;A&gt; is only valid inside a function signature: f :: A -&gt; A and f :: List&lt;A&gt; -&gt; A parse, while x :: List&lt;A&gt; = [1] and x :: Any&lt;A&gt; = 5 are rejected.",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "the signature may also follow the expression",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "standalone line; the name must already be defined, or be an inbuilt operator seen in the reference pages",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "x :: Integer = 5"
+                }
+              },
+              "caption": {
+                "rawString": "typed definition",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "x = 5 :: Integer"
+                }
+              },
+              "caption": {
+                "rawString": "signature after the expression",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "structural"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "name :: A -> B"
+                }
+              },
+              "caption": {
+                "rawString": "A and B are generic slots",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "pipe :: Operator -> (Operator -> Operator)"
+                }
+              },
+              "caption": {
+                "rawString": "standalone signature of an inbuilt operator",
+                "tokens": {}
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_PIPE"
+                }
+              }
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Values",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Numbers, strings, lists and {NBT} objects are written the same way in both <code>Code Line</code> and <code>Condensed</code>, meaning they're the same for an <code>Expanded</code> expression.",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "a plain number is an Integer when it fits -2147483648 to 2147483647, a Long when it fits the long range, and a Double beyond that; any fraction is a Double, and .5, 3. and 1e3 are accepted as Doubles (written back as 0.5, 3.0 and 1000.0); 5l or 5L forces a Long and 3d or 3D forces a Double; leading zeros are read as the number (03 is 3); 3f and 1_0 are not numbers",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "every quote style decodes \\n \\r \\t \\b \\f \\\\ \\/ and its own quote, and rejects every other escape, including \\\" inside single quotes and \\' inside double quotes; inside triple quotes a bare \" is a literal quote anywhere, even as the first or last character, and \\\" is only accepted when two more quotes follow it, which writes a literal triple quote; any other escaped quote is rejected there.",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "list",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                }
+              },
+              "note": {
+                "rawString": "{NBT} object; keys are quoted {JSON} strings, values nest (a list or another object), and {} is valid",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                }
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "picked = 2l"
+                }
+              },
+              "caption": {
+                "rawString": "long",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "ratio = 3.0"
+                }
+              },
+              "caption": {
+                "rawString": "double",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "note = \"\"\"say \"hi\" to the world\"\"\""
+                }
+              },
+              "caption": {
+                "rawString": "triple-quoted string",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "chosen = [\"c:armor\", \"c:tools\"]"
+                }
+              },
+              "caption": {
+                "rawString": "list",
+                "tokens": {}
+              }
+            },
+            "4": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "emptyTag = {}"
+                }
+              },
+              "caption": {
+                "rawString": "empty {NBT} object",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              }
+            },
+            "5": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "tag = {\"display\":{\"Name\":\"Stone\"},\"Damage\":0}"
+                }
+              },
+              "caption": {
+                "rawString": "nested {NBT} object",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              }
+            },
+            "6": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "tag = {\"Colors\":[1,2,3],\"Items\":[\"a\"]}"
+                }
+              },
+              "caption": {
+                "rawString": "lists inside an {NBT} object",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "In-game values",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Blocks, items, fluids and entities are written as a constructor call: the type name, a quoted id, then an optional integer size for items and blocks, an optional integer amount for fluids, and an optional tag or properties object; the size or amount may be left out when a tag or properties object is given, as in Block(\"{minecraft_oak_log}\", {NBT#1}). The type name is case-insensitive, the id must be quoted, and no extra arguments are accepted; Operator looks up an operator value by any of its names that is unique to one operator. A symbol such as + is only usable while exactly one operator claims it. Entity takes only its id and tag: it has no size. Ingredients(items, fluids?, energies?) takes a list of items, optional lists of fluids, and optional energies written as longs; Recipe(input, output) takes two Ingredients values.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "e.g. Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "minecraft_stone": "minecraft:stone"
+                }
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "e.g. Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                }
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "e.g. Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "minecraft_water": "minecraft:water"
+                }
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "e.g. Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "minecraft_cow": "minecraft:cow"
+                }
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "stone = Item(\"minecraft:stone\", 1)"
+                }
+              },
+              "caption": {
+                "rawString": "item with a size",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "named = Item(\"minecraft:stone\", {\"display\":{\"Name\":\"Stone\"}})"
+                }
+              },
+              "caption": {
+                "rawString": "tag object without a size",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "stack = Block(\"minecraft:stone\", 64)"
+                }
+              },
+              "caption": {
+                "rawString": "block with a size",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "cow = Entity(\"minecraft:cow\")"
+                }
+              }
+            },
+            "4": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "water = Fluid(\"minecraft:water\", 1000)"
+                }
+              }
+            },
+            "5": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "orOperator = Operator(\"integrateddynamics:logical_or\")"
+                }
+              },
+              "caption": {
+                "rawString": "nickname, official name, display name and symbol all work, as long as the name is unique",
+                "tokens": {}
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-LOGICAL_OR"
+                }
+              }
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Readers",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                }
+              },
+              "note": {
+                "rawString": "dotted form; () is the same as leaving the part id out, and a part id may be a quoted string",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                }
+              },
+              "note": {
+                "rawString": "the reader's short name with a Reader suffix",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                }
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                }
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "slotOne = InventoryReader(0).slotItem({\"slot\":1})"
+                }
+              },
+              "caption": {
+                "rawString": "part id 0, aspect settings",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "slotByDisplayName = inventoryReader(\"Slot Item\")"
+                }
+              },
+              "caption": {
+                "rawString": "short name and aspect display name",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "slotGeneric = reader(\"inventory\", \"slot_item\")"
+                }
+              },
+              "caption": {
+                "rawString": "generic form",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "slotShort = readers.inventory.slotItem"
+                }
+              },
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt; form",
+                "tokens": {
+                  "shortName": "shortName"
+                }
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventory reader",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#readers-inventory"
+                }
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item aspect",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#reader-inventory-object-item-stack-slot"
+                }
+              }
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "Quoted names and references",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A plain name can use letters, digits, underscores, dots, braces, dashes and most punctuation, but not whitespace, parentheses, brackets, commas, backslashes, quotes, @ or ;, nor the sequences --, ::, =&gt; or -&gt;. It also cannot be an operator nickname such as add or apply, because that would hide the operator; the one exception is a definition that assigns that same operator, as in add = Operator(\"add\"). A definition may be named like a literal (123 = 5) and its own line is written bare; a reference to it is still written Variable(\"123\"), because a bare 123 is the number. Any other name that is not plain, or that contains = or ', is written as Variable(\"...\"), both where it is defined and where it is used. @name refers to the variable {ID} of an earlier definition, and @calculation to the last card of the final statement, which only an earlier definition may use; numeric @0 references are rejected in Expanded, because there are no statement numbers. @variable(\"name\") is the same reference as @name.",
+            "tokens": {
+              "ID": "ID"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "plain identifier, e.g. picked",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "declare a name that needs quoting",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "last card of an earlier definition, e.g. @step0",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Variable(\"my cool variable\") = 5\nfinal = numberAdd(Variable(\"my cool variable\"), 1)"
+                }
+              },
+              "caption": {
+                "rawString": "quoted name defined and used",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "step0 = 319\nstep1 = 236\nfinal = apply(apply(map, NetworkReader.variableValueById), [@step0, @step1])"
+                }
+              },
+              "caption": {
+                "rawString": "@name inside a list",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A lambda is written param =&gt; expression, param -&gt; expression or \\{param.expression}, or as a definition whose parameters name its arguments. Several parenthesised parameters are allowed, as in (x, y) =&gt; expression, and a parameter may carry a type such as (x: integer). A definition with several parameters builds one lambda, not a chain of nested lambdas, and output always uses the arrow {form.A} lambda definition keeps its name from the left-hand side. A top-level lambda with no name becomes lambda, lambda2, and so on. Nested lambdas stay inline and are never given their own definition, because moving a capturing lambda out would turn its captured parameters into free variables.",
+            "tokens": {
+              "param.expression": "param.expression",
+              "form.A": "form.A"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "definition form; the parameters become the lambda's arguments",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "inc = x => numberAdd x 1"
+                }
+              },
+              "caption": {
+                "rawString": "arrow form",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "inc x = numberAdd x 1"
+                }
+              },
+              "caption": {
+                "rawString": "same thing, definition form",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "sum = (x, y) => numberAdd(x, y)"
+                }
+              },
+              "caption": {
+                "rawString": "parenthesised parameters",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "getGenome path bee = nbtPathMatchAll path (itemNBT bee)"
+                }
+              },
+              "caption": {
+                "rawString": "two parameters, printed as one lambda",
+                "tokens": {}
+              }
+            },
+            "4": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "inc (x: integer) = numberAdd x 1"
+                }
+              },
+              "caption": {
+                "rawString": "typed parameter",
+                "tokens": {}
+              }
+            },
+            "5": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "f = () => numberAdd 1 2"
+                }
+              },
+              "caption": {
+                "rawString": "no parameters",
+                "tokens": {}
+              }
+            },
+            "6": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "f = x => operatorMap(y => numberAdd(x, y), [1, 2])"
+                }
+              },
+              "caption": {
+                "rawString": "nested lambda stays inline",
+                "tokens": {}
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-ARITHMETIC_ADDITION"
+                }
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materializing readers",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Materialize(expression) puts a materializer around the expression. Everything inside is static by default, so readers are read and built into the card. Dynamic(expression) makes an expression a parameter of the materialized operator instead, and Static(expression) keeps an expression fixed, cancelling a Dynamic around it. Parameters are named after the expression inside Dynamic(...) and follow the order those expressions first appear in; an identical expression used more than once shares one parameter, and an expression with no usable name becomes arg0, arg1, and so on. A Materialize inside another Materialize is consumed by the inner one, which leaves it static for the outer one.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "everything inside is static unless it is wrapped in Dynamic",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "make an expression a parameter of the materialized operator",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "cancel a Dynamic around an expression, keeping it fixed",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "slotCount = Materialize(Dynamic(InventoryReader(0).inventoryCount))"
+                }
+              },
+              "caption": {
+                "rawString": "the materializer's result is a lambda over the reader",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "total = Materialize(numberAdd(Dynamic(InventoryReader(0).inventoryCount), 2))"
+                }
+              },
+              "caption": {
+                "rawString": "the reader becomes the parameter, the 2 is built into the card",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "fixed = Materialize(Static(Dynamic(InventoryReader(0).inventoryCount)))"
+                }
+              },
+              "caption": {
+                "rawString": "Static cancels Dynamic, keeping the reader inside the card",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "extra = Materialize(numberAdd(Dynamic(1), InventoryReader(0).inventoryCount))"
+                }
+              },
+              "caption": {
+                "rawString": "Dynamic adds a parameter that has no reader in it",
+                "tokens": {}
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventory reader",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#readers-inventory"
+                }
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "Inventory Count aspect",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#reader-inventory-integer-count"
+                }
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-ARITHMETIC_ADDITION"
+                }
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display and Card",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Two identifiers that only do something when the output is <code>{SNBT}</code>. Display(expression) says \"put this in a display panel\"; Card(paste) or Cards(paste) \"unwraps\" something you pasted, extracting the cards in the parts rather than interpreting the parts themselves.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card must stand alone as a whole line, the value of a definition, or directly inside Materialize; buried inside a call or placed in a list it is rejected. Card, Cards and the wrapper names Materialize, Dynamic, Static and Display are case-insensitive. Display is accepted anywhere: buried inside a call it emits no panel and stands for its expression, exactly as if the wrapper were not there.",
+              "tokens": {}
+            },
+            "1": {
+              "rawString": "Display emits the panel first, where the identifier sits, and then the cards the expression needs.",
+              "tokens": {}
+            },
+            "2": {
+              "rawString": "Materialize and Display nest in either order and mean the same thing: the materialized card in a display panel. This only holds for values the output can bake; a reader without a cached value stays a reader, so Materialize and Display do not combine into a materializer for it.",
+              "tokens": {}
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "the display panel first, then the cards the expression needs",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "Cards is accepted as an alias; the output is the cards it unwraps, never a Card(...) wrapper",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Comments",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A comment can sit on its own line or trail a definition.",
+            "tokens": {}
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "-- note\nx = 5"
+                }
+              },
+              "caption": {
+                "rawString": "own line",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "x = 5 -- note"
+                }
+              },
+              "caption": {
+                "rawString": "trailing",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "Putting it together",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A definition can refer by name only to definitions written before it; a later definition is not in scope yet.",
+            "tokens": {}
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "stack = Item(\"minecraft:stone\", 64)\nslot = InventoryReader(0).slotItem({\"slot\":1})\nmatches = eq(slot, stack)"
+                }
+              },
+              "caption": {
+                "rawString": "a small program",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "step0 = 319\nstep1 = 236\ntotal :: Number = numberAdd(step0, step1)\nresult = numberAdd(total, 1)"
+                }
+              },
+              "caption": {
+                "rawString": "typed definition used by a later definition",
+                "tokens": {}
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-ARITHMETIC_ADDITION"
+                }
+              }
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "Code Line",
+          "tokens": {}
+        },
+        "application": {
+          "heading": {
+            "rawString": "Application",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Write the operator first, then its arguments separated by spaces. Parentheses may be used to make sub-calls as arguments as shown in Grouping. Supplying more arguments than the operator takes is an error unless the operator's result is itself callable, in which case the extra arguments apply left-associatively.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "add 2 3"
+                }
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "apply add 1 2"
+                }
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_APPLY"
+                }
+              }
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "Grouping",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Wrap a sub-expression in parentheses to use its result as an argument.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "add 2 (multiply 3 4)"
+                }
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-ARITHMETIC_MULTIPLICATION"
+                }
+              }
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Values",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A value is the simplest possible argument: a number, a quoted string, true, false or null (any capitalisation), a [ ... ] list or {NBT#1} {NBT} object.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "a plain number is an Integer when it fits -2147483648 to 2147483647, a Long when it fits the long range, and a Double beyond that; any fraction is a Double, and .5, 3. and 1e3 are accepted as Doubles (written back as 0.5, 3.0 and 1000.0); 5l or 5L forces a Long and 3d or 3D forces a Double; leading zeros are read as the number (03 is 3); 3f and 1_0 are not numbers",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "every quote style decodes \\n \\r \\t \\b \\f \\\\ \\/ and its own quote, and rejects every other escape, including \\\" inside single quotes and \\' inside double quotes; inside triple quotes a bare \" is a literal quote anywhere, even as the first or last character, and \\\" is only accepted when two more quotes follow it, which writes a literal triple quote; any other escaped quote is rejected there; -- inside a string is not a comment",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "list",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                }
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "5l"
+                }
+              },
+              "caption": {
+                "rawString": "long",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "3.0"
+                }
+              },
+              "caption": {
+                "rawString": "double",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "[\"c:armor\", \"c:tools\"]"
+                }
+              },
+              "caption": {
+                "rawString": "list",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "compoundIntersection {\"a\":1} {\"b\":2}"
+                }
+              },
+              "caption": {
+                "rawString": "{NBT} object as an argument",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              },
+              "output": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "snbt"
+                }
+              }
+            },
+            "4": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "'it\\'s \"quoted\"'"
+                }
+              },
+              "caption": {
+                "rawString": "single-quoted string with an escape",
+                "tokens": {}
+              }
+            },
+            "5": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "\"\"\"say \"hi\" to the world\"\"\""
+                }
+              },
+              "caption": {
+                "rawString": "triple-quoted string",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "In-game values",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Blocks, items, fluids and entities are written as a constructor call: the type name, a quoted id, then an optional integer size for items and blocks, an optional integer amount for fluids, and an optional tag or properties object; the size or amount may be left out when a tag or properties object is given, as in Block(\"{minecraft_oak_log}\", {NBT#1}). The type name is case-insensitive, the id must be quoted, and no extra arguments are accepted. A symbol such as + is only usable while exactly one operator claims it. Entity takes only its id and tag: it has no size. Ingredients(items, fluids?, energies?) takes a list of items, optional lists of fluids, and optional energies written as longs; Recipe(input, output) takes two Ingredients values.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {}
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {}
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "a reference whose name needs quoting",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "itemNBT Item(\"minecraft:stone\", 1)"
+                }
+              },
+              "caption": {
+                "rawString": "constructor in an argument position",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "itemNBT Item(\"minecraft:stone\", 64, {\"display\":{\"Name\":\"Stone\"}})"
+                }
+              },
+              "caption": {
+                "rawString": "with a tag object",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "itemNBT Fluid(\"minecraft:water\", 1000)"
+                }
+              },
+              "caption": {
+                "rawString": "fluid with an amount",
+                "tokens": {}
+              },
+              "output": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "snbt"
+                }
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "itemNBT Entity(\"minecraft:cow\")"
+                }
+              },
+              "output": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "snbt"
+                }
+              }
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Operator names",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "An operator is written by any of its names: a nickname such as add, its official name, its display name, its symbol or its interaction name, as long as that name belongs to only one operator. A shared symbol such as + is therefore rejected rather than guessed. apply, pipe and flip are ordinary operators written the same way, and flipped operators have a shorthand, flip&lt;Nickname&gt;, to obtain the flipped form; the nickname must keep its capitalisation, so {flipAdd} works and flipadd does not.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "booleanOr true false"
+                }
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "flipListContainsPredicate"
+                }
+              },
+              "caption": {
+                "rawString": "implicit flip: flip + the operator's nickname",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "rotate_21 numberAdd"
+                }
+              },
+              "caption": {
+                "rawString": "generate a rotate by its digits: {rotate_21} is {rotate_2_1}",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                }
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-LOGICAL_OR"
+                }
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_APPLY"
+                }
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_PIPE"
+                }
+              }
+            },
+            "3": {
+              "label": {
+                "rawString": "flip",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_FLIP"
+                }
+              }
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Readers",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                }
+              },
+              "note": {
+                "rawString": "dotted form; () is the same as leaving the part id out, and a part id may be a quoted string",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                }
+              },
+              "note": {
+                "rawString": "the reader's short name with a Reader suffix",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                }
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                }
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "itemNBT InventoryReader(0).slotItem"
+                }
+              },
+              "caption": {
+                "rawString": "dotted form, part id 0",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "itemNBT inventoryReader(\"Slot Item\")"
+                }
+              },
+              "caption": {
+                "rawString": "short name and aspect display name",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "itemNBT reader(\"inventory\", \"slot_item\")"
+                }
+              },
+              "caption": {
+                "rawString": "generic form",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "itemNBT readers.inventory.slotItem"
+                }
+              },
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt; form",
+                "tokens": {
+                  "shortName": "shortName"
+                }
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventory reader",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#readers-inventory"
+                }
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item aspect",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#reader-inventory-object-item-stack-slot"
+                }
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A lambda is written param =&gt; expression; the older param -&gt; expression and \\{param.expression} spellings are also accepted, but output always uses the arrow form. The body follows Code Line's whitespace application, and several parameters can be written (x, y) =&gt; expression. A parameter may carry a type, as in (x: integer) =&gt; expression, and () =&gt; expression makes a lambda with no {parameters.A} lambda stays a lambda: it is printed back in arrow form instead of being rewritten into pipe or apply calls. Nested lambdas stay inline, and a parameter keeps its name. A function value is called with an apply operator, not by writing f x.",
+            "tokens": {
+              "param.expression": "param.expression",
+              "parameters.A": "parameters.A"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "x => numberAdd x 1"
+                }
+              },
+              "caption": {
+                "rawString": "arrow form",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "x -> numberAdd x 1"
+                }
+              },
+              "caption": {
+                "rawString": "alias, printed as =&gt;",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "(x: integer, y) => numberAdd x y"
+                }
+              },
+              "caption": {
+                "rawString": "typed parameters",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "() => numberAdd 1 2"
+                }
+              },
+              "caption": {
+                "rawString": "no parameters",
+                "tokens": {}
+              }
+            },
+            "4": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "operatorMap (x => numberAdd x 1) [1, 2]"
+                }
+              },
+              "caption": {
+                "rawString": "a lambda argument is parenthesised",
+                "tokens": {}
+              }
+            },
+            "5": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "x => y => numberAdd x y"
+                }
+              },
+              "caption": {
+                "rawString": "nested lambda stays inline",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materializing readers",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Materialize(expression) puts a materializer around the expression. Everything inside is static by default, so readers are read and built into the card. Dynamic(expression) makes an expression a parameter of the materialized operator instead, and Static(expression) keeps an expression fixed, cancelling a Dynamic around it. The wrapper is written the same way as in <code>Condensed</code>; a <code>Code Line</code> expression inside the brackets keeps the line <code>Code Line</code>, while a parenthesized call inside them makes it <code>Condensed</code>, so Materialize({numberAdd#1} 1 2) is <code>Code Line</code> and Materialize({numberAdd#2}(1, 2)) is <code>Condensed</code>.",
+            "tokens": {
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "everything inside is static unless it is wrapped in Dynamic",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "make an expression a parameter of the materialized operator",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "cancel a Dynamic around an expression, keeping it fixed",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "apply Materialize(x -> numberAdd x 1) 3"
+                }
+              },
+              "caption": {
+                "rawString": "apply the materialized lambda to a value",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "pipe Materialize(x -> numberAdd x 1) arithmeticIncrement"
+                }
+              },
+              "caption": {
+                "rawString": "use the materialized lambda as an argument",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Materialize(numberAdd InventoryReader(0).inventoryCount 2)"
+                }
+              },
+              "caption": {
+                "rawString": "the reader is built into the card",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Materialize(Static(Dynamic(add InventoryReader(0).inventoryCount 2)))"
+                }
+              },
+              "caption": {
+                "rawString": "Static cancels Dynamic, keeping everything inside the card",
+                "tokens": {}
+              }
+            },
+            "4": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Materialize(numberAdd Dynamic(1) InventoryReader(0).inventoryCount)"
+                }
+              },
+              "caption": {
+                "rawString": "Dynamic adds a parameter that has no reader in it",
+                "tokens": {}
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventory reader",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#readers-inventory"
+                }
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "Inventory Count aspect",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#reader-inventory-integer-count"
+                }
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-ARITHMETIC_ADDITION"
+                }
+              }
+            },
+            "3": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_APPLY"
+                }
+              }
+            },
+            "4": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_PIPE"
+                }
+              }
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Statements",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Separate statements with a semicolon; the last statement is the program's result.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "5; add 5 1"
+                }
+              }
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "References",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Inside a multi-statement input, @&lt;statement number&gt; refers to the variable {ID} of the last card of an earlier statement, where statements are 0-indexed, and @calculation refers to the last card of the final statement, which only an earlier statement may use; the final statement itself cannot refer to its own last card. In output, the default numeric reference style prints that card id, which is a plain literal when the text is read back; use @n when the output must re-parse as a reference. #&lt;statement number&gt; is the value reference: it stands for the value of that statement's last card at the tick being viewed.",
+            "tokens": {
+              "ID": "ID"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "319; 236; map NetworkReader.variableValueById [@0, @1]"
+                }
+              },
+              "caption": {
+                "rawString": "@0 and @1 are the two earlier statements",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "3; numberAdd #0 1"
+                }
+              },
+              "caption": {
+                "rawString": "#0 is the value of the first statement's card",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display and Card",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Two identifiers that only do something when the output is <code>{SNBT}</code>. Display(expression) says \"put this in a display panel\"; Card(paste) or Cards(paste) \"unwraps\" something you pasted, extracting the cards in the parts rather than interpreting the parts themselves.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card must stand alone as a whole line, the value of a definition, or directly inside Materialize; buried inside a call or placed in a list it is rejected. Card, Cards and the wrapper names Materialize, Dynamic, Static and Display are case-insensitive. Display is accepted anywhere: buried inside a call it emits no panel and stands for its expression, exactly as if the wrapper were not there.",
+              "tokens": {}
+            },
+            "1": {
+              "rawString": "Display emits the panel first, where the identifier sits, and then the cards the expression needs.",
+              "tokens": {}
+            },
+            "2": {
+              "rawString": "Materialize and Display nest in either order and mean the same thing: the materialized card in a display panel. This only holds for values the output can bake; a reader without a cached value stays a reader, so Materialize and Display do not combine into a materializer for it.",
+              "tokens": {}
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "the display panel first, then the cards the expression needs",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "Cards is accepted as an alias; the output is the cards it unwraps, never a Card(...) wrapper",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Comments",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A trailing comment belongs to the expression it follows, so move it to its own line to attach it to an earlier argument. With Preserve comments on, argument comments are emitted in Expanded output as -- [argument N] just before the comment.",
+            "tokens": {}
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "add 2 3 -- note"
+                }
+              },
+              "caption": {
+                "rawString": "the comment belongs to the 3",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "add 2 -- note\n3"
+                }
+              },
+              "caption": {
+                "rawString": "the comment belongs to the 2",
+                "tokens": {}
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "Condensed",
+          "tokens": {}
+        },
+        "calls": {
+          "heading": {
+            "rawString": "Calls",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Write the operator name followed by its arguments in parentheses, comma-separated.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{operatorName}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "operatorName": "operatorName"
+                }
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "add(2, 3)"
+                }
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "apply(add, 1, 2)"
+                }
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "stringConcat(\"a\", \"b\")"
+                }
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_APPLY"
+                }
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-STRING_CONCAT"
+                }
+              }
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "Nesting",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Calls nest directly; no extra grouping characters are needed.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>outer</required>(<required>inner</required>(x), y)",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "add(add(1, 2), 3)"
+                }
+              }
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Values",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "The same values as the other text forms apply in <code>Condensed</code>: numbers, quoted strings, true, false and null in any capitalisation, [ ... ] lists, and {NBT#1} {NBT} objects.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "a plain number is an Integer when it fits -2147483648 to 2147483647, a Long when it fits the long range, and a Double beyond that; any fraction is a Double, and .5, 3. and 1e3 are accepted as Doubles (written back as 0.5, 3.0 and 1000.0); 5l or 5L forces a Long and 3d or 3D forces a Double; leading zeros are read as the number (03 is 3); 3f and 1_0 are not numbers",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "every quote style decodes \\n \\r \\t \\b \\f \\\\ \\/ and its own quote, and rejects every other escape, including \\\" inside single quotes and \\' inside double quotes; triple quotes use \\\" as their quote",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "list",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                }
+              },
+              "note": {
+                "rawString": "{NBT} object; keys are quoted and values nest",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "numberAdd(3.0, 1.5)"
+                }
+              },
+              "caption": {
+                "rawString": "doubles",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "booleanOr(true, false)"
+                }
+              },
+              "caption": {
+                "rawString": "booleans",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "eq([\"c:armor\"], [\"c:tools\"])"
+                }
+              },
+              "caption": {
+                "rawString": "lists",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "compoundIntersection({\"a\":1}, {\"b\":2})"
+                }
+              },
+              "caption": {
+                "rawString": "{NBT} object",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              },
+              "output": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "snbt"
+                }
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "In-game values",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Blocks, items, fluids and entities are written as a constructor call: the type name, a quoted id, then an optional integer size for items and blocks, an optional integer amount for fluids, and an optional tag or properties object; the size or amount may be left out when a tag or properties object is given, as in Block(\"{minecraft_oak_log}\", {NBT#1}). The type name is case-insensitive, the id must be quoted, and no extra arguments are accepted. Operator looks up an operator value by any name that is unique to one operator, symbol included. Entity takes only its id and tag: it has no size. Ingredients(items, fluids?, energies?) takes a list of items, optional lists of fluids, and optional energies written as longs; Recipe(input, output) takes two Ingredients values.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {}
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Block(\"minecraft:stone\", 64)"
+                }
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Entity(\"minecraft:cow\")"
+                }
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Fluid(\"minecraft:water\", 1000)"
+                }
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Operator(\"integrateddynamics:logical_or\")"
+                }
+              },
+              "caption": {
+                "rawString": "nickname, official name, display name and symbol all work, as long as the name is unique",
+                "tokens": {}
+              }
+            },
+            "4": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "itemNBT(Item(\"minecraft:stone\", 1))"
+                }
+              },
+              "caption": {
+                "rawString": "constructor as a call argument",
+                "tokens": {}
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-LOGICAL_OR"
+                }
+              }
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Operator names",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "An operator is written by any of its names: a nickname such as add, its official name, its display name, its symbol or its interaction name, followed by its arguments in parentheses; a name shared by several operators is ambiguous and is not accepted. flip&lt;Nickname&gt; gives the flipped form, and the nickname keeps its capitalisation, so {flipAdd} works and flipadd does not.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "pipe(arithmeticIncrement, arithmeticIncrement)"
+                }
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "r21(numberAdd)"
+                }
+              },
+              "caption": {
+                "rawString": "generate a rotate by its digits: r21 is {rotate_2_1}",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                }
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_APPLY"
+                }
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_PIPE"
+                }
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "flip",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-OPERATOR_FLIP"
+                }
+              }
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-LOGICAL_OR"
+                }
+              }
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Readers",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                }
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                }
+              },
+              "note": {
+                "rawString": "the reader's short name with a Reader suffix",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                }
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                }
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "InventoryReader(0).slotItem({\"slot\":1})"
+                }
+              },
+              "caption": {
+                "rawString": "part id 0, aspect settings",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "inventoryReader(\"Slot Item\", {\"slot\":0})"
+                }
+              },
+              "caption": {
+                "rawString": "short name and aspect display name",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "reader(\"inventory\", \"slot_item\")"
+                }
+              },
+              "caption": {
+                "rawString": "generic form",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "itemNBT(readers.inventory.slotItem)"
+                }
+              },
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt; form",
+                "tokens": {
+                  "shortName": "shortName"
+                }
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventory reader",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#readers-inventory"
+                }
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item aspect",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#reader-inventory-object-item-stack-slot"
+                }
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A lambda is written param =&gt; expression; the older param -&gt; expression and \\{param.expression} spellings are also accepted, but output always uses the arrow form. Several parameters can be written (x, y) =&gt; expression, a parameter may carry a type such as (x: integer) or (x: List&lt;integer&gt;), and () =&gt; expression makes a lambda with no {parameters.A} lambda now round-trips as a lambda: it is no longer printed as pipe or apply calls. Nested lambdas stay inline, parameter names are kept, and a parameter is printed from the lambda that binds it. A function value is called with an apply operator, not by writing f(x).",
+            "tokens": {
+              "param.expression": "param.expression",
+              "parameters.A": "parameters.A"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "With Lambda expansion steps on, a definition that contains a lambda is printed as repeated definitions of the same name, from the given lambda to the point-free form.",
+              "tokens": {}
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "pipe(x => numberAdd(x, 1), arithmeticIncrement)"
+                }
+              },
+              "caption": {
+                "rawString": "arrow form as a call argument",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "pipe((x: integer) => numberIncrement(x), arithmeticIncrement)"
+                }
+              },
+              "caption": {
+                "rawString": "typed parameter",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "pipe(() => numberAdd(1, 2), arithmeticIncrement)"
+                }
+              },
+              "caption": {
+                "rawString": "no parameters",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "pipe(x => y => numberAdd(x, y), arithmeticIncrement)"
+                }
+              },
+              "caption": {
+                "rawString": "nested lambda stays inline",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materializing readers",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Materialize(expression) puts a materializer around the expression. Everything inside is static by default, so readers are read and built into the card. Dynamic(expression) makes an expression a parameter of the materialized operator instead, and Static(expression) keeps an expression fixed, cancelling a Dynamic around it. Parameters are named after the expression inside Dynamic(...) and follow the order those expressions first appear in; an identical expression used more than once shares one parameter, and an expression with no usable name becomes arg0, arg1, and so on. A Materialize inside another Materialize is consumed by the inner one, which leaves it static for the outer one.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "everything inside is static unless it is wrapped in Dynamic",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "make an expression a parameter of the materialized operator",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "cancel a Dynamic around an expression, keeping it fixed",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Materialize(numberAdd(Dynamic(InventoryReader(0).inventoryCount), 2))"
+                }
+              },
+              "caption": {
+                "rawString": "the reader becomes the parameter, the 2 is built into the card",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Materialize(Static(Dynamic(InventoryReader(0).inventoryCount)))"
+                }
+              },
+              "caption": {
+                "rawString": "Static cancels Dynamic, keeping the reader inside the card",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Materialize(numberAdd(Dynamic(1), InventoryReader(0).inventoryCount))"
+                }
+              },
+              "caption": {
+                "rawString": "Dynamic adds a parameter that has no reader in it",
+                "tokens": {}
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventory reader",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#readers-inventory"
+                }
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "Inventory Count aspect",
+                "tokens": {}
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#reader-inventory-integer-count"
+                }
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                }
+              },
+              "href": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "#operator-ARITHMETIC_ADDITION"
+                }
+              }
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Statements",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Separate statements with a semicolon.",
+            "tokens": {}
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "add(1, 2); multiply(3, 4)"
+                }
+              }
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "References",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Inside a multi-statement input, @&lt;statement number&gt; refers to the variable {ID} of the last card of an earlier statement, where statements are 0-indexed, and @calculation refers to the last card of the final statement, which only an earlier statement may use; the final statement itself cannot refer to its own last card. In output, the default numeric reference style prints that card id, which is a plain literal when the text is read back; use @n when the output must re-parse as a reference. #&lt;statement number&gt; is the value reference: it stands for the value of that statement's last card at the tick being viewed.",
+            "tokens": {
+              "ID": "ID"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "5; add(@0, 1)"
+                }
+              },
+              "caption": {
+                "rawString": "@0 is the first statement's card",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "3; numberAdd(#0, 1)"
+                }
+              },
+              "caption": {
+                "rawString": "#0 is the value of the first statement's card",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display and Card",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Two identifiers that only do something when the output is <code>{SNBT}</code>. Display(expression) says \"put this in a display panel\"; Card(paste) or Cards(paste) \"unwraps\" something you pasted, extracting the cards in the parts rather than interpreting the parts themselves.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card must stand alone as a whole line, the value of a definition, or directly inside Materialize; buried inside a call or placed in a list it is rejected. Card, Cards and the wrapper names Materialize, Dynamic, Static and Display are case-insensitive. Display is accepted anywhere: buried inside a call it emits no panel and stands for its expression, exactly as if the wrapper were not there.",
+              "tokens": {}
+            },
+            "1": {
+              "rawString": "Display emits the panel first, where the identifier sits, and then the cards the expression needs.",
+              "tokens": {}
+            },
+            "2": {
+              "rawString": "Materialize and Display nest in either order and mean the same thing: the materialized card in a display panel. This only holds for values the output can bake; a reader without a cached value stays a reader, so Materialize and Display do not combine into a materializer for it.",
+              "tokens": {}
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "the display panel first, then the cards the expression needs",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "Cards is accepted as an alias; the output is the cards it unwraps, never a Card(...) wrapper",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Comments",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "A trailing comment runs to the end of the line.",
+            "tokens": {}
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "add(1, 2) -- \"note\""
+                }
+              }
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          }
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "What you paste",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Paste what the game gives you: {keybind_F3_I}, the chat output of <code>data get</code>, or a <code>/give</code> line this tool gave you. The output is the <code>/give</code> list that recreates it, and clicking an example runs it and switches the output to <code>{SNBT}</code>.",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "{keybind_F3_I} on a block gives a <code>/setblock</code> line; on an entity it gives a compound with <code>Pos</code>, <code>{UUID}</code> and <code>Item</code>.",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              }
+            },
+            "1": {
+              "rawString": "<code>data get</code> gives the block's internal name, then its data: id, coordinates and slot holes. The formatted block and entity data lines are accepted, and so is a contents line whose payload is a compound (Chest has the following contents: {NBT#1}); a bracketed list payload and the raw /data get … command are not.",
+              "tokens": {
+                "NBT#1": "{…}"
+              }
+            },
+            "2": {
+              "rawString": "A standalone {NBT#1} object is always detected as {SNBT}, so a bare {NBT#2} value cannot be entered as an Expanded, Code Line or Condensed expression.",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              }
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "Envelopes",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "The wrapper around the {NBT} says what it is, and the item id says what the payload is.",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[state]</optional><required>{nbt}</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "{keybind_F3_I} on a block",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                }
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> targets <required>item-id</required><required>{nbt}</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "What this tool emits, and what {keybind_F3_I} gives on an item",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                }
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "A bare compound, identified from its own <code>Pos</code> / <code>{UUID}</code> / <code>Item</code>; a bare card compound is scanned for cards, so it needs no /give line, but each card still needs its <code>_id</code> and a recognized <code>_type</code>.",
+                "tokens": {
+                  "UUID": "UUID"
+                }
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server has the following block data: </optional><required>{nbt}</required>",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "Example <code>data get</code> output",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "/give @p integrateddynamics:variable{_id:4,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:integer\",value:5}"
+                }
+              },
+              "output": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "snbt"
+                }
+              }
+            },
+            "1": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "/setblock -7 -59 -1 integrateddynamics:cable{partContainer:{parts:[{__partType:\"integrateddynamics:display_panel\",__side:\"east\",id:1,inventory:[{Count:1b,Slot:0b,id:\"integrateddynamics:variable\",tag:{_id:7,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:arithmetic_addition\",variableIds:[I;3,3]}}]}]}}"
+                }
+              },
+              "output": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "snbt"
+                }
+              }
+            },
+            "2": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "Block at 0, 64, 0 has the following block data: {id:\"minecraft:chest\",Items:[{Count:1b,Slot:0b,id:\"integrateddynamics:variable\",tag:{_id:7,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:arithmetic_addition\",variableIds:[I;3,3]}}]}"
+                }
+              },
+              "output": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "snbt"
+                }
+              }
+            },
+            "3": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "{Pos:[-8.62d,-60.0d,6.26d],UUID:[I;315053452,587874627,-1669597599,-1936039897],Item:{Count:1b,id:\"integrateddynamics:variable\",tag:{_id:7,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:arithmetic_addition\",variableIds:[I;3,3]}}}"
+                }
+              },
+              "output": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "snbt"
+                }
+              }
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "The <code>/give</code> output",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Every card, and the parts its readers need, comes out as <code>/give</code> commands. Card ids start at <code>Initial variable {ID}</code>; <code>Output shape</code> can pack the cards into stores instead.",
+            "tokens": {
+              "ID": "ID"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Duplicate conflicts</code> decides what happens when two pastes define one variable differently: error, or keep the first and warn.",
+              "tokens": {}
+            },
+            "1": {
+              "rawString": "<code>Missing parts</code> decides what happens when a card reads a part the paste does not contain.",
+              "tokens": {}
+            },
+            "2": {
+              "rawString": "Interface parts are never emitted; the cards they hold come out on their own. A part pasted twice counts once.",
+              "tokens": {}
+            },
+            "3": {
+              "rawString": "A reference (@name or @&lt;statement&gt;) comes out as an ordinary card holding the referenced card id as its value. The id is a number, not a live link, so the copy computes with that number rather than with the other card.",
+              "tokens": {}
+            },
+            "4": {
+              "rawString": "Card and part ids are renumbered from <code>Initial variable {ID}</code> unless <code>Variable IDs</code> is set to keep the pasted ids, in which case a pasted card and part keep the ids from the paste. A reader you write is always given a part id.",
+              "tokens": {
+                "ID": "ID"
+              }
+            },
+            "5": {
+              "rawString": "A part that keeps its inventory when placed comes out as one line with the cards inside; a pasted panel, reader, writer, exporter or importer is always one line, never a bare part followed by loose cards. Cards that no emitted part holds, such as the cards inside an interface part, come out on their own, because an expression needs a card per step and a panel's state <code>inventory</code> has one slot. With <code>Output shape = Variable stores</code>, those loose cards are packed into stores instead.",
+              "tokens": {}
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                }
+              },
+              "note": {
+                "rawString": "one command per card",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                }
+              },
+              "note": {
+                "rawString": "a store holds up to 45 cards (9x5); the last store holds the rest",
+                "tokens": {}
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                }
+              },
+              "note": {
+                "rawString": "a panel, with the state fields the game reads and the cards it held",
+                "tokens": {}
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                }
+              },
+              "note": {
+                "rawString": "the part its aspect card reads, with the aspect's settings",
+                "tokens": {}
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                }
+              },
+              "note": {
+                "rawString": "a writer, exporter or importer, with the cards it held",
+                "tokens": {}
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "/setblock -7 -60 -1 integrateddynamics:variablestore[facing=west]{connected:{map:[{key:0,value:0b},{key:1,value:1b},{key:2,value:0b},{key:3,value:1b},{key:4,value:0b},{key:5,value:0b}],valueType:\"java.lang.Boolean\"},inventory:[{Count:1b,Slot:0b,id:\"integrateddynamics:variable\",tag:{_id:4,_type:\"integrateddynamics:valuetype\",operatorName:\"integrateddynamics:operator_apply\",typeName:\"integrateddynamics:list\",value:{proxyName:\"integrateddynamics:materialized\",serialized:{valueType:\"integrateddynamics:operator\",values:[\"integrateddynamics:operator_apply\"]}},variableIds:[I;5,5]}},{Count:1b,Slot:1b,id:\"integrateddynamics:variable\",tag:{_id:0,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:\"integrateddynamics:operator_apply_n\"}},{Count:1b,Slot:2b,id:\"integrateddynamics:variable\",tag:{_id:5,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:\"integrateddynamics:operator_apply\"}},{Count:1b,Slot:3b,id:\"integrateddynamics:variable\",tag:{_id:9,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:nbt\",value:{v:2}}},{Count:1b,Slot:4b,id:\"integrateddynamics:variable\",tag:{_id:40,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:{serializer:\"integrateddynamics:curry\",value:{baseOperator:\"integrateddynamics:operator_apply\",values:[{value:\"integrateddynamics:operator_apply\",valueType:\"integrateddynamics:operator\"}]}}}},{Count:1b,Slot:6b,id:\"integrateddynamics:variable\",tag:{_id:7,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:{serializer:\"integrateddynamics:curry\",value:{baseOperator:\"integrateddynamics:operator_apply\",values:[{value:\"integrateddynamics:operator_apply\",valueType:\"integrateddynamics:operator\"}]}}}},{Count:1b,Slot:8b,id:\"integrateddynamics:variable\",tag:{_id:11,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator.integrateddynamics.parse.valuetype.integrateddynamics.double\",variableIds:[I;10]}},{Count:1b,Slot:9b,id:\"integrateddynamics:variable\",tag:{_id:13,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:\"integrateddynamics:arithmetic_addition\"}},{Count:1b,Slot:10b,id:\"integrateddynamics:variable\",tag:{_id:15,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator_apply\",variableIds:[I;13,14]}},{Count:1b,Slot:11b,id:\"integrateddynamics:variable\",tag:{_id:43,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator_apply\",variableIds:[I;36,14]}},{Count:1b,Slot:12b,id:\"integrateddynamics:variable\",tag:{_id:20,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:list_concat\",variableIds:[I;16,17]}},{Count:1b,Slot:13b,id:\"integrateddynamics:variable\",tag:{_id:17,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:list\",value:{proxyName:\"integrateddynamics:materialized\",serialized:{valueType:\"integrateddynamics:integer\",values:[0]}}}},{Count:1b,Slot:14b,id:\"integrateddynamics:variable\",tag:{_id:12,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator.integrateddynamics.parse.valuetype.integrateddynamics.boolean\",variableIds:[I;10]}},{Count:1b,Slot:15b,id:\"integrateddynamics:variable\",tag:{_id:6,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator_apply_n\",variableIds:[I;5,4]}},{Count:1b,Slot:16b,id:\"integrateddynamics:variable\",tag:{_id:23,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:\"integrateddynamics:arithmetic_addition\"}},{Count:1b,Slot:17b,id:\"integrateddynamics:variable\",tag:{_id:35,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:list_equals_multiset\",variableIds:[I;22,22]}},{Count:1b,Slot:18b,id:\"integrateddynamics:variable\",tag:{_id:39,_type:\"integrateddynamics:valuetype\",operatorName:\"integrateddynamics:relational_equals\",typeName:\"integrateddynamics:operator\",value:{serializer:\"integrateddynamics:curry\",value:{baseOperator:\"integrateddynamics:operator_apply\",values:[{value:\"integrateddynamics:operator_apply\",valueType:\"integrateddynamics:operator\"}]}},variableIds:[I;22,22]}},{Count:1b,Slot:19b,id:\"integrateddynamics:variable\",tag:{_id:42,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator_apply\",variableIds:[I;30,14]}},{Count:1b,Slot:20b,id:\"integrateddynamics:variable\",tag:{_id:55,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator_pipe\",variableIds:[I;53,54]}},{Count:1b,Slot:21b,id:\"integrateddynamics:variable\",tag:{_id:30,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:\"integrateddynamics:arithmetic_addition\"}},{Count:1b,Slot:22b,id:\"integrateddynamics:variable\",tag:{_id:36,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:\"integrateddynamics:arithmetic_addition\"}},{Count:1b,Slot:23b,id:\"integrateddynamics:variable\",tag:{_id:44,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:\"integrateddynamics:operator_apply2\"}},{Count:1b,Slot:24b,id:\"integrateddynamics:variable\",tag:{_id:46,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:\"integrateddynamics:operator_apply3\"}},{Count:1b,Slot:25b,id:\"integrateddynamics:variable\",tag:{_id:45,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator_flip\",variableIds:[I;44]}},{Count:1b,Slot:26b,id:\"integrateddynamics:variable\",tag:{_id:19,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:list_concat\",variableIds:[I;16,16]}},{Count:1b,Slot:27b,id:\"integrateddynamics:variable\",tag:{_id:41,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator_flip\",variableIds:[I;46]}},{Count:1b,Slot:28b,id:\"integrateddynamics:variable\",tag:{_id:18,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:list_concat\",variableIds:[I;17,16]}},{Count:1b,Slot:29b,id:\"integrateddynamics:variable\",tag:{_id:52,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator_apply0\",variableIds:[I;51]}},{Count:1b,Slot:30b,id:\"integrateddynamics:variable\",tag:{_id:51,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:\"integrateddynamics:operator_apply0\"}},{Count:1b,Slot:31b,id:\"integrateddynamics:variable\",tag:{_id:62,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:list\",value:{proxyName:\"integrateddynamics:materialized\",serialized:{valueType:\"integrateddynamics:integer\",values:[0,1,2,3,4]}}}},{Count:1b,Slot:32b,id:\"integrateddynamics:variable\",tag:{_id:59,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator_pipe\",variableIds:[I;58,53]}},{Count:1b,Slot:33b,id:\"integrateddynamics:variable\",tag:{_id:61,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:operator_apply\",variableIds:[I;60,48]}},{Count:1b,Slot:34b,id:\"integrateddynamics:variable\",tag:{_id:14,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:integer\",value:1}},{Count:1b,Slot:36b,id:\"integrateddynamics:variable\",tag:{_id:33,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:{serializer:\"integrateddynamics:combined.pipe\",value:{operators:[{v:{serializer:\"integrateddynamics:curry\",value:{baseOperator:{serializer:\"integrateddynamics:combined.flip\",value:{operators:[{v:\"integrateddynamics:arithmetic_modulus\"}]}},values:[{value:2,valueType:\"integrateddynamics:integer\"}]}}},{v:{serializer:\"integrateddynamics:curry\",value:{baseOperator:\"integrateddynamics:relational_equals\",values:[{value:0,valueType:\"integrateddynamics:integer\"}]}}}]}}}},{Count:1b,Slot:37b,id:\"integrateddynamics:variable\",tag:{_id:50,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:list_lazybuilt\",variableIds:[I;14,15]}},{Count:1b,Slot:38b,id:\"integrateddynamics:variable\",tag:{_id:37,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:itemstack\",value:{Count:1,id:\"integrateddynamics:variable\",tag:{_id:36,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:operator\",value:\"integrateddynamics:general_identity\"}}}},{Count:1b,Slot:40b,id:\"integrateddynamics:variable\",tag:{_id:38,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:list_lazybuilt\",variableIds:[I;37,36]}},{Count:1b,Slot:41b,id:\"integrateddynamics:variable\",tag:{_id:22,_type:\"integrateddynamics:operator\",operatorName:\"integrateddynamics:list_lazybuilt\",variableIds:[I;14,15]}},{Count:1b,Slot:43b,id:\"integrateddynamics:variable\",tag:{_id:67,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:itemstack\",value:{Count:1,id:\"integrateddynamics:labeller\"}}},{Count:1b,Slot:44b,id:\"integrateddynamics:variable\",tag:{_id:10,_type:\"integrateddynamics:valuetype\",typeName:\"integrateddynamics:string\",value:\"test\"}}]}"
+                }
+              },
+              "output": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "snbt"
+                }
+              }
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> and materialize",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Pick one line to copy-paste, or indent the {NBT} to read it at a glance; <code>Indentation</code> sets how far. Materialize bakes reader values into the cards, so a reader's card carries its cached value instead of the aspect it read. An expression that can be evaluated folds to its result, and the cards that existed only to build it are dropped.",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "A materialized card needs its cached value: give the reader a simulated result in the expression. A card that has none keeps its application and says so, and Display(Materialize(reader)) with Materialize switched on still emits the reader and aspect cards rather than a materializer. Without a Dynamic parameter the materializer folds to the value itself: Materialize(add(1, 2)) is emitted as the integer card 3. With a Dynamic parameter the whole chain is kept, because the result depends on a value the reader supplies.",
+              "tokens": {}
+            },
+            "1": {
+              "rawString": "A text Block becomes a blockstate tag ({NBT#1}); Properties appears only when block states are supplied, and the size has no in-game meaning. A text Entity becomes a {UUID#1} string in its card, and the output starts with a /summon line unless the input already carried a {UUID#2} or {NBT} {UUID#3}. The Entity {UUID#4} seed setting makes generated UUIDs repeatable.",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "NBT": "NBT",
+                "UUID#3": "UUID",
+                "UUID#4": "UUID"
+              }
+            },
+            "2": {
+              "rawString": "Dropping the readers is what Materialize is for; a writer or exporter has side effects and is kept regardless.",
+              "tokens": {}
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "{SNBT} has no lambda card, so a lambda is lowered to the operator chain that computes it before any card is written. A parameter becomes the argument fed into that chain, and a nested lambda is lowered inside its enclosing one. The output is the usual several cards, never a single lambda or parameter {card.A} named reference (@name) is resolved to the card of the definition it names; a reference to a name that is not part of the input stops the output with an error rather than guessing a card. Numeric references (@5) keep meaning card id 5.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "card.A": "card.A"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lambda, Param and an unresolved Variable cannot appear in {SNBT}. Lowering reports every blocker it finds and writes nothing until they are fixed.",
+              "tokens": {
+                "SNBT": "SNBT"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display and Card",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "These are written in an expression format (<code>Expanded</code>, <code>Code Line</code> or <code>Condensed</code>) and only do something when the output is <code>{SNBT#1}</code>. They are how you say \"put this program in a display panel\" or \"unwrap this paste into cards\"; they are the one part of the <code>{SNBT#2}</code> output that does not come from a paste.",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            }
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Display gives the panel first, then the cards the expression needs; the cards cannot go inside it, because a panel's state <code>inventory</code> has one slot and the game drops what does not fit.",
+              "tokens": {}
+            },
+            "1": {
+              "rawString": "Card unwraps a paste into the cards it holds and nothing else; it takes a panel, writer, exporter, importer or store, or a bare /give … {integrateddynamics_variable}{NBT#1} card from the paste, but not a reader, which holds no card.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              }
+            },
+            "2": {
+              "rawString": "Card must stand alone: a whole line, a definition's value, or directly inside Materialize; buried inside a call or placed in a list it is rejected, because there is no single panel to put the rest in. Card, Cards and the wrapper names Materialize, Dynamic, Static and Display are case-insensitive. Display is accepted anywhere: buried inside a call it emits no panel and stands for its expression, so only that expression's cards come out.",
+              "tokens": {}
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "the display panel first, then the cards the expression needs",
+                "tokens": {}
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {}
+              },
+              "note": {
+                "rawString": "Cards is accepted as an alias; the output is the cards it unwraps, never a Card(...) wrapper",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "The 256 character limit",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "256 is the client chat box's limit, so a longer command cannot be typed there even though it is valid. Any command over it is marked inline with its length and a reminder to use a command block, which takes at most 32,767 characters; the marker is stripped again when the paste is read back.",
+            "tokens": {}
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "Visual",
+          "tokens": {}
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "Reading the visual output",
+            "tokens": {}
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Each step is an in-game card you place.",
+              "tokens": {}
+            },
+            "1": {
+              "rawString": "Every card has a hover tooltip showing its type and signature.",
+              "tokens": {}
+            },
+            "2": {
+              "rawString": "Naming the cards in game needs a labeller; think of them as variable names in another language.",
+              "tokens": {}
+            },
+            "3": {
+              "rawString": "A red X overlay on a display panel points at the input that is wrong.  You can hover over the red X to see what the error is.",
+              "tokens": {}
+            },
+            "4": {
+              "rawString": "The left display panel is what shows in game, the right display panel uses extra logic in this project to lean more towards showing what's truly expected.",
+              "tokens": {}
+            },
+            "5": {
+              "rawString": "A reference (@name or @&lt;statement&gt;) is shown as an ordinary value card holding the referenced card id, not as a link to the other card.",
+              "tokens": {}
+            },
+            "6": {
+              "rawString": "A materializer step shows the lambda being built: the card you are materializing sits on top, the variable slot the lambda's parameter fills is on the left, and the resulting lambda card is on the right. Each Dynamic hole it abstracted then gets its own card and an apply step that feeds it to that lambda.",
+              "tokens": {}
+            },
+            "7": {
+              "rawString": "A delayer step shows the input card on top, the history list card in the right slot, and the list itself in the display panel, with the current tick next to the title and the interval and capacity under the slots.",
+              "tokens": {}
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "Try it",
+            "tokens": {}
+          },
+          "summary": {
+            "rawString": "Clicking the example loads it and switches the output to Visual on its own, so the cards it produces are shown straight away.",
+            "tokens": {}
+          },
+          "examples": {
+            "0": {
+              "kind": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "concrete"
+                }
+              },
+              "text": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "apply add 1 2"
+                }
+              },
+              "caption": {
+                "rawString": "a small <code>Code Line</code> program",
+                "tokens": {}
+              },
+              "output": {
+                "rawString": "{literal}",
+                "tokens": {
+                  "literal": "visual"
+                }
+              }
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "The {ID} given to the first card in the output",
+            "tokens": {
+              "ID": "ID"
+            }
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "Caps how many nested &lt;...&gt; generic levels a signature shows before collapsing to a bare type name. -1 keeps the full, unlimited resolution.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "Renders the {typeID}# labels on type variables (the labeled a&lt;List&lt;b&gt;&gt; form) instead of plain Any.",
+            "tokens": {
+              "typeID": "typeID"
+            }
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "Chooses the function-arrow glyph: unicode or {ASCII} -&gt;.",
+            "tokens": {
+              "ASCII": "ASCII"
+            }
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "Shows each definition's signature on its own line, or inline with the definition.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "When signatures are inline, places the signature after the definition or before it.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output, and only when Signature lines is Inline.",
+            "tokens": {}
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "Joins the ;-separated statements on one line, or puts each statement on its own line with no semicolons.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Code Line and Condensed output.",
+            "tokens": {}
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "Renders card references as numeric variable IDs or as @refs.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Code Line and Condensed output.",
+            "tokens": {}
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "For Expanded output, renders card references as @name or as the resolved numeric card id of the definition. Expanded input accepts @name references and @calculation, not numeric @0 references.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "Makes every text box either soft-wrap or scroll horizontally.",
+            "tokens": {}
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "Keeps input comments.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "Obsolete: a standalone operator declaration always creates its card now, wherever it sits. The old setting is still decoded from legacy links but has no effect.",
+            "tokens": {}
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "Renders definition names in Variable(\"name\") form instead of bare names.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "Writes a partially applied operator as the inc x = ... param sugar instead of the point-free form.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output, and only to the point-free operator chain. A lambda that was written as a lambda keeps its arrow form even when this is on.",
+            "tokens": {}
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "Prints each definition that contains a lambda as a chain of repeated definitions, from the given lambda to the final point-free form.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "How a name redefined with a different definition is handled: a hard error, or the first definition is kept and the later ones are dropped with a warning.",
+            "tokens": {}
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "What a variable name that matches a built-in operator name does: a hard error, or a warning after which the output uses another name for that operator. The last usable name of an operator can never be shadowed.",
+            "tokens": {}
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "Which hardening logic the signature rendering uses: the In-game logic or the Full hardening logic.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "Hides Operator&lt;...&gt; wrappers where the operator-versus-function distinction is not load-bearing.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "Resolve an Any's type where possible.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "Renders operator values with the user provided nickname rahter than the canonical name.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to Expanded output.",
+            "tokens": {}
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "Wraps the whole program in Materialize(...) before emitting, so reader values are baked in and the readers they came from are dropped. A value that can be evaluated folds to its result and the cards that only built it are dropped; Dynamic parameters keep the chain.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to {SNBT} output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "Shows naming as its own labeller step after reader and materializer steps.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to visual output.",
+            "tokens": {}
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "Emits one /give per variable card, or fills variable stores of 45 slots (9×5) with the last store holding the remainder.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to {SNBT} output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "Writes each command on one line, or breaks the {NBT} over indented lines.",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "appliesTo": {
+            "rawString": "Only applies to {SNBT} output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "How many spaces each nesting level is indented in Readable layout.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to {SNBT} output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "Keeps the variable and part ids the paste used, or renumbers them from the Initial variable {ID}.",
+            "tokens": {
+              "ID": "ID"
+            }
+          },
+          "appliesTo": {
+            "rawString": "Only applies to {SNBT} output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "What a card that reads a part the paste does not contain does: fail, or keep going with a warning.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only applies to {SNBT} output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "Fail or warn when the input has 2 cards with the same {ID} and different values.",
+            "tokens": {
+              "ID": "ID"
+            }
+          },
+          "appliesTo": {
+            "rawString": "Only applies to {SNBT} output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "Seed for the UUIDs generated for text Entity values. The same seed and entity id always produce the same {UUID}, so the summon command and card stay in sync.",
+            "tokens": {
+              "UUID": "UUID"
+            }
+          },
+          "appliesTo": {
+            "rawString": "Only applies to {SNBT} output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "How many ticks to simulate from tick 0. Delays sample every N ticks and keep the last C samples.",
+            "tokens": {}
+          },
+          "appliesTo": {
+            "rawString": "Only affects delays in the visual and {SNBT} output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -8,37 +8,9 @@ export class OPERATOR_BINARY_RSHIFT extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:binary_rshift" as const;
   static override numericID = 10;
-  static override nicknames = [
-    "binaryRshift",
-    "integerRightShift",
-    "rshift",
-    "binary_rshift",
-    "integer_right_shift",
-    "rightShift",
-    "right_shift",
-    ">>",
-  ];
   static override symbol = ">>";
   static override interactName = "integerRightShift";
   static override operatorName = "rshift" as const;
-  static override displayName = "Right Shift" as const;
-  static override fullDisplayName = "Binary Right Shift" as const;
-  static override stringDisplayNames = [
-    "right shift",
-    "right Shift",
-    "Right shift",
-    "Right Shift",
-    "binary right shift",
-    "binary right Shift",
-    "binary Right shift",
-    "binary Right Shift",
-    "Binary right shift",
-    "Binary right Shift",
-    "Binary Right shift",
-    "Binary Right Shift",
-  ];
-  static override signatureNames = ["Number", "Shift Amount", "Shifted"];
-  static override tooltipInfo = "Right Shift with ones fill" as const;
 
   static override kind = "binary" as const;
   static override renderPattern = "INFIX" as const;

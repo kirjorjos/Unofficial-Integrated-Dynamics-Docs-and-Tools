@@ -1,0 +1,1082 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "string": {
+          "name": {
+            "rawString": "字符串",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "字符串{format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "string": {
+        "blocktag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "blocktag",
+              "blockTagStacks",
+              "BlockTagStacks",
+              "stringBlocksByTag",
+              "stringBlocktag",
+              "block_tag_stacks",
+              "string_blocks_by_tag",
+              "string_blocktag"
+            ],
+            "entries": {
+              "blocktag": null,
+              "blockTagStacks": null,
+              "BlockTagStacks": null,
+              "stringBlocksByTag": null,
+              "stringBlocktag": null,
+              "block_tag_stacks": null,
+              "string_blocks_by_tag": null,
+              "string_blocktag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string block tag values", "block tag values"],
+            "entries": {
+              "string block tag values": null,
+              "block tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Blocks"],
+            "entries": {
+              "Tag": null,
+              "Blocks": null
+            }
+          }
+        },
+        "concat": {
+          "displayName": {
+            "rawString": "连接",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "连接两个字符串",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "stringConcat",
+              "stringConcatenate",
+              "string_concat",
+              "string_concatenate"
+            ],
+            "entries": {
+              "stringConcat": null,
+              "stringConcatenate": null,
+              "string_concat": null,
+              "string_concatenate": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string concat"],
+            "entries": {
+              "string concat": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Prefix", "Suffix", "Combined"],
+            "entries": {
+              "Prefix": null,
+              "Suffix": null,
+              "Combined": null
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "字符串包含",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "判断指定的子字符串是否包含在指定的字符串中.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["scontains", "stringContains", "string_contains"],
+            "entries": {
+              "scontains": null,
+              "stringContains": null,
+              "string_contains": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string contains",
+              "字符串包含",
+              "string string contains"
+            ],
+            "entries": {
+              "string contains": null,
+              "字符串包含": {
+                "rawString": "字符串包含",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string string contains": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Result"],
+            "entries": {
+              "Needle": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "contains_regex": {
+          "displayName": {
+            "rawString": "正则包含",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "判断指定的正则表达式是否能在指定字符串中找到匹配.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "containsRegex",
+              "stringContainsRegex",
+              "stringContains_regex",
+              "contains_regex",
+              "string_contains_regex"
+            ],
+            "entries": {
+              "containsRegex": null,
+              "stringContainsRegex": null,
+              "stringContains_regex": null,
+              "contains_regex": null,
+              "string_contains_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains regex", "正则包含", "string contains regex"],
+            "entries": {
+              "contains regex": null,
+              "正则包含": {
+                "rawString": "正则包含",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string contains regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "ends_with": {
+          "displayName": {
+            "rawString": "以其结尾",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "判断指定的子字符串是否是指定字符串的结尾.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "endsWith",
+              "stringEndsWith",
+              "ends_with",
+              "string_ends_with"
+            ],
+            "entries": {
+              "endsWith": null,
+              "stringEndsWith": null,
+              "ends_with": null,
+              "string_ends_with": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["ends with", "以其结尾", "string ends with"],
+            "entries": {
+              "ends with": null,
+              "以其结尾": {
+                "rawString": "以其结尾",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string ends with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ending", "Haystack", "Matches"],
+            "entries": {
+              "Ending": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "fluidtag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidStackTagStacks",
+              "FluidstackTagStacks",
+              "fluidTagStacks",
+              "stringFluidsByTag",
+              "fluid_stack_tag_stacks",
+              "fluid_tag_stacks",
+              "fluidstack_tag_stacks",
+              "string_fluids_by_tag",
+              "string_fluidtag"
+            ],
+            "entries": {
+              "fluidStackTagStacks": null,
+              "FluidstackTagStacks": null,
+              "fluidTagStacks": null,
+              "stringFluidsByTag": null,
+              "fluid_stack_tag_stacks": null,
+              "fluid_tag_stacks": null,
+              "fluidstack_tag_stacks": null,
+              "string_fluids_by_tag": null,
+              "string_fluidtag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid tag values",
+              "fluidstack tag values",
+              "string fluid tag values",
+              "string fluidstack tag values"
+            ],
+            "entries": {
+              "fluid tag values": null,
+              "fluidstack tag values": null,
+              "string fluid tag values": null,
+              "string fluidstack tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Fluids"],
+            "entries": {
+              "Tag": null,
+              "Fluids": {
+                "rawString": "流体",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "index_of": {
+          "displayName": {
+            "rawString": "索引",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "获取指定的子字符串在指定字符串中第一次出现的位置.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "indexOf",
+              "stringIndexOf",
+              "index_of",
+              "string_index_of"
+            ],
+            "entries": {
+              "indexOf": null,
+              "stringIndexOf": null,
+              "index_of": null,
+              "string_index_of": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["index of", "索引", "string index of"],
+            "entries": {
+              "index of": null,
+              "索引": {
+                "rawString": "索引",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string index of": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Index"],
+            "entries": {
+              "Needle": null,
+              "Haystack": null,
+              "Index": null
+            }
+          }
+        },
+        "index_of_regex": {
+          "displayName": {
+            "rawString": "正则索引",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "获取指定的正则表达式在指定字符串中第一次匹配到的位置.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "indexOfRegex",
+              "stringIndexOfRegex",
+              "index_of_regex",
+              "string_index_of_regex"
+            ],
+            "entries": {
+              "indexOfRegex": null,
+              "stringIndexOfRegex": null,
+              "index_of_regex": null,
+              "string_index_of_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["index of regex", "正则索引", "string index of regex"],
+            "entries": {
+              "index of regex": null,
+              "正则索引": {
+                "rawString": "正则索引",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string index of regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Index"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Index": null
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "长度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "获取指定字符串的长度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["stringLength", "string_length", "strlen"],
+            "entries": {
+              "stringLength": null,
+              "string_length": null,
+              "strlen": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string length"],
+            "entries": {
+              "string length": null
+            }
+          },
+          "signatureNames": {
+            "order": ["String", "Length"],
+            "entries": {
+              "String": null,
+              "Length": {
+                "rawString": "长度",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "matches_regex": {
+          "displayName": {
+            "rawString": "正则匹配",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "判断指定的正则表达式是否匹配指定的字符串.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "matchesRegex",
+              "stringMatchesRegex",
+              "stringMatches_regex",
+              "matches_regex",
+              "string_matches_regex"
+            ],
+            "entries": {
+              "matchesRegex": null,
+              "stringMatchesRegex": null,
+              "stringMatches_regex": null,
+              "matches_regex": null,
+              "string_matches_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["matches regex", "正则匹配", "string matches regex"],
+            "entries": {
+              "matches regex": null,
+              "正则匹配": {
+                "rawString": "正则匹配",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string matches regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "name": {
+          "displayName": {
+            "rawString": "变量名",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "获取指定变量名或变量值的字符串形式",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "name",
+              "namedName",
+              "stringName",
+              "toString",
+              "named_name",
+              "string_name",
+              "to_string"
+            ],
+            "entries": {
+              "name": null,
+              "namedName": null,
+              "stringName": null,
+              "toString": null,
+              "named_name": null,
+              "string_name": null,
+              "to_string": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["to string", "变量名", "string to string"],
+            "entries": {
+              "to string": null,
+              "变量名": {
+                "rawString": "变量名",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string to string": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Name"],
+            "entries": {
+              "Named": {
+                "rawString": "转为字符串",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Name": null
+            }
+          }
+        },
+        "regex_group": {
+          "displayName": {
+            "rawString": "正则匹配组",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "regexGroup",
+              "stringRegexGroup",
+              "regex_group",
+              "string_regex_group"
+            ],
+            "entries": {
+              "regexGroup": null,
+              "stringRegexGroup": null,
+              "regex_group": null,
+              "string_regex_group": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex group", "正则匹配组", "string regex group"],
+            "entries": {
+              "regex group": null,
+              "正则匹配组": {
+                "rawString": "正则匹配组",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex group": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captured"],
+            "entries": {
+              "Pattern": null,
+              "Index": null,
+              "Haystack": null,
+              "Captured": null
+            }
+          }
+        },
+        "regex_groups": {
+          "displayName": {
+            "rawString": "所有正则匹配组",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "regexGroups",
+              "stringRegexGroups",
+              "regex_groups",
+              "string_regex_groups"
+            ],
+            "entries": {
+              "regexGroups": null,
+              "stringRegexGroups": null,
+              "regex_groups": null,
+              "string_regex_groups": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex groups", "所有正则匹配组", "string regex groups"],
+            "entries": {
+              "regex groups": null,
+              "所有正则匹配组": {
+                "rawString": "所有正则匹配组",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex groups": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Captures": null
+            }
+          }
+        },
+        "regex_scan": {
+          "displayName": {
+            "rawString": "正则扫描",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "regexScan",
+              "stringRegexScan",
+              "regex_scan",
+              "string_regex_scan"
+            ],
+            "entries": {
+              "regexScan": null,
+              "stringRegexScan": null,
+              "regex_scan": null,
+              "string_regex_scan": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex scan", "正则扫描", "string regex scan"],
+            "entries": {
+              "regex scan": null,
+              "正则扫描": {
+                "rawString": "正则扫描",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex scan": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": null,
+              "Index": null,
+              "Haystack": null,
+              "Captures": null
+            }
+          }
+        },
+        "replace": {
+          "displayName": {
+            "rawString": "替换",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "在指定的字符串中找到所有指定的搜索词的匹配,并用指定的字符串替换它们.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["replace", "stringReplace", "string_replace"],
+            "entries": {
+              "replace": null,
+              "stringReplace": null,
+              "string_replace": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["replace", "替换", "string replace"],
+            "entries": {
+              "replace": null,
+              "替换": {
+                "rawString": "替换",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string replace": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Needle": null,
+              "Replacement": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "replace_regex": {
+          "displayName": {
+            "rawString": "正则替换",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "在指定的字符串中找到所有指定的正则表达式的匹配,并用指定的字符串替换它们.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "replaceRegex",
+              "stringReplaceRegex",
+              "replace_regex",
+              "string_replace_regex"
+            ],
+            "entries": {
+              "replaceRegex": null,
+              "stringReplaceRegex": null,
+              "replace_regex": null,
+              "string_replace_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["replace regex", "正则替换", "string replace regex"],
+            "entries": {
+              "replace regex": null,
+              "正则替换": {
+                "rawString": "正则替换",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string replace regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Pattern": null,
+              "Replacement": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "split_on": {
+          "displayName": {
+            "rawString": "拆分",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "用指定的分隔符(文本)拆分字符串,并返回拆分后的列表.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "splitOn",
+              "stringSplitOn",
+              "split_on",
+              "string_split_on"
+            ],
+            "entries": {
+              "splitOn": null,
+              "stringSplitOn": null,
+              "split_on": null,
+              "string_split_on": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["split on", "拆分", "string split on"],
+            "entries": {
+              "split on": null,
+              "拆分": {
+                "rawString": "拆分",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string split on": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Delimiter", "Haystack", "Elements"],
+            "entries": {
+              "Delimiter": null,
+              "Haystack": null,
+              "Elements": {
+                "rawString": "元素数",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "split_on_regex": {
+          "displayName": {
+            "rawString": "正则拆分",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "以指定的分隔符(正则表达式)拆分字符串,并返回拆分后的列表.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "splitOnRegex",
+              "stringSplitOnRegex",
+              "split_on_regex",
+              "string_split_on_regex"
+            ],
+            "entries": {
+              "splitOnRegex": null,
+              "stringSplitOnRegex": null,
+              "split_on_regex": null,
+              "string_split_on_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["split on regex", "正则拆分", "string split on regex"],
+            "entries": {
+              "split on regex": null,
+              "正则拆分": {
+                "rawString": "正则拆分",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string split on regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Parts"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Parts": null
+            }
+          }
+        },
+        "starts_with": {
+          "displayName": {
+            "rawString": "以其开头",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "判断指定的子字符串是否是指定的字符串的开头.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "startsWith",
+              "stringStartsWith",
+              "starts_with",
+              "string_starts_with"
+            ],
+            "entries": {
+              "startsWith": null,
+              "stringStartsWith": null,
+              "starts_with": null,
+              "string_starts_with": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["starts with", "以其开头", "string starts with"],
+            "entries": {
+              "starts with": null,
+              "以其开头": {
+                "rawString": "以其开头",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string starts with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Beginning", "Haystack", "Matches"],
+            "entries": {
+              "Beginning": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "string_error": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "error",
+              "stringError",
+              "stringStringError",
+              "string_error",
+              "string_string_error"
+            ],
+            "entries": {
+              "error": null,
+              "stringError": null,
+              "stringStringError": null,
+              "string_error": null,
+              "string_string_error": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["error", "string error"],
+            "entries": {
+              "error": null,
+              "string error": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Message", "Error"],
+            "entries": {
+              "Message": null,
+              "Error": null
+            }
+          }
+        },
+        "substring": {
+          "displayName": {
+            "rawString": "子字符串",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "从指定的字符串中返回从指定的起始索引(包含文字)到指定的末尾索引(排除)之间的字符串片段.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "integerSubstring",
+              "stringSubstring",
+              "substring",
+              "integer_substring",
+              "string_substring"
+            ],
+            "entries": {
+              "integerSubstring": null,
+              "stringSubstring": null,
+              "substring": null,
+              "integer_substring": null,
+              "string_substring": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["substring", "子字符串", "string substring"],
+            "entries": {
+              "substring": null,
+              "子字符串": {
+                "rawString": "子字符串",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string substring": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "End", "String", "Substring"],
+            "entries": {
+              "Start": null,
+              "End": null,
+              "String": null,
+              "Substring": {
+                "rawString": "子字符串",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "ItemstackTags",
+              "itemstackTagVal",
+              "itemstackTagValues",
+              "stringTag",
+              "itemstack_tag_val",
+              "itemstack_tag_values",
+              "string_tag"
+            ],
+            "entries": {
+              "ItemstackTags": null,
+              "itemstackTagVal": null,
+              "itemstackTagValues": null,
+              "stringTag": null,
+              "itemstack_tag_val": null,
+              "itemstack_tag_values": null,
+              "string_tag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string item tag values",
+              "string itemstack tag values",
+              "item tag values",
+              "itemstack tag values"
+            ],
+            "entries": {
+              "string item tag values": null,
+              "string itemstack tag values": null,
+              "item tag values": null,
+              "itemstack tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Items"],
+            "entries": {
+              "Tag": null,
+              "Items": {
+                "rawString": "物品",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "unique_name": {
+          "displayName": {
+            "rawString": "唯一名称",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "获取指定变量的唯一名称",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "stringUniqueName",
+              "uname",
+              "uniquelynamedUniquename",
+              "uniquely_namedUniqueName",
+              "uniqueName",
+              "string_unique_name",
+              "unique_name",
+              "uniquely_named_unique_name"
+            ],
+            "entries": {
+              "stringUniqueName": null,
+              "uname": null,
+              "uniquelynamedUniquename": null,
+              "uniquely_namedUniqueName": null,
+              "uniqueName": null,
+              "string_unique_name": null,
+              "unique_name": null,
+              "uniquely_named_unique_name": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["unique name", "唯一名称", "string unique name"],
+            "entries": {
+              "unique name": null,
+              "唯一名称": {
+                "rawString": "唯一名称",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string unique name": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Unique Name"],
+            "entries": {
+              "Named": {
+                "rawString": "转为字符串",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Unique Name": {
+                "rawString": "唯一名称",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

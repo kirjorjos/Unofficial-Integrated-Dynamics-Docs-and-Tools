@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { Integer } from "lib/JavaNumberClasses/Integer";
 import { iArray } from "lib/IntegratedDynamicsClasses/typeWrappers/iArray";
 import { Tag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/Tag";
@@ -118,7 +119,8 @@ export class ValueTypeListProxyMaterialized<
 
   override get(index: Integer): T {
     const val = this.list[index.toJSNumber()];
-    if (val === undefined) throw new Error("Index out of bounds");
+    if (val === undefined)
+      throw new Error(localize("message.error.values.index-out-of-bounds"));
     return val;
   }
 
@@ -221,7 +223,7 @@ export class ValueTypeListProxyAppend<
     } else if (i === listLength) {
       return this.value;
     }
-    throw new Error("Index out of bounds");
+    throw new Error(localize("message.error.values.index-out-of-bounds"));
   }
 
   override getOrDefault(index: Integer, backup: T): T {
@@ -318,7 +320,7 @@ export class ValueTypeListProxyConcat<
       }
       i -= currentLength;
     }
-    throw new Error("Index out of bounds");
+    throw new Error(localize("message.error.values.index-out-of-bounds"));
   }
 
   override getOrDefault(index: Integer, backup: T): T {
@@ -354,7 +356,10 @@ export class ValueTypeListProxyConcat<
 
   override getSignatureNode(): ParsedSignature {
     const sig = this.lists[0]?.getSignatureNode();
-    if (!sig) throw new Error("Concat proxy has no lists");
+    if (!sig)
+      throw new Error(
+        localize("message.error.values.concat-proxy-has-no-lists")
+      );
     return sig;
   }
 }
@@ -378,7 +383,9 @@ export class ValueTypeListProxyLazyBuilt<
   }
 
   override valueOf(): T[] {
-    throw new Error("Cannot materialize infinite list");
+    throw new Error(
+      localize("message.error.values.cannot-materialize-infinite-list")
+    );
   }
 
   override append(element: T): iArray<T, T> {
@@ -388,25 +395,31 @@ export class ValueTypeListProxyLazyBuilt<
   override some(
     _fn: (value: T, index: number, array: T[]) => unknown
   ): iBoolean {
-    throw new Error("Cannot call some on infinite list");
+    throw new Error(
+      localize("message.error.values.cannot-call-some-on-infinite-list")
+    );
   }
 
   override every(
     _fn: (value: T, index: number, array: T[]) => unknown
   ): iBoolean {
-    throw new Error("Cannot call every on infinite list");
+    throw new Error(
+      localize("message.error.values.cannot-call-every-on-infinite-list")
+    );
   }
 
   override map<U extends IntegratedValue>(
     _mapOp: Operator<T, U>
   ): iArray<any, U> {
-    throw new Error("Not implemented");
+    throw new Error(localize("message.error.values.not-implemented"));
   }
 
   override filter(
     _fn: (value: T, index: number, array: T[]) => unknown
   ): iArray<T, T> {
-    throw new Error("Cannot filter infinite list");
+    throw new Error(
+      localize("message.error.values.cannot-filter-infinite-list")
+    );
   }
 
   override size(): Integer {
@@ -428,7 +441,9 @@ export class ValueTypeListProxyLazyBuilt<
   }
 
   override includes(_element: T): iBoolean {
-    throw new Error("Cannot call includes on infinite list");
+    throw new Error(
+      localize("message.error.values.cannot-call-includes-on-infinite-list")
+    );
   }
 
   override concat(arr: iArray<T, T>): iArray<T, T> {
@@ -514,7 +529,8 @@ export class ValueTypeListProxyNbtKeys extends ValueTypeListProxyBase<
 
   override get(index: Integer): iString {
     const val = this.valueOf()[index.toJSNumber()];
-    if (val === undefined) throw new Error("Index out of bounds");
+    if (val === undefined)
+      throw new Error(localize("message.error.values.index-out-of-bounds"));
     return val;
   }
 
@@ -622,7 +638,8 @@ export class ValueTypeListProxyNbtValueListByte extends ValueTypeListProxyBase<
 
   override get(index: Integer): Integer {
     const val = this.getByteArray()[index.toJSNumber()];
-    if (val === undefined) throw new Error("Index out of bounds");
+    if (val === undefined)
+      throw new Error(localize("message.error.values.index-out-of-bounds"));
     return val;
   }
 
@@ -731,7 +748,8 @@ export class ValueTypeListProxyNbtValueListInt extends ValueTypeListProxyBase<
 
   override get(index: Integer): Integer {
     const val = this.getIntArray()[index.toJSNumber()];
-    if (val === undefined) throw new Error("Index out of bounds");
+    if (val === undefined)
+      throw new Error(localize("message.error.values.index-out-of-bounds"));
     return val;
   }
 
@@ -840,7 +858,8 @@ export class ValueTypeListProxyNbtValueListTag extends ValueTypeListProxyBase<
 
   override get(index: Integer): Tag<any> {
     const val = this.getListTag()[index.toJSNumber()];
-    if (val === undefined) throw new Error("Index out of bounds");
+    if (val === undefined)
+      throw new Error(localize("message.error.values.index-out-of-bounds"));
     return val;
   }
 
@@ -910,7 +929,9 @@ export class ValueTypeListProxyOperatorMapped<
   }
 
   override append(_element: I): iArray<I, O> {
-    throw new Error("Append not supported on Mapped proxy");
+    throw new Error(
+      localize("message.error.values.append-not-supported-on-mapped-proxy")
+    );
   }
 
   override some(
@@ -964,7 +985,9 @@ export class ValueTypeListProxyOperatorMapped<
   }
 
   override concat(_arr: iArray<I, O>): iArray<I, O> {
-    throw new Error("Concat not supported on Mapped proxy");
+    throw new Error(
+      localize("message.error.values.concat-not-supported-on-mapped-proxy")
+    );
   }
 
   override slice(start: Integer, end?: Integer): iArrayEager<O, O> {
@@ -1118,7 +1141,11 @@ export class ValueTypeListProxyFactories {
       },
       deserialize: (serialized: Tag<any>) => {
         if (!(serialized instanceof CompoundTag)) {
-          throw new Error("Cannot deserialize lazybuilt: not a CompoundTag");
+          throw new Error(
+            localize(
+              "message.error.values.cannot-deserialize-lazybuilt-not-a-compoundtag"
+            )
+          );
         }
         const compound = serialized as CompoundTag;
         const valueTypeNode = compound.get(new iString("valueType"));
@@ -1219,7 +1246,11 @@ export class ValueTypeListProxyFactories {
       },
       deserialize: (serialized: Tag<any>) => {
         if (!(serialized instanceof CompoundTag)) {
-          throw new Error("Cannot deserialize mapped: not a CompoundTag");
+          throw new Error(
+            localize(
+              "message.error.values.cannot-deserialize-mapped-not-a-compoundtag"
+            )
+          );
         }
         const compound = serialized as CompoundTag;
         const operatorNode = compound.get(new iString("operator"));
@@ -1237,7 +1268,10 @@ export class ValueTypeListProxyFactories {
     const factory = this.REGISTRY.get(name);
     if (!factory) {
       throw new Error(
-        `No serialization factory exists for the list proxy type name '${name}'.`
+        localize(
+          "message.error.values.no-serialization-factory-exists-for-the-list-proxy-t",
+          name
+        )
       );
     }
     const serialized = factory.serialize(proxy);
@@ -1249,18 +1283,27 @@ export class ValueTypeListProxyFactories {
 
   public static deserialize(value: Tag<any>): IValueTypeListProxy<any, any> {
     if (!(value instanceof CompoundTag)) {
-      throw new Error("Could not deserialize list proxy: not a CompoundTag");
+      throw new Error(
+        localize(
+          "message.error.values.could-not-deserialize-list-proxy-not-a-compoundtag"
+        )
+      );
     }
     const nameNode = value.get(new iString("proxyName"));
     if (!(nameNode instanceof StringTag))
-      throw new Error("proxyName missing or not a string");
+      throw new Error(
+        localize("message.error.values.proxyname-missing-or-not-a-string")
+      );
     const name = nameNode.valueOf().valueOf();
 
     const actualValue = value.get(new iString("serialized"));
     const factory = this.REGISTRY.get(name);
     if (!factory) {
       throw new Error(
-        `No deserialization factory exists for the list proxy type name '${name}'.`
+        localize(
+          "message.error.values.no-deserialization-factory-exists-for-the-list-proxy",
+          name
+        )
       );
     }
     return factory.deserialize(actualValue);

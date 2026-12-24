@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { Tag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/Tag";
 import { iBoolean } from "lib/IntegratedDynamicsClasses/typeWrappers/iBoolean";
 import { Integer } from "lib/JavaNumberClasses/Integer";
@@ -59,7 +60,12 @@ export class ValueHelpers {
         )
       );
     }
-    throw new Error(`Cannot serialize value of type ${value.constructor.name}`);
+    throw new Error(
+      localize(
+        "message.error.values.cannot-serialize-value-of-type-s",
+        value.constructor.name
+      )
+    );
   }
 
   public static deserializeRaw(
@@ -122,7 +128,12 @@ export class ValueHelpers {
         return new iArrayEager([]);
       }
       default:
-        throw new Error(`Cannot deserialize value of type ${typeName}`);
+        throw new Error(
+          localize(
+            "message.error.values.cannot-deserialize-value-of-type-s",
+            typeName
+          )
+        );
     }
   }
 
@@ -141,7 +152,10 @@ export class ValueHelpers {
     if (value instanceof iArrayEager) return "integrateddynamics:list";
     if (value instanceof Tag) return "integrateddynamics:nbt";
     throw new Error(
-      `Cannot get type name for value of type ${value.constructor.name}`
+      localize(
+        "message.error.values.cannot-get-type-name-for-value-of-type-s",
+        value.constructor.name
+      )
     );
   }
 }

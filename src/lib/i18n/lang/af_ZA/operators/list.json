@@ -1,0 +1,1827 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "list": {
+          "name": {
+            "rawString": "Lys",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Lys {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "list": {
+        "append": {
+          "displayName": {
+            "rawString": "Voeg by",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Voeg die gegewe item by die gegewe lys.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["append", "listAppend", "list_append"],
+            "entries": {
+              "append": {
+                "rawString": "voeg by",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listAppend": {
+                "rawString": "{listAppend}",
+                "tokens": {
+                  "listAppend": "listAppend"
+                },
+                "method": "machine"
+              },
+              "list_append": {
+                "rawString": "{list_append}",
+                "tokens": {
+                  "list_append": "list_append"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["append", "list append"],
+            "entries": {
+              "append": {
+                "rawString": "voeg by",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list append": {
+                "rawString": "lys voeg by",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "concat": {
+          "displayName": {
+            "rawString": "Saamvoeg",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Voj die twee lyste aan mekaar.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listConcat",
+              "list_concat",
+              "listConcatenate",
+              "list_concatenate"
+            ],
+            "entries": {
+              "listConcat": {
+                "rawString": "{listConcat}",
+                "tokens": {
+                  "listConcat": "listConcat"
+                },
+                "method": "machine"
+              },
+              "list_concat": {
+                "rawString": "{list_concat}",
+                "tokens": {
+                  "list_concat": "list_concat"
+                },
+                "method": "machine"
+              },
+              "listConcatenate": {
+                "rawString": "{listConcatenate}",
+                "tokens": {
+                  "listConcatenate": "listConcatenate"
+                },
+                "method": "machine"
+              },
+              "list_concatenate": {
+                "rawString": "{list_concatenate}",
+                "tokens": {
+                  "list_concatenate": "list_concatenate"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list concat"],
+            "entries": {
+              "list concat": {
+                "rawString": "lys saamvoeg",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Result"],
+            "entries": {
+              "List1": {
+                "rawString": "Lys1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "Lys2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "Bevat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "As die lys die gegewe element bevat.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["lcontains", "listContains", "list_contains"],
+            "entries": {
+              "lcontains": {
+                "rawString": "lcontains",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listContains": {
+                "rawString": "{listContains}",
+                "tokens": {
+                  "listContains": "listContains"
+                },
+                "method": "machine"
+              },
+              "list_contains": {
+                "rawString": "{list_contains}",
+                "tokens": {
+                  "list_contains": "list_contains"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains", "list contains"],
+            "entries": {
+              "contains": {
+                "rawString": "bevat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list contains": {
+                "rawString": "lys bevat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Contains": {
+                "rawString": "Bevat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "contains_p": {
+          "displayName": {
+            "rawString": "Bevat Predikaat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "As ten minste een van die elemente van die lys waar teruggee vir die gegewe predikaat.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "containsP",
+              "containsPredicate",
+              "listContainsP",
+              "listContainsPredicate",
+              "contains_p",
+              "contains_predicate",
+              "list_contains_p",
+              "list_contains_predicate",
+              "listContains_p"
+            ],
+            "entries": {
+              "containsP": {
+                "rawString": "{containsP}",
+                "tokens": {
+                  "containsP": "containsP"
+                },
+                "method": "machine"
+              },
+              "containsPredicate": {
+                "rawString": "{containsPredicate}",
+                "tokens": {
+                  "containsPredicate": "containsPredicate"
+                },
+                "method": "machine"
+              },
+              "listContainsP": {
+                "rawString": "{listContainsP}",
+                "tokens": {
+                  "listContainsP": "listContainsP"
+                },
+                "method": "machine"
+              },
+              "listContainsPredicate": {
+                "rawString": "{listContainsPredicate}",
+                "tokens": {
+                  "listContainsPredicate": "listContainsPredicate"
+                },
+                "method": "machine"
+              },
+              "contains_p": {
+                "rawString": "{contains_p}",
+                "tokens": {
+                  "contains_p": "contains_p"
+                },
+                "method": "machine"
+              },
+              "contains_predicate": {
+                "rawString": "{bevat_predikaat}",
+                "tokens": {
+                  "bevat_predikaat": "bevat_predikaat"
+                },
+                "method": "machine"
+              },
+              "list_contains_p": {
+                "rawString": "{lys_bevat_p}",
+                "tokens": {
+                  "lys_bevat_p": "lys_bevat_p"
+                },
+                "method": "machine"
+              },
+              "list_contains_predicate": {
+                "rawString": "{lys_bevat_predikaat}",
+                "tokens": {
+                  "lys_bevat_predikaat": "lys_bevat_predikaat"
+                },
+                "method": "machine"
+              },
+              "listContains_p": {
+                "rawString": "{lysBevat_p}",
+                "tokens": {
+                  "lysBevat_p": "lysBevat_p"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains predicate", "list contains predicate"],
+            "entries": {
+              "contains predicate": {
+                "rawString": "bevat predikaat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list contains predicate": {
+                "rawString": "lys bevat predikaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Predicate": {
+                "rawString": "Predikaat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Contains": {
+                "rawString": "Bevat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "count": {
+          "displayName": {
+            "rawString": "Tel",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die aantal kere wat die gegewe element in die lys gevind word.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["count", "listCount", "list_count"],
+            "entries": {
+              "count": {
+                "rawString": "tel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listCount": {
+                "rawString": "{lysTel}",
+                "tokens": {
+                  "lysTel": "lysTel"
+                },
+                "method": "machine"
+              },
+              "list_count": {
+                "rawString": "{lys_tel}",
+                "tokens": {
+                  "lys_tel": "lys_tel"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["count", "list count"],
+            "entries": {
+              "count": {
+                "rawString": "tel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list count": {
+                "rawString": "lys tel",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Count": {
+                "rawString": "Tel",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "count_p": {
+          "displayName": {
+            "rawString": "Tel Predikaat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die aantal kere wat die gegewe predikaat waar teruggee vir die elemente in die lys.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "countP",
+              "listCountP",
+              "listCountPredicate",
+              "count_p",
+              "list_count_p",
+              "list_count_predicate",
+              "listCount_p"
+            ],
+            "entries": {
+              "countP": {
+                "rawString": "{telP}",
+                "tokens": {
+                  "telP": "telP"
+                },
+                "method": "machine"
+              },
+              "listCountP": {
+                "rawString": "{lysTelP}",
+                "tokens": {
+                  "lysTelP": "lysTelP"
+                },
+                "method": "machine"
+              },
+              "listCountPredicate": {
+                "rawString": "{lysTelPredikaat}",
+                "tokens": {
+                  "lysTelPredikaat": "lysTelPredikaat"
+                },
+                "method": "machine"
+              },
+              "count_p": {
+                "rawString": "{tel_p}",
+                "tokens": {
+                  "tel_p": "tel_p"
+                },
+                "method": "machine"
+              },
+              "list_count_p": {
+                "rawString": "{lys_tel_p}",
+                "tokens": {
+                  "lys_tel_p": "lys_tel_p"
+                },
+                "method": "machine"
+              },
+              "list_count_predicate": {
+                "rawString": "{lys_tel_predikaat}",
+                "tokens": {
+                  "lys_tel_predikaat": "lys_tel_predikaat"
+                },
+                "method": "machine"
+              },
+              "listCount_p": {
+                "rawString": "{lysTel_p}",
+                "tokens": {
+                  "lysTel_p": "lysTel_p"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "count predicate",
+              "list count predicate",
+              "lystelling-predikaat",
+              "lystelling predikaat",
+              "lys telling predikaat"
+            ],
+            "entries": {
+              "count predicate": {
+                "rawString": "tel predikaat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list count predicate": {
+                "rawString": "lys tel predikaat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "lystelling-predikaat": {
+                "rawString": "lystelling-predikaat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "lystelling predikaat": {
+                "rawString": "lystelling predikaat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "lys telling predikaat": {
+                "rawString": "lys telling predikaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Predicate": {
+                "rawString": "Predikaat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Count": {
+                "rawString": "Tel",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "empty": {
+          "displayName": {
+            "rawString": "Leeg",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "As die lys leeg is",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "empty",
+              "listEmpty",
+              "listIsEmpty",
+              "isEmpty",
+              "list_empty",
+              "list_is_empty",
+              "is_empty"
+            ],
+            "entries": {
+              "empty": {
+                "rawString": "leeg",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listEmpty": {
+                "rawString": "{listEmpty}",
+                "tokens": {
+                  "listEmpty": "listEmpty"
+                },
+                "method": "machine"
+              },
+              "listIsEmpty": {
+                "rawString": "{listIsEmpty}",
+                "tokens": {
+                  "listIsEmpty": "listIsEmpty"
+                },
+                "method": "machine"
+              },
+              "isEmpty": {
+                "rawString": "{isEmpty}",
+                "tokens": {
+                  "isEmpty": "isEmpty"
+                },
+                "method": "machine"
+              },
+              "list_empty": {
+                "rawString": "{list_empty}",
+                "tokens": {
+                  "list_empty": "list_empty"
+                },
+                "method": "machine"
+              },
+              "list_is_empty": {
+                "rawString": "{list_is_empty}",
+                "tokens": {
+                  "list_is_empty": "list_is_empty"
+                },
+                "method": "machine"
+              },
+              "is_empty": {
+                "rawString": "{is_empty}",
+                "tokens": {
+                  "is_empty": "is_empty"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["empty", "list empty"],
+            "entries": {
+              "empty": {
+                "rawString": "leeg",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list empty": {
+                "rawString": "lys leeg",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Empty"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Empty": {
+                "rawString": "Leeg",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "equals_multiset": {
+          "displayName": {
+            "rawString": "Lys Gelyk (Multiset)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsMultiset",
+              "listEqualsMultiset",
+              "equals_multiset",
+              "list_equals_multiset",
+              "listEquals_multiset",
+              "=multiset="
+            ],
+            "entries": {
+              "equalsMultiset": {
+                "rawString": "{equalsMultiset}",
+                "tokens": {
+                  "equalsMultiset": "equalsMultiset"
+                },
+                "method": "machine"
+              },
+              "listEqualsMultiset": {
+                "rawString": "{listEqualsMultiset}",
+                "tokens": {
+                  "listEqualsMultiset": "listEqualsMultiset"
+                },
+                "method": "machine"
+              },
+              "equals_multiset": {
+                "rawString": "{equals_multiset}",
+                "tokens": {
+                  "equals_multiset": "equals_multiset"
+                },
+                "method": "machine"
+              },
+              "list_equals_multiset": {
+                "rawString": "{list_equals_multiset}",
+                "tokens": {
+                  "list_equals_multiset": "list_equals_multiset"
+                },
+                "method": "machine"
+              },
+              "listEquals_multiset": {
+                "rawString": "{listEquals_multiset}",
+                "tokens": {
+                  "listEquals_multiset": "listEquals_multiset"
+                },
+                "method": "machine"
+              },
+              "=multiset=": {
+                "rawString": "=multiset=",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (multiset)", "list list equals (multiset)"],
+            "entries": {
+              "list equals (multiset)": {
+                "rawString": "lys gelyk (multiset)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list list equals (multiset)": {
+                "rawString": "lys lys gelyk (multiset)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": {
+                "rawString": "List1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "List2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equal": {
+                "rawString": "Gelyk",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "equals_set": {
+          "displayName": {
+            "rawString": "Lys Gelyk (Set)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsSet",
+              "listEqualsSet",
+              "equals_set",
+              "list_equals_set",
+              "listEquals_set",
+              "=set="
+            ],
+            "entries": {
+              "equalsSet": {
+                "rawString": "{equalsSet}",
+                "tokens": {
+                  "equalsSet": "equalsSet"
+                },
+                "method": "machine"
+              },
+              "listEqualsSet": {
+                "rawString": "{listEqualsSet}",
+                "tokens": {
+                  "listEqualsSet": "listEqualsSet"
+                },
+                "method": "machine"
+              },
+              "equals_set": {
+                "rawString": "{equals_set}",
+                "tokens": {
+                  "equals_set": "equals_set"
+                },
+                "method": "machine"
+              },
+              "list_equals_set": {
+                "rawString": "{list_equals_set}",
+                "tokens": {
+                  "list_equals_set": "list_equals_set"
+                },
+                "method": "machine"
+              },
+              "listEquals_set": {
+                "rawString": "{listEquals_set}",
+                "tokens": {
+                  "listEquals_set": "listEquals_set"
+                },
+                "method": "machine"
+              },
+              "=set=": {
+                "rawString": "=set=",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (set)", "list list equals (set)"],
+            "entries": {
+              "list equals (set)": {
+                "rawString": "lys gelyk (set)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list list equals (set)": {
+                "rawString": "lys lys gelyk (set)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": {
+                "rawString": "List1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "List2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equal": {
+                "rawString": "Gelyk",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "get": {
+          "displayName": {
+            "rawString": "Kry",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Kry die liselement by die gegewe posisie, gooi 'n fout as die indeks buite grense is.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "get",
+              "listElement",
+              "listGet",
+              "list_element",
+              "list_get"
+            ],
+            "entries": {
+              "get": {
+                "rawString": "kry",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listElement": {
+                "rawString": "{listElement}",
+                "tokens": {
+                  "listElement": "listElement"
+                },
+                "method": "machine"
+              },
+              "listGet": {
+                "rawString": "{listGet}",
+                "tokens": {
+                  "listGet": "listGet"
+                },
+                "method": "machine"
+              },
+              "list_element": {
+                "rawString": "{list_element}",
+                "tokens": {
+                  "list_element": "list_element"
+                },
+                "method": "machine"
+              },
+              "list_get": {
+                "rawString": "{list_get}",
+                "tokens": {
+                  "list_get": "list_get"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get", "list get"],
+            "entries": {
+              "get": {
+                "rawString": "kry",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list get": {
+                "rawString": "lys kry",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Element"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Index": {
+                "rawString": "Indeks",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "get_or_default": {
+          "displayName": {
+            "rawString": "Kry Of Verstek",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Kry die lys-element veilig by die gegewe posisie; indien daardie element nie beskikbaar is nie, return die gegewe verstekwaarde.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "getOrDefault",
+              "listElementDefault",
+              "listGetOrDefault",
+              "get_or_default",
+              "list_element_default",
+              "list_get_or_default",
+              "listGet_or_default"
+            ],
+            "entries": {
+              "getOrDefault": {
+                "rawString": "{getOrDefault}",
+                "tokens": {
+                  "getOrDefault": "getOrDefault"
+                },
+                "method": "machine"
+              },
+              "listElementDefault": {
+                "rawString": "{listElementDefault}",
+                "tokens": {
+                  "listElementDefault": "listElementDefault"
+                },
+                "method": "machine"
+              },
+              "listGetOrDefault": {
+                "rawString": "{listGetOrDefault}",
+                "tokens": {
+                  "listGetOrDefault": "listGetOrDefault"
+                },
+                "method": "machine"
+              },
+              "get_or_default": {
+                "rawString": "{get_or_default}",
+                "tokens": {
+                  "get_or_default": "get_or_default"
+                },
+                "method": "machine"
+              },
+              "list_element_default": {
+                "rawString": "{list_element_default}",
+                "tokens": {
+                  "list_element_default": "list_element_default"
+                },
+                "method": "machine"
+              },
+              "list_get_or_default": {
+                "rawString": "{list_get_or_default}",
+                "tokens": {
+                  "list_get_or_default": "list_get_or_default"
+                },
+                "method": "machine"
+              },
+              "listGet_or_default": {
+                "rawString": "{listGet_or_default}",
+                "tokens": {
+                  "listGet_or_default": "listGet_or_default"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get or default", "list get or default"],
+            "entries": {
+              "get or default": {
+                "rawString": "kry of verstek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list get or default": {
+                "rawString": "lys kry of verstek",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Default", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Index": {
+                "rawString": "Indeks",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Default": {
+                "rawString": "Verstek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "head": {
+          "displayName": {
+            "rawString": "Kop",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Kry die eerste element van die gegewe lys.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["head", "listHead", "list_head"],
+            "entries": {
+              "head": {
+                "rawString": "head",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listHead": {
+                "rawString": "{listHead}",
+                "tokens": {
+                  "listHead": "listHead"
+                },
+                "method": "machine"
+              },
+              "list_head": {
+                "rawString": "{list_head}",
+                "tokens": {
+                  "list_head": "list_head"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["head", "list head"],
+            "entries": {
+              "head": {
+                "rawString": "kop",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list head": {
+                "rawString": "lys kop",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Head"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Head": {
+                "rawString": "Kop",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "intersection": {
+          "displayName": {
+            "rawString": "Snyding",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "intersection",
+              "listIntersection",
+              "list_intersection",
+              "∩"
+            ],
+            "entries": {
+              "intersection": {
+                "rawString": "snyding",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listIntersection": {
+                "rawString": "{listIntersection}",
+                "tokens": {
+                  "listIntersection": "listIntersection"
+                },
+                "method": "machine"
+              },
+              "list_intersection": {
+                "rawString": "{list_intersection}",
+                "tokens": {
+                  "list_intersection": "list_intersection"
+                },
+                "method": "machine"
+              },
+              "∩": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["intersection", "list intersection"],
+            "entries": {
+              "intersection": {
+                "rawString": "snyding",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list intersection": {
+                "rawString": "lys snyding",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Intersection"],
+            "entries": {
+              "List1": {
+                "rawString": "List1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "List2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Intersection": {
+                "rawString": "Snyding",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lazybuilt": {
+          "displayName": {
+            "rawString": "Luiaard Lysbouer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Bou 'n lys lui op deur 'n startwaarde te gebruik en 'n operateur wat op die vorige element toegepas word om 'n volgende element te verkry.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "anyLazyBuilt",
+              "lazybuilt",
+              "listLazybuilt",
+              "any_lazy_built",
+              "list_lazybuilt"
+            ],
+            "entries": {
+              "anyLazyBuilt": {
+                "rawString": "{anyLazyBuilt}",
+                "tokens": {
+                  "anyLazyBuilt": "anyLazyBuilt"
+                },
+                "method": "machine"
+              },
+              "lazybuilt": {
+                "rawString": "lazybuilt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listLazybuilt": {
+                "rawString": "{listLazybuilt}",
+                "tokens": {
+                  "listLazybuilt": "listLazybuilt"
+                },
+                "method": "machine"
+              },
+              "any_lazy_built": {
+                "rawString": "{any_lazy_built}",
+                "tokens": {
+                  "any_lazy_built": "any_lazy_built"
+                },
+                "method": "machine"
+              },
+              "list_lazybuilt": {
+                "rawString": "{list_lazybuilt}",
+                "tokens": {
+                  "list_lazybuilt": "list_lazybuilt"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "lazy list builder",
+              "luiaard lys bouer",
+              "list lazy list builder",
+              "lys luiaard lys bouer",
+              "lys lui lys bouer"
+            ],
+            "entries": {
+              "lazy list builder": {
+                "rawString": "luiaard lysbouer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "luiaard lys bouer": {
+                "rawString": "luiaard lys bouer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list lazy list builder": {
+                "rawString": "lys luiaard lysbouer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "lys luiaard lys bouer": {
+                "rawString": "lys luiaard lys bouer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "lys lui lys bouer": {
+                "rawString": "lys lui lys bouer",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "Generator", "List"],
+            "entries": {
+              "Start": {
+                "rawString": "Begin",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Generator": {
+                "rawString": "Generator",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "Lengte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die lengte van die gegewe lys",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["listLength", "list_length"],
+            "entries": {
+              "listLength": {
+                "rawString": "{listLength}",
+                "tokens": {
+                  "listLength": "listLength"
+                },
+                "method": "machine"
+              },
+              "list_length": {
+                "rawString": "{list_length}",
+                "tokens": {
+                  "list_length": "list_length"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list length"],
+            "entries": {
+              "list length": {
+                "rawString": "lys lengte",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Length"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Length": {
+                "rawString": "Lengte",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "notempty": {
+          "displayName": {
+            "rawString": "Nie Leeg nie",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "As die lys nie leeg is nie",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listIsNotEmpty",
+              "listNotEmpty",
+              "notEmpty",
+              "list_is_not_empty",
+              "list_not_empty"
+            ],
+            "entries": {
+              "listIsNotEmpty": {
+                "rawString": "{listIsNotEmpty}",
+                "tokens": {
+                  "listIsNotEmpty": "listIsNotEmpty"
+                },
+                "method": "machine"
+              },
+              "listNotEmpty": {
+                "rawString": "{listNotEmpty}",
+                "tokens": {
+                  "listNotEmpty": "listNotEmpty"
+                },
+                "method": "machine"
+              },
+              "notEmpty": {
+                "rawString": "{notEmpty}",
+                "tokens": {
+                  "notEmpty": "notEmpty"
+                },
+                "method": "machine"
+              },
+              "list_is_not_empty": {
+                "rawString": "{list_is_not_empty}",
+                "tokens": {
+                  "list_is_not_empty": "list_is_not_empty"
+                },
+                "method": "machine"
+              },
+              "list_not_empty": {
+                "rawString": "{list_not_empty}",
+                "tokens": {
+                  "list_not_empty": "list_not_empty"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["not empty", "list not empty"],
+            "entries": {
+              "not empty": {
+                "rawString": "nie leeg nie",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list not empty": {
+                "rawString": "lys nie leeg nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Not Empty"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Not Empty": {
+                "rawString": "Nie Leeg nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "slice": {
+          "displayName": {
+            "rawString": "Sny",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Neem 'n subversameling van die gegewe lys vanaf die gegewe indeks (inklusief) tot die gegewe indeks (eksklusief).",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["listSlice", "slice", "list_slice"],
+            "entries": {
+              "listSlice": {
+                "rawString": "{listSlice}",
+                "tokens": {
+                  "listSlice": "listSlice"
+                },
+                "method": "machine"
+              },
+              "slice": {
+                "rawString": "slice",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_slice": {
+                "rawString": "{list_slice}",
+                "tokens": {
+                  "list_slice": "list_slice"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["slice", "sny", "list slice"],
+            "entries": {
+              "slice": {
+                "rawString": "slice",
+                "tokens": {},
+                "method": "machine"
+              },
+              "sny": {
+                "rawString": "sny",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list slice": {
+                "rawString": "lys sny",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Start", "End", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Start": {
+                "rawString": "Begin",
+                "tokens": {},
+                "method": "machine"
+              },
+              "End": {
+                "rawString": "Einde",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "tail": {
+          "displayName": {
+            "rawString": "Agterkant",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Verwyder die eerste element uit die lys.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["listTail", "tail", "list_tail"],
+            "entries": {
+              "listTail": {
+                "rawString": "{listTail}",
+                "tokens": {
+                  "listTail": "listTail"
+                },
+                "method": "machine"
+              },
+              "tail": {
+                "rawString": "agterkant",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_tail": {
+                "rawString": "{list_tail}",
+                "tokens": {
+                  "list_tail": "list_tail"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["tail", "list tail"],
+            "entries": {
+              "tail": {
+                "rawString": "agterkant",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list tail": {
+                "rawString": "lys agterkant",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Tail"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Tail": {
+                "rawString": "Agterkant",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "uniq": {
+          "displayName": {
+            "rawString": "Uniek",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Ontduplikeer alle elemente in die lys.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listUniq",
+              "listUnique",
+              "uniq",
+              "list_uniq",
+              "list_unique"
+            ],
+            "entries": {
+              "listUniq": {
+                "rawString": "{listUniq}",
+                "tokens": {
+                  "listUniq": "listUniq"
+                },
+                "method": "machine"
+              },
+              "listUnique": {
+                "rawString": "{listUnique}",
+                "tokens": {
+                  "listUnique": "listUnique"
+                },
+                "method": "machine"
+              },
+              "uniq": {
+                "rawString": "uniq",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_uniq": {
+                "rawString": "{list_uniq}",
+                "tokens": {
+                  "list_uniq": "list_uniq"
+                },
+                "method": "machine"
+              },
+              "list_unique": {
+                "rawString": "{list_unique}",
+                "tokens": {
+                  "list_unique": "list_unique"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["uniq", "uniek", "list uniq"],
+            "entries": {
+              "uniq": {
+                "rawString": "uniq",
+                "tokens": {},
+                "method": "machine"
+              },
+              "uniek": {
+                "rawString": "uniek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list uniq": {
+                "rawString": "lys uniek",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "uniq_p": {
+          "displayName": {
+            "rawString": "Unieke Predikaat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Ontduplikeer alle elemente in die lys op grond van die gegewe vergelykingspredikaat.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listUniqP",
+              "listUniqPredicate",
+              "listUniquePredicate",
+              "uniqP",
+              "list_uniq_p",
+              "list_uniq_predicate",
+              "list_unique_predicate",
+              "listUniq_p",
+              "uniq_p"
+            ],
+            "entries": {
+              "listUniqP": {
+                "rawString": "{listUniqP}",
+                "tokens": {
+                  "listUniqP": "listUniqP"
+                },
+                "method": "machine"
+              },
+              "listUniqPredicate": {
+                "rawString": "{listUniqPredicate}",
+                "tokens": {
+                  "listUniqPredicate": "listUniqPredicate"
+                },
+                "method": "machine"
+              },
+              "listUniquePredicate": {
+                "rawString": "{listUniquePredicate}",
+                "tokens": {
+                  "listUniquePredicate": "listUniquePredicate"
+                },
+                "method": "machine"
+              },
+              "uniqP": {
+                "rawString": "{uniqP}",
+                "tokens": {
+                  "uniqP": "uniqP"
+                },
+                "method": "machine"
+              },
+              "list_uniq_p": {
+                "rawString": "{list_uniq_p}",
+                "tokens": {
+                  "list_uniq_p": "list_uniq_p"
+                },
+                "method": "machine"
+              },
+              "list_uniq_predicate": {
+                "rawString": "{list_uniq_predicate}",
+                "tokens": {
+                  "list_uniq_predicate": "list_uniq_predicate"
+                },
+                "method": "machine"
+              },
+              "list_unique_predicate": {
+                "rawString": "{list_unique_predicate}",
+                "tokens": {
+                  "list_unique_predicate": "list_unique_predicate"
+                },
+                "method": "machine"
+              },
+              "listUniq_p": {
+                "rawString": "{listUniq_p}",
+                "tokens": {
+                  "listUniq_p": "listUniq_p"
+                },
+                "method": "machine"
+              },
+              "uniq_p": {
+                "rawString": "{uniq_p}",
+                "tokens": {
+                  "uniq_p": "uniq_p"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["unique predicate", "list unique predicate"],
+            "entries": {
+              "unique predicate": {
+                "rawString": "unieke predikaat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list unique predicate": {
+                "rawString": "lys unieke predikaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Lys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Predicate": {
+                "rawString": "Predikaat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

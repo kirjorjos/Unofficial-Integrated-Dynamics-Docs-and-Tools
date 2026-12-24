@@ -1,0 +1,4964 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "itemstack": {
+          "name": {
+            "rawString": "Itemstack",
+            "tokens": {}
+          },
+          "basename": {
+            "rawString": "Item {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            }
+          }
+        }
+      },
+      "itemstack": {
+        "block": {
+          "displayName": {
+            "rawString": "Block",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The block from the given item",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemBlock",
+              "itemstackBlock",
+              "ItemstackBlock",
+              "item_block",
+              "itemstack_block"
+            ],
+            "entries": {
+              "itemBlock": {
+                "rawString": "{itemBlock}",
+                "tokens": {
+                  "itemBlock": "itemBlock"
+                }
+              },
+              "itemstackBlock": {
+                "rawString": "{itemstackBlock}",
+                "tokens": {
+                  "itemstackBlock": "itemstackBlock"
+                }
+              },
+              "ItemstackBlock": {
+                "rawString": "{ItemstackBlock}",
+                "tokens": {
+                  "ItemstackBlock": "ItemstackBlock"
+                }
+              },
+              "item_block": {
+                "rawString": "{item_block}",
+                "tokens": {
+                  "item_block": "item_block"
+                }
+              },
+              "itemstack_block": {
+                "rawString": "{itemstack_block}",
+                "tokens": {
+                  "itemstack_block": "itemstack_block"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item block", "itemstack block"],
+            "entries": {
+              "item block": {
+                "rawString": "item block",
+                "tokens": {}
+              },
+              "itemstack block": {
+                "rawString": "itemstack block",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Block"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Block": {
+                "rawString": "Block",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "burntime": {
+          "displayName": {
+            "rawString": "Fuel Burn Time",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The fuel burn time in ticks of the given item",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "burntime",
+              "fuelBurnTime",
+              "itemFuelBurnTime",
+              "itemstackBurntime",
+              "itemstackBurnTime",
+              "ItemstackFuelburntime",
+              "fuel_burn_time",
+              "item_fuel_burn_time",
+              "itemstack_burn_time",
+              "itemstack_burntime",
+              "itemstack_fuelburntime"
+            ],
+            "entries": {
+              "burntime": {
+                "rawString": "burntime",
+                "tokens": {}
+              },
+              "fuelBurnTime": {
+                "rawString": "{fuelBurnTime}",
+                "tokens": {
+                  "fuelBurnTime": "fuelBurnTime"
+                }
+              },
+              "itemFuelBurnTime": {
+                "rawString": "{itemFuelBurnTime}",
+                "tokens": {
+                  "itemFuelBurnTime": "itemFuelBurnTime"
+                }
+              },
+              "itemstackBurntime": {
+                "rawString": "{itemstackBurntime}",
+                "tokens": {
+                  "itemstackBurntime": "itemstackBurntime"
+                }
+              },
+              "itemstackBurnTime": {
+                "rawString": "{itemstackBurnTime}",
+                "tokens": {
+                  "itemstackBurnTime": "itemstackBurnTime"
+                }
+              },
+              "ItemstackFuelburntime": {
+                "rawString": "{ItemstackFuelburntime}",
+                "tokens": {
+                  "ItemstackFuelburntime": "ItemstackFuelburntime"
+                }
+              },
+              "fuel_burn_time": {
+                "rawString": "{fuel_burn_time}",
+                "tokens": {
+                  "fuel_burn_time": "fuel_burn_time"
+                }
+              },
+              "item_fuel_burn_time": {
+                "rawString": "{item_fuel_burn_time}",
+                "tokens": {
+                  "item_fuel_burn_time": "item_fuel_burn_time"
+                }
+              },
+              "itemstack_burn_time": {
+                "rawString": "{itemstack_burn_time}",
+                "tokens": {
+                  "itemstack_burn_time": "itemstack_burn_time"
+                }
+              },
+              "itemstack_burntime": {
+                "rawString": "{itemstack_burntime}",
+                "tokens": {
+                  "itemstack_burntime": "itemstack_burntime"
+                }
+              },
+              "itemstack_fuelburntime": {
+                "rawString": "{itemstack_fuelburntime}",
+                "tokens": {
+                  "itemstack_fuelburntime": "itemstack_fuelburntime"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item fuel burn time",
+              "itemstack fuel burn time",
+              "fuel burn time"
+            ],
+            "entries": {
+              "item fuel burn time": {
+                "rawString": "item fuel burn time",
+                "tokens": {}
+              },
+              "itemstack fuel burn time": {
+                "rawString": "itemstack fuel burn time",
+                "tokens": {}
+              },
+              "fuel burn time": {
+                "rawString": "fuel burn time",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Fuel"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Fuel": {
+                "rawString": "Fuel",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "canburn": {
+          "displayName": {
+            "rawString": "Is Fuel",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the given item can be used as fuel",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "canburn",
+              "canBurn",
+              "isFuel",
+              "itemCanBurn",
+              "itemIsFuel",
+              "itemstackCanburn",
+              "itemstackCanBurn",
+              "ItemstackCanburn",
+              "can_burn",
+              "is_fuel",
+              "item_can_burn",
+              "item_is_fuel",
+              "itemstack_can_burn",
+              "itemstack_canburn"
+            ],
+            "entries": {
+              "canburn": {
+                "rawString": "canburn",
+                "tokens": {}
+              },
+              "canBurn": {
+                "rawString": "{canBurn}",
+                "tokens": {
+                  "canBurn": "canBurn"
+                }
+              },
+              "isFuel": {
+                "rawString": "{isFuel}",
+                "tokens": {
+                  "isFuel": "isFuel"
+                }
+              },
+              "itemCanBurn": {
+                "rawString": "{itemCanBurn}",
+                "tokens": {
+                  "itemCanBurn": "itemCanBurn"
+                }
+              },
+              "itemIsFuel": {
+                "rawString": "{itemIsFuel}",
+                "tokens": {
+                  "itemIsFuel": "itemIsFuel"
+                }
+              },
+              "itemstackCanburn": {
+                "rawString": "{itemstackCanburn}",
+                "tokens": {
+                  "itemstackCanburn": "itemstackCanburn"
+                }
+              },
+              "itemstackCanBurn": {
+                "rawString": "{itemstackCanBurn}",
+                "tokens": {
+                  "itemstackCanBurn": "itemstackCanBurn"
+                }
+              },
+              "ItemstackCanburn": {
+                "rawString": "{ItemstackCanburn}",
+                "tokens": {
+                  "ItemstackCanburn": "ItemstackCanburn"
+                }
+              },
+              "can_burn": {
+                "rawString": "{can_burn}",
+                "tokens": {
+                  "can_burn": "can_burn"
+                }
+              },
+              "is_fuel": {
+                "rawString": "{is_fuel}",
+                "tokens": {
+                  "is_fuel": "is_fuel"
+                }
+              },
+              "item_can_burn": {
+                "rawString": "{item_can_burn}",
+                "tokens": {
+                  "item_can_burn": "item_can_burn"
+                }
+              },
+              "item_is_fuel": {
+                "rawString": "{item_is_fuel}",
+                "tokens": {
+                  "item_is_fuel": "item_is_fuel"
+                }
+              },
+              "itemstack_can_burn": {
+                "rawString": "{itemstack_can_burn}",
+                "tokens": {
+                  "itemstack_can_burn": "itemstack_can_burn"
+                }
+              },
+              "itemstack_canburn": {
+                "rawString": "{itemstack_canburn}",
+                "tokens": {
+                  "itemstack_canburn": "itemstack_canburn"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item is fuel", "itemstack is fuel", "is fuel"],
+            "entries": {
+              "item is fuel": {
+                "rawString": "item is fuel",
+                "tokens": {}
+              },
+              "itemstack is fuel": {
+                "rawString": "itemstack is fuel",
+                "tokens": {}
+              },
+              "is fuel": {
+                "rawString": "is fuel",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Can Burn"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Can Burn": {
+                "rawString": "Can Burn",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "canharvest": {
+          "displayName": {
+            "rawString": "Can Harvest",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the item can harvest the given block",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "canharvest",
+              "canHarvestBlock",
+              "itemstackCanharvest",
+              "itemstackCanHarvest",
+              "itemstackCanHarvestBlock",
+              "ItemstackCanHarvestBlock",
+              "can_harvest_block",
+              "itemstack_can_harvest",
+              "itemstack_can_harvest_block",
+              "itemstack_canharvest"
+            ],
+            "entries": {
+              "canharvest": {
+                "rawString": "canharvest",
+                "tokens": {}
+              },
+              "canHarvestBlock": {
+                "rawString": "{canHarvestBlock}",
+                "tokens": {
+                  "canHarvestBlock": "canHarvestBlock"
+                }
+              },
+              "itemstackCanharvest": {
+                "rawString": "{itemstackCanharvest}",
+                "tokens": {
+                  "itemstackCanharvest": "itemstackCanharvest"
+                }
+              },
+              "itemstackCanHarvest": {
+                "rawString": "{itemstackCanHarvest}",
+                "tokens": {
+                  "itemstackCanHarvest": "itemstackCanHarvest"
+                }
+              },
+              "itemstackCanHarvestBlock": {
+                "rawString": "{itemstackCanHarvestBlock}",
+                "tokens": {
+                  "itemstackCanHarvestBlock": "itemstackCanHarvestBlock"
+                }
+              },
+              "ItemstackCanHarvestBlock": {
+                "rawString": "{ItemstackCanHarvestBlock}",
+                "tokens": {
+                  "ItemstackCanHarvestBlock": "ItemstackCanHarvestBlock"
+                }
+              },
+              "can_harvest_block": {
+                "rawString": "{can_harvest_block}",
+                "tokens": {
+                  "can_harvest_block": "can_harvest_block"
+                }
+              },
+              "itemstack_can_harvest": {
+                "rawString": "{itemstack_can_harvest}",
+                "tokens": {
+                  "itemstack_can_harvest": "itemstack_can_harvest"
+                }
+              },
+              "itemstack_can_harvest_block": {
+                "rawString": "{itemstack_can_harvest_block}",
+                "tokens": {
+                  "itemstack_can_harvest_block": "itemstack_can_harvest_block"
+                }
+              },
+              "itemstack_canharvest": {
+                "rawString": "{itemstack_canharvest}",
+                "tokens": {
+                  "itemstack_canharvest": "itemstack_canharvest"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item can harvest",
+              "itemstack can harvest",
+              "can harvest"
+            ],
+            "entries": {
+              "item can harvest": {
+                "rawString": "item can harvest",
+                "tokens": {}
+              },
+              "itemstack can harvest": {
+                "rawString": "itemstack can harvest",
+                "tokens": {}
+              },
+              "can harvest": {
+                "rawString": "can harvest",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Block", "Can Harvest"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Block": {
+                "rawString": "Block",
+                "tokens": {}
+              },
+              "Can Harvest": {
+                "rawString": "Can Harvest",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "damage": {
+          "displayName": {
+            "rawString": "Damage",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The current item damage",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "damage",
+              "itemstackDamage",
+              "ItemstackDamage",
+              "itemstack_damage"
+            ],
+            "entries": {
+              "damage": {
+                "rawString": "damage",
+                "tokens": {}
+              },
+              "itemstackDamage": {
+                "rawString": "{itemstackDamage}",
+                "tokens": {
+                  "itemstackDamage": "itemstackDamage"
+                }
+              },
+              "ItemstackDamage": {
+                "rawString": "{ItemstackDamage}",
+                "tokens": {
+                  "ItemstackDamage": "ItemstackDamage"
+                }
+              },
+              "itemstack_damage": {
+                "rawString": "{itemstack_damage}",
+                "tokens": {
+                  "itemstack_damage": "itemstack_damage"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item damage", "itemstack damage", "damage"],
+            "entries": {
+              "item damage": {
+                "rawString": "item damage",
+                "tokens": {}
+              },
+              "itemstack damage": {
+                "rawString": "itemstack damage",
+                "tokens": {}
+              },
+              "damage": {
+                "rawString": "damage",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Damage"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Damage": {
+                "rawString": "Damage",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "damageable": {
+          "displayName": {
+            "rawString": "Damageable",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the item can take damage.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "damageable",
+              "isDamageable",
+              "itemstackDamageable",
+              "itemstackIsDamageable",
+              "ItemstackIsdamageable",
+              "is_damageable",
+              "itemstack_damageable",
+              "itemstack_is_damageable",
+              "itemstack_isdamageable"
+            ],
+            "entries": {
+              "damageable": {
+                "rawString": "damageable",
+                "tokens": {}
+              },
+              "isDamageable": {
+                "rawString": "{isDamageable}",
+                "tokens": {
+                  "isDamageable": "isDamageable"
+                }
+              },
+              "itemstackDamageable": {
+                "rawString": "{itemstackDamageable}",
+                "tokens": {
+                  "itemstackDamageable": "itemstackDamageable"
+                }
+              },
+              "itemstackIsDamageable": {
+                "rawString": "{itemstackIsDamageable}",
+                "tokens": {
+                  "itemstackIsDamageable": "itemstackIsDamageable"
+                }
+              },
+              "ItemstackIsdamageable": {
+                "rawString": "{ItemstackIsdamageable}",
+                "tokens": {
+                  "ItemstackIsdamageable": "ItemstackIsdamageable"
+                }
+              },
+              "is_damageable": {
+                "rawString": "{is_damageable}",
+                "tokens": {
+                  "is_damageable": "is_damageable"
+                }
+              },
+              "itemstack_damageable": {
+                "rawString": "{itemstack_damageable}",
+                "tokens": {
+                  "itemstack_damageable": "itemstack_damageable"
+                }
+              },
+              "itemstack_is_damageable": {
+                "rawString": "{itemstack_is_damageable}",
+                "tokens": {
+                  "itemstack_is_damageable": "itemstack_is_damageable"
+                }
+              },
+              "itemstack_isdamageable": {
+                "rawString": "{itemstack_isdamageable}",
+                "tokens": {
+                  "itemstack_isdamageable": "itemstack_isdamageable"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item damageable", "itemstack damageable", "damageable"],
+            "entries": {
+              "item damageable": {
+                "rawString": "item damageable",
+                "tokens": {}
+              },
+              "itemstack damageable": {
+                "rawString": "itemstack damageable",
+                "tokens": {}
+              },
+              "damageable": {
+                "rawString": "damageable",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Damageable"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Damageable": {
+                "rawString": "Damageable",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "enchantable": {
+          "displayName": {
+            "rawString": "Enchantable",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the item can be enchanted",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "enchantable",
+              "itemstackEnchantable",
+              "itemstackIsEnchantable",
+              "ItemstackIsenchantable",
+              "itemstack_enchantable",
+              "itemstack_is_enchantable",
+              "itemstack_isenchantable"
+            ],
+            "entries": {
+              "enchantable": {
+                "rawString": "enchantable",
+                "tokens": {}
+              },
+              "itemstackEnchantable": {
+                "rawString": "{itemstackEnchantable}",
+                "tokens": {
+                  "itemstackEnchantable": "itemstackEnchantable"
+                }
+              },
+              "itemstackIsEnchantable": {
+                "rawString": "{itemstackIsEnchantable}",
+                "tokens": {
+                  "itemstackIsEnchantable": "itemstackIsEnchantable"
+                }
+              },
+              "ItemstackIsenchantable": {
+                "rawString": "{ItemstackIsenchantable}",
+                "tokens": {
+                  "ItemstackIsenchantable": "ItemstackIsenchantable"
+                }
+              },
+              "itemstack_enchantable": {
+                "rawString": "{itemstack_enchantable}",
+                "tokens": {
+                  "itemstack_enchantable": "itemstack_enchantable"
+                }
+              },
+              "itemstack_is_enchantable": {
+                "rawString": "{itemstack_is_enchantable}",
+                "tokens": {
+                  "itemstack_is_enchantable": "itemstack_is_enchantable"
+                }
+              },
+              "itemstack_isenchantable": {
+                "rawString": "{itemstack_isenchantable}",
+                "tokens": {
+                  "itemstack_isenchantable": "itemstack_isenchantable"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item enchantable",
+              "itemstack enchantable",
+              "enchantable"
+            ],
+            "entries": {
+              "item enchantable": {
+                "rawString": "item enchantable",
+                "tokens": {}
+              },
+              "itemstack enchantable": {
+                "rawString": "itemstack enchantable",
+                "tokens": {}
+              },
+              "enchantable": {
+                "rawString": "enchantable",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Enchantable"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Enchantable": {
+                "rawString": "Enchantable",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "enchanted": {
+          "displayName": {
+            "rawString": "Enchanted",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the item is enchanted",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "enchanted",
+              "isEnchanted",
+              "itemstackEnchanted",
+              "itemstackIsEnchanted",
+              "ItemstackIsenchanted",
+              "is_enchanted",
+              "itemstack_enchanted",
+              "itemstack_is_enchanted",
+              "itemstack_isenchanted"
+            ],
+            "entries": {
+              "enchanted": {
+                "rawString": "enchanted",
+                "tokens": {}
+              },
+              "isEnchanted": {
+                "rawString": "{isEnchanted}",
+                "tokens": {
+                  "isEnchanted": "isEnchanted"
+                }
+              },
+              "itemstackEnchanted": {
+                "rawString": "{itemstackEnchanted}",
+                "tokens": {
+                  "itemstackEnchanted": "itemstackEnchanted"
+                }
+              },
+              "itemstackIsEnchanted": {
+                "rawString": "{itemstackIsEnchanted}",
+                "tokens": {
+                  "itemstackIsEnchanted": "itemstackIsEnchanted"
+                }
+              },
+              "ItemstackIsenchanted": {
+                "rawString": "{ItemstackIsenchanted}",
+                "tokens": {
+                  "ItemstackIsenchanted": "ItemstackIsenchanted"
+                }
+              },
+              "is_enchanted": {
+                "rawString": "{is_enchanted}",
+                "tokens": {
+                  "is_enchanted": "is_enchanted"
+                }
+              },
+              "itemstack_enchanted": {
+                "rawString": "{itemstack_enchanted}",
+                "tokens": {
+                  "itemstack_enchanted": "itemstack_enchanted"
+                }
+              },
+              "itemstack_is_enchanted": {
+                "rawString": "{itemstack_is_enchanted}",
+                "tokens": {
+                  "itemstack_is_enchanted": "itemstack_is_enchanted"
+                }
+              },
+              "itemstack_isenchanted": {
+                "rawString": "{itemstack_isenchanted}",
+                "tokens": {
+                  "itemstack_isenchanted": "itemstack_isenchanted"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item enchanted", "itemstack enchanted", "enchanted"],
+            "entries": {
+              "item enchanted": {
+                "rawString": "item enchanted",
+                "tokens": {}
+              },
+              "itemstack enchanted": {
+                "rawString": "itemstack enchanted",
+                "tokens": {}
+              },
+              "enchanted": {
+                "rawString": "enchanted",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Enchanted"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Enchanted": {
+                "rawString": "Enchanted",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "fecapacity": {
+          "displayName": {
+            "rawString": "{FE} Capacity",
+            "tokens": {
+              "FE": "FE"
+            }
+          },
+          "tooltipInfo": {
+            "rawString": "The maximum amount of {FE} that can be stored in this item",
+            "tokens": {
+              "FE": "FE"
+            }
+          },
+          "nicknames": {
+            "order": [
+              "fecapacity",
+              "feCapacity",
+              "itemstackFecapacity",
+              "itemstackFeCapacity",
+              "itemstackFECapacity",
+              "ItemstackFecapacity",
+              "fe_capacity",
+              "itemstack_f_e_capacity",
+              "itemstack_fe_capacity",
+              "itemstack_fecapacity"
+            ],
+            "entries": {
+              "fecapacity": {
+                "rawString": "fecapacity",
+                "tokens": {}
+              },
+              "feCapacity": {
+                "rawString": "{feCapacity}",
+                "tokens": {
+                  "feCapacity": "feCapacity"
+                }
+              },
+              "itemstackFecapacity": {
+                "rawString": "{itemstackFecapacity}",
+                "tokens": {
+                  "itemstackFecapacity": "itemstackFecapacity"
+                }
+              },
+              "itemstackFeCapacity": {
+                "rawString": "{itemstackFeCapacity}",
+                "tokens": {
+                  "itemstackFeCapacity": "itemstackFeCapacity"
+                }
+              },
+              "itemstackFECapacity": {
+                "rawString": "{itemstackFECapacity}",
+                "tokens": {
+                  "itemstackFECapacity": "itemstackFECapacity"
+                }
+              },
+              "ItemstackFecapacity": {
+                "rawString": "{ItemstackFecapacity}",
+                "tokens": {
+                  "ItemstackFecapacity": "ItemstackFecapacity"
+                }
+              },
+              "fe_capacity": {
+                "rawString": "{fe_capacity}",
+                "tokens": {
+                  "fe_capacity": "fe_capacity"
+                }
+              },
+              "itemstack_f_e_capacity": {
+                "rawString": "{itemstack_f_e_capacity}",
+                "tokens": {
+                  "itemstack_f_e_capacity": "itemstack_f_e_capacity"
+                }
+              },
+              "itemstack_fe_capacity": {
+                "rawString": "{itemstack_fe_capacity}",
+                "tokens": {
+                  "itemstack_fe_capacity": "itemstack_fe_capacity"
+                }
+              },
+              "itemstack_fecapacity": {
+                "rawString": "{itemstack_fecapacity}",
+                "tokens": {
+                  "itemstack_fecapacity": "itemstack_fecapacity"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item fe capacity",
+              "itemstack fe capacity",
+              "fe capacity"
+            ],
+            "entries": {
+              "item fe capacity": {
+                "rawString": "item fe capacity",
+                "tokens": {}
+              },
+              "itemstack fe capacity": {
+                "rawString": "itemstack fe capacity",
+                "tokens": {}
+              },
+              "fe capacity": {
+                "rawString": "fe capacity",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "FE Capacity"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "FE Capacity": {
+                "rawString": "{FE} Capacity",
+                "tokens": {
+                  "FE": "FE"
+                }
+              }
+            }
+          }
+        },
+        "fluidstack": {
+          "displayName": {
+            "rawString": "Fluid",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The fluid from the given item",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "fluidstack",
+              "itemFluid",
+              "itemFluidstack",
+              "itemstackFluid",
+              "itemstackFluidstack",
+              "itemstackFluidStack",
+              "ItemstackFluidstack",
+              "item_fluid",
+              "item_fluidstack",
+              "itemstack_fluid",
+              "itemstack_fluid_stack",
+              "itemstack_fluidstack"
+            ],
+            "entries": {
+              "fluidstack": {
+                "rawString": "fluidstack",
+                "tokens": {}
+              },
+              "itemFluid": {
+                "rawString": "{itemFluid}",
+                "tokens": {
+                  "itemFluid": "itemFluid"
+                }
+              },
+              "itemFluidstack": {
+                "rawString": "{itemFluidstack}",
+                "tokens": {
+                  "itemFluidstack": "itemFluidstack"
+                }
+              },
+              "itemstackFluid": {
+                "rawString": "{itemstackFluid}",
+                "tokens": {
+                  "itemstackFluid": "itemstackFluid"
+                }
+              },
+              "itemstackFluidstack": {
+                "rawString": "{itemstackFluidstack}",
+                "tokens": {
+                  "itemstackFluidstack": "itemstackFluidstack"
+                }
+              },
+              "itemstackFluidStack": {
+                "rawString": "{itemstackFluidStack}",
+                "tokens": {
+                  "itemstackFluidStack": "itemstackFluidStack"
+                }
+              },
+              "ItemstackFluidstack": {
+                "rawString": "{ItemstackFluidstack}",
+                "tokens": {
+                  "ItemstackFluidstack": "ItemstackFluidstack"
+                }
+              },
+              "item_fluid": {
+                "rawString": "{item_fluid}",
+                "tokens": {
+                  "item_fluid": "item_fluid"
+                }
+              },
+              "item_fluidstack": {
+                "rawString": "{item_fluidstack}",
+                "tokens": {
+                  "item_fluidstack": "item_fluidstack"
+                }
+              },
+              "itemstack_fluid": {
+                "rawString": "{itemstack_fluid}",
+                "tokens": {
+                  "itemstack_fluid": "itemstack_fluid"
+                }
+              },
+              "itemstack_fluid_stack": {
+                "rawString": "{itemstack_fluid_stack}",
+                "tokens": {
+                  "itemstack_fluid_stack": "itemstack_fluid_stack"
+                }
+              },
+              "itemstack_fluidstack": {
+                "rawString": "{itemstack_fluidstack}",
+                "tokens": {
+                  "itemstack_fluidstack": "itemstack_fluidstack"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item fluid",
+              "item fluidstack",
+              "itemstack fluid",
+              "itemstack fluidstack",
+              "fluid",
+              "fluidstack"
+            ],
+            "entries": {
+              "item fluid": {
+                "rawString": "item fluid",
+                "tokens": {}
+              },
+              "item fluidstack": {
+                "rawString": "item fluidstack",
+                "tokens": {}
+              },
+              "itemstack fluid": {
+                "rawString": "itemstack fluid",
+                "tokens": {}
+              },
+              "itemstack fluidstack": {
+                "rawString": "itemstack fluidstack",
+                "tokens": {}
+              },
+              "fluid": {
+                "rawString": "fluid",
+                "tokens": {}
+              },
+              "fluidstack": {
+                "rawString": "fluidstack",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Fluid"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Fluid": {
+                "rawString": "Fluid",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "fluidstackcapacity": {
+          "displayName": {
+            "rawString": "Fluid Capacity",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The fluid capacity of the given item in mB",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "fluidCapatity",
+              "fluidstackcapacity",
+              "itemFluidCapacity",
+              "itemFluidstackCapacity",
+              "itemstackFluidCapacity",
+              "itemstackFluidstackcapacity",
+              "itemstackFluidstackCapacity",
+              "ItemstackFluidstackcapacity",
+              "fluid_capatity",
+              "item_fluid_capacity",
+              "item_fluidstack_capacity",
+              "itemstack_fluid_capacity",
+              "itemstack_fluidstack_capacity",
+              "itemstack_fluidstackcapacity"
+            ],
+            "entries": {
+              "fluidCapatity": {
+                "rawString": "{fluidCapatity}",
+                "tokens": {
+                  "fluidCapatity": "fluidCapatity"
+                }
+              },
+              "fluidstackcapacity": {
+                "rawString": "fluidstackcapacity",
+                "tokens": {}
+              },
+              "itemFluidCapacity": {
+                "rawString": "{itemFluidCapacity}",
+                "tokens": {
+                  "itemFluidCapacity": "itemFluidCapacity"
+                }
+              },
+              "itemFluidstackCapacity": {
+                "rawString": "{itemFluidstackCapacity}",
+                "tokens": {
+                  "itemFluidstackCapacity": "itemFluidstackCapacity"
+                }
+              },
+              "itemstackFluidCapacity": {
+                "rawString": "{itemstackFluidCapacity}",
+                "tokens": {
+                  "itemstackFluidCapacity": "itemstackFluidCapacity"
+                }
+              },
+              "itemstackFluidstackcapacity": {
+                "rawString": "{itemstackFluidstackcapacity}",
+                "tokens": {
+                  "itemstackFluidstackcapacity": "itemstackFluidstackcapacity"
+                }
+              },
+              "itemstackFluidstackCapacity": {
+                "rawString": "{itemstackFluidstackCapacity}",
+                "tokens": {
+                  "itemstackFluidstackCapacity": "itemstackFluidstackCapacity"
+                }
+              },
+              "ItemstackFluidstackcapacity": {
+                "rawString": "{ItemstackFluidstackcapacity}",
+                "tokens": {
+                  "ItemstackFluidstackcapacity": "ItemstackFluidstackcapacity"
+                }
+              },
+              "fluid_capatity": {
+                "rawString": "{fluid_capatity}",
+                "tokens": {
+                  "fluid_capatity": "fluid_capatity"
+                }
+              },
+              "item_fluid_capacity": {
+                "rawString": "{item_fluid_capacity}",
+                "tokens": {
+                  "item_fluid_capacity": "item_fluid_capacity"
+                }
+              },
+              "item_fluidstack_capacity": {
+                "rawString": "{item_fluidstack_capacity}",
+                "tokens": {
+                  "item_fluidstack_capacity": "item_fluidstack_capacity"
+                }
+              },
+              "itemstack_fluid_capacity": {
+                "rawString": "{itemstack_fluid_capacity}",
+                "tokens": {
+                  "itemstack_fluid_capacity": "itemstack_fluid_capacity"
+                }
+              },
+              "itemstack_fluidstack_capacity": {
+                "rawString": "{itemstack_fluidstack_capacity}",
+                "tokens": {
+                  "itemstack_fluidstack_capacity": "itemstack_fluidstack_capacity"
+                }
+              },
+              "itemstack_fluidstackcapacity": {
+                "rawString": "{itemstack_fluidstackcapacity}",
+                "tokens": {
+                  "itemstack_fluidstackcapacity": "itemstack_fluidstackcapacity"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item fluid capacity",
+              "item fluidstack capacity",
+              "itemstack fluid capacity",
+              "itemstack fluidstack capacity",
+              "fluid capacity",
+              "fluidstack capacity"
+            ],
+            "entries": {
+              "item fluid capacity": {
+                "rawString": "item fluid capacity",
+                "tokens": {}
+              },
+              "item fluidstack capacity": {
+                "rawString": "item fluidstack capacity",
+                "tokens": {}
+              },
+              "itemstack fluid capacity": {
+                "rawString": "itemstack fluid capacity",
+                "tokens": {}
+              },
+              "itemstack fluidstack capacity": {
+                "rawString": "itemstack fluidstack capacity",
+                "tokens": {}
+              },
+              "fluid capacity": {
+                "rawString": "fluid capacity",
+                "tokens": {}
+              },
+              "fluidstack capacity": {
+                "rawString": "fluidstack capacity",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Capacity"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Capacity": {
+                "rawString": "Capacity",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "hasinventory": {
+          "displayName": {
+            "rawString": "Item Has Inventory",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the given item has an inventory",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "hasinventory",
+              "hasInventory",
+              "itemstackHasinventory",
+              "itemstackHasInventory",
+              "ItemstackHasinventory",
+              "has_inventory",
+              "itemstack_has_inventory",
+              "itemstack_hasinventory"
+            ],
+            "entries": {
+              "hasinventory": {
+                "rawString": "hasinventory",
+                "tokens": {}
+              },
+              "hasInventory": {
+                "rawString": "{hasInventory}",
+                "tokens": {
+                  "hasInventory": "hasInventory"
+                }
+              },
+              "itemstackHasinventory": {
+                "rawString": "{itemstackHasinventory}",
+                "tokens": {
+                  "itemstackHasinventory": "itemstackHasinventory"
+                }
+              },
+              "itemstackHasInventory": {
+                "rawString": "{itemstackHasInventory}",
+                "tokens": {
+                  "itemstackHasInventory": "itemstackHasInventory"
+                }
+              },
+              "ItemstackHasinventory": {
+                "rawString": "{ItemstackHasinventory}",
+                "tokens": {
+                  "ItemstackHasinventory": "ItemstackHasinventory"
+                }
+              },
+              "has_inventory": {
+                "rawString": "{has_inventory}",
+                "tokens": {
+                  "has_inventory": "has_inventory"
+                }
+              },
+              "itemstack_has_inventory": {
+                "rawString": "{itemstack_has_inventory}",
+                "tokens": {
+                  "itemstack_has_inventory": "itemstack_has_inventory"
+                }
+              },
+              "itemstack_hasinventory": {
+                "rawString": "{itemstack_hasinventory}",
+                "tokens": {
+                  "itemstack_hasinventory": "itemstack_hasinventory"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item has inventory",
+              "item itemstack has inventory",
+              "itemstack item has inventory",
+              "itemstack itemstack has inventory",
+              "item has inventory",
+              "itemstack has inventory"
+            ],
+            "entries": {
+              "item item has inventory": {
+                "rawString": "item item has inventory",
+                "tokens": {}
+              },
+              "item itemstack has inventory": {
+                "rawString": "item itemstack has inventory",
+                "tokens": {}
+              },
+              "itemstack item has inventory": {
+                "rawString": "itemstack item has inventory",
+                "tokens": {}
+              },
+              "itemstack itemstack has inventory": {
+                "rawString": "itemstack itemstack has inventory",
+                "tokens": {}
+              },
+              "item has inventory": {
+                "rawString": "item has inventory",
+                "tokens": {}
+              },
+              "itemstack has inventory": {
+                "rawString": "itemstack has inventory",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Has Inv"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Has Inv": {
+                "rawString": "Has Inv",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "hasnbt": {
+          "displayName": {
+            "rawString": "Has {NBT}",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "tooltipInfo": {
+            "rawString": "If the item stack has an {NBT} tag.",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "nicknames": {
+            "order": [
+              "hasnbt",
+              "hasNBT",
+              "itemstackHasnbt",
+              "itemstackHasNbt",
+              "itemstackHasNBT",
+              "itemStackHasNBT",
+              "ItemstackHasnbt",
+              "has_n_b_t",
+              "item_stack_has_n_b_t",
+              "itemstack_has_n_b_t",
+              "itemstack_has_nbt",
+              "itemstack_hasnbt"
+            ],
+            "entries": {
+              "hasnbt": {
+                "rawString": "hasnbt",
+                "tokens": {}
+              },
+              "hasNBT": {
+                "rawString": "{hasNBT}",
+                "tokens": {
+                  "hasNBT": "hasNBT"
+                }
+              },
+              "itemstackHasnbt": {
+                "rawString": "{itemstackHasnbt}",
+                "tokens": {
+                  "itemstackHasnbt": "itemstackHasnbt"
+                }
+              },
+              "itemstackHasNbt": {
+                "rawString": "{itemstackHasNbt}",
+                "tokens": {
+                  "itemstackHasNbt": "itemstackHasNbt"
+                }
+              },
+              "itemstackHasNBT": {
+                "rawString": "{itemstackHasNBT}",
+                "tokens": {
+                  "itemstackHasNBT": "itemstackHasNBT"
+                }
+              },
+              "itemStackHasNBT": {
+                "rawString": "{itemStackHasNBT}",
+                "tokens": {
+                  "itemStackHasNBT": "itemStackHasNBT"
+                }
+              },
+              "ItemstackHasnbt": {
+                "rawString": "{ItemstackHasnbt}",
+                "tokens": {
+                  "ItemstackHasnbt": "ItemstackHasnbt"
+                }
+              },
+              "has_n_b_t": {
+                "rawString": "{has_n_b_t}",
+                "tokens": {
+                  "has_n_b_t": "has_n_b_t"
+                }
+              },
+              "item_stack_has_n_b_t": {
+                "rawString": "{item_stack_has_n_b_t}",
+                "tokens": {
+                  "item_stack_has_n_b_t": "item_stack_has_n_b_t"
+                }
+              },
+              "itemstack_has_n_b_t": {
+                "rawString": "{itemstack_has_n_b_t}",
+                "tokens": {
+                  "itemstack_has_n_b_t": "itemstack_has_n_b_t"
+                }
+              },
+              "itemstack_has_nbt": {
+                "rawString": "{itemstack_has_nbt}",
+                "tokens": {
+                  "itemstack_has_nbt": "itemstack_has_nbt"
+                }
+              },
+              "itemstack_hasnbt": {
+                "rawString": "{itemstack_hasnbt}",
+                "tokens": {
+                  "itemstack_hasnbt": "itemstack_hasnbt"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item has nbt", "itemstack has nbt", "has nbt"],
+            "entries": {
+              "item has nbt": {
+                "rawString": "item has nbt",
+                "tokens": {}
+              },
+              "itemstack has nbt": {
+                "rawString": "itemstack has nbt",
+                "tokens": {}
+              },
+              "has nbt": {
+                "rawString": "has nbt",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Has NBT"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Has NBT": {
+                "rawString": "Has {NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              }
+            }
+          }
+        },
+        "inventory": {
+          "displayName": {
+            "rawString": "Item Inventory",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Retrieve the inventory of the given item handler contents",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemInventory",
+              "itemstackInventory",
+              "ItemstackInventory",
+              "item_inventory",
+              "itemstack_inventory"
+            ],
+            "entries": {
+              "itemInventory": {
+                "rawString": "{itemInventory}",
+                "tokens": {
+                  "itemInventory": "itemInventory"
+                }
+              },
+              "itemstackInventory": {
+                "rawString": "{itemstackInventory}",
+                "tokens": {
+                  "itemstackInventory": "itemstackInventory"
+                }
+              },
+              "ItemstackInventory": {
+                "rawString": "{ItemstackInventory}",
+                "tokens": {
+                  "ItemstackInventory": "ItemstackInventory"
+                }
+              },
+              "item_inventory": {
+                "rawString": "{item_inventory}",
+                "tokens": {
+                  "item_inventory": "item_inventory"
+                }
+              },
+              "itemstack_inventory": {
+                "rawString": "{itemstack_inventory}",
+                "tokens": {
+                  "itemstack_inventory": "itemstack_inventory"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item inventory",
+              "item itemstack inventory",
+              "itemstack item inventory",
+              "itemstack itemstack inventory",
+              "item inventory",
+              "itemstack inventory"
+            ],
+            "entries": {
+              "item item inventory": {
+                "rawString": "item item inventory",
+                "tokens": {}
+              },
+              "item itemstack inventory": {
+                "rawString": "item itemstack inventory",
+                "tokens": {}
+              },
+              "itemstack item inventory": {
+                "rawString": "itemstack item inventory",
+                "tokens": {}
+              },
+              "itemstack itemstack inventory": {
+                "rawString": "itemstack itemstack inventory",
+                "tokens": {}
+              },
+              "item inventory": {
+                "rawString": "item inventory",
+                "tokens": {}
+              },
+              "itemstack inventory": {
+                "rawString": "itemstack inventory",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Inventory"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Inventory": {
+                "rawString": "Inventory",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "inventorysize": {
+          "displayName": {
+            "rawString": "Item Inventory Size",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Retrieve the inventory size of the given item handler contents",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "inventorysize",
+              "inventorySize",
+              "itemInventorySize",
+              "itemstackInventorysize",
+              "itemstackInventorySize",
+              "ItemstackInventorysize",
+              "inventory_size",
+              "item_inventory_size",
+              "itemstack_inventory_size",
+              "itemstack_inventorysize"
+            ],
+            "entries": {
+              "inventorysize": {
+                "rawString": "inventorysize",
+                "tokens": {}
+              },
+              "inventorySize": {
+                "rawString": "{inventorySize}",
+                "tokens": {
+                  "inventorySize": "inventorySize"
+                }
+              },
+              "itemInventorySize": {
+                "rawString": "{itemInventorySize}",
+                "tokens": {
+                  "itemInventorySize": "itemInventorySize"
+                }
+              },
+              "itemstackInventorysize": {
+                "rawString": "{itemstackInventorysize}",
+                "tokens": {
+                  "itemstackInventorysize": "itemstackInventorysize"
+                }
+              },
+              "itemstackInventorySize": {
+                "rawString": "{itemstackInventorySize}",
+                "tokens": {
+                  "itemstackInventorySize": "itemstackInventorySize"
+                }
+              },
+              "ItemstackInventorysize": {
+                "rawString": "{ItemstackInventorysize}",
+                "tokens": {
+                  "ItemstackInventorysize": "ItemstackInventorysize"
+                }
+              },
+              "inventory_size": {
+                "rawString": "{inventory_size}",
+                "tokens": {
+                  "inventory_size": "inventory_size"
+                }
+              },
+              "item_inventory_size": {
+                "rawString": "{item_inventory_size}",
+                "tokens": {
+                  "item_inventory_size": "item_inventory_size"
+                }
+              },
+              "itemstack_inventory_size": {
+                "rawString": "{itemstack_inventory_size}",
+                "tokens": {
+                  "itemstack_inventory_size": "itemstack_inventory_size"
+                }
+              },
+              "itemstack_inventorysize": {
+                "rawString": "{itemstack_inventorysize}",
+                "tokens": {
+                  "itemstack_inventorysize": "itemstack_inventorysize"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item inventory size",
+              "item itemstack inventory size",
+              "itemstack item inventory size",
+              "itemstack itemstack inventory size",
+              "item inventory size",
+              "itemstack inventory size"
+            ],
+            "entries": {
+              "item item inventory size": {
+                "rawString": "item item inventory size",
+                "tokens": {}
+              },
+              "item itemstack inventory size": {
+                "rawString": "item itemstack inventory size",
+                "tokens": {}
+              },
+              "itemstack item inventory size": {
+                "rawString": "itemstack item inventory size",
+                "tokens": {}
+              },
+              "itemstack itemstack inventory size": {
+                "rawString": "itemstack itemstack inventory size",
+                "tokens": {}
+              },
+              "item inventory size": {
+                "rawString": "item inventory size",
+                "tokens": {}
+              },
+              "itemstack inventory size": {
+                "rawString": "itemstack inventory size",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Inv Size"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Inv Size": {
+                "rawString": "Inv Size",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "isfecontainer": {
+          "displayName": {
+            "rawString": "Is {FE} Container",
+            "tokens": {
+              "FE": "FE"
+            }
+          },
+          "tooltipInfo": {
+            "rawString": "If the given item can hold {FE}",
+            "tokens": {
+              "FE": "FE"
+            }
+          },
+          "nicknames": {
+            "order": [
+              "isfecontainer",
+              "isFeContainer",
+              "itemIsFecontainer",
+              "itemIsFeContainer",
+              "itemstackIsfecontainer",
+              "itemstackIsFecontainer",
+              "itemstackIsFeContainer",
+              "ItemstackIsfecontainer",
+              "is_fe_container",
+              "item_is_fe_container",
+              "item_is_fecontainer",
+              "itemstack_is_fe_container",
+              "itemstack_is_fecontainer",
+              "itemstack_isfecontainer"
+            ],
+            "entries": {
+              "isfecontainer": {
+                "rawString": "isfecontainer",
+                "tokens": {}
+              },
+              "isFeContainer": {
+                "rawString": "{isFeContainer}",
+                "tokens": {
+                  "isFeContainer": "isFeContainer"
+                }
+              },
+              "itemIsFecontainer": {
+                "rawString": "{itemIsFecontainer}",
+                "tokens": {
+                  "itemIsFecontainer": "itemIsFecontainer"
+                }
+              },
+              "itemIsFeContainer": {
+                "rawString": "{itemIsFeContainer}",
+                "tokens": {
+                  "itemIsFeContainer": "itemIsFeContainer"
+                }
+              },
+              "itemstackIsfecontainer": {
+                "rawString": "{itemstackIsfecontainer}",
+                "tokens": {
+                  "itemstackIsfecontainer": "itemstackIsfecontainer"
+                }
+              },
+              "itemstackIsFecontainer": {
+                "rawString": "{itemstackIsFecontainer}",
+                "tokens": {
+                  "itemstackIsFecontainer": "itemstackIsFecontainer"
+                }
+              },
+              "itemstackIsFeContainer": {
+                "rawString": "{itemstackIsFeContainer}",
+                "tokens": {
+                  "itemstackIsFeContainer": "itemstackIsFeContainer"
+                }
+              },
+              "ItemstackIsfecontainer": {
+                "rawString": "{ItemstackIsfecontainer}",
+                "tokens": {
+                  "ItemstackIsfecontainer": "ItemstackIsfecontainer"
+                }
+              },
+              "is_fe_container": {
+                "rawString": "{is_fe_container}",
+                "tokens": {
+                  "is_fe_container": "is_fe_container"
+                }
+              },
+              "item_is_fe_container": {
+                "rawString": "{item_is_fe_container}",
+                "tokens": {
+                  "item_is_fe_container": "item_is_fe_container"
+                }
+              },
+              "item_is_fecontainer": {
+                "rawString": "{item_is_fecontainer}",
+                "tokens": {
+                  "item_is_fecontainer": "item_is_fecontainer"
+                }
+              },
+              "itemstack_is_fe_container": {
+                "rawString": "{itemstack_is_fe_container}",
+                "tokens": {
+                  "itemstack_is_fe_container": "itemstack_is_fe_container"
+                }
+              },
+              "itemstack_is_fecontainer": {
+                "rawString": "{itemstack_is_fecontainer}",
+                "tokens": {
+                  "itemstack_is_fecontainer": "itemstack_is_fecontainer"
+                }
+              },
+              "itemstack_isfecontainer": {
+                "rawString": "{itemstack_isfecontainer}",
+                "tokens": {
+                  "itemstack_isfecontainer": "itemstack_isfecontainer"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item is fe container",
+              "itemstack is fe container",
+              "is fe container"
+            ],
+            "entries": {
+              "item is fe container": {
+                "rawString": "item is fe container",
+                "tokens": {}
+              },
+              "itemstack is fe container": {
+                "rawString": "itemstack is fe container",
+                "tokens": {}
+              },
+              "is fe container": {
+                "rawString": "is fe container",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Can hold FE"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Can hold FE": {
+                "rawString": "Can hold {FE}",
+                "tokens": {
+                  "FE": "FE"
+                }
+              }
+            }
+          }
+        },
+        "isfluidstack": {
+          "displayName": {
+            "rawString": "Has Fluid",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the given item has a fluid",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "isfluidstack",
+              "isFluidstack",
+              "itemHasFluid",
+              "itemstackIsfluidstack",
+              "itemstackIsFluidstack",
+              "itemstackIsFluidStack",
+              "ItemstackIsfluidstack",
+              "is_fluidstack",
+              "item_has_fluid",
+              "itemstack_is_fluid_stack",
+              "itemstack_is_fluidstack",
+              "itemstack_isfluidstack"
+            ],
+            "entries": {
+              "isfluidstack": {
+                "rawString": "isfluidstack",
+                "tokens": {}
+              },
+              "isFluidstack": {
+                "rawString": "{isFluidstack}",
+                "tokens": {
+                  "isFluidstack": "isFluidstack"
+                }
+              },
+              "itemHasFluid": {
+                "rawString": "{itemHasFluid}",
+                "tokens": {
+                  "itemHasFluid": "itemHasFluid"
+                }
+              },
+              "itemstackIsfluidstack": {
+                "rawString": "{itemstackIsfluidstack}",
+                "tokens": {
+                  "itemstackIsfluidstack": "itemstackIsfluidstack"
+                }
+              },
+              "itemstackIsFluidstack": {
+                "rawString": "{itemstackIsFluidstack}",
+                "tokens": {
+                  "itemstackIsFluidstack": "itemstackIsFluidstack"
+                }
+              },
+              "itemstackIsFluidStack": {
+                "rawString": "{itemstackIsFluidStack}",
+                "tokens": {
+                  "itemstackIsFluidStack": "itemstackIsFluidStack"
+                }
+              },
+              "ItemstackIsfluidstack": {
+                "rawString": "{ItemstackIsfluidstack}",
+                "tokens": {
+                  "ItemstackIsfluidstack": "ItemstackIsfluidstack"
+                }
+              },
+              "is_fluidstack": {
+                "rawString": "{is_fluidstack}",
+                "tokens": {
+                  "is_fluidstack": "is_fluidstack"
+                }
+              },
+              "item_has_fluid": {
+                "rawString": "{item_has_fluid}",
+                "tokens": {
+                  "item_has_fluid": "item_has_fluid"
+                }
+              },
+              "itemstack_is_fluid_stack": {
+                "rawString": "{itemstack_is_fluid_stack}",
+                "tokens": {
+                  "itemstack_is_fluid_stack": "itemstack_is_fluid_stack"
+                }
+              },
+              "itemstack_is_fluidstack": {
+                "rawString": "{itemstack_is_fluidstack}",
+                "tokens": {
+                  "itemstack_is_fluidstack": "itemstack_is_fluidstack"
+                }
+              },
+              "itemstack_isfluidstack": {
+                "rawString": "{itemstack_isfluidstack}",
+                "tokens": {
+                  "itemstack_isfluidstack": "itemstack_isfluidstack"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item has fluid",
+              "item has fluidstack",
+              "itemstack has fluid",
+              "itemstack has fluidstack",
+              "has fluid",
+              "has fluidstack"
+            ],
+            "entries": {
+              "item has fluid": {
+                "rawString": "item has fluid",
+                "tokens": {}
+              },
+              "item has fluidstack": {
+                "rawString": "item has fluidstack",
+                "tokens": {}
+              },
+              "itemstack has fluid": {
+                "rawString": "itemstack has fluid",
+                "tokens": {}
+              },
+              "itemstack has fluidstack": {
+                "rawString": "itemstack has fluidstack",
+                "tokens": {}
+              },
+              "has fluid": {
+                "rawString": "has fluid",
+                "tokens": {}
+              },
+              "has fluidstack": {
+                "rawString": "has fluidstack",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Has Fluid"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Has Fluid": {
+                "rawString": "Has Fluid",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "isitemequalnonnbt": {
+          "displayName": {
+            "rawString": "Raw item equals no {NBT}",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "tooltipInfo": {
+            "rawString": "If the raw items of the given stacks are equal, ignoring {NBT} but including damage value.",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "nicknames": {
+            "order": [
+              "isitemequalnonbt",
+              "isItemEqualNonNbt",
+              "isItemEqualNonNBT",
+              "isEqualNoNBT",
+              "itemstackIsItemequalnodata",
+              "ItemstackIsitemequalnodata",
+              "itemstackIsitemequalnonbt",
+              "itemstackIsEqualNonNbt",
+              "itemstack_is_itemequalnodata",
+              "itemstack_isitemequalnodata",
+              "itemstack_isitemequalnonbt",
+              "is_item_equal_no_nbt",
+              "is_equal_no_nbt"
+            ],
+            "entries": {
+              "isitemequalnonbt": {
+                "rawString": "isitemequalnonbt",
+                "tokens": {}
+              },
+              "isItemEqualNonNbt": {
+                "rawString": "{isItemEqualNonNbt}",
+                "tokens": {
+                  "isItemEqualNonNbt": "isItemEqualNonNbt"
+                }
+              },
+              "isItemEqualNonNBT": {
+                "rawString": "{isItemEqualNonNBT}",
+                "tokens": {
+                  "isItemEqualNonNBT": "isItemEqualNonNBT"
+                }
+              },
+              "isEqualNoNBT": {
+                "rawString": "{isEqualNoNBT}",
+                "tokens": {
+                  "isEqualNoNBT": "isEqualNoNBT"
+                }
+              },
+              "itemstackIsItemequalnodata": {
+                "rawString": "{itemstackIsItemequalnodata}",
+                "tokens": {
+                  "itemstackIsItemequalnodata": "itemstackIsItemequalnodata"
+                }
+              },
+              "ItemstackIsitemequalnodata": {
+                "rawString": "{ItemstackIsitemequalnodata}",
+                "tokens": {
+                  "ItemstackIsitemequalnodata": "ItemstackIsitemequalnodata"
+                }
+              },
+              "itemstackIsitemequalnonbt": {
+                "rawString": "{itemstackIsitemequalnonbt}",
+                "tokens": {
+                  "itemstackIsitemequalnonbt": "itemstackIsitemequalnonbt"
+                }
+              },
+              "itemstackIsEqualNonNbt": {
+                "rawString": "{itemstackIsEqualNonNbt}",
+                "tokens": {
+                  "itemstackIsEqualNonNbt": "itemstackIsEqualNonNbt"
+                }
+              },
+              "itemstack_is_itemequalnodata": {
+                "rawString": "{itemstack_is_itemequalnodata}",
+                "tokens": {
+                  "itemstack_is_itemequalnodata": "itemstack_is_itemequalnodata"
+                }
+              },
+              "itemstack_isitemequalnodata": {
+                "rawString": "{itemstack_isitemequalnodata}",
+                "tokens": {
+                  "itemstack_isitemequalnodata": "itemstack_isitemequalnodata"
+                }
+              },
+              "itemstack_isitemequalnonbt": {
+                "rawString": "{itemstack_isitemequalnonbt}",
+                "tokens": {
+                  "itemstack_isitemequalnonbt": "itemstack_isitemequalnonbt"
+                }
+              },
+              "is_item_equal_no_nbt": {
+                "rawString": "{is_item_equal_no_nbt}",
+                "tokens": {
+                  "is_item_equal_no_nbt": "is_item_equal_no_nbt"
+                }
+              },
+              "is_equal_no_nbt": {
+                "rawString": "{is_equal_no_nbt}",
+                "tokens": {
+                  "is_equal_no_nbt": "is_equal_no_nbt"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item raw item equals no nbt",
+              "item raw itemstack equals no nbt",
+              "itemstack raw item equals no nbt",
+              "itemstack raw itemstack equals no nbt",
+              "raw item equals no nbt",
+              "raw itemstack equals no nbt"
+            ],
+            "entries": {
+              "item raw item equals no nbt": {
+                "rawString": "item raw item equals no nbt",
+                "tokens": {}
+              },
+              "item raw itemstack equals no nbt": {
+                "rawString": "item raw itemstack equals no nbt",
+                "tokens": {}
+              },
+              "itemstack raw item equals no nbt": {
+                "rawString": "itemstack raw item equals no nbt",
+                "tokens": {}
+              },
+              "itemstack raw itemstack equals no nbt": {
+                "rawString": "itemstack raw itemstack equals no nbt",
+                "tokens": {}
+              },
+              "raw item equals no nbt": {
+                "rawString": "raw item equals no nbt",
+                "tokens": {}
+              },
+              "raw itemstack equals no nbt": {
+                "rawString": "raw itemstack equals no nbt",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item1", "Item2", "Equal"],
+            "entries": {
+              "Item1": {
+                "rawString": "Item1",
+                "tokens": {}
+              },
+              "Item2": {
+                "rawString": "Item2",
+                "tokens": {}
+              },
+              "Equal": {
+                "rawString": "Equal",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "isnbtequal": {
+          "displayName": {
+            "rawString": "{NBT} equals",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "tooltipInfo": {
+            "rawString": "If the {NBT} tags of the given items are equal",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "nicknames": {
+            "order": [
+              "isnbtequal",
+              "itemstackIsDataequal",
+              "ItemstackIsdataequal",
+              "itemstackIsnbtequal",
+              "itemstackIsNbtEqual",
+              "itemstack_is_dataequal",
+              "itemstack_is_nbt_equal",
+              "itemstack_isdataequal",
+              "itemstack_isnbtequal"
+            ],
+            "entries": {
+              "isnbtequal": {
+                "rawString": "isnbtequal",
+                "tokens": {}
+              },
+              "itemstackIsDataequal": {
+                "rawString": "{itemstackIsDataequal}",
+                "tokens": {
+                  "itemstackIsDataequal": "itemstackIsDataequal"
+                }
+              },
+              "ItemstackIsdataequal": {
+                "rawString": "{ItemstackIsdataequal}",
+                "tokens": {
+                  "ItemstackIsdataequal": "ItemstackIsdataequal"
+                }
+              },
+              "itemstackIsnbtequal": {
+                "rawString": "{itemstackIsnbtequal}",
+                "tokens": {
+                  "itemstackIsnbtequal": "itemstackIsnbtequal"
+                }
+              },
+              "itemstackIsNbtEqual": {
+                "rawString": "{itemstackIsNbtEqual}",
+                "tokens": {
+                  "itemstackIsNbtEqual": "itemstackIsNbtEqual"
+                }
+              },
+              "itemstack_is_dataequal": {
+                "rawString": "{itemstack_is_dataequal}",
+                "tokens": {
+                  "itemstack_is_dataequal": "itemstack_is_dataequal"
+                }
+              },
+              "itemstack_is_nbt_equal": {
+                "rawString": "{itemstack_is_nbt_equal}",
+                "tokens": {
+                  "itemstack_is_nbt_equal": "itemstack_is_nbt_equal"
+                }
+              },
+              "itemstack_isdataequal": {
+                "rawString": "{itemstack_isdataequal}",
+                "tokens": {
+                  "itemstack_isdataequal": "itemstack_isdataequal"
+                }
+              },
+              "itemstack_isnbtequal": {
+                "rawString": "{itemstack_isnbtequal}",
+                "tokens": {
+                  "itemstack_isnbtequal": "itemstack_isnbtequal"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item nbt equals", "itemstack nbt equals", "nbt equals"],
+            "entries": {
+              "item nbt equals": {
+                "rawString": "item nbt equals",
+                "tokens": {}
+              },
+              "itemstack nbt equals": {
+                "rawString": "itemstack nbt equals",
+                "tokens": {}
+              },
+              "nbt equals": {
+                "rawString": "nbt equals",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item1", "Item2", "Equal"],
+            "entries": {
+              "Item1": {
+                "rawString": "Item1",
+                "tokens": {}
+              },
+              "Item2": {
+                "rawString": "Item2",
+                "tokens": {}
+              },
+              "Equal": {
+                "rawString": "Equal",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "isplantable": {
+          "displayName": {
+            "rawString": "Item Is Plant",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the given item is a plant",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemIsPlantable",
+              "itemstackIsPlantable",
+              "item_is_plantable",
+              "itemstack_is_plantable"
+            ],
+            "entries": {
+              "itemIsPlantable": {
+                "rawString": "{itemIsPlantable}",
+                "tokens": {
+                  "itemIsPlantable": "itemIsPlantable"
+                }
+              },
+              "itemstackIsPlantable": {
+                "rawString": "{itemstackIsPlantable}",
+                "tokens": {
+                  "itemstackIsPlantable": "itemstackIsPlantable"
+                }
+              },
+              "item_is_plantable": {
+                "rawString": "{item_is_plantable}",
+                "tokens": {
+                  "item_is_plantable": "item_is_plantable"
+                }
+              },
+              "itemstack_is_plantable": {
+                "rawString": "{itemstack_is_plantable}",
+                "tokens": {
+                  "itemstack_is_plantable": "itemstack_is_plantable"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item is plant",
+              "item itemstack is plant",
+              "itemstack item is plant",
+              "itemstack itemstack is plant",
+              "item is plant",
+              "itemstack is plant"
+            ],
+            "entries": {
+              "item item is plant": {
+                "rawString": "item item is plant",
+                "tokens": {}
+              },
+              "item itemstack is plant": {
+                "rawString": "item itemstack is plant",
+                "tokens": {}
+              },
+              "itemstack item is plant": {
+                "rawString": "itemstack item is plant",
+                "tokens": {}
+              },
+              "itemstack itemstack is plant": {
+                "rawString": "itemstack itemstack is plant",
+                "tokens": {}
+              },
+              "item is plant": {
+                "rawString": "item is plant",
+                "tokens": {}
+              },
+              "itemstack is plant": {
+                "rawString": "itemstack is plant",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Plantable"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Plantable": {
+                "rawString": "Plantable",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "israwitemequal": {
+          "displayName": {
+            "rawString": "Raw item equals",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the raw items of the given items are equal, ignoring {NBT} and damage value.",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "nicknames": {
+            "order": [
+              "israwitemequal",
+              "itemstackIsEqualRaw",
+              "itemstackIsrawitemequal",
+              "itemstackIsRawitemequal",
+              "ItemstackIsrawitemequal",
+              "rawItemEquals",
+              "itemstack_is_equal_raw",
+              "itemstack_is_rawitemequal",
+              "itemstack_israwitemequal",
+              "raw_item_equals"
+            ],
+            "entries": {
+              "israwitemequal": {
+                "rawString": "israwitemequal",
+                "tokens": {}
+              },
+              "itemstackIsEqualRaw": {
+                "rawString": "{itemstackIsEqualRaw}",
+                "tokens": {
+                  "itemstackIsEqualRaw": "itemstackIsEqualRaw"
+                }
+              },
+              "itemstackIsrawitemequal": {
+                "rawString": "{itemstackIsrawitemequal}",
+                "tokens": {
+                  "itemstackIsrawitemequal": "itemstackIsrawitemequal"
+                }
+              },
+              "itemstackIsRawitemequal": {
+                "rawString": "{itemstackIsRawitemequal}",
+                "tokens": {
+                  "itemstackIsRawitemequal": "itemstackIsRawitemequal"
+                }
+              },
+              "ItemstackIsrawitemequal": {
+                "rawString": "{ItemstackIsrawitemequal}",
+                "tokens": {
+                  "ItemstackIsrawitemequal": "ItemstackIsrawitemequal"
+                }
+              },
+              "rawItemEquals": {
+                "rawString": "{rawItemEquals}",
+                "tokens": {
+                  "rawItemEquals": "rawItemEquals"
+                }
+              },
+              "itemstack_is_equal_raw": {
+                "rawString": "{itemstack_is_equal_raw}",
+                "tokens": {
+                  "itemstack_is_equal_raw": "itemstack_is_equal_raw"
+                }
+              },
+              "itemstack_is_rawitemequal": {
+                "rawString": "{itemstack_is_rawitemequal}",
+                "tokens": {
+                  "itemstack_is_rawitemequal": "itemstack_is_rawitemequal"
+                }
+              },
+              "itemstack_israwitemequal": {
+                "rawString": "{itemstack_israwitemequal}",
+                "tokens": {
+                  "itemstack_israwitemequal": "itemstack_israwitemequal"
+                }
+              },
+              "raw_item_equals": {
+                "rawString": "{raw_item_equals}",
+                "tokens": {
+                  "raw_item_equals": "raw_item_equals"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item raw item equals",
+              "item raw itemstack equals",
+              "itemstack raw item equals",
+              "itemstack raw itemstack equals",
+              "raw item equals",
+              "raw itemstack equals"
+            ],
+            "entries": {
+              "item raw item equals": {
+                "rawString": "item raw item equals",
+                "tokens": {}
+              },
+              "item raw itemstack equals": {
+                "rawString": "item raw itemstack equals",
+                "tokens": {}
+              },
+              "itemstack raw item equals": {
+                "rawString": "itemstack raw item equals",
+                "tokens": {}
+              },
+              "itemstack raw itemstack equals": {
+                "rawString": "itemstack raw itemstack equals",
+                "tokens": {}
+              },
+              "raw item equals": {
+                "rawString": "raw item equals",
+                "tokens": {}
+              },
+              "raw itemstack equals": {
+                "rawString": "raw itemstack equals",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item1", "Item2", "Equal"],
+            "entries": {
+              "Item1": {
+                "rawString": "Item1",
+                "tokens": {}
+              },
+              "Item2": {
+                "rawString": "Item2",
+                "tokens": {}
+              },
+              "Equal": {
+                "rawString": "Equal",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "itembyname": {
+          "displayName": {
+            "rawString": "Item By Name",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get the item corresponding to the given unique name, add space+number for indicating the metadata.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itembyname",
+              "itemByName",
+              "itemstackByName",
+              "ItemstackByName",
+              "itemstackItembyname",
+              "stringItemByName",
+              "item_by_name",
+              "itemstack_by_name",
+              "itemstack_itembyname",
+              "string_item_by_name"
+            ],
+            "entries": {
+              "itembyname": {
+                "rawString": "itembyname",
+                "tokens": {}
+              },
+              "itemByName": {
+                "rawString": "{itemByName}",
+                "tokens": {
+                  "itemByName": "itemByName"
+                }
+              },
+              "itemstackByName": {
+                "rawString": "{itemstackByName}",
+                "tokens": {
+                  "itemstackByName": "itemstackByName"
+                }
+              },
+              "ItemstackByName": {
+                "rawString": "{ItemstackByName}",
+                "tokens": {
+                  "ItemstackByName": "ItemstackByName"
+                }
+              },
+              "itemstackItembyname": {
+                "rawString": "{itemstackItembyname}",
+                "tokens": {
+                  "itemstackItembyname": "itemstackItembyname"
+                }
+              },
+              "stringItemByName": {
+                "rawString": "{stringItemByName}",
+                "tokens": {
+                  "stringItemByName": "stringItemByName"
+                }
+              },
+              "item_by_name": {
+                "rawString": "{item_by_name}",
+                "tokens": {
+                  "item_by_name": "item_by_name"
+                }
+              },
+              "itemstack_by_name": {
+                "rawString": "{itemstack_by_name}",
+                "tokens": {
+                  "itemstack_by_name": "itemstack_by_name"
+                }
+              },
+              "itemstack_itembyname": {
+                "rawString": "{itemstack_itembyname}",
+                "tokens": {
+                  "itemstack_itembyname": "itemstack_itembyname"
+                }
+              },
+              "string_item_by_name": {
+                "rawString": "{string_item_by_name}",
+                "tokens": {
+                  "string_item_by_name": "string_item_by_name"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item by name",
+              "item itemstack by name",
+              "itemstack item by name",
+              "itemstack itemstack by name",
+              "item by name",
+              "itemstack by name"
+            ],
+            "entries": {
+              "item item by name": {
+                "rawString": "item item by name",
+                "tokens": {}
+              },
+              "item itemstack by name": {
+                "rawString": "item itemstack by name",
+                "tokens": {}
+              },
+              "itemstack item by name": {
+                "rawString": "itemstack item by name",
+                "tokens": {}
+              },
+              "itemstack itemstack by name": {
+                "rawString": "itemstack itemstack by name",
+                "tokens": {}
+              },
+              "item by name": {
+                "rawString": "item by name",
+                "tokens": {}
+              },
+              "itemstack by name": {
+                "rawString": "itemstack by name",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item ID", "Item"],
+            "entries": {
+              "Item ID": {
+                "rawString": "Item {ID}",
+                "tokens": {
+                  "ID": "ID"
+                }
+              },
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "itemlistcount": {
+          "displayName": {
+            "rawString": "Item List Count",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Get the total item count of exactly the given item in a list.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemlistcount",
+              "itemListCount",
+              "itemstackItemlistcount",
+              "itemstackListCount",
+              "ItemstackListCount",
+              "listItemListCount",
+              "item_list_count",
+              "itemstack_itemlistcount",
+              "itemstack_list_count",
+              "list_item_list_count"
+            ],
+            "entries": {
+              "itemlistcount": {
+                "rawString": "itemlistcount",
+                "tokens": {}
+              },
+              "itemListCount": {
+                "rawString": "{itemListCount}",
+                "tokens": {
+                  "itemListCount": "itemListCount"
+                }
+              },
+              "itemstackItemlistcount": {
+                "rawString": "{itemstackItemlistcount}",
+                "tokens": {
+                  "itemstackItemlistcount": "itemstackItemlistcount"
+                }
+              },
+              "itemstackListCount": {
+                "rawString": "{itemstackListCount}",
+                "tokens": {
+                  "itemstackListCount": "itemstackListCount"
+                }
+              },
+              "ItemstackListCount": {
+                "rawString": "{ItemstackListCount}",
+                "tokens": {
+                  "ItemstackListCount": "ItemstackListCount"
+                }
+              },
+              "listItemListCount": {
+                "rawString": "{listItemListCount}",
+                "tokens": {
+                  "listItemListCount": "listItemListCount"
+                }
+              },
+              "item_list_count": {
+                "rawString": "{item_list_count}",
+                "tokens": {
+                  "item_list_count": "item_list_count"
+                }
+              },
+              "itemstack_itemlistcount": {
+                "rawString": "{itemstack_itemlistcount}",
+                "tokens": {
+                  "itemstack_itemlistcount": "itemstack_itemlistcount"
+                }
+              },
+              "itemstack_list_count": {
+                "rawString": "{itemstack_list_count}",
+                "tokens": {
+                  "itemstack_list_count": "itemstack_list_count"
+                }
+              },
+              "list_item_list_count": {
+                "rawString": "{list_item_list_count}",
+                "tokens": {
+                  "list_item_list_count": "list_item_list_count"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item list count",
+              "item itemstack list count",
+              "itemstack item list count",
+              "itemstack itemstack list count",
+              "item list count",
+              "itemstack list count"
+            ],
+            "entries": {
+              "item item list count": {
+                "rawString": "item item list count",
+                "tokens": {}
+              },
+              "item itemstack list count": {
+                "rawString": "item itemstack list count",
+                "tokens": {}
+              },
+              "itemstack item list count": {
+                "rawString": "itemstack item list count",
+                "tokens": {}
+              },
+              "itemstack itemstack list count": {
+                "rawString": "itemstack itemstack list count",
+                "tokens": {}
+              },
+              "item list count": {
+                "rawString": "item list count",
+                "tokens": {}
+              },
+              "itemstack list count": {
+                "rawString": "itemstack list count",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Items", "Item", "Count"],
+            "entries": {
+              "Items": {
+                "rawString": "Items",
+                "tokens": {}
+              },
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Count": {
+                "rawString": "Count",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "itemstack_datakeys": {
+          "displayName": {
+            "rawString": "Item Data Keys",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemNBTKeys",
+              "itemstackDatakeys",
+              "itemstackDataKeys",
+              "itemStackDataKeys",
+              "ItemstackDatakeys",
+              "itemstackItemstackDatakeys",
+              "item_n_b_t_keys",
+              "item_stack_data_keys",
+              "itemstack_data_keys",
+              "itemstack_datakeys",
+              "itemstackItemstack_datakeys"
+            ],
+            "entries": {
+              "itemNBTKeys": {
+                "rawString": "{itemNBTKeys}",
+                "tokens": {
+                  "itemNBTKeys": "itemNBTKeys"
+                }
+              },
+              "itemstackDatakeys": {
+                "rawString": "{itemstackDatakeys}",
+                "tokens": {
+                  "itemstackDatakeys": "itemstackDatakeys"
+                }
+              },
+              "itemstackDataKeys": {
+                "rawString": "{itemstackDataKeys}",
+                "tokens": {
+                  "itemstackDataKeys": "itemstackDataKeys"
+                }
+              },
+              "itemStackDataKeys": {
+                "rawString": "{itemStackDataKeys}",
+                "tokens": {
+                  "itemStackDataKeys": "itemStackDataKeys"
+                }
+              },
+              "ItemstackDatakeys": {
+                "rawString": "{ItemstackDatakeys}",
+                "tokens": {
+                  "ItemstackDatakeys": "ItemstackDatakeys"
+                }
+              },
+              "itemstackItemstackDatakeys": {
+                "rawString": "{itemstackItemstackDatakeys}",
+                "tokens": {
+                  "itemstackItemstackDatakeys": "itemstackItemstackDatakeys"
+                }
+              },
+              "item_n_b_t_keys": {
+                "rawString": "{item_n_b_t_keys}",
+                "tokens": {
+                  "item_n_b_t_keys": "item_n_b_t_keys"
+                }
+              },
+              "item_stack_data_keys": {
+                "rawString": "{item_stack_data_keys}",
+                "tokens": {
+                  "item_stack_data_keys": "item_stack_data_keys"
+                }
+              },
+              "itemstack_data_keys": {
+                "rawString": "{itemstack_data_keys}",
+                "tokens": {
+                  "itemstack_data_keys": "itemstack_data_keys"
+                }
+              },
+              "itemstack_datakeys": {
+                "rawString": "{itemstack_datakeys}",
+                "tokens": {
+                  "itemstack_datakeys": "itemstack_datakeys"
+                }
+              },
+              "itemstackItemstack_datakeys": {
+                "rawString": "{itemstackItemstack_datakeys}",
+                "tokens": {
+                  "itemstackItemstack_datakeys": "itemstackItemstack_datakeys"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item data keys",
+              "item itemstack data keys",
+              "itemstack item data keys",
+              "itemstack itemstack data keys",
+              "item data keys",
+              "itemstack data keys"
+            ],
+            "entries": {
+              "item item data keys": {
+                "rawString": "item item data keys",
+                "tokens": {}
+              },
+              "item itemstack data keys": {
+                "rawString": "item itemstack data keys",
+                "tokens": {}
+              },
+              "itemstack item data keys": {
+                "rawString": "itemstack item data keys",
+                "tokens": {}
+              },
+              "itemstack itemstack data keys": {
+                "rawString": "itemstack itemstack data keys",
+                "tokens": {}
+              },
+              "item data keys": {
+                "rawString": "item data keys",
+                "tokens": {}
+              },
+              "itemstack data keys": {
+                "rawString": "itemstack data keys",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Keys"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Keys": {
+                "rawString": "Keys",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "itemstack_datavalue": {
+          "displayName": {
+            "rawString": "Item Data Value",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemDataValue",
+              "itemNBTValue",
+              "itemstackDatavalue",
+              "itemstackDataValue",
+              "ItemstackDataValue",
+              "itemstackItemstackDatavalue",
+              "item_data_value",
+              "item_n_b_t_value",
+              "itemstack_data_value",
+              "itemstack_datavalue",
+              "itemstackItemstack_datavalue"
+            ],
+            "entries": {
+              "itemDataValue": {
+                "rawString": "{itemDataValue}",
+                "tokens": {
+                  "itemDataValue": "itemDataValue"
+                }
+              },
+              "itemNBTValue": {
+                "rawString": "{itemNBTValue}",
+                "tokens": {
+                  "itemNBTValue": "itemNBTValue"
+                }
+              },
+              "itemstackDatavalue": {
+                "rawString": "{itemstackDatavalue}",
+                "tokens": {
+                  "itemstackDatavalue": "itemstackDatavalue"
+                }
+              },
+              "itemstackDataValue": {
+                "rawString": "{itemstackDataValue}",
+                "tokens": {
+                  "itemstackDataValue": "itemstackDataValue"
+                }
+              },
+              "ItemstackDataValue": {
+                "rawString": "{ItemstackDataValue}",
+                "tokens": {
+                  "ItemstackDataValue": "ItemstackDataValue"
+                }
+              },
+              "itemstackItemstackDatavalue": {
+                "rawString": "{itemstackItemstackDatavalue}",
+                "tokens": {
+                  "itemstackItemstackDatavalue": "itemstackItemstackDatavalue"
+                }
+              },
+              "item_data_value": {
+                "rawString": "{item_data_value}",
+                "tokens": {
+                  "item_data_value": "item_data_value"
+                }
+              },
+              "item_n_b_t_value": {
+                "rawString": "{item_n_b_t_value}",
+                "tokens": {
+                  "item_n_b_t_value": "item_n_b_t_value"
+                }
+              },
+              "itemstack_data_value": {
+                "rawString": "{itemstack_data_value}",
+                "tokens": {
+                  "itemstack_data_value": "itemstack_data_value"
+                }
+              },
+              "itemstack_datavalue": {
+                "rawString": "{itemstack_datavalue}",
+                "tokens": {
+                  "itemstack_datavalue": "itemstack_datavalue"
+                }
+              },
+              "itemstackItemstack_datavalue": {
+                "rawString": "{itemstackItemstack_datavalue}",
+                "tokens": {
+                  "itemstackItemstack_datavalue": "itemstackItemstack_datavalue"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item data value",
+              "item itemstack data value",
+              "itemstack item data value",
+              "itemstack itemstack data value",
+              "item data value",
+              "itemstack data value"
+            ],
+            "entries": {
+              "item item data value": {
+                "rawString": "item item data value",
+                "tokens": {}
+              },
+              "item itemstack data value": {
+                "rawString": "item itemstack data value",
+                "tokens": {}
+              },
+              "itemstack item data value": {
+                "rawString": "itemstack item data value",
+                "tokens": {}
+              },
+              "itemstack itemstack data value": {
+                "rawString": "itemstack itemstack data value",
+                "tokens": {}
+              },
+              "item data value": {
+                "rawString": "item data value",
+                "tokens": {}
+              },
+              "itemstack data value": {
+                "rawString": "itemstack data value",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Key", "NBT"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Key": {
+                "rawString": "Key",
+                "tokens": {}
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              }
+            }
+          }
+        },
+        "itemstack_withdata": {
+          "displayName": {
+            "rawString": "Item With Data",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemstackItemstackWithdata",
+              "itemstackWithdata",
+              "itemstackWithData",
+              "ItemstackWithData",
+              "itemWithData",
+              "item_with_data",
+              "itemstack_with_data",
+              "itemstack_withdata",
+              "itemstackItemstack_withdata"
+            ],
+            "entries": {
+              "itemstackItemstackWithdata": {
+                "rawString": "{itemstackItemstackWithdata}",
+                "tokens": {
+                  "itemstackItemstackWithdata": "itemstackItemstackWithdata"
+                }
+              },
+              "itemstackWithdata": {
+                "rawString": "{itemstackWithdata}",
+                "tokens": {
+                  "itemstackWithdata": "itemstackWithdata"
+                }
+              },
+              "itemstackWithData": {
+                "rawString": "{itemstackWithData}",
+                "tokens": {
+                  "itemstackWithData": "itemstackWithData"
+                }
+              },
+              "ItemstackWithData": {
+                "rawString": "{ItemstackWithData}",
+                "tokens": {
+                  "ItemstackWithData": "ItemstackWithData"
+                }
+              },
+              "itemWithData": {
+                "rawString": "{itemWithData}",
+                "tokens": {
+                  "itemWithData": "itemWithData"
+                }
+              },
+              "item_with_data": {
+                "rawString": "{item_with_data}",
+                "tokens": {
+                  "item_with_data": "item_with_data"
+                }
+              },
+              "itemstack_with_data": {
+                "rawString": "{itemstack_with_data}",
+                "tokens": {
+                  "itemstack_with_data": "itemstack_with_data"
+                }
+              },
+              "itemstack_withdata": {
+                "rawString": "{itemstack_withdata}",
+                "tokens": {
+                  "itemstack_withdata": "itemstack_withdata"
+                }
+              },
+              "itemstackItemstack_withdata": {
+                "rawString": "{itemstackItemstack_withdata}",
+                "tokens": {
+                  "itemstackItemstack_withdata": "itemstackItemstack_withdata"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item with data",
+              "item itemstack with data",
+              "itemstack item with data",
+              "itemstack itemstack with data",
+              "item with data",
+              "itemstack with data"
+            ],
+            "entries": {
+              "item item with data": {
+                "rawString": "item item with data",
+                "tokens": {}
+              },
+              "item itemstack with data": {
+                "rawString": "item itemstack with data",
+                "tokens": {}
+              },
+              "itemstack item with data": {
+                "rawString": "itemstack item with data",
+                "tokens": {}
+              },
+              "itemstack itemstack with data": {
+                "rawString": "itemstack itemstack with data",
+                "tokens": {}
+              },
+              "item with data": {
+                "rawString": "item with data",
+                "tokens": {}
+              },
+              "itemstack with data": {
+                "rawString": "itemstack with data",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Key", "NBT", "Result"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Key": {
+                "rawString": "Key",
+                "tokens": {}
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "itemwithtag": {
+          "displayName": {
+            "rawString": "Item With Tag",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemstackItemwithtag",
+              "itemstackWithNBT",
+              "itemStackWithNbt",
+              "itemStackWithNBT",
+              "itemWithNBT",
+              "itemwithtag",
+              "item_stack_with_n_b_t",
+              "item_stack_with_nbt",
+              "item_with_n_b_t",
+              "itemstack_itemwithtag",
+              "itemstack_with_n_b_t"
+            ],
+            "entries": {
+              "itemstackItemwithtag": {
+                "rawString": "{itemstackItemwithtag}",
+                "tokens": {
+                  "itemstackItemwithtag": "itemstackItemwithtag"
+                }
+              },
+              "itemstackWithNBT": {
+                "rawString": "{itemstackWithNBT}",
+                "tokens": {
+                  "itemstackWithNBT": "itemstackWithNBT"
+                }
+              },
+              "itemStackWithNbt": {
+                "rawString": "{itemStackWithNbt}",
+                "tokens": {
+                  "itemStackWithNbt": "itemStackWithNbt"
+                }
+              },
+              "itemStackWithNBT": {
+                "rawString": "{itemStackWithNBT}",
+                "tokens": {
+                  "itemStackWithNBT": "itemStackWithNBT"
+                }
+              },
+              "itemWithNBT": {
+                "rawString": "{itemWithNBT}",
+                "tokens": {
+                  "itemWithNBT": "itemWithNBT"
+                }
+              },
+              "itemwithtag": {
+                "rawString": "itemwithtag",
+                "tokens": {}
+              },
+              "item_stack_with_n_b_t": {
+                "rawString": "{item_stack_with_n_b_t}",
+                "tokens": {
+                  "item_stack_with_n_b_t": "item_stack_with_n_b_t"
+                }
+              },
+              "item_stack_with_nbt": {
+                "rawString": "{item_stack_with_nbt}",
+                "tokens": {
+                  "item_stack_with_nbt": "item_stack_with_nbt"
+                }
+              },
+              "item_with_n_b_t": {
+                "rawString": "{item_with_n_b_t}",
+                "tokens": {
+                  "item_with_n_b_t": "item_with_n_b_t"
+                }
+              },
+              "itemstack_itemwithtag": {
+                "rawString": "{itemstack_itemwithtag}",
+                "tokens": {
+                  "itemstack_itemwithtag": "itemstack_itemwithtag"
+                }
+              },
+              "itemstack_with_n_b_t": {
+                "rawString": "{itemstack_with_n_b_t}",
+                "tokens": {
+                  "itemstack_with_n_b_t": "itemstack_with_n_b_t"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item with tag",
+              "item itemstack with tag",
+              "itemstack item with tag",
+              "itemstack itemstack with tag",
+              "item with tag",
+              "itemstack with tag"
+            ],
+            "entries": {
+              "item item with tag": {
+                "rawString": "item item with tag",
+                "tokens": {}
+              },
+              "item itemstack with tag": {
+                "rawString": "item itemstack with tag",
+                "tokens": {}
+              },
+              "itemstack item with tag": {
+                "rawString": "itemstack item with tag",
+                "tokens": {}
+              },
+              "itemstack itemstack with tag": {
+                "rawString": "itemstack itemstack with tag",
+                "tokens": {}
+              },
+              "item with tag": {
+                "rawString": "item with tag",
+                "tokens": {}
+              },
+              "itemstack with tag": {
+                "rawString": "itemstack with tag",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "NBT", "Result"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "maxdamage": {
+          "displayName": {
+            "rawString": "Max Damage",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The maximum item damage",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemstackMaxdamage",
+              "itemstackMaxDamage",
+              "ItemstackMaxdamage",
+              "maxdamage",
+              "maxDamage",
+              "itemstack_max_damage",
+              "itemstack_maxdamage",
+              "max_damage"
+            ],
+            "entries": {
+              "itemstackMaxdamage": {
+                "rawString": "{itemstackMaxdamage}",
+                "tokens": {
+                  "itemstackMaxdamage": "itemstackMaxdamage"
+                }
+              },
+              "itemstackMaxDamage": {
+                "rawString": "{itemstackMaxDamage}",
+                "tokens": {
+                  "itemstackMaxDamage": "itemstackMaxDamage"
+                }
+              },
+              "ItemstackMaxdamage": {
+                "rawString": "{ItemstackMaxdamage}",
+                "tokens": {
+                  "ItemstackMaxdamage": "ItemstackMaxdamage"
+                }
+              },
+              "maxdamage": {
+                "rawString": "maxdamage",
+                "tokens": {}
+              },
+              "maxDamage": {
+                "rawString": "{maxDamage}",
+                "tokens": {
+                  "maxDamage": "maxDamage"
+                }
+              },
+              "itemstack_max_damage": {
+                "rawString": "{itemstack_max_damage}",
+                "tokens": {
+                  "itemstack_max_damage": "itemstack_max_damage"
+                }
+              },
+              "itemstack_maxdamage": {
+                "rawString": "{itemstack_maxdamage}",
+                "tokens": {
+                  "itemstack_maxdamage": "itemstack_maxdamage"
+                }
+              },
+              "max_damage": {
+                "rawString": "{max_damage}",
+                "tokens": {
+                  "max_damage": "max_damage"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item max damage", "itemstack max damage", "max damage"],
+            "entries": {
+              "item max damage": {
+                "rawString": "item max damage",
+                "tokens": {}
+              },
+              "itemstack max damage": {
+                "rawString": "itemstack max damage",
+                "tokens": {}
+              },
+              "max damage": {
+                "rawString": "max damage",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Max Damage"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Max Damage": {
+                "rawString": "Max Damage",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "maxsize": {
+          "displayName": {
+            "rawString": "Max size",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The maximum stack size",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemstackMaxsize",
+              "itemstackMaxSize",
+              "ItemstackMaxsize",
+              "maxsize",
+              "maxSize",
+              "itemstack_max_size",
+              "itemstack_maxsize",
+              "max_size"
+            ],
+            "entries": {
+              "itemstackMaxsize": {
+                "rawString": "{itemstackMaxsize}",
+                "tokens": {
+                  "itemstackMaxsize": "itemstackMaxsize"
+                }
+              },
+              "itemstackMaxSize": {
+                "rawString": "{itemstackMaxSize}",
+                "tokens": {
+                  "itemstackMaxSize": "itemstackMaxSize"
+                }
+              },
+              "ItemstackMaxsize": {
+                "rawString": "{ItemstackMaxsize}",
+                "tokens": {
+                  "ItemstackMaxsize": "ItemstackMaxsize"
+                }
+              },
+              "maxsize": {
+                "rawString": "maxsize",
+                "tokens": {}
+              },
+              "maxSize": {
+                "rawString": "{maxSize}",
+                "tokens": {
+                  "maxSize": "maxSize"
+                }
+              },
+              "itemstack_max_size": {
+                "rawString": "{itemstack_max_size}",
+                "tokens": {
+                  "itemstack_max_size": "itemstack_max_size"
+                }
+              },
+              "itemstack_maxsize": {
+                "rawString": "{itemstack_maxsize}",
+                "tokens": {
+                  "itemstack_maxsize": "itemstack_maxsize"
+                }
+              },
+              "max_size": {
+                "rawString": "{max_size}",
+                "tokens": {
+                  "max_size": "max_size"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item max size", "itemstack max size", "max size"],
+            "entries": {
+              "item max size": {
+                "rawString": "item max size",
+                "tokens": {}
+              },
+              "itemstack max size": {
+                "rawString": "itemstack max size",
+                "tokens": {}
+              },
+              "max size": {
+                "rawString": "max size",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Max Size"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Max Size": {
+                "rawString": "Max Size",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "mod": {
+          "displayName": {
+            "rawString": "Mod",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The name of the mod owning the given item",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemMod",
+              "itemModname",
+              "itemstackMod",
+              "ItemstackModname",
+              "item_mod",
+              "item_modname",
+              "itemstack_mod",
+              "itemstack_modname"
+            ],
+            "entries": {
+              "itemMod": {
+                "rawString": "{itemMod}",
+                "tokens": {
+                  "itemMod": "itemMod"
+                }
+              },
+              "itemModname": {
+                "rawString": "{itemModname}",
+                "tokens": {
+                  "itemModname": "itemModname"
+                }
+              },
+              "itemstackMod": {
+                "rawString": "{itemstackMod}",
+                "tokens": {
+                  "itemstackMod": "itemstackMod"
+                }
+              },
+              "ItemstackModname": {
+                "rawString": "{ItemstackModname}",
+                "tokens": {
+                  "ItemstackModname": "ItemstackModname"
+                }
+              },
+              "item_mod": {
+                "rawString": "{item_mod}",
+                "tokens": {
+                  "item_mod": "item_mod"
+                }
+              },
+              "item_modname": {
+                "rawString": "{item_modname}",
+                "tokens": {
+                  "item_modname": "item_modname"
+                }
+              },
+              "itemstack_mod": {
+                "rawString": "{itemstack_mod}",
+                "tokens": {
+                  "itemstack_mod": "itemstack_mod"
+                }
+              },
+              "itemstack_modname": {
+                "rawString": "{itemstack_modname}",
+                "tokens": {
+                  "itemstack_modname": "itemstack_modname"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item mod", "itemstack mod"],
+            "entries": {
+              "item mod": {
+                "rawString": "item mod",
+                "tokens": {}
+              },
+              "itemstack mod": {
+                "rawString": "itemstack mod",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Mod"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Mod": {
+                "rawString": "Mod",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "nbt": {
+          "displayName": {
+            "rawString": "Item {NBT}",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "tooltipInfo": {
+            "rawString": "Get the {NBT} tag of the given item.",
+            "tokens": {
+              "NBT": "NBT"
+            }
+          },
+          "nicknames": {
+            "order": [
+              "itemNBT",
+              "itemstackNbt",
+              "itemstackNBT",
+              "itemStackNBT",
+              "ItemstackNbt",
+              "item_n_b_t",
+              "item_stack_n_b_t",
+              "itemstack_n_b_t",
+              "itemstack_nbt"
+            ],
+            "entries": {
+              "itemNBT": {
+                "rawString": "{itemNBT}",
+                "tokens": {
+                  "itemNBT": "itemNBT"
+                }
+              },
+              "itemstackNbt": {
+                "rawString": "{itemstackNbt}",
+                "tokens": {
+                  "itemstackNbt": "itemstackNbt"
+                }
+              },
+              "itemstackNBT": {
+                "rawString": "{itemstackNBT}",
+                "tokens": {
+                  "itemstackNBT": "itemstackNBT"
+                }
+              },
+              "itemStackNBT": {
+                "rawString": "{itemStackNBT}",
+                "tokens": {
+                  "itemStackNBT": "itemStackNBT"
+                }
+              },
+              "ItemstackNbt": {
+                "rawString": "{ItemstackNbt}",
+                "tokens": {
+                  "ItemstackNbt": "ItemstackNbt"
+                }
+              },
+              "item_n_b_t": {
+                "rawString": "{item_n_b_t}",
+                "tokens": {
+                  "item_n_b_t": "item_n_b_t"
+                }
+              },
+              "item_stack_n_b_t": {
+                "rawString": "{item_stack_n_b_t}",
+                "tokens": {
+                  "item_stack_n_b_t": "item_stack_n_b_t"
+                }
+              },
+              "itemstack_n_b_t": {
+                "rawString": "{itemstack_n_b_t}",
+                "tokens": {
+                  "itemstack_n_b_t": "itemstack_n_b_t"
+                }
+              },
+              "itemstack_nbt": {
+                "rawString": "{itemstack_nbt}",
+                "tokens": {
+                  "itemstack_nbt": "itemstack_nbt"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item nbt",
+              "item itemstack nbt",
+              "itemstack item nbt",
+              "itemstack itemstack nbt",
+              "item nbt",
+              "itemstack nbt"
+            ],
+            "entries": {
+              "item item nbt": {
+                "rawString": "item item nbt",
+                "tokens": {}
+              },
+              "item itemstack nbt": {
+                "rawString": "item itemstack nbt",
+                "tokens": {}
+              },
+              "itemstack item nbt": {
+                "rawString": "itemstack item nbt",
+                "tokens": {}
+              },
+              "itemstack itemstack nbt": {
+                "rawString": "itemstack itemstack nbt",
+                "tokens": {}
+              },
+              "item nbt": {
+                "rawString": "item nbt",
+                "tokens": {}
+              },
+              "itemstack nbt": {
+                "rawString": "itemstack nbt",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "NBT"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                }
+              }
+            }
+          }
+        },
+        "plant": {
+          "displayName": {
+            "rawString": "Item Plant",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The resulting block when this item is planted",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["itemstackPlant", "itemstack_plant"],
+            "entries": {
+              "itemstackPlant": {
+                "rawString": "{itemstackPlant}",
+                "tokens": {
+                  "itemstackPlant": "itemstackPlant"
+                }
+              },
+              "itemstack_plant": {
+                "rawString": "{itemstack_plant}",
+                "tokens": {
+                  "itemstack_plant": "itemstack_plant"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item plant",
+              "item itemstack plant",
+              "itemstack item plant",
+              "itemstack itemstack plant",
+              "item plant",
+              "itemstack plant"
+            ],
+            "entries": {
+              "item item plant": {
+                "rawString": "item item plant",
+                "tokens": {}
+              },
+              "item itemstack plant": {
+                "rawString": "item itemstack plant",
+                "tokens": {}
+              },
+              "itemstack item plant": {
+                "rawString": "itemstack item plant",
+                "tokens": {}
+              },
+              "itemstack itemstack plant": {
+                "rawString": "itemstack itemstack plant",
+                "tokens": {}
+              },
+              "item plant": {
+                "rawString": "item plant",
+                "tokens": {}
+              },
+              "itemstack plant": {
+                "rawString": "itemstack plant",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Plant"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Plant": {
+                "rawString": "Plant",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "planttype": {
+          "displayName": {
+            "rawString": "Item Plant Type",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The plant type of the given item",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemPlantType",
+              "itemstackPlantType",
+              "itemstackPlanttype",
+              "item_plant_type",
+              "itemstack_planttype",
+              "itemstack_plant_type"
+            ],
+            "entries": {
+              "itemPlantType": {
+                "rawString": "{itemPlantType}",
+                "tokens": {
+                  "itemPlantType": "itemPlantType"
+                }
+              },
+              "itemstackPlantType": {
+                "rawString": "{itemstackPlantType}",
+                "tokens": {
+                  "itemstackPlantType": "itemstackPlantType"
+                }
+              },
+              "itemstackPlanttype": {
+                "rawString": "{itemstackPlanttype}",
+                "tokens": {
+                  "itemstackPlanttype": "itemstackPlanttype"
+                }
+              },
+              "item_plant_type": {
+                "rawString": "{item_plant_type}",
+                "tokens": {
+                  "item_plant_type": "item_plant_type"
+                }
+              },
+              "itemstack_planttype": {
+                "rawString": "{itemstack_planttype}",
+                "tokens": {
+                  "itemstack_planttype": "itemstack_planttype"
+                }
+              },
+              "itemstack_plant_type": {
+                "rawString": "{itemstack_plant_type}",
+                "tokens": {
+                  "itemstack_plant_type": "itemstack_plant_type"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item plant type",
+              "item itemstack plant type",
+              "itemstack item plant type",
+              "itemstack itemstack plant type",
+              "item plant type",
+              "itemstack plant type"
+            ],
+            "entries": {
+              "item item plant type": {
+                "rawString": "item item plant type",
+                "tokens": {}
+              },
+              "item itemstack plant type": {
+                "rawString": "item itemstack plant type",
+                "tokens": {}
+              },
+              "itemstack item plant type": {
+                "rawString": "itemstack item plant type",
+                "tokens": {}
+              },
+              "itemstack itemstack plant type": {
+                "rawString": "itemstack itemstack plant type",
+                "tokens": {}
+              },
+              "item plant type": {
+                "rawString": "item plant type",
+                "tokens": {}
+              },
+              "itemstack plant type": {
+                "rawString": "itemstack plant type",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Type"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Type": {
+                "rawString": "Type",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "rarity": {
+          "displayName": {
+            "rawString": "Rarity",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The rarity of the item",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": ["itemstackRarity", "ItemstackRarity", "itemstack_rarity"],
+            "entries": {
+              "itemstackRarity": {
+                "rawString": "{itemstackRarity}",
+                "tokens": {
+                  "itemstackRarity": "itemstackRarity"
+                }
+              },
+              "ItemstackRarity": {
+                "rawString": "{ItemstackRarity}",
+                "tokens": {
+                  "ItemstackRarity": "ItemstackRarity"
+                }
+              },
+              "itemstack_rarity": {
+                "rawString": "{itemstack_rarity}",
+                "tokens": {
+                  "itemstack_rarity": "itemstack_rarity"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item rarity", "itemstack rarity"],
+            "entries": {
+              "item rarity": {
+                "rawString": "item rarity",
+                "tokens": {}
+              },
+              "itemstack rarity": {
+                "rawString": "itemstack rarity",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Rarity"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Rarity": {
+                "rawString": "Rarity",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "repaircost": {
+          "displayName": {
+            "rawString": "Repair Cost",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The repair cost of the item",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemstackRepaircost",
+              "itemstackRepairCost",
+              "ItemstackRepaircost",
+              "repaircost",
+              "repairCost",
+              "itemstack_repair_cost",
+              "itemstack_repaircost",
+              "repair_cost"
+            ],
+            "entries": {
+              "itemstackRepaircost": {
+                "rawString": "{itemstackRepaircost}",
+                "tokens": {
+                  "itemstackRepaircost": "itemstackRepaircost"
+                }
+              },
+              "itemstackRepairCost": {
+                "rawString": "{itemstackRepairCost}",
+                "tokens": {
+                  "itemstackRepairCost": "itemstackRepairCost"
+                }
+              },
+              "ItemstackRepaircost": {
+                "rawString": "{ItemstackRepaircost}",
+                "tokens": {
+                  "ItemstackRepaircost": "ItemstackRepaircost"
+                }
+              },
+              "repaircost": {
+                "rawString": "repaircost",
+                "tokens": {}
+              },
+              "repairCost": {
+                "rawString": "{repairCost}",
+                "tokens": {
+                  "repairCost": "repairCost"
+                }
+              },
+              "itemstack_repair_cost": {
+                "rawString": "{itemstack_repair_cost}",
+                "tokens": {
+                  "itemstack_repair_cost": "itemstack_repair_cost"
+                }
+              },
+              "itemstack_repaircost": {
+                "rawString": "{itemstack_repaircost}",
+                "tokens": {
+                  "itemstack_repaircost": "itemstack_repaircost"
+                }
+              },
+              "repair_cost": {
+                "rawString": "{repair_cost}",
+                "tokens": {
+                  "repair_cost": "repair_cost"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item repair cost",
+              "itemstack repair cost",
+              "repair cost"
+            ],
+            "entries": {
+              "item repair cost": {
+                "rawString": "item repair cost",
+                "tokens": {}
+              },
+              "itemstack repair cost": {
+                "rawString": "itemstack repair cost",
+                "tokens": {}
+              },
+              "repair cost": {
+                "rawString": "repair cost",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Repair Cost"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Repair Cost": {
+                "rawString": "Repair Cost",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "size": {
+          "displayName": {
+            "rawString": "Size",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The current stack size",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemstackSize",
+              "ItemstackSize",
+              "size",
+              "itemstack_size"
+            ],
+            "entries": {
+              "itemstackSize": {
+                "rawString": "{itemstackSize}",
+                "tokens": {
+                  "itemstackSize": "itemstackSize"
+                }
+              },
+              "ItemstackSize": {
+                "rawString": "{ItemstackSize}",
+                "tokens": {
+                  "ItemstackSize": "ItemstackSize"
+                }
+              },
+              "size": {
+                "rawString": "size",
+                "tokens": {}
+              },
+              "itemstack_size": {
+                "rawString": "{itemstack_size}",
+                "tokens": {
+                  "itemstack_size": "itemstack_size"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item size", "itemstack size", "size"],
+            "entries": {
+              "item size": {
+                "rawString": "item size",
+                "tokens": {}
+              },
+              "itemstack size": {
+                "rawString": "itemstack size",
+                "tokens": {}
+              },
+              "size": {
+                "rawString": "size",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Size"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Size": {
+                "rawString": "Size",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "stackable": {
+          "displayName": {
+            "rawString": "Stackable",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "If the item stack can hold at least two items.",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "isStackable",
+              "itemstackIsStackable",
+              "ItemstackIsstackable",
+              "itemstackStackable",
+              "stackable",
+              "is_stackable",
+              "itemstack_is_stackable",
+              "itemstack_isstackable",
+              "itemstack_stackable"
+            ],
+            "entries": {
+              "isStackable": {
+                "rawString": "{isStackable}",
+                "tokens": {
+                  "isStackable": "isStackable"
+                }
+              },
+              "itemstackIsStackable": {
+                "rawString": "{itemstackIsStackable}",
+                "tokens": {
+                  "itemstackIsStackable": "itemstackIsStackable"
+                }
+              },
+              "ItemstackIsstackable": {
+                "rawString": "{ItemstackIsstackable}",
+                "tokens": {
+                  "ItemstackIsstackable": "ItemstackIsstackable"
+                }
+              },
+              "itemstackStackable": {
+                "rawString": "{itemstackStackable}",
+                "tokens": {
+                  "itemstackStackable": "itemstackStackable"
+                }
+              },
+              "stackable": {
+                "rawString": "stackable",
+                "tokens": {}
+              },
+              "is_stackable": {
+                "rawString": "{is_stackable}",
+                "tokens": {
+                  "is_stackable": "is_stackable"
+                }
+              },
+              "itemstack_is_stackable": {
+                "rawString": "{itemstack_is_stackable}",
+                "tokens": {
+                  "itemstack_is_stackable": "itemstack_is_stackable"
+                }
+              },
+              "itemstack_isstackable": {
+                "rawString": "{itemstack_isstackable}",
+                "tokens": {
+                  "itemstack_isstackable": "itemstack_isstackable"
+                }
+              },
+              "itemstack_stackable": {
+                "rawString": "{itemstack_stackable}",
+                "tokens": {
+                  "itemstack_stackable": "itemstack_stackable"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item stackable", "itemstack stackable", "stackable"],
+            "entries": {
+              "item stackable": {
+                "rawString": "item stackable",
+                "tokens": {}
+              },
+              "itemstack stackable": {
+                "rawString": "itemstack stackable",
+                "tokens": {}
+              },
+              "stackable": {
+                "rawString": "stackable",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Stackable"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Stackable": {
+                "rawString": "Stackable",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "storedfe": {
+          "displayName": {
+            "rawString": "{FE} Stored",
+            "tokens": {
+              "FE": "FE"
+            }
+          },
+          "tooltipInfo": {
+            "rawString": "The amount of {FE} stored in this item",
+            "tokens": {
+              "FE": "FE"
+            }
+          },
+          "nicknames": {
+            "order": [
+              "itemstackFeStored",
+              "itemstackStoredfe",
+              "itemstackStoredFe",
+              "ItemstackStoredfe",
+              "itemStoredFe",
+              "storedfe",
+              "storedFe",
+              "item_stored_fe",
+              "itemstack_fe_stored",
+              "itemstack_stored_fe",
+              "itemstack_storedfe",
+              "stored_fe"
+            ],
+            "entries": {
+              "itemstackFeStored": {
+                "rawString": "{itemstackFeStored}",
+                "tokens": {
+                  "itemstackFeStored": "itemstackFeStored"
+                }
+              },
+              "itemstackStoredfe": {
+                "rawString": "{itemstackStoredfe}",
+                "tokens": {
+                  "itemstackStoredfe": "itemstackStoredfe"
+                }
+              },
+              "itemstackStoredFe": {
+                "rawString": "{itemstackStoredFe}",
+                "tokens": {
+                  "itemstackStoredFe": "itemstackStoredFe"
+                }
+              },
+              "ItemstackStoredfe": {
+                "rawString": "{ItemstackStoredfe}",
+                "tokens": {
+                  "ItemstackStoredfe": "ItemstackStoredfe"
+                }
+              },
+              "itemStoredFe": {
+                "rawString": "{itemStoredFe}",
+                "tokens": {
+                  "itemStoredFe": "itemStoredFe"
+                }
+              },
+              "storedfe": {
+                "rawString": "storedfe",
+                "tokens": {}
+              },
+              "storedFe": {
+                "rawString": "{storedFe}",
+                "tokens": {
+                  "storedFe": "storedFe"
+                }
+              },
+              "item_stored_fe": {
+                "rawString": "{item_stored_fe}",
+                "tokens": {
+                  "item_stored_fe": "item_stored_fe"
+                }
+              },
+              "itemstack_fe_stored": {
+                "rawString": "{itemstack_fe_stored}",
+                "tokens": {
+                  "itemstack_fe_stored": "itemstack_fe_stored"
+                }
+              },
+              "itemstack_stored_fe": {
+                "rawString": "{itemstack_stored_fe}",
+                "tokens": {
+                  "itemstack_stored_fe": "itemstack_stored_fe"
+                }
+              },
+              "itemstack_storedfe": {
+                "rawString": "{itemstack_storedfe}",
+                "tokens": {
+                  "itemstack_storedfe": "itemstack_storedfe"
+                }
+              },
+              "stored_fe": {
+                "rawString": "{stored_fe}",
+                "tokens": {
+                  "stored_fe": "stored_fe"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item fe stored", "itemstack fe stored", "fe stored"],
+            "entries": {
+              "item fe stored": {
+                "rawString": "item fe stored",
+                "tokens": {}
+              },
+              "itemstack fe stored": {
+                "rawString": "itemstack fe stored",
+                "tokens": {}
+              },
+              "fe stored": {
+                "rawString": "fe stored",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Stored FE"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Stored FE": {
+                "rawString": "Stored {FE}",
+                "tokens": {
+                  "FE": "FE"
+                }
+              }
+            }
+          }
+        },
+        "strength": {
+          "displayName": {
+            "rawString": "Strength vs Block",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The strength this item has against the given block",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemstackStrength",
+              "itemstackStrengthVsBlock",
+              "ItemstackStrengthVsBlock",
+              "strength",
+              "strengthVsBlock",
+              "itemstack_strength",
+              "itemstack_strength_vs_block",
+              "strength_vs_block"
+            ],
+            "entries": {
+              "itemstackStrength": {
+                "rawString": "{itemstackStrength}",
+                "tokens": {
+                  "itemstackStrength": "itemstackStrength"
+                }
+              },
+              "itemstackStrengthVsBlock": {
+                "rawString": "{itemstackStrengthVsBlock}",
+                "tokens": {
+                  "itemstackStrengthVsBlock": "itemstackStrengthVsBlock"
+                }
+              },
+              "ItemstackStrengthVsBlock": {
+                "rawString": "{ItemstackStrengthVsBlock}",
+                "tokens": {
+                  "ItemstackStrengthVsBlock": "ItemstackStrengthVsBlock"
+                }
+              },
+              "strength": {
+                "rawString": "strength",
+                "tokens": {}
+              },
+              "strengthVsBlock": {
+                "rawString": "{strengthVsBlock}",
+                "tokens": {
+                  "strengthVsBlock": "strengthVsBlock"
+                }
+              },
+              "itemstack_strength": {
+                "rawString": "{itemstack_strength}",
+                "tokens": {
+                  "itemstack_strength": "itemstack_strength"
+                }
+              },
+              "itemstack_strength_vs_block": {
+                "rawString": "{itemstack_strength_vs_block}",
+                "tokens": {
+                  "itemstack_strength_vs_block": "itemstack_strength_vs_block"
+                }
+              },
+              "strength_vs_block": {
+                "rawString": "{strength_vs_block}",
+                "tokens": {
+                  "strength_vs_block": "strength_vs_block"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item strength vs block",
+              "itemstack strength vs block",
+              "strength vs block"
+            ],
+            "entries": {
+              "item strength vs block": {
+                "rawString": "item strength vs block",
+                "tokens": {}
+              },
+              "itemstack strength vs block": {
+                "rawString": "itemstack strength vs block",
+                "tokens": {}
+              },
+              "strength vs block": {
+                "rawString": "strength vs block",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Block", "Strength"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Block": {
+                "rawString": "Block",
+                "tokens": {}
+              },
+              "Strength": {
+                "rawString": "Strength",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": {
+            "rawString": "Item Tag Names",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "The Tag names (strings) of the given item",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemstackTag",
+              "ItemstackTag",
+              "itemstackTagNames",
+              "itemstackTags",
+              "itemTagNames",
+              "item_tag_names",
+              "itemstack_tag",
+              "itemstack_tag_names",
+              "itemstack_tags"
+            ],
+            "entries": {
+              "itemstackTag": {
+                "rawString": "{itemstackTag}",
+                "tokens": {
+                  "itemstackTag": "itemstackTag"
+                }
+              },
+              "ItemstackTag": {
+                "rawString": "{ItemstackTag}",
+                "tokens": {
+                  "ItemstackTag": "ItemstackTag"
+                }
+              },
+              "itemstackTagNames": {
+                "rawString": "{itemstackTagNames}",
+                "tokens": {
+                  "itemstackTagNames": "itemstackTagNames"
+                }
+              },
+              "itemstackTags": {
+                "rawString": "{itemstackTags}",
+                "tokens": {
+                  "itemstackTags": "itemstackTags"
+                }
+              },
+              "itemTagNames": {
+                "rawString": "{itemTagNames}",
+                "tokens": {
+                  "itemTagNames": "itemTagNames"
+                }
+              },
+              "item_tag_names": {
+                "rawString": "{item_tag_names}",
+                "tokens": {
+                  "item_tag_names": "item_tag_names"
+                }
+              },
+              "itemstack_tag": {
+                "rawString": "{itemstack_tag}",
+                "tokens": {
+                  "itemstack_tag": "itemstack_tag"
+                }
+              },
+              "itemstack_tag_names": {
+                "rawString": "{itemstack_tag_names}",
+                "tokens": {
+                  "itemstack_tag_names": "itemstack_tag_names"
+                }
+              },
+              "itemstack_tags": {
+                "rawString": "{itemstack_tags}",
+                "tokens": {
+                  "itemstack_tags": "itemstack_tags"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item tag names",
+              "item itemstack tag names",
+              "itemstack item tag names",
+              "itemstack itemstack tag names",
+              "item tag names",
+              "itemstack tag names"
+            ],
+            "entries": {
+              "item item tag names": {
+                "rawString": "item item tag names",
+                "tokens": {}
+              },
+              "item itemstack tag names": {
+                "rawString": "item itemstack tag names",
+                "tokens": {}
+              },
+              "itemstack item tag names": {
+                "rawString": "itemstack item tag names",
+                "tokens": {}
+              },
+              "itemstack itemstack tag names": {
+                "rawString": "itemstack itemstack tag names",
+                "tokens": {}
+              },
+              "item tag names": {
+                "rawString": "item tag names",
+                "tokens": {}
+              },
+              "itemstack tag names": {
+                "rawString": "itemstack tag names",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Tags"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Tags": {
+                "rawString": "Tags",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "tooltip": {
+          "displayName": {
+            "rawString": "Tooltip",
+            "tokens": {}
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemstackTooltip",
+              "ItemstackTooltip",
+              "itemTooltip",
+              "tooltip",
+              "item_tooltip",
+              "itemstack_tooltip"
+            ],
+            "entries": {
+              "itemstackTooltip": {
+                "rawString": "{itemstackTooltip}",
+                "tokens": {
+                  "itemstackTooltip": "itemstackTooltip"
+                }
+              },
+              "ItemstackTooltip": {
+                "rawString": "{ItemstackTooltip}",
+                "tokens": {
+                  "ItemstackTooltip": "ItemstackTooltip"
+                }
+              },
+              "itemTooltip": {
+                "rawString": "{itemTooltip}",
+                "tokens": {
+                  "itemTooltip": "itemTooltip"
+                }
+              },
+              "tooltip": {
+                "rawString": "tooltip",
+                "tokens": {}
+              },
+              "item_tooltip": {
+                "rawString": "{item_tooltip}",
+                "tokens": {
+                  "item_tooltip": "item_tooltip"
+                }
+              },
+              "itemstack_tooltip": {
+                "rawString": "{itemstack_tooltip}",
+                "tokens": {
+                  "itemstack_tooltip": "itemstack_tooltip"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item tooltip", "itemstack tooltip", "tooltip"],
+            "entries": {
+              "item tooltip": {
+                "rawString": "item tooltip",
+                "tokens": {}
+              },
+              "itemstack tooltip": {
+                "rawString": "itemstack tooltip",
+                "tokens": {}
+              },
+              "tooltip": {
+                "rawString": "tooltip",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Tooltip"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Tooltip": {
+                "rawString": "Tooltip",
+                "tokens": {}
+              }
+            }
+          }
+        },
+        "withsize": {
+          "displayName": {
+            "rawString": "Item With Stacksize",
+            "tokens": {}
+          },
+          "tooltipInfo": {
+            "rawString": "Set the stacksize for the given item",
+            "tokens": {}
+          },
+          "nicknames": {
+            "order": [
+              "itemstackWithsize",
+              "itemstackWithSize",
+              "ItemstackWithSize",
+              "itemWithSize",
+              "withsize",
+              "item_with_size",
+              "itemstack_with_size",
+              "itemstack_withsize"
+            ],
+            "entries": {
+              "itemstackWithsize": {
+                "rawString": "{itemstackWithsize}",
+                "tokens": {
+                  "itemstackWithsize": "itemstackWithsize"
+                }
+              },
+              "itemstackWithSize": {
+                "rawString": "{itemstackWithSize}",
+                "tokens": {
+                  "itemstackWithSize": "itemstackWithSize"
+                }
+              },
+              "ItemstackWithSize": {
+                "rawString": "{ItemstackWithSize}",
+                "tokens": {
+                  "ItemstackWithSize": "ItemstackWithSize"
+                }
+              },
+              "itemWithSize": {
+                "rawString": "{itemWithSize}",
+                "tokens": {
+                  "itemWithSize": "itemWithSize"
+                }
+              },
+              "withsize": {
+                "rawString": "withsize",
+                "tokens": {}
+              },
+              "item_with_size": {
+                "rawString": "{item_with_size}",
+                "tokens": {
+                  "item_with_size": "item_with_size"
+                }
+              },
+              "itemstack_with_size": {
+                "rawString": "{itemstack_with_size}",
+                "tokens": {
+                  "itemstack_with_size": "itemstack_with_size"
+                }
+              },
+              "itemstack_withsize": {
+                "rawString": "{itemstack_withsize}",
+                "tokens": {
+                  "itemstack_withsize": "itemstack_withsize"
+                }
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item with stacksize",
+              "item itemstack with stacksize",
+              "itemstack item with stacksize",
+              "itemstack itemstack with stacksize",
+              "item with stacksize",
+              "itemstack with stacksize"
+            ],
+            "entries": {
+              "item item with stacksize": {
+                "rawString": "item item with stacksize",
+                "tokens": {}
+              },
+              "item itemstack with stacksize": {
+                "rawString": "item itemstack with stacksize",
+                "tokens": {}
+              },
+              "itemstack item with stacksize": {
+                "rawString": "itemstack item with stacksize",
+                "tokens": {}
+              },
+              "itemstack itemstack with stacksize": {
+                "rawString": "itemstack itemstack with stacksize",
+                "tokens": {}
+              },
+              "item with stacksize": {
+                "rawString": "item with stacksize",
+                "tokens": {}
+              },
+              "itemstack with stacksize": {
+                "rawString": "itemstack with stacksize",
+                "tokens": {}
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Size", "Result"],
+            "entries": {
+              "Item": {
+                "rawString": "Item",
+                "tokens": {}
+              },
+              "Size": {
+                "rawString": "Size",
+                "tokens": {}
+              },
+              "Result": {
+                "rawString": "Result",
+                "tokens": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

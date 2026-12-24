@@ -1,0 +1,344 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "relational": {
+          "name": {
+            "rawString": "관계",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "관계 {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "relational": {
+        "equals": {
+          "displayName": {
+            "rawString": "같음",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "anyEquals",
+              "eq",
+              "equals",
+              "equal",
+              "relationalEquals",
+              "any_equals",
+              "relational_equals",
+              "=="
+            ],
+            "entries": {
+              "anyEquals": null,
+              "eq": null,
+              "equals": null,
+              "equal": null,
+              "relationalEquals": null,
+              "any_equals": null,
+              "relational_equals": null,
+              "==": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["equals", "같음", "relational equals"],
+            "entries": {
+              "equals": null,
+              "같음": {
+                "rawString": "같음",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "relational equals": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Value1", "Value2", "Equals"],
+            "entries": {
+              "Value1": null,
+              "Value2": null,
+              "Equals": {
+                "rawString": "같음",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "ge": {
+          "displayName": {
+            "rawString": "크거나 같음",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "anyGreaterThanOrEquals",
+              "ge",
+              "relationalGe",
+              "greaterThanOrEquals",
+              "any_greater_than_or_equals",
+              "relational_ge",
+              "greater_than_or_equals",
+              ">="
+            ],
+            "entries": {
+              "anyGreaterThanOrEquals": null,
+              "ge": null,
+              "relationalGe": null,
+              "greaterThanOrEquals": null,
+              "any_greater_than_or_equals": null,
+              "relational_ge": null,
+              "greater_than_or_equals": null,
+              ">=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "greater than or equal",
+              "크거나 같음",
+              "relational greater than or equal"
+            ],
+            "entries": {
+              "greater than or equal": null,
+              "크거나 같음": {
+                "rawString": "크거나 같음",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "relational greater than or equal": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Left", "Right", "At Least"],
+            "entries": {
+              "Left": null,
+              "Right": null,
+              "At Least": null
+            }
+          }
+        },
+        "gt": {
+          "displayName": {
+            "rawString": "보다 큼",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "gt",
+              "numberGreaterThan",
+              "relationalGt",
+              "greaterThan",
+              "number_greater_than",
+              "relational_gt",
+              "greater_than",
+              ">"
+            ],
+            "entries": {
+              "gt": null,
+              "numberGreaterThan": null,
+              "relationalGt": null,
+              "greaterThan": null,
+              "number_greater_than": null,
+              "relational_gt": null,
+              "greater_than": null,
+              ">": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["greater than", "보다 큼", "relational greater than"],
+            "entries": {
+              "greater than": null,
+              "보다 큼": {
+                "rawString": "보다 큼",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "relational greater than": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Left", "Right", "Greater"],
+            "entries": {
+              "Left": null,
+              "Right": null,
+              "Greater": null
+            }
+          }
+        },
+        "le": {
+          "displayName": {
+            "rawString": "작거나 같음",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "anyLessThanOrEquals",
+              "le",
+              "relationalLe",
+              "lessThanOrEquals",
+              "any_less_than_or_equals",
+              "relational_le",
+              "less_than_or_equals",
+              "<="
+            ],
+            "entries": {
+              "anyLessThanOrEquals": null,
+              "le": null,
+              "relationalLe": null,
+              "lessThanOrEquals": null,
+              "any_less_than_or_equals": null,
+              "relational_le": null,
+              "less_than_or_equals": null,
+              "<=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "less than or equal",
+              "작거나 같음",
+              "relational less than or equal"
+            ],
+            "entries": {
+              "less than or equal": null,
+              "작거나 같음": {
+                "rawString": "작거나 같음",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "relational less than or equal": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Left", "Right", "At Most"],
+            "entries": {
+              "Left": null,
+              "Right": null,
+              "At Most": null
+            }
+          }
+        },
+        "lt": {
+          "displayName": {
+            "rawString": "보다 작음",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "lt",
+              "numberLessThan",
+              "relationalLt",
+              "lessThan",
+              "number_less_than",
+              "relational_lt",
+              "less_than",
+              "<"
+            ],
+            "entries": {
+              "lt": null,
+              "numberLessThan": null,
+              "relationalLt": null,
+              "lessThan": null,
+              "number_less_than": null,
+              "relational_lt": null,
+              "less_than": null,
+              "<": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["less than", "보다 작음", "relational less than"],
+            "entries": {
+              "less than": null,
+              "보다 작음": {
+                "rawString": "보다 작음",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "relational less than": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Left", "Right", "Less"],
+            "entries": {
+              "Left": null,
+              "Right": null,
+              "Less": null
+            }
+          }
+        },
+        "notequals": {
+          "displayName": {
+            "rawString": "같지 않음",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "anyNotEquals",
+              "notEquals",
+              "notequals",
+              "relationalNotEquals",
+              "relationalNotequals",
+              "notEqual",
+              "any_not_equals",
+              "relational_notequals",
+              "relational_not_equals",
+              "not_equal",
+              "not_equals",
+              "!="
+            ],
+            "entries": {
+              "anyNotEquals": null,
+              "notEquals": null,
+              "notequals": null,
+              "relationalNotEquals": null,
+              "relationalNotequals": null,
+              "notEqual": null,
+              "any_not_equals": null,
+              "relational_notequals": null,
+              "relational_not_equals": null,
+              "not_equal": null,
+              "not_equals": null,
+              "!=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["not equals", "같지 않음", "relational not equals"],
+            "entries": {
+              "not equals": null,
+              "같지 않음": {
+                "rawString": "같지 않음",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "relational not equals": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Value1", "Value2", "Differs"],
+            "entries": {
+              "Value1": null,
+              "Value2": null,
+              "Differs": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

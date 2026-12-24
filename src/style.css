@@ -105,7 +105,9 @@ button {
 }
 
 .sidebar {
-  border-right: 1px solid #bfd4db;
+  position: relative;
+  z-index: 1;
+  border-inline-end: 1px solid #bfd4db;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0)),
     linear-gradient(180deg, #d4edf3 0%, #bedfe7 100%);
@@ -130,10 +132,21 @@ button {
   font-size: 0.95rem;
 }
 
-.sidebar-search {
+.sidebar-search,
+.sidebar-language {
   display: grid;
   gap: 0.45rem;
   margin: 0 0.5rem 1rem;
+}
+
+.sidebar-language select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #9cc9d3;
+  border-radius: 0.5rem;
+  background: rgba(248, 253, 254, 0.82);
+  color: #18303a;
+  font: inherit;
 }
 
 .sidebar-search-label {
@@ -176,7 +189,7 @@ button {
   border: 0;
   background: transparent;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   border-radius: 0.5rem;
 }
 
@@ -198,11 +211,11 @@ button {
 }
 
 .nested-folder-row {
-  padding-left: 1.5rem;
+  padding-inline-start: 1.5rem;
 }
 
 .nested-file-list {
-  padding-left: 1rem;
+  padding-inline-start: 1rem;
 }
 
 .file-row {
@@ -213,8 +226,11 @@ button {
   border: 0;
   background: transparent;
   color: #355662;
-  text-align: left;
-  padding: 0.45rem 0.5rem 0.45rem 1.5rem;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  padding-block: 0.45rem;
+  padding-inline: 1.5rem 0.5rem;
   border-radius: 0.5rem;
   cursor: pointer;
   transition:
@@ -237,7 +253,7 @@ button {
 }
 
 .top-level-file {
-  padding-left: 0.5rem;
+  padding-inline-start: 0.5rem;
 }
 
 .file-label {
@@ -256,7 +272,8 @@ button {
 .content-panel::before {
   content: "";
   position: fixed;
-  inset: 0 0 0 320px;
+  inset-block: 0;
+  inset-inline: 320px 0;
   z-index: 0;
   pointer-events: none;
   background:
@@ -271,6 +288,22 @@ button {
       transparent 26%
     ),
     linear-gradient(135deg, #5a95a3 0%, #74b5c2 38%, #467f90 72%, #325c69 100%);
+}
+
+/* Gradients have no logical direction, so mirror the decoration by hand. */
+[dir="rtl"] .content-panel::before {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(145, 225, 236, 0.2),
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(44, 124, 146, 0.22),
+      transparent 26%
+    ),
+    linear-gradient(225deg, #5a95a3 0%, #74b5c2 38%, #467f90 72%, #325c69 100%);
 }
 
 .content-panel > * {
@@ -403,7 +436,7 @@ button {
 .line-number-column {
   flex: 0 0 auto;
   overflow: hidden;
-  border-right: 1px solid rgba(140, 186, 196, 0.55);
+  border-inline-end: 1px solid rgba(140, 186, 196, 0.55);
   background: rgba(221, 242, 247, 0.82);
 }
 
@@ -416,7 +449,7 @@ button {
     SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
   font-size: inherit;
   line-height: 1.5;
-  text-align: right;
+  text-align: end;
   user-select: none;
   will-change: transform;
 }
@@ -498,6 +531,9 @@ button {
   gap: 0.5rem;
   font-family: "Minecraft", "Tinos", "SymbolsFallback";
   font-synthesis: weight style;
+  /* These are replicas of the in-game screen, which is laid out left to right
+     regardless of the reader's language, so they must not mirror. */
+  direction: ltr;
 }
 
 .display-panel-row {
@@ -1423,7 +1459,7 @@ button {
 }
 
 .settings-help-mark {
-  margin-left: 0.2rem;
+  margin-inline-start: 0.2rem;
   font-size: 0.65em;
   color: #5b8d97;
   vertical-align: super;
@@ -1559,7 +1595,7 @@ button {
 
 .input-docs-bullets {
   margin: 0;
-  padding-left: 1.2rem;
+  padding-inline-start: 1.2rem;
   color: #274750;
 }
 
@@ -1634,7 +1670,7 @@ button {
 .input-docs-example {
   display: grid;
   gap: 0.15rem;
-  text-align: left;
+  text-align: start;
   border-radius: 0.35rem;
   padding: 0.35rem 0.55rem;
   border: 1px solid #cfe4e9;
@@ -1821,7 +1857,7 @@ button {
   }
 
   .sidebar {
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid #d7dde5;
     height: auto;
     max-height: 40vh;

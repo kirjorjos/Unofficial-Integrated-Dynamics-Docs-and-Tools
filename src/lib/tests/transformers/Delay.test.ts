@@ -4,9 +4,9 @@ import { ASTToCompressed, CompressedToAST } from "lib/transformers/Compressed";
 import { ASTToExpanded, ExpandedToAST } from "lib/transformers/Expanded";
 import { stripAutoCurryVarNames } from "lib/transformers/inputState";
 import {
-  DELAY_FREEZE_SHAPE_ERROR,
-  DELAY_MIN_TICK_ERROR,
   delayDefaultTick,
+  delayFreezeShapeError,
+  delayMinTickError,
   delayMinimumTick,
   simulateDelay,
   simulateDocument,
@@ -277,7 +277,7 @@ describe("TestDelaySimulation", () => {
     ]);
     expect(delayMinimumTick(delayNode("Delay(5)"))).toBe(0);
     expect(delayDefaultTick(delayNode("Delay(5)"))).toBe(0);
-    expect(() => simulateDocument(node, 0)).toThrow(DELAY_MIN_TICK_ERROR);
+    expect(() => simulateDocument(node, 0)).toThrow(delayMinTickError());
   });
 
   it("testClearsTheHistoryOnATypeChange", () => {
@@ -302,14 +302,14 @@ describe("TestDelaySimulation", () => {
 
   it("testFreezesTheHistory", () => {
     expect(() => simulateDocument(delayNode("Delay(5, 1, 5, 3)"), 10)).toThrow(
-      DELAY_FREEZE_SHAPE_ERROR
+      delayFreezeShapeError()
     );
     expect(() =>
       simulateDocument(
         CondensedToAST("Static(Materialize(Delay(5, 1, 5, 3)))"),
         10
       )
-    ).toThrow(DELAY_FREEZE_SHAPE_ERROR);
+    ).toThrow(delayFreezeShapeError());
 
     const frozen = simulateDocument(
       CondensedToAST("Materialize(Static(Delay(5, 1, 5, 3)))"),

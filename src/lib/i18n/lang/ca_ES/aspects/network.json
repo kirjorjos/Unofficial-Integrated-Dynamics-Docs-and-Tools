@@ -1,0 +1,504 @@
+{
+  "aspect": {
+    "network": {
+      "ANY_VALUE": {
+        "displayName": {
+          "rawString": "valor",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Valor",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "El valor que està exposant l'objectiu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["value", "networkValue", "network_value"],
+          "entries": {
+            "value": {
+              "rawString": "valor",
+              "tokens": {},
+              "method": "machine"
+            },
+            "networkValue": {
+              "rawString": "{networkValue}",
+              "tokens": {
+                "networkValue": "networkValue"
+              },
+              "method": "machine"
+            },
+            "network_value": {
+              "rawString": "{network_value}",
+              "tokens": {
+                "network_value": "network_value"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_APPLICABLE": {
+        "displayName": {
+          "rawString": "{isNetwork}",
+          "tokens": {
+            "isNetwork": "isNetwork"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "És la xarxa",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si l'objectiu té una xarxa",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "isNetwork",
+            "is_network",
+            "networkApplicable",
+            "network_applicable"
+          ],
+          "entries": {
+            "isNetwork": {
+              "rawString": "{isNetwork}",
+              "tokens": {
+                "isNetwork": "isNetwork"
+              },
+              "method": "machine"
+            },
+            "is_network": {
+              "rawString": "{is_network}",
+              "tokens": {
+                "is_network": "is_network"
+              },
+              "method": "machine"
+            },
+            "networkApplicable": {
+              "rawString": "{networkApplicable}",
+              "tokens": {
+                "networkApplicable": "networkApplicable"
+              },
+              "method": "machine"
+            },
+            "network_applicable": {
+              "rawString": "{network_applicable}",
+              "tokens": {
+                "network_applicable": "network_applicable"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_ELEMENT_COUNT": {
+        "displayName": {
+          "rawString": "elements",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Elements",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "La quantitat d'elements a la xarxa objectiu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "elements",
+            "elementCount",
+            "element_count",
+            "networkElements",
+            "network_elements"
+          ],
+          "entries": {
+            "elements": {
+              "rawString": "elements",
+              "tokens": {},
+              "method": "machine"
+            },
+            "elementCount": {
+              "rawString": "{elementCount}",
+              "tokens": {
+                "elementCount": "elementCount"
+              },
+              "method": "machine"
+            },
+            "element_count": {
+              "rawString": "{element_count}",
+              "tokens": {
+                "element_count": "element_count"
+              },
+              "method": "machine"
+            },
+            "networkElements": {
+              "rawString": "{networkElements}",
+              "tokens": {
+                "networkElements": "networkElements"
+              },
+              "method": "machine"
+            },
+            "network_elements": {
+              "rawString": "{network_elements}",
+              "tokens": {
+                "network_elements": "network_elements"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_ENERGY_BATTERY_COUNT": {
+        "displayName": {
+          "rawString": "{energyBatteries}",
+          "tokens": {
+            "energyBatteries": "energyBatteries"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Bateries d'energia",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "La quantitat de bateries d'energia a la xarxa objectiu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "energyBatteries",
+            "energy_batteries",
+            "batteryCount",
+            "battery_count"
+          ],
+          "entries": {
+            "energyBatteries": {
+              "rawString": "{energyBatteries}",
+              "tokens": {
+                "energyBatteries": "energyBatteries"
+              },
+              "method": "machine"
+            },
+            "energy_batteries": {
+              "rawString": "{energy_batteries}",
+              "tokens": {
+                "energy_batteries": "energy_batteries"
+              },
+              "method": "machine"
+            },
+            "batteryCount": {
+              "rawString": "{batteryCount}",
+              "tokens": {
+                "batteryCount": "batteryCount"
+              },
+              "method": "machine"
+            },
+            "battery_count": {
+              "rawString": "{battery_count}",
+              "tokens": {
+                "battery_count": "battery_count"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_ENERGY_CONSUMPTION_RATE": {
+        "displayName": {
+          "rawString": "{energyConsumptionRate}",
+          "tokens": {
+            "energyConsumptionRate": "energyConsumptionRate"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Taxa de consum d'energia",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "La taxa actual de consum d'energia de totes les peces d'Integrated Dynamics dins de la xarxa objectiu per tick",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "energyConsumptionRate",
+            "energy_consumption_rate",
+            "consumptionRate",
+            "consumption_rate"
+          ],
+          "entries": {
+            "energyConsumptionRate": {
+              "rawString": "{energyConsumptionRate}",
+              "tokens": {
+                "energyConsumptionRate": "energyConsumptionRate"
+              },
+              "method": "machine"
+            },
+            "energy_consumption_rate": {
+              "rawString": "{energy_consumption_rate}",
+              "tokens": {
+                "energy_consumption_rate": "energy_consumption_rate"
+              },
+              "method": "machine"
+            },
+            "consumptionRate": {
+              "rawString": "{consumptionRate}",
+              "tokens": {
+                "consumptionRate": "consumptionRate"
+              },
+              "method": "machine"
+            },
+            "consumption_rate": {
+              "rawString": "{consumption_rate}",
+              "tokens": {
+                "consumption_rate": "consumption_rate"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_ENERGY_MAX": {
+        "displayName": {
+          "rawString": "{energyCapacity}",
+          "tokens": {
+            "energyCapacity": "energyCapacity"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Capacitat d'energia",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "La capacitat d'energia de la xarxa",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "energyCapacity",
+            "energy_capacity",
+            "maxEnergy",
+            "max_energy",
+            "capacity"
+          ],
+          "entries": {
+            "energyCapacity": {
+              "rawString": "{energyCapacity}",
+              "tokens": {
+                "energyCapacity": "energyCapacity"
+              },
+              "method": "machine"
+            },
+            "energy_capacity": {
+              "rawString": "{energy_capacity}",
+              "tokens": {
+                "energy_capacity": "energy_capacity"
+              },
+              "method": "machine"
+            },
+            "maxEnergy": {
+              "rawString": "{maxEnergy}",
+              "tokens": {
+                "maxEnergy": "maxEnergy"
+              },
+              "method": "machine"
+            },
+            "max_energy": {
+              "rawString": "{max_energy}",
+              "tokens": {
+                "max_energy": "max_energy"
+              },
+              "method": "machine"
+            },
+            "capacity": {
+              "rawString": "capacity",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "channel": {
+            "displayName": {
+              "rawString": "Canal",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "INTEGER_ENERGY_STORED": {
+        "displayName": {
+          "rawString": "{energyStored}",
+          "tokens": {
+            "energyStored": "energyStored"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Energia emmagatzemada",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "La quantitat d'energia disponible a la xarxa objectiu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "energyStored",
+            "energy_stored",
+            "storedEnergy",
+            "stored_energy",
+            "stored"
+          ],
+          "entries": {
+            "energyStored": {
+              "rawString": "{energyStored}",
+              "tokens": {
+                "energyStored": "energyStored"
+              },
+              "method": "machine"
+            },
+            "energy_stored": {
+              "rawString": "{energy_stored}",
+              "tokens": {
+                "energy_stored": "energy_stored"
+              },
+              "method": "machine"
+            },
+            "storedEnergy": {
+              "rawString": "{storedEnergy}",
+              "tokens": {
+                "storedEnergy": "storedEnergy"
+              },
+              "method": "machine"
+            },
+            "stored_energy": {
+              "rawString": "{stored_energy}",
+              "tokens": {
+                "stored_energy": "stored_energy"
+              },
+              "method": "machine"
+            },
+            "stored": {
+              "rawString": "Emmagatzemat",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "channel": {
+            "displayName": {
+              "rawString": "Canal",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "OPERATOR_GETVARIABLEBYID": {
+        "displayName": {
+          "rawString": "{variableValueById}",
+          "tokens": {
+            "variableValueById": "variableValueById"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Valor de variable per {ID}",
+          "tokens": {
+            "ID": "ID"
+          },
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Un operador que retorna el valor d'una variable mitjançant el seu identificador enter",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "variableValueById",
+            "variable_value_by_id",
+            "getVariableById",
+            "get_variable_by_id",
+            "variableById",
+            "variable_by_id"
+          ],
+          "entries": {
+            "variableValueById": {
+              "rawString": "{variableValueById}",
+              "tokens": {
+                "variableValueById": "variableValueById"
+              },
+              "method": "machine"
+            },
+            "variable_value_by_id": {
+              "rawString": "{variable_value_by_id}",
+              "tokens": {
+                "variable_value_by_id": "variable_value_by_id"
+              },
+              "method": "machine"
+            },
+            "getVariableById": {
+              "rawString": "{getVariableById}",
+              "tokens": {
+                "getVariableById": "getVariableById"
+              },
+              "method": "machine"
+            },
+            "get_variable_by_id": {
+              "rawString": "{get_variable_by_id}",
+              "tokens": {
+                "get_variable_by_id": "get_variable_by_id"
+              },
+              "method": "machine"
+            },
+            "variableById": {
+              "rawString": "{variableById}",
+              "tokens": {
+                "variableById": "variableById"
+              },
+              "method": "machine"
+            },
+            "variable_by_id": {
+              "rawString": "{variable_by_id}",
+              "tokens": {
+                "variable_by_id": "variable_by_id"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}

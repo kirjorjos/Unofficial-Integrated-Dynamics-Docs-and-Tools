@@ -1,0 +1,573 @@
+{
+  "ui": {
+    "transformers": {
+      "title": {
+        "rawString": "변환기",
+        "tokens": {},
+        "method": "machine"
+      },
+      "subtitle": {
+        "rawString": "자동 감지된 입력 형태에서 선택한 출력 형태로 변환합니다.",
+        "tokens": {},
+        "method": "machine"
+      },
+      "input": {
+        "rawString": "입력",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "inputAria": {
+        "rawString": "변환기 입력",
+        "tokens": {},
+        "method": "machine"
+      },
+      "outputFormat": {
+        "rawString": "출력 형식",
+        "tokens": {},
+        "method": "machine"
+      },
+      "transform": {
+        "rawString": "변환",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputReference": {
+        "rawString": "입력 참조",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputSyntaxAria": {
+        "rawString": "입력 구문 참조",
+        "tokens": {},
+        "method": "machine"
+      },
+      "formats": {
+        "condensed": {
+          "rawString": "요약됨",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded": {
+          "rawString": "확장됨",
+          "tokens": {},
+          "method": "machine"
+        },
+        "codeline": {
+          "rawString": "코드 라인",
+          "tokens": {},
+          "method": "machine"
+        },
+        "compressed": {
+          "rawString": "압축됨",
+          "tokens": {},
+          "method": "machine"
+        },
+        "snbt": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "visual": {
+          "rawString": "시각적",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "label": {
+            "rawString": "초기 변수 {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "초기 변수 {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "label": {
+            "rawString": "실체화",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "실체화",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "label": {
+            "rawString": "라벨러",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "aria": {
+            "rawString": "라벨러",
+            "tokens": {},
+            "method": "upstream"
+          }
+        },
+        "targetTick": {
+          "label": {
+            "rawString": "대상 틱",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "대상 틱",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "label": {
+            "rawString": "출력 모양",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "출력 모양",
+            "tokens": {},
+            "method": "machine"
+          },
+          "cards": {
+            "rawString": "변수 카드",
+            "tokens": {},
+            "method": "machine"
+          },
+          "varstore": {
+            "rawString": "변수 저장소",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "label": {
+            "rawString": "배치",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "배치",
+            "tokens": {},
+            "method": "machine"
+          },
+          "minimize": {
+            "rawString": "한 줄",
+            "tokens": {},
+            "method": "machine"
+          },
+          "readable": {
+            "rawString": "읽기 쉬움",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "label": {
+            "rawString": "들여쓰기",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "들여쓰기",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "label": {
+            "rawString": "엔티티 {UUID} 시드",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "엔티티 {UUID} 시드",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "label": {
+            "rawString": "변수 {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "변수 {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "remap": {
+            "rawString": "초기 {ID}부터 다시 번호 매기기",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "preserve": {
+            "rawString": "붙여넣은 {ID} 유지",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "label": {
+            "rawString": "누락된 부품",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "누락된 부품",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "label": {
+            "rawString": "중복 충돌",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "중복 충돌",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warn": {
+            "rawString": "첫 번째 항목 유지 및 경고",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "label": {
+            "rawString": "시그니처 깊이 (-1 = 무제한)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "시그니처 깊이",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "label": {
+            "rawString": "연산자 깊이 레이블",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "연산자 깊이 레이블",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "label": {
+            "rawString": "화살표 글리프",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "화살표 글리프",
+            "tokens": {},
+            "method": "machine"
+          },
+          "unicode": {
+            "rawString": "→ (유니코드)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ascii": {
+            "rawString": "-> (아스키)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "label": {
+            "rawString": "시그니처 라인",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "시그니처 라인",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ownLine": {
+            "rawString": "독립 행",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inline": {
+            "rawString": "인라인",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "label": {
+            "rawString": "인라인 서명 배치",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "인라인 서명 배치",
+            "tokens": {},
+            "method": "machine"
+          },
+          "after": {
+            "rawString": "정의 후",
+            "tokens": {},
+            "method": "machine"
+          },
+          "before": {
+            "rawString": "정의 전",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "label": {
+            "rawString": "문장 레이아웃",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "문장 레이아웃",
+            "tokens": {},
+            "method": "machine"
+          },
+          "sameLine": {
+            "rawString": "동일 행",
+            "tokens": {},
+            "method": "machine"
+          },
+          "newline": {
+            "rawString": "행당 하나",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "label": {
+            "rawString": "참조 스타일",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "참조 스타일",
+            "tokens": {},
+            "method": "machine"
+          },
+          "refs": {
+            "rawString": "@refs",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "label": {
+            "rawString": "확장된 참조 형식",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "확장된 참조 형식",
+            "tokens": {},
+            "method": "machine"
+          },
+          "name": {
+            "rawString": "@name",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "label": {
+            "rawString": "줄 바꿈 대 스크롤",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "줄 바꿈 대 스크롤",
+            "tokens": {},
+            "method": "machine"
+          },
+          "scroll": {
+            "rawString": "스크롤",
+            "tokens": {},
+            "method": "machine"
+          },
+          "wrap": {
+            "rawString": "줄 바꿈",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "label": {
+            "rawString": "주석 유지",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "주석 유지",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "label": {
+            "rawString": "Variable(\"name\") 래퍼",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Variable 래퍼",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "label": {
+            "rawString": "람다 매개변수 단축 구문",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "람다 매개변수 단축 구문",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "label": {
+            "rawString": "람다 확장 단계",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "람다 확장 단계",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "label": {
+            "rawString": "중복 이름",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "중복 이름",
+            "tokens": {},
+            "method": "machine"
+          },
+          "allow": {
+            "rawString": "허용 + 경고",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "label": {
+            "rawString": "연산자 섀도잉",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "연산자 섀도잉",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warnRename": {
+            "rawString": "경고 + 이름 변경",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "label": {
+            "rawString": "로직 강화",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "로직 강화",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inGame": {
+            "rawString": "게임 내 (좌변)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "full": {
+            "rawString": "전체 (우변)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "label": {
+            "rawString": "연산자 래퍼 숨기기",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "연산자 래퍼 숨기기",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "label": {
+            "rawString": "해상도 (표시 면)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "표시 면 해상도",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "label": {
+            "rawString": "소스 이름 우선순위",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "소스 이름 우선순위",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

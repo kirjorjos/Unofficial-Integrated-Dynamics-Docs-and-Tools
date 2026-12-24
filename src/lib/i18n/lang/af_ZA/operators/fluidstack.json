@@ -1,0 +1,3532 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "fluidstack": {
+          "name": {
+            "rawString": "Fluidstack",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Fluid {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "fluidstack": {
+        "amount": {
+          "displayName": {
+            "rawString": "Hoeveelheid",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die hoeveelheid in mB",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "amount",
+              "fluidAmount",
+              "fluidstackAmount",
+              "fluidStackAmount",
+              "FluidstackAmount",
+              "fluid_amount",
+              "fluid_stack_amount",
+              "fluidstack_amount"
+            ],
+            "entries": {
+              "amount": {
+                "rawString": "hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidAmount": {
+                "rawString": "{fluidAmount}",
+                "tokens": {
+                  "fluidAmount": "fluidAmount"
+                },
+                "method": "machine"
+              },
+              "fluidstackAmount": {
+                "rawString": "{fluidstackAmount}",
+                "tokens": {
+                  "fluidstackAmount": "fluidstackAmount"
+                },
+                "method": "machine"
+              },
+              "fluidStackAmount": {
+                "rawString": "{fluidStackAmount}",
+                "tokens": {
+                  "fluidStackAmount": "fluidStackAmount"
+                },
+                "method": "machine"
+              },
+              "FluidstackAmount": {
+                "rawString": "{FluidstackAmount}",
+                "tokens": {
+                  "FluidstackAmount": "FluidstackAmount"
+                },
+                "method": "machine"
+              },
+              "fluid_amount": {
+                "rawString": "{fluid_amount}",
+                "tokens": {
+                  "fluid_amount": "fluid_amount"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_amount": {
+                "rawString": "{fluid_stack_amount}",
+                "tokens": {
+                  "fluid_stack_amount": "fluid_stack_amount"
+                },
+                "method": "machine"
+              },
+              "fluidstack_amount": {
+                "rawString": "{fluidstack_amount}",
+                "tokens": {
+                  "fluidstack_amount": "fluidstack_amount"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid amount", "fluidstack amount", "amount"],
+            "entries": {
+              "fluid amount": {
+                "rawString": "fluid amount",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack amount": {
+                "rawString": "fluidstack amount",
+                "tokens": {},
+                "method": "machine"
+              },
+              "amount": {
+                "rawString": "hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Amount"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Fluid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Amount": {
+                "rawString": "Hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "block": {
+          "displayName": {
+            "rawString": "Blok",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die blok van die fluid",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidBlock",
+              "fluidstackBlock",
+              "fluidStackBlock",
+              "FluidstackBlock",
+              "fluid_block",
+              "fluid_stack_block",
+              "fluidstack_block"
+            ],
+            "entries": {
+              "fluidBlock": {
+                "rawString": "{fluidBlock}",
+                "tokens": {
+                  "fluidBlock": "fluidBlock"
+                },
+                "method": "machine"
+              },
+              "fluidstackBlock": {
+                "rawString": "{fluidstackBlock}",
+                "tokens": {
+                  "fluidstackBlock": "fluidstackBlock"
+                },
+                "method": "machine"
+              },
+              "fluidStackBlock": {
+                "rawString": "{fluidStackBlock}",
+                "tokens": {
+                  "fluidStackBlock": "fluidStackBlock"
+                },
+                "method": "machine"
+              },
+              "FluidstackBlock": {
+                "rawString": "{FluidstackBlock}",
+                "tokens": {
+                  "FluidstackBlock": "FluidstackBlock"
+                },
+                "method": "machine"
+              },
+              "fluid_block": {
+                "rawString": "{fluid_block}",
+                "tokens": {
+                  "fluid_block": "fluid_block"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_block": {
+                "rawString": "{fluid_stack_block}",
+                "tokens": {
+                  "fluid_stack_block": "fluid_stack_block"
+                },
+                "method": "machine"
+              },
+              "fluidstack_block": {
+                "rawString": "{fluidstack_block}",
+                "tokens": {
+                  "fluidstack_block": "fluidstack_block"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid block", "fluidstack block"],
+            "entries": {
+              "fluid block": {
+                "rawString": "fluid block",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack block": {
+                "rawString": "fluidstack block",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Block"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Fluid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Block": {
+                "rawString": "Blok",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "bucket": {
+          "displayName": {
+            "rawString": "Emmer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "bucket",
+              "fluidBucket",
+              "fluidstackBucket",
+              "fluidStackBucket",
+              "FluidstackBucket",
+              "fluid_bucket",
+              "fluid_stack_bucket",
+              "fluidstack_bucket"
+            ],
+            "entries": {
+              "bucket": {
+                "rawString": "emmer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidBucket": {
+                "rawString": "{fluidBucket}",
+                "tokens": {
+                  "fluidBucket": "fluidBucket"
+                },
+                "method": "machine"
+              },
+              "fluidstackBucket": {
+                "rawString": "{fluidstackBucket}",
+                "tokens": {
+                  "fluidstackBucket": "fluidstackBucket"
+                },
+                "method": "machine"
+              },
+              "fluidStackBucket": {
+                "rawString": "{fluidStackBucket}",
+                "tokens": {
+                  "fluidStackBucket": "fluidStackBucket"
+                },
+                "method": "machine"
+              },
+              "FluidstackBucket": {
+                "rawString": "{FluidstackBucket}",
+                "tokens": {
+                  "FluidstackBucket": "FluidstackBucket"
+                },
+                "method": "machine"
+              },
+              "fluid_bucket": {
+                "rawString": "{fluid_bucket}",
+                "tokens": {
+                  "fluid_bucket": "fluid_bucket"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_bucket": {
+                "rawString": "{fluid_stack_bucket}",
+                "tokens": {
+                  "fluid_stack_bucket": "fluid_stack_bucket"
+                },
+                "method": "machine"
+              },
+              "fluidstack_bucket": {
+                "rawString": "{fluidstack_bucket}",
+                "tokens": {
+                  "fluidstack_bucket": "fluidstack_bucket"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid bucket",
+              "vloeistof emmer",
+              "fluidstack bucket",
+              "bucket"
+            ],
+            "entries": {
+              "fluid bucket": {
+                "rawString": "vloeistofemmer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistof emmer": {
+                "rawString": "vloeistof emmer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack bucket": {
+                "rawString": "fluidstack emmer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "bucket": {
+                "rawString": "emmer",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Bucket"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Bucket": {
+                "rawString": "Emmer",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "density": {
+          "displayName": {
+            "rawString": "Digtheid",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die vloeistofdigtheid",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "density",
+              "fluidDensity",
+              "fluidstackDensity",
+              "fluidStackDensity",
+              "FluidstackDensity",
+              "fluid_density",
+              "fluid_stack_density",
+              "fluidstack_density"
+            ],
+            "entries": {
+              "density": {
+                "rawString": "digtheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidDensity": {
+                "rawString": "{fluidDensity}",
+                "tokens": {
+                  "fluidDensity": "fluidDensity"
+                },
+                "method": "machine"
+              },
+              "fluidstackDensity": {
+                "rawString": "{fluidstackDensity}",
+                "tokens": {
+                  "fluidstackDensity": "fluidstackDensity"
+                },
+                "method": "machine"
+              },
+              "fluidStackDensity": {
+                "rawString": "{fluidStackDensity}",
+                "tokens": {
+                  "fluidStackDensity": "fluidStackDensity"
+                },
+                "method": "machine"
+              },
+              "FluidstackDensity": {
+                "rawString": "{FluidstackDensity}",
+                "tokens": {
+                  "FluidstackDensity": "FluidstackDensity"
+                },
+                "method": "machine"
+              },
+              "fluid_density": {
+                "rawString": "{fluid_density}",
+                "tokens": {
+                  "fluid_density": "fluid_density"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_density": {
+                "rawString": "{fluid_stack_density}",
+                "tokens": {
+                  "fluid_stack_density": "fluid_stack_density"
+                },
+                "method": "machine"
+              },
+              "fluidstack_density": {
+                "rawString": "{fluidstack_density}",
+                "tokens": {
+                  "fluidstack_density": "fluidstack_density"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid density",
+              "vloeistof digtheid",
+              "fluidstack density",
+              "density"
+            ],
+            "entries": {
+              "fluid density": {
+                "rawString": "vloeistofdigtheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistof digtheid": {
+                "rawString": "vloeistof digtheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack density": {
+                "rawString": "fluidstack digtheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "density": {
+                "rawString": "digtheid",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Density"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Density": {
+                "rawString": "Digtheid",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "fluidbyname": {
+          "displayName": {
+            "rawString": "Vloeistof Volgens Naam",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidbyname",
+              "fluidByName",
+              "fluidstackByName",
+              "FluidstackByName",
+              "fluidstackFluidbyname",
+              "stringFluidByName",
+              "fluid_by_name",
+              "fluidstack_by_name",
+              "fluidstack_fluidbyname",
+              "string_fluid_by_name"
+            ],
+            "entries": {
+              "fluidbyname": {
+                "rawString": "vloeistofvolgensnaam",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidByName": {
+                "rawString": "{vloeistofVolgensNaam}",
+                "tokens": {
+                  "vloeistofVolgensNaam": "vloeistofVolgensNaam"
+                },
+                "method": "machine"
+              },
+              "fluidstackByName": {
+                "rawString": "{fluidstackByName}",
+                "tokens": {
+                  "fluidstackByName": "fluidstackByName"
+                },
+                "method": "machine"
+              },
+              "FluidstackByName": {
+                "rawString": "{FluidstackByName}",
+                "tokens": {
+                  "FluidstackByName": "FluidstackByName"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidbyname": {
+                "rawString": "{fluidstackFluidbyname}",
+                "tokens": {
+                  "fluidstackFluidbyname": "fluidstackFluidbyname"
+                },
+                "method": "machine"
+              },
+              "stringFluidByName": {
+                "rawString": "{stringFluidByName}",
+                "tokens": {
+                  "stringFluidByName": "stringFluidByName"
+                },
+                "method": "machine"
+              },
+              "fluid_by_name": {
+                "rawString": "{vloeistof_volgens_naam}",
+                "tokens": {
+                  "vloeistof_volgens_naam": "vloeistof_volgens_naam"
+                },
+                "method": "machine"
+              },
+              "fluidstack_by_name": {
+                "rawString": "{fluidstack_by_name}",
+                "tokens": {
+                  "fluidstack_by_name": "fluidstack_by_name"
+                },
+                "method": "machine"
+              },
+              "fluidstack_fluidbyname": {
+                "rawString": "{fluidstack_fluidbyname}",
+                "tokens": {
+                  "fluidstack_fluidbyname": "fluidstack_fluidbyname"
+                },
+                "method": "machine"
+              },
+              "string_fluid_by_name": {
+                "rawString": "{string_fluid_by_name}",
+                "tokens": {
+                  "string_fluid_by_name": "string_fluid_by_name"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid by name",
+              "fluid fluidstack by name",
+              "fluid fluidstack volgens naam",
+              "fluidstack fluid by name",
+              "fluidstack fluidstack by name",
+              "fluidstack fluidstack op naam",
+              "fluid by name",
+              "fluidstack by name"
+            ],
+            "entries": {
+              "fluid fluid by name": {
+                "rawString": "vloeistof vloeistof volgens naam",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack by name": {
+                "rawString": "vloeistof fluidstack volgens naam",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack volgens naam": {
+                "rawString": "fluid {fluidstack} volgens naam",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluid by name": {
+                "rawString": "{fluidstack} fluid volgens naam",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluidstack by name": {
+                "rawString": "{fluidstack#1} {fluidstack#2} volgens naam",
+                "tokens": {
+                  "fluidstack#1": "fluidstack",
+                  "fluidstack#2": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluidstack op naam": {
+                "rawString": "{fluidstack} {fluidstack} op naam",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluid by name": {
+                "rawString": "vloeistof op naam",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack by name": {
+                "rawString": "fluidstack op naam",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid ID", "Fluid"],
+            "entries": {
+              "Fluid ID": {
+                "rawString": "Vloeistof-{ID}",
+                "tokens": {
+                  "ID": "ID"
+                },
+                "method": "machine"
+              },
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "fluidstack_datakeys": {
+          "displayName": {
+            "rawString": "Vloeistofdatasleutels",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidDataKeys",
+              "fluidNBTKeys",
+              "fluidstackDatakeys",
+              "fluidstackDataKeys",
+              "fluidStackDataKeys",
+              "FluidstackDataKeys",
+              "fluidstackFluidstackDatakeys",
+              "fluidstackNBTKeys",
+              "fluidStackNBTKeys",
+              "fluid_data_keys",
+              "fluid_n_b_t_keys",
+              "fluid_NBT_keys",
+              "fluid_stack_data_keys",
+              "fluid_stack_n_b_t_keys",
+              "fluid_stack_NBT_keys",
+              "fluidstack_data_keys",
+              "fluidstack_datakeys",
+              "fluidstack_n_b_t_keys",
+              "fluidstack_NBT_keys",
+              "fluidstackFluidstack_datakeys"
+            ],
+            "entries": {
+              "fluidDataKeys": {
+                "rawString": "{fluidDataKeys}",
+                "tokens": {
+                  "fluidDataKeys": "fluidDataKeys"
+                },
+                "method": "machine"
+              },
+              "fluidNBTKeys": {
+                "rawString": "{fluidNBTKeys}",
+                "tokens": {
+                  "fluidNBTKeys": "fluidNBTKeys"
+                },
+                "method": "machine"
+              },
+              "fluidstackDatakeys": {
+                "rawString": "{fluidstackDatakeys}",
+                "tokens": {
+                  "fluidstackDatakeys": "fluidstackDatakeys"
+                },
+                "method": "machine"
+              },
+              "fluidstackDataKeys": {
+                "rawString": "{fluidstackDataKeys}",
+                "tokens": {
+                  "fluidstackDataKeys": "fluidstackDataKeys"
+                },
+                "method": "machine"
+              },
+              "fluidStackDataKeys": {
+                "rawString": "{fluidStackDataKeys}",
+                "tokens": {
+                  "fluidStackDataKeys": "fluidStackDataKeys"
+                },
+                "method": "machine"
+              },
+              "FluidstackDataKeys": {
+                "rawString": "{FluidstackDataKeys}",
+                "tokens": {
+                  "FluidstackDataKeys": "FluidstackDataKeys"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidstackDatakeys": {
+                "rawString": "{fluidstackFluidstackDatakeys}",
+                "tokens": {
+                  "fluidstackFluidstackDatakeys": "fluidstackFluidstackDatakeys"
+                },
+                "method": "machine"
+              },
+              "fluidstackNBTKeys": {
+                "rawString": "{fluidstackNBTKeys}",
+                "tokens": {
+                  "fluidstackNBTKeys": "fluidstackNBTKeys"
+                },
+                "method": "machine"
+              },
+              "fluidStackNBTKeys": {
+                "rawString": "{fluidStackNBTKeys}",
+                "tokens": {
+                  "fluidStackNBTKeys": "fluidStackNBTKeys"
+                },
+                "method": "machine"
+              },
+              "fluid_data_keys": {
+                "rawString": "{fluid_data_keys}",
+                "tokens": {
+                  "fluid_data_keys": "fluid_data_keys"
+                },
+                "method": "machine"
+              },
+              "fluid_n_b_t_keys": {
+                "rawString": "{fluid_n_b_t_keys}",
+                "tokens": {
+                  "fluid_n_b_t_keys": "fluid_n_b_t_keys"
+                },
+                "method": "machine"
+              },
+              "fluid_NBT_keys": {
+                "rawString": "{fluid_NBT_keys}",
+                "tokens": {
+                  "fluid_NBT_keys": "fluid_NBT_keys"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_data_keys": {
+                "rawString": "{fluid_stack_data_keys}",
+                "tokens": {
+                  "fluid_stack_data_keys": "fluid_stack_data_keys"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_n_b_t_keys": {
+                "rawString": "{fluid_stack_n_b_t_keys}",
+                "tokens": {
+                  "fluid_stack_n_b_t_keys": "fluid_stack_n_b_t_keys"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_NBT_keys": {
+                "rawString": "{fluid_stack_NBT_keys}",
+                "tokens": {
+                  "fluid_stack_NBT_keys": "fluid_stack_NBT_keys"
+                },
+                "method": "machine"
+              },
+              "fluidstack_data_keys": {
+                "rawString": "{fluidstack_data_keys}",
+                "tokens": {
+                  "fluidstack_data_keys": "fluidstack_data_keys"
+                },
+                "method": "machine"
+              },
+              "fluidstack_datakeys": {
+                "rawString": "{fluidstack_datakeys}",
+                "tokens": {
+                  "fluidstack_datakeys": "fluidstack_datakeys"
+                },
+                "method": "machine"
+              },
+              "fluidstack_n_b_t_keys": {
+                "rawString": "{fluidstack_n_b_t_keys}",
+                "tokens": {
+                  "fluidstack_n_b_t_keys": "fluidstack_n_b_t_keys"
+                },
+                "method": "machine"
+              },
+              "fluidstack_NBT_keys": {
+                "rawString": "{fluidstack_NBT_keys}",
+                "tokens": {
+                  "fluidstack_NBT_keys": "fluidstack_NBT_keys"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidstack_datakeys": {
+                "rawString": "{fluidstackFluidstack_datakeys}",
+                "tokens": {
+                  "fluidstackFluidstack_datakeys": "fluidstackFluidstack_datakeys"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid data keys",
+              "fluid vloeistof data sleutels",
+              "fluid fluidstack data keys",
+              "fluid fluidstack data sleutels",
+              "vloeistof fluidstack-dataskeutels",
+              "fluidstack fluid data keys",
+              "fluidstack fluidstack data keys",
+              "fluidstack fluidstack-dataskeutels",
+              "fluid data keys",
+              "vloeistof data sleutels",
+              "fluidstack data keys"
+            ],
+            "entries": {
+              "fluid fluid data keys": {
+                "rawString": "fluid vloeistof datasleutels",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid vloeistof data sleutels": {
+                "rawString": "fluid vloeistof data sleutels",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack data keys": {
+                "rawString": "fluid fluidstack datasleutels",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack data sleutels": {
+                "rawString": "fluid fluidstack data sleutels",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistof fluidstack-dataskeutels": {
+                "rawString": "vloeistof {fluidstack}-dataskeutels",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluid data keys": {
+                "rawString": "fluidstack vloeistof-dataskeutels",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack data keys": {
+                "rawString": "fluidstack fluidstack data keys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack-dataskeutels": {
+                "rawString": "fluidstack fluidstack-dataskeutels",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid data keys": {
+                "rawString": "fluid data keys",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistof data sleutels": {
+                "rawString": "vloeistof data sleutels",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack data keys": {
+                "rawString": "fluidstack data sleutels",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Keys"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Keys": {
+                "rawString": "Sleutels",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "fluidstack_datavalue": {
+          "displayName": {
+            "rawString": "Vloeistof Data Waarde",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidDataValue",
+              "fluidNBTValue",
+              "fluidstackDatavalue",
+              "fluidstackDataValue",
+              "fluidStackDataValue",
+              "FluidstackDataValue",
+              "fluidstackFluidstackDatavalue",
+              "fluidStackNBTValue",
+              "fluid_data_value",
+              "fluid_n_b_t_value",
+              "fluid_NBT_value",
+              "fluid_stack_data_value",
+              "fluid_stack_n_b_t_value",
+              "fluid_stack_NBT_value",
+              "fluidstack_data_value",
+              "fluidstack_datavalue",
+              "fluidstack_NBT_value",
+              "fluidstackFluidstack_datavalue"
+            ],
+            "entries": {
+              "fluidDataValue": {
+                "rawString": "{fluidDataValue}",
+                "tokens": {
+                  "fluidDataValue": "fluidDataValue"
+                },
+                "method": "machine"
+              },
+              "fluidNBTValue": {
+                "rawString": "{fluidNBTValue}",
+                "tokens": {
+                  "fluidNBTValue": "fluidNBTValue"
+                },
+                "method": "machine"
+              },
+              "fluidstackDatavalue": {
+                "rawString": "{fluidstackDatavalue}",
+                "tokens": {
+                  "fluidstackDatavalue": "fluidstackDatavalue"
+                },
+                "method": "machine"
+              },
+              "fluidstackDataValue": {
+                "rawString": "{fluidstackDataValue}",
+                "tokens": {
+                  "fluidstackDataValue": "fluidstackDataValue"
+                },
+                "method": "machine"
+              },
+              "fluidStackDataValue": {
+                "rawString": "{fluidStackDataValue}",
+                "tokens": {
+                  "fluidStackDataValue": "fluidStackDataValue"
+                },
+                "method": "machine"
+              },
+              "FluidstackDataValue": {
+                "rawString": "{FluidstackDataValue}",
+                "tokens": {
+                  "FluidstackDataValue": "FluidstackDataValue"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidstackDatavalue": {
+                "rawString": "{fluidstackFluidstackDatavalue}",
+                "tokens": {
+                  "fluidstackFluidstackDatavalue": "fluidstackFluidstackDatavalue"
+                },
+                "method": "machine"
+              },
+              "fluidStackNBTValue": {
+                "rawString": "{fluidStackNBTValue}",
+                "tokens": {
+                  "fluidStackNBTValue": "fluidStackNBTValue"
+                },
+                "method": "machine"
+              },
+              "fluid_data_value": {
+                "rawString": "{fluid_data_value}",
+                "tokens": {
+                  "fluid_data_value": "fluid_data_value"
+                },
+                "method": "machine"
+              },
+              "fluid_n_b_t_value": {
+                "rawString": "{fluid_n_b_t_value}",
+                "tokens": {
+                  "fluid_n_b_t_value": "fluid_n_b_t_value"
+                },
+                "method": "machine"
+              },
+              "fluid_NBT_value": {
+                "rawString": "{fluid_NBT_value}",
+                "tokens": {
+                  "fluid_NBT_value": "fluid_NBT_value"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_data_value": {
+                "rawString": "{fluid_stack_data_value}",
+                "tokens": {
+                  "fluid_stack_data_value": "fluid_stack_data_value"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_n_b_t_value": {
+                "rawString": "{fluid_stack_n_b_t_value}",
+                "tokens": {
+                  "fluid_stack_n_b_t_value": "fluid_stack_n_b_t_value"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_NBT_value": {
+                "rawString": "{fluid_stack_NBT_value}",
+                "tokens": {
+                  "fluid_stack_NBT_value": "fluid_stack_NBT_value"
+                },
+                "method": "machine"
+              },
+              "fluidstack_data_value": {
+                "rawString": "{fluidstack_data_value}",
+                "tokens": {
+                  "fluidstack_data_value": "fluidstack_data_value"
+                },
+                "method": "machine"
+              },
+              "fluidstack_datavalue": {
+                "rawString": "{fluidstack_datavalue}",
+                "tokens": {
+                  "fluidstack_datavalue": "fluidstack_datavalue"
+                },
+                "method": "machine"
+              },
+              "fluidstack_NBT_value": {
+                "rawString": "{fluidstack_NBT_value}",
+                "tokens": {
+                  "fluidstack_NBT_value": "fluidstack_NBT_value"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidstack_datavalue": {
+                "rawString": "{fluidstackFluidstack_datavalue}",
+                "tokens": {
+                  "fluidstackFluidstack_datavalue": "fluidstackFluidstack_datavalue"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid data value",
+              "fluid fluidstack data value",
+              "fluidstack fluid data value",
+              "fluidstack vloeistofdata waarde",
+              "fluidstack fluidstack data value",
+              "fluid data value",
+              "fluidstack data value",
+              "fluidstack-datawaarde"
+            ],
+            "entries": {
+              "fluid fluid data value": {
+                "rawString": "vloeistof vloeistof data waarde",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack data value": {
+                "rawString": "vloeistof fluidstack data waarde",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid data value": {
+                "rawString": "fluidstack vloeistof data waarde",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack vloeistofdata waarde": {
+                "rawString": "fluidstack vloeistofdata waarde",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack data value": {
+                "rawString": "fluidstack fluidstack data waarde",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid data value": {
+                "rawString": "vloeistof data waarde",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack data value": {
+                "rawString": "fluidstack data waarde",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack-datawaarde": {
+                "rawString": "fluidstack-datawaarde",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Key", "NBT"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Key": {
+                "rawString": "Sleutel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "fluidstack_withdata": {
+          "displayName": {
+            "rawString": "Vloeistof met data",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackFluidstackWithdata",
+              "fluidstackWithdata",
+              "fluidstackWithData",
+              "fluidStackWithData",
+              "FluidstackWithData",
+              "fluid_stack_with_data",
+              "fluidstack_with_data",
+              "fluidstack_withdata",
+              "fluidstackFluidstack_withdata"
+            ],
+            "entries": {
+              "fluidstackFluidstackWithdata": {
+                "rawString": "{fluidstackFluidstackWithdata}",
+                "tokens": {
+                  "fluidstackFluidstackWithdata": "fluidstackFluidstackWithdata"
+                },
+                "method": "machine"
+              },
+              "fluidstackWithdata": {
+                "rawString": "{fluidstackWithdata}",
+                "tokens": {
+                  "fluidstackWithdata": "fluidstackWithdata"
+                },
+                "method": "machine"
+              },
+              "fluidstackWithData": {
+                "rawString": "{fluidstackWithData}",
+                "tokens": {
+                  "fluidstackWithData": "fluidstackWithData"
+                },
+                "method": "machine"
+              },
+              "fluidStackWithData": {
+                "rawString": "{fluidStackWithData}",
+                "tokens": {
+                  "fluidStackWithData": "fluidStackWithData"
+                },
+                "method": "machine"
+              },
+              "FluidstackWithData": {
+                "rawString": "{FluidstackWithData}",
+                "tokens": {
+                  "FluidstackWithData": "FluidstackWithData"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_with_data": {
+                "rawString": "{fluid_stack_with_data}",
+                "tokens": {
+                  "fluid_stack_with_data": "fluid_stack_with_data"
+                },
+                "method": "machine"
+              },
+              "fluidstack_with_data": {
+                "rawString": "{fluidstack_with_data}",
+                "tokens": {
+                  "fluidstack_with_data": "fluidstack_with_data"
+                },
+                "method": "machine"
+              },
+              "fluidstack_withdata": {
+                "rawString": "{fluidstack_withdata}",
+                "tokens": {
+                  "fluidstack_withdata": "fluidstack_withdata"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidstack_withdata": {
+                "rawString": "{fluidstackFluidstack_withdata}",
+                "tokens": {
+                  "fluidstackFluidstack_withdata": "fluidstackFluidstack_withdata"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid with data",
+              "fluid fluidstack with data",
+              "fluidstack fluid with data",
+              "fluidstack fluidstack with data",
+              "fluid with data",
+              "fluidstack with data"
+            ],
+            "entries": {
+              "fluid fluid with data": {
+                "rawString": "vloeistof vloeistof met data",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack with data": {
+                "rawString": "vloeistof fluidstack met data",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid with data": {
+                "rawString": "fluidstack vloeistof met data",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack with data": {
+                "rawString": "fluidstack fluidstack met data",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid with data": {
+                "rawString": "fluid met data",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack with data": {
+                "rawString": "fluidstack met data",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Key", "NBT", "Result"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Fluid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Key": {
+                "rawString": "Sleutel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "fluidwithtag": {
+          "displayName": {
+            "rawString": "Fluid Met Tag",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackFluidwithtag",
+              "fluidstackWithNBT",
+              "fluidStackWithNbt",
+              "fluidStackWithNBT",
+              "fluidWithNBT",
+              "fluidwithtag",
+              "fluid_stack_with_n_b_t",
+              "fluid_stack_with_nbt",
+              "fluid_with_n_b_t",
+              "fluidstack_fluidwithtag",
+              "fluidstack_with_n_b_t"
+            ],
+            "entries": {
+              "fluidstackFluidwithtag": {
+                "rawString": "{fluidstackFluidwithtag}",
+                "tokens": {
+                  "fluidstackFluidwithtag": "fluidstackFluidwithtag"
+                },
+                "method": "machine"
+              },
+              "fluidstackWithNBT": {
+                "rawString": "{fluidstackWithNBT}",
+                "tokens": {
+                  "fluidstackWithNBT": "fluidstackWithNBT"
+                },
+                "method": "machine"
+              },
+              "fluidStackWithNbt": {
+                "rawString": "{fluidStackWithNbt}",
+                "tokens": {
+                  "fluidStackWithNbt": "fluidStackWithNbt"
+                },
+                "method": "machine"
+              },
+              "fluidStackWithNBT": {
+                "rawString": "{vloeistofStapelMetNBT}",
+                "tokens": {
+                  "vloeistofStapelMetNBT": "vloeistofStapelMetNBT"
+                },
+                "method": "machine"
+              },
+              "fluidWithNBT": {
+                "rawString": "{vloeistofMetNBT}",
+                "tokens": {
+                  "vloeistofMetNBT": "vloeistofMetNBT"
+                },
+                "method": "machine"
+              },
+              "fluidwithtag": {
+                "rawString": "{vloeistofMetTag}",
+                "tokens": {
+                  "vloeistofMetTag": "vloeistofMetTag"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_with_n_b_t": {
+                "rawString": "{vloeistof_stapel_met_n_b_t}",
+                "tokens": {
+                  "vloeistof_stapel_met_n_b_t": "vloeistof_stapel_met_n_b_t"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_with_nbt": {
+                "rawString": "{vloeistof_stapel_met_nbt}",
+                "tokens": {
+                  "vloeistof_stapel_met_nbt": "vloeistof_stapel_met_nbt"
+                },
+                "method": "machine"
+              },
+              "fluid_with_n_b_t": {
+                "rawString": "{vloeistof_met_n_b_t}",
+                "tokens": {
+                  "vloeistof_met_n_b_t": "vloeistof_met_n_b_t"
+                },
+                "method": "machine"
+              },
+              "fluidstack_fluidwithtag": {
+                "rawString": "{vloeistofstapel_vloeistofmettag}",
+                "tokens": {
+                  "vloeistofstapel_vloeistofmettag": "vloeistofstapel_vloeistofmettag"
+                },
+                "method": "machine"
+              },
+              "fluidstack_with_n_b_t": {
+                "rawString": "{vloeistofstapel_met_n_b_t}",
+                "tokens": {
+                  "vloeistofstapel_met_n_b_t": "vloeistofstapel_met_n_b_t"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid with tag",
+              "fluid fluidstack with tag",
+              "fluid fluidstack met nbt",
+              "fluidstack fluid with tag",
+              "fluidstack fluidstack with tag",
+              "fluidstack fluidstack met tag",
+              "fluidstack fluidstack met merker",
+              "fluid with tag",
+              "fluidstack with tag"
+            ],
+            "entries": {
+              "fluid fluid with tag": {
+                "rawString": "vloeistof vloeistof met tag",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack with tag": {
+                "rawString": "vloeistof vloeistofstapel met tag",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack met nbt": {
+                "rawString": "fluid {fluidstack} met {nbt}",
+                "tokens": {
+                  "fluidstack": "fluidstack",
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluid with tag": {
+                "rawString": "fluidstack fluid met {nbt}",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluidstack with tag": {
+                "rawString": "fluidstack fluidstack met {nbt}",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluidstack met tag": {
+                "rawString": "fluidstack {fluidstack} met tag",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluidstack met merker": {
+                "rawString": "{fluidstack#1} {fluidstack#2} met merker",
+                "tokens": {
+                  "fluidstack#1": "fluidstack",
+                  "fluidstack#2": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluid with tag": {
+                "rawString": "vloeistof met merker",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack with tag": {
+                "rawString": "fluidstack met merker",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "NBT", "Result"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "israwfluidequal": {
+          "displayName": {
+            "rawString": "Roue vloeistof gelyk aan",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "As die rou vloeistowwe gelyk is",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidIsrawfluidequal",
+              "fluidstackIsRawEqual",
+              "fluidstackIsrawfluidequal",
+              "fluidStackIsrawfluidequal",
+              "FluidstackIsrawfluidequal",
+              "israwfluidequal",
+              "isRawFluidEqual",
+              "rawFluidEquals",
+              "fluid_israwfluidequal",
+              "fluid_stack_israwfluidequal",
+              "fluidstack_is_raw_equal",
+              "fluidstack_israwfluidequal",
+              "is_raw_fluid_equal",
+              "raw_fluid_equals"
+            ],
+            "entries": {
+              "fluidIsrawfluidequal": {
+                "rawString": "{fluidIsrawfluidequal}",
+                "tokens": {
+                  "fluidIsrawfluidequal": "fluidIsrawfluidequal"
+                },
+                "method": "machine"
+              },
+              "fluidstackIsRawEqual": {
+                "rawString": "{fluidstackIsRawEqual}",
+                "tokens": {
+                  "fluidstackIsRawEqual": "fluidstackIsRawEqual"
+                },
+                "method": "machine"
+              },
+              "fluidstackIsrawfluidequal": {
+                "rawString": "{fluidstackIsrawfluidequal}",
+                "tokens": {
+                  "fluidstackIsrawfluidequal": "fluidstackIsrawfluidequal"
+                },
+                "method": "machine"
+              },
+              "fluidStackIsrawfluidequal": {
+                "rawString": "{fluidStackIsrawfluidequal}",
+                "tokens": {
+                  "fluidStackIsrawfluidequal": "fluidStackIsrawfluidequal"
+                },
+                "method": "machine"
+              },
+              "FluidstackIsrawfluidequal": {
+                "rawString": "{FluidstackIsrawfluidequal}",
+                "tokens": {
+                  "FluidstackIsrawfluidequal": "FluidstackIsrawfluidequal"
+                },
+                "method": "machine"
+              },
+              "israwfluidequal": {
+                "rawString": "israwfluidequal",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isRawFluidEqual": {
+                "rawString": "{isRawFluidEqual}",
+                "tokens": {
+                  "isRawFluidEqual": "isRawFluidEqual"
+                },
+                "method": "machine"
+              },
+              "rawFluidEquals": {
+                "rawString": "{rawFluidEquals}",
+                "tokens": {
+                  "rawFluidEquals": "rawFluidEquals"
+                },
+                "method": "machine"
+              },
+              "fluid_israwfluidequal": {
+                "rawString": "{fluid_israwfluidequal}",
+                "tokens": {
+                  "fluid_israwfluidequal": "fluid_israwfluidequal"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_israwfluidequal": {
+                "rawString": "{fluid_stack_israwfluidequal}",
+                "tokens": {
+                  "fluid_stack_israwfluidequal": "fluid_stack_israwfluidequal"
+                },
+                "method": "machine"
+              },
+              "fluidstack_is_raw_equal": {
+                "rawString": "{fluidstack_is_raw_equal}",
+                "tokens": {
+                  "fluidstack_is_raw_equal": "fluidstack_is_raw_equal"
+                },
+                "method": "machine"
+              },
+              "fluidstack_israwfluidequal": {
+                "rawString": "{fluidstack_israwfluidequal}",
+                "tokens": {
+                  "fluidstack_israwfluidequal": "fluidstack_israwfluidequal"
+                },
+                "method": "machine"
+              },
+              "is_raw_fluid_equal": {
+                "rawString": "{is_raw_fluid_equal}",
+                "tokens": {
+                  "is_raw_fluid_equal": "is_raw_fluid_equal"
+                },
+                "method": "machine"
+              },
+              "raw_fluid_equals": {
+                "rawString": "{raw_fluid_equals}",
+                "tokens": {
+                  "raw_fluid_equals": "raw_fluid_equals"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid raw fluid equals",
+              "vloeistof rou vloeistof is gelyk aan",
+              "fluid raw fluidstack equals",
+              "fluidstack raw fluid equals",
+              "vloeistofstapel ruwe vloeistof gelyk aan",
+              "fluidstack raw fluidstack equals",
+              "fluidstack ruwe fluidstack gelyk aan",
+              "raw fluid equals",
+              "raw fluidstack equals",
+              "rou fluidstack is gelyk aan"
+            ],
+            "entries": {
+              "fluid raw fluid equals": {
+                "rawString": "vloeistof rou vloeistof gelyk aan",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistof rou vloeistof is gelyk aan": {
+                "rawString": "vloeistof rou vloeistof is gelyk aan",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid raw fluidstack equals": {
+                "rawString": "vloeistof rou fluidstack is gelyk aan",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack raw fluid equals": {
+                "rawString": "fluidstack rou vloeistof is gelyk aan",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistofstapel ruwe vloeistof gelyk aan": {
+                "rawString": "vloeistofstapel ruwe vloeistof gelyk aan",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack raw fluidstack equals": {
+                "rawString": "vloeistofstapel ruwe vloeistofstapel gelyk aan",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack ruwe fluidstack gelyk aan": {
+                "rawString": "fluidstack ruwe fluidstack gelyk aan",
+                "tokens": {},
+                "method": "machine"
+              },
+              "raw fluid equals": {
+                "rawString": "ruwe vloeistof gelyk aan",
+                "tokens": {},
+                "method": "machine"
+              },
+              "raw fluidstack equals": {
+                "rawString": "ruwe fluidstack gelyk aan",
+                "tokens": {},
+                "method": "machine"
+              },
+              "rou fluidstack is gelyk aan": {
+                "rawString": "rou {fluidstack} is gelyk aan",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid1", "Fluid2", "Equal"],
+            "entries": {
+              "Fluid1": {
+                "rawString": "Vloeistof1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Fluid2": {
+                "rawString": "Vloeistof2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equal": {
+                "rawString": "Gelyk",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "light_level": {
+          "displayName": {
+            "rawString": "Ligvlak",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidLightLevel",
+              "fluidstackLightLevel",
+              "fluidStackLightLevel",
+              "FluidstackLightLevel",
+              "lightLevel",
+              "fluid_light_level",
+              "fluid_stack_light_level",
+              "fluidstack_light_level",
+              "fluidstackLight_level",
+              "light_level"
+            ],
+            "entries": {
+              "fluidLightLevel": {
+                "rawString": "{fluidLightLevel}",
+                "tokens": {
+                  "fluidLightLevel": "fluidLightLevel"
+                },
+                "method": "machine"
+              },
+              "fluidstackLightLevel": {
+                "rawString": "{fluidstackLightLevel}",
+                "tokens": {
+                  "fluidstackLightLevel": "fluidstackLightLevel"
+                },
+                "method": "machine"
+              },
+              "fluidStackLightLevel": {
+                "rawString": "{fluidStackLightLevel}",
+                "tokens": {
+                  "fluidStackLightLevel": "fluidStackLightLevel"
+                },
+                "method": "machine"
+              },
+              "FluidstackLightLevel": {
+                "rawString": "{FluidstackLightLevel}",
+                "tokens": {
+                  "FluidstackLightLevel": "FluidstackLightLevel"
+                },
+                "method": "machine"
+              },
+              "lightLevel": {
+                "rawString": "{lightLevel}",
+                "tokens": {
+                  "lightLevel": "lightLevel"
+                },
+                "method": "machine"
+              },
+              "fluid_light_level": {
+                "rawString": "{fluid_light_level}",
+                "tokens": {
+                  "fluid_light_level": "fluid_light_level"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_light_level": {
+                "rawString": "{fluid_stack_light_level}",
+                "tokens": {
+                  "fluid_stack_light_level": "fluid_stack_light_level"
+                },
+                "method": "machine"
+              },
+              "fluidstack_light_level": {
+                "rawString": "{fluidstack_light_level}",
+                "tokens": {
+                  "fluidstack_light_level": "fluidstack_light_level"
+                },
+                "method": "machine"
+              },
+              "fluidstackLight_level": {
+                "rawString": "{fluidstackLight_level}",
+                "tokens": {
+                  "fluidstackLight_level": "fluidstackLight_level"
+                },
+                "method": "machine"
+              },
+              "light_level": {
+                "rawString": "{light_level}",
+                "tokens": {
+                  "light_level": "light_level"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid light level",
+              "fluidstack light level",
+              "fluidstack-ligvlak",
+              "light level"
+            ],
+            "entries": {
+              "fluid light level": {
+                "rawString": "vloeistof ligvlak",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack light level": {
+                "rawString": "fluidstack ligvlak",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack-ligvlak": {
+                "rawString": "{fluidstack}-ligvlak",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "light level": {
+                "rawString": "ligvlak",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Level"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Level": {
+                "rawString": "Vlak",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lighter_than_air": {
+          "displayName": {
+            "rawString": "Is Lichter Dan Lug",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidIsLighterThanAir",
+              "fluidstackIsLighterThanAir",
+              "fluidStackIsLighterThanAir",
+              "FluidstackIsLighterThanAir",
+              "fluidstackLighterThanAir",
+              "isLighterThanAir",
+              "lighterThanAir",
+              "fluid_is_lighter_than_air",
+              "fluid_stack_is_lighter_than_air",
+              "fluidstack_is_lighter_than_air",
+              "fluidstackLighter_than_air",
+              "is_lighter_than_air",
+              "lighter_than_air"
+            ],
+            "entries": {
+              "fluidIsLighterThanAir": {
+                "rawString": "{fluidIsLighterThanAir}",
+                "tokens": {
+                  "fluidIsLighterThanAir": "fluidIsLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "fluidstackIsLighterThanAir": {
+                "rawString": "{fluidstackIsLighterThanAir}",
+                "tokens": {
+                  "fluidstackIsLighterThanAir": "fluidstackIsLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "fluidStackIsLighterThanAir": {
+                "rawString": "{fluidStackIsLighterThanAir}",
+                "tokens": {
+                  "fluidStackIsLighterThanAir": "fluidStackIsLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "FluidstackIsLighterThanAir": {
+                "rawString": "{FluidstackIsLighterThanAir}",
+                "tokens": {
+                  "FluidstackIsLighterThanAir": "FluidstackIsLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "fluidstackLighterThanAir": {
+                "rawString": "{fluidstackLighterThanAir}",
+                "tokens": {
+                  "fluidstackLighterThanAir": "fluidstackLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "isLighterThanAir": {
+                "rawString": "{isLighterThanAir}",
+                "tokens": {
+                  "isLighterThanAir": "isLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "lighterThanAir": {
+                "rawString": "{lighterThanAir}",
+                "tokens": {
+                  "lighterThanAir": "lighterThanAir"
+                },
+                "method": "machine"
+              },
+              "fluid_is_lighter_than_air": {
+                "rawString": "{fluid_is_lighter_than_air}",
+                "tokens": {
+                  "fluid_is_lighter_than_air": "fluid_is_lighter_than_air"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_is_lighter_than_air": {
+                "rawString": "{fluid_stack_is_lighter_than_air}",
+                "tokens": {
+                  "fluid_stack_is_lighter_than_air": "fluid_stack_is_lighter_than_air"
+                },
+                "method": "machine"
+              },
+              "fluidstack_is_lighter_than_air": {
+                "rawString": "{fluidstack_is_lighter_than_air}",
+                "tokens": {
+                  "fluidstack_is_lighter_than_air": "fluidstack_is_lighter_than_air"
+                },
+                "method": "machine"
+              },
+              "fluidstackLighter_than_air": {
+                "rawString": "{fluidstackLighter_than_air}",
+                "tokens": {
+                  "fluidstackLighter_than_air": "fluidstackLighter_than_air"
+                },
+                "method": "machine"
+              },
+              "is_lighter_than_air": {
+                "rawString": "{is_lighter_than_air}",
+                "tokens": {
+                  "is_lighter_than_air": "is_lighter_than_air"
+                },
+                "method": "machine"
+              },
+              "lighter_than_air": {
+                "rawString": "{lighter_than_air}",
+                "tokens": {
+                  "lighter_than_air": "lighter_than_air"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid is lighter than air",
+              "vloeistof is ligter as lug",
+              "fluidstack is lighter than air",
+              "is lighter than air"
+            ],
+            "entries": {
+              "fluid is lighter than air": {
+                "rawString": "vloeistof is lichter dan lug",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistof is ligter as lug": {
+                "rawString": "vloeistof is ligter as lug",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack is lighter than air": {
+                "rawString": "fluidstack is ligter as lug",
+                "tokens": {},
+                "method": "machine"
+              },
+              "is lighter than air": {
+                "rawString": "is ligter as lug",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Lighter"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Lighter": {
+                "rawString": "Ligter",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "mod": {
+          "displayName": {
+            "rawString": "Mod",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die naam van die mod wat die gegewe vloeistof besit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidModName",
+              "fluidstackMod",
+              "fluidstackModname",
+              "fluidStackModname",
+              "FluidstackModname",
+              "fluid_mod_name",
+              "fluid_stack_modname",
+              "fluidstack_mod",
+              "fluidstack_modname"
+            ],
+            "entries": {
+              "fluidModName": {
+                "rawString": "{fluidModName}",
+                "tokens": {
+                  "fluidModName": "fluidModName"
+                },
+                "method": "machine"
+              },
+              "fluidstackMod": {
+                "rawString": "{fluidstackMod}",
+                "tokens": {
+                  "fluidstackMod": "fluidstackMod"
+                },
+                "method": "machine"
+              },
+              "fluidstackModname": {
+                "rawString": "{fluidstackModname}",
+                "tokens": {
+                  "fluidstackModname": "fluidstackModname"
+                },
+                "method": "machine"
+              },
+              "fluidStackModname": {
+                "rawString": "{fluidStackModname}",
+                "tokens": {
+                  "fluidStackModname": "fluidStackModname"
+                },
+                "method": "machine"
+              },
+              "FluidstackModname": {
+                "rawString": "{FluidstackModname}",
+                "tokens": {
+                  "FluidstackModname": "FluidstackModname"
+                },
+                "method": "machine"
+              },
+              "fluid_mod_name": {
+                "rawString": "{fluid_mod_name}",
+                "tokens": {
+                  "fluid_mod_name": "fluid_mod_name"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_modname": {
+                "rawString": "{fluid_stack_modname}",
+                "tokens": {
+                  "fluid_stack_modname": "fluid_stack_modname"
+                },
+                "method": "machine"
+              },
+              "fluidstack_mod": {
+                "rawString": "{fluidstack_mod}",
+                "tokens": {
+                  "fluidstack_mod": "fluidstack_mod"
+                },
+                "method": "machine"
+              },
+              "fluidstack_modname": {
+                "rawString": "{fluidstack_modname}",
+                "tokens": {
+                  "fluidstack_modname": "fluidstack_modname"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid mod", "fluidstack mod"],
+            "entries": {
+              "fluid mod": {
+                "rawString": "vloeistof mod",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack mod": {
+                "rawString": "fluidstack mod",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Mod"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Mod": {
+                "rawString": "Mod",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "nbt": {
+          "displayName": {
+            "rawString": "Vloeistof {NBT}",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Kry die {NBT}-merker van die gegewe vloeistof.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidData",
+              "fluidNBT",
+              "fluidstackData",
+              "fluidStackData",
+              "FluidstackData",
+              "fluidstackNbt",
+              "fluidStackNBT",
+              "fluid_data",
+              "fluid_n_b_t",
+              "fluid_NBT",
+              "fluid_stack_data",
+              "fluid_stack_n_b_t",
+              "fluid_stack_NBT",
+              "fluidstack_data",
+              "fluidstack_nbt",
+              "fluidstack_NBT"
+            ],
+            "entries": {
+              "fluidData": {
+                "rawString": "{fluidData}",
+                "tokens": {
+                  "fluidData": "fluidData"
+                },
+                "method": "machine"
+              },
+              "fluidNBT": {
+                "rawString": "{fluidNBT}",
+                "tokens": {
+                  "fluidNBT": "fluidNBT"
+                },
+                "method": "machine"
+              },
+              "fluidstackData": {
+                "rawString": "{fluidstackData}",
+                "tokens": {
+                  "fluidstackData": "fluidstackData"
+                },
+                "method": "machine"
+              },
+              "fluidStackData": {
+                "rawString": "{fluidStackData}",
+                "tokens": {
+                  "fluidStackData": "fluidStackData"
+                },
+                "method": "machine"
+              },
+              "FluidstackData": {
+                "rawString": "{FluidstackData}",
+                "tokens": {
+                  "FluidstackData": "FluidstackData"
+                },
+                "method": "machine"
+              },
+              "fluidstackNbt": {
+                "rawString": "{fluidstackNbt}",
+                "tokens": {
+                  "fluidstackNbt": "fluidstackNbt"
+                },
+                "method": "machine"
+              },
+              "fluidStackNBT": {
+                "rawString": "{fluidStackNBT}",
+                "tokens": {
+                  "fluidStackNBT": "fluidStackNBT"
+                },
+                "method": "machine"
+              },
+              "fluid_data": {
+                "rawString": "{fluid_data}",
+                "tokens": {
+                  "fluid_data": "fluid_data"
+                },
+                "method": "machine"
+              },
+              "fluid_n_b_t": {
+                "rawString": "{fluid_n_b_t}",
+                "tokens": {
+                  "fluid_n_b_t": "fluid_n_b_t"
+                },
+                "method": "machine"
+              },
+              "fluid_NBT": {
+                "rawString": "{fluid_NBT}",
+                "tokens": {
+                  "fluid_NBT": "fluid_NBT"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_data": {
+                "rawString": "{fluid_stack_data}",
+                "tokens": {
+                  "fluid_stack_data": "fluid_stack_data"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_n_b_t": {
+                "rawString": "{fluid_stack_n_b_t}",
+                "tokens": {
+                  "fluid_stack_n_b_t": "fluid_stack_n_b_t"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_NBT": {
+                "rawString": "{fluid_stack_NBT}",
+                "tokens": {
+                  "fluid_stack_NBT": "fluid_stack_NBT"
+                },
+                "method": "machine"
+              },
+              "fluidstack_data": {
+                "rawString": "{fluidstack_data}",
+                "tokens": {
+                  "fluidstack_data": "fluidstack_data"
+                },
+                "method": "machine"
+              },
+              "fluidstack_nbt": {
+                "rawString": "{fluidstack_nbt}",
+                "tokens": {
+                  "fluidstack_nbt": "fluidstack_nbt"
+                },
+                "method": "machine"
+              },
+              "fluidstack_NBT": {
+                "rawString": "{fluidstack_NBT}",
+                "tokens": {
+                  "fluidstack_NBT": "fluidstack_NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid nbt",
+              "fluid fluidstack nbt",
+              "vloeistof fluidstack nbt",
+              "fluidstack fluid nbt",
+              "fluidstack fluidstack nbt",
+              "fluid nbt",
+              "fluidstack nbt",
+              "vloeistofstapel nbt"
+            ],
+            "entries": {
+              "fluid fluid nbt": {
+                "rawString": "fluid fluid nbt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack nbt": {
+                "rawString": "fluid fluidstack nbt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistof fluidstack nbt": {
+                "rawString": "vloeistof fluidstack nbt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid nbt": {
+                "rawString": "fluidstack vloeistof nbt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack nbt": {
+                "rawString": "fluidstack fluidstack nbt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid nbt": {
+                "rawString": "fluid {nbt}",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              },
+              "fluidstack nbt": {
+                "rawString": "fluidstack {nbt}",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              },
+              "vloeistofstapel nbt": {
+                "rawString": "vloeistofstapel {nbt}",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "NBT"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rarity": {
+          "displayName": {
+            "rawString": "Skaarsheid",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die vloeistofskaarsheid",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidRarity",
+              "fluidstackRarity",
+              "fluidStackRarity",
+              "FluidstackRarity",
+              "fluid_rarity",
+              "fluid_stack_rarity",
+              "fluidstack_rarity"
+            ],
+            "entries": {
+              "fluidRarity": {
+                "rawString": "{vloeistofSkaarsheid}",
+                "tokens": {
+                  "vloeistofSkaarsheid": "vloeistofSkaarsheid"
+                },
+                "method": "machine"
+              },
+              "fluidstackRarity": {
+                "rawString": "{vloeistofstapelSkaarsheid}",
+                "tokens": {
+                  "vloeistofstapelSkaarsheid": "vloeistofstapelSkaarsheid"
+                },
+                "method": "machine"
+              },
+              "fluidStackRarity": {
+                "rawString": "{vloeistofStapelSkaarsheid}",
+                "tokens": {
+                  "vloeistofStapelSkaarsheid": "vloeistofStapelSkaarsheid"
+                },
+                "method": "machine"
+              },
+              "FluidstackRarity": {
+                "rawString": "{VloeistofstapelSkaarsheid}",
+                "tokens": {
+                  "VloeistofstapelSkaarsheid": "VloeistofstapelSkaarsheid"
+                },
+                "method": "machine"
+              },
+              "fluid_rarity": {
+                "rawString": "{vloeistof_skaarsheid}",
+                "tokens": {
+                  "vloeistof_skaarsheid": "vloeistof_skaarsheid"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_rarity": {
+                "rawString": "{vloeistof_stapel_skaarsheid}",
+                "tokens": {
+                  "vloeistof_stapel_skaarsheid": "vloeistof_stapel_skaarsheid"
+                },
+                "method": "machine"
+              },
+              "fluidstack_rarity": {
+                "rawString": "{vloeistofstapel_skaarsheid}",
+                "tokens": {
+                  "vloeistofstapel_skaarsheid": "vloeistofstapel_skaarsheid"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid rarity", "fluidstack rarity"],
+            "entries": {
+              "fluid rarity": {
+                "rawString": "vloeistof skaarsheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack rarity": {
+                "rawString": "vloeistofstapel skaarsheid",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Rarity"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Rarity": {
+                "rawString": "Skaarsheid",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "sound_bucket_empty": {
+          "displayName": {
+            "rawString": "Emmer leeg-klank",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidSoundBucketEmpty",
+              "fluidstackBucketEmptySound",
+              "fluidstackSoundBucketEmpty",
+              "fluidStackSoundBucketEmpty",
+              "FluidstackSoundBucketEmpty",
+              "soundBucketEmpty",
+              "fluid_sound_bucket_empty",
+              "fluid_stack_sound_bucket_empty",
+              "fluidstack_bucket_empty_sound",
+              "fluidstack_sound_bucket_empty",
+              "fluidstackSound_bucket_empty",
+              "sound_bucket_empty"
+            ],
+            "entries": {
+              "fluidSoundBucketEmpty": {
+                "rawString": "{vloeistofKlankEmmerLeeg}",
+                "tokens": {
+                  "vloeistofKlankEmmerLeeg": "vloeistofKlankEmmerLeeg"
+                },
+                "method": "machine"
+              },
+              "fluidstackBucketEmptySound": {
+                "rawString": "{vloeistofstapelEmmerLeegKlank}",
+                "tokens": {
+                  "vloeistofstapelEmmerLeegKlank": "vloeistofstapelEmmerLeegKlank"
+                },
+                "method": "machine"
+              },
+              "fluidstackSoundBucketEmpty": {
+                "rawString": "{vloeistofstapelKlankEmmerLeeg}",
+                "tokens": {
+                  "vloeistofstapelKlankEmmerLeeg": "vloeistofstapelKlankEmmerLeeg"
+                },
+                "method": "machine"
+              },
+              "fluidStackSoundBucketEmpty": {
+                "rawString": "{vloeistofStapelKlankEmmerLeeg}",
+                "tokens": {
+                  "vloeistofStapelKlankEmmerLeeg": "vloeistofStapelKlankEmmerLeeg"
+                },
+                "method": "machine"
+              },
+              "FluidstackSoundBucketEmpty": {
+                "rawString": "{VloeistofstapelKlankEmmerLeeg}",
+                "tokens": {
+                  "VloeistofstapelKlankEmmerLeeg": "VloeistofstapelKlankEmmerLeeg"
+                },
+                "method": "machine"
+              },
+              "soundBucketEmpty": {
+                "rawString": "{klankEmmerLeeg}",
+                "tokens": {
+                  "klankEmmerLeeg": "klankEmmerLeeg"
+                },
+                "method": "machine"
+              },
+              "fluid_sound_bucket_empty": {
+                "rawString": "{vloeistof_klank_emmer_leeg}",
+                "tokens": {
+                  "vloeistof_klank_emmer_leeg": "vloeistof_klank_emmer_leeg"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_sound_bucket_empty": {
+                "rawString": "{vloeistof_stapel_klank_emmer_leeg}",
+                "tokens": {
+                  "vloeistof_stapel_klank_emmer_leeg": "vloeistof_stapel_klank_emmer_leeg"
+                },
+                "method": "machine"
+              },
+              "fluidstack_bucket_empty_sound": {
+                "rawString": "{vloeistofstapel_emmer_leeg_klank}",
+                "tokens": {
+                  "vloeistofstapel_emmer_leeg_klank": "vloeistofstapel_emmer_leeg_klank"
+                },
+                "method": "machine"
+              },
+              "fluidstack_sound_bucket_empty": {
+                "rawString": "{vloeistofstapel_klank_emmer_leeg}",
+                "tokens": {
+                  "vloeistofstapel_klank_emmer_leeg": "vloeistofstapel_klank_emmer_leeg"
+                },
+                "method": "machine"
+              },
+              "fluidstackSound_bucket_empty": {
+                "rawString": "{vloeistofstapelKlank_emmer_leeg}",
+                "tokens": {
+                  "vloeistofstapelKlank_emmer_leeg": "vloeistofstapelKlank_emmer_leeg"
+                },
+                "method": "machine"
+              },
+              "sound_bucket_empty": {
+                "rawString": "{klank_emmer_leeg}",
+                "tokens": {
+                  "klank_emmer_leeg": "klank_emmer_leeg"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid bucket empty sound",
+              "vloeistofemmer leeg klank",
+              "vloeistof emmer leeg klank",
+              "fluidstack bucket empty sound",
+              "bucket empty sound"
+            ],
+            "entries": {
+              "fluid bucket empty sound": {
+                "rawString": "vloeistof emmer leeg-klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistofemmer leeg klank": {
+                "rawString": "vloeistofemmer leeg klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistof emmer leeg klank": {
+                "rawString": "vloeistof emmer leeg klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack bucket empty sound": {
+                "rawString": "fluidstack emmer leeg klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "bucket empty sound": {
+                "rawString": "emmer leeg klank",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Sound"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sound": {
+                "rawString": "Klank",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "sound_bucket_fill": {
+          "displayName": {
+            "rawString": "Emmer vul klank",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidSoundBucketFill",
+              "fluidstackBucketFillSound",
+              "fluidstackSoundBucketFill",
+              "fluidStackSoundBucketFill",
+              "FluidstackSoundBucketFill",
+              "soundBucketFill",
+              "fluid_sound_bucket_fill",
+              "fluid_stack_sound_bucket_fill",
+              "fluidstack_bucket_fill_sound",
+              "fluidstack_sound_bucket_fill",
+              "fluidstackSound_bucket_fill",
+              "sound_bucket_fill"
+            ],
+            "entries": {
+              "fluidSoundBucketFill": {
+                "rawString": "{fluidSoundBucketFill}",
+                "tokens": {
+                  "fluidSoundBucketFill": "fluidSoundBucketFill"
+                },
+                "method": "machine"
+              },
+              "fluidstackBucketFillSound": {
+                "rawString": "{fluidstackBucketFillSound}",
+                "tokens": {
+                  "fluidstackBucketFillSound": "fluidstackBucketFillSound"
+                },
+                "method": "machine"
+              },
+              "fluidstackSoundBucketFill": {
+                "rawString": "{fluidstackSoundBucketFill}",
+                "tokens": {
+                  "fluidstackSoundBucketFill": "fluidstackSoundBucketFill"
+                },
+                "method": "machine"
+              },
+              "fluidStackSoundBucketFill": {
+                "rawString": "{fluidStackSoundBucketFill}",
+                "tokens": {
+                  "fluidStackSoundBucketFill": "fluidStackSoundBucketFill"
+                },
+                "method": "machine"
+              },
+              "FluidstackSoundBucketFill": {
+                "rawString": "{FluidstackSoundBucketFill}",
+                "tokens": {
+                  "FluidstackSoundBucketFill": "FluidstackSoundBucketFill"
+                },
+                "method": "machine"
+              },
+              "soundBucketFill": {
+                "rawString": "{soundBucketFill}",
+                "tokens": {
+                  "soundBucketFill": "soundBucketFill"
+                },
+                "method": "machine"
+              },
+              "fluid_sound_bucket_fill": {
+                "rawString": "{fluid_sound_bucket_fill}",
+                "tokens": {
+                  "fluid_sound_bucket_fill": "fluid_sound_bucket_fill"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_sound_bucket_fill": {
+                "rawString": "{fluid_stack_sound_bucket_fill}",
+                "tokens": {
+                  "fluid_stack_sound_bucket_fill": "fluid_stack_sound_bucket_fill"
+                },
+                "method": "machine"
+              },
+              "fluidstack_bucket_fill_sound": {
+                "rawString": "{fluidstack_bucket_fill_sound}",
+                "tokens": {
+                  "fluidstack_bucket_fill_sound": "fluidstack_bucket_fill_sound"
+                },
+                "method": "machine"
+              },
+              "fluidstack_sound_bucket_fill": {
+                "rawString": "{fluidstack_sound_bucket_fill}",
+                "tokens": {
+                  "fluidstack_sound_bucket_fill": "fluidstack_sound_bucket_fill"
+                },
+                "method": "machine"
+              },
+              "fluidstackSound_bucket_fill": {
+                "rawString": "{fluidstackSound_bucket_fill}",
+                "tokens": {
+                  "fluidstackSound_bucket_fill": "fluidstackSound_bucket_fill"
+                },
+                "method": "machine"
+              },
+              "sound_bucket_fill": {
+                "rawString": "{sound_bucket_fill}",
+                "tokens": {
+                  "sound_bucket_fill": "sound_bucket_fill"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid bucket fill sound",
+              "fluidstack bucket fill sound",
+              "bucket fill sound"
+            ],
+            "entries": {
+              "fluid bucket fill sound": {
+                "rawString": "vloeistof emmer vul klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack bucket fill sound": {
+                "rawString": "fluidstack emmer vul klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "bucket fill sound": {
+                "rawString": "emmer vul klank",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Sound"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sound": {
+                "rawString": "Klank",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "sound_fluid_vaporize": {
+          "displayName": {
+            "rawString": "Vloeistof verdamp klank",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidSoundFluidVaporize",
+              "fluidstackFluidVaporizeSound",
+              "fluidstackSoundFluidVaporize",
+              "fluidStackSoundFluidVaporize",
+              "FluidstackSoundFluidVaporize",
+              "soundFluidVaporize",
+              "fluid_sound_fluid_vaporize",
+              "fluid_stack_sound_fluid_vaporize",
+              "fluidstack_fluid_vaporize_sound",
+              "fluidstack_sound_fluid_vaporize",
+              "fluidstackSound_fluid_vaporize",
+              "sound_fluid_vaporize"
+            ],
+            "entries": {
+              "fluidSoundFluidVaporize": {
+                "rawString": "{fluidSoundFluidVaporize}",
+                "tokens": {
+                  "fluidSoundFluidVaporize": "fluidSoundFluidVaporize"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidVaporizeSound": {
+                "rawString": "{fluidstackFluidVaporizeSound}",
+                "tokens": {
+                  "fluidstackFluidVaporizeSound": "fluidstackFluidVaporizeSound"
+                },
+                "method": "machine"
+              },
+              "fluidstackSoundFluidVaporize": {
+                "rawString": "{fluidstackSoundFluidVaporize}",
+                "tokens": {
+                  "fluidstackSoundFluidVaporize": "fluidstackSoundFluidVaporize"
+                },
+                "method": "machine"
+              },
+              "fluidStackSoundFluidVaporize": {
+                "rawString": "{fluidStackSoundFluidVaporize}",
+                "tokens": {
+                  "fluidStackSoundFluidVaporize": "fluidStackSoundFluidVaporize"
+                },
+                "method": "machine"
+              },
+              "FluidstackSoundFluidVaporize": {
+                "rawString": "{FluidstackSoundFluidVaporize}",
+                "tokens": {
+                  "FluidstackSoundFluidVaporize": "FluidstackSoundFluidVaporize"
+                },
+                "method": "machine"
+              },
+              "soundFluidVaporize": {
+                "rawString": "{soundFluidVaporize}",
+                "tokens": {
+                  "soundFluidVaporize": "soundFluidVaporize"
+                },
+                "method": "machine"
+              },
+              "fluid_sound_fluid_vaporize": {
+                "rawString": "{fluid_sound_fluid_vaporize}",
+                "tokens": {
+                  "fluid_sound_fluid_vaporize": "fluid_sound_fluid_vaporize"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_sound_fluid_vaporize": {
+                "rawString": "{fluid_stack_sound_fluid_vaporize}",
+                "tokens": {
+                  "fluid_stack_sound_fluid_vaporize": "fluid_stack_sound_fluid_vaporize"
+                },
+                "method": "machine"
+              },
+              "fluidstack_fluid_vaporize_sound": {
+                "rawString": "{fluidstack_fluid_vaporize_sound}",
+                "tokens": {
+                  "fluidstack_fluid_vaporize_sound": "fluidstack_fluid_vaporize_sound"
+                },
+                "method": "machine"
+              },
+              "fluidstack_sound_fluid_vaporize": {
+                "rawString": "{fluidstack_sound_fluid_vaporize}",
+                "tokens": {
+                  "fluidstack_sound_fluid_vaporize": "fluidstack_sound_fluid_vaporize"
+                },
+                "method": "machine"
+              },
+              "fluidstackSound_fluid_vaporize": {
+                "rawString": "{fluidstackSound_fluid_vaporize}",
+                "tokens": {
+                  "fluidstackSound_fluid_vaporize": "fluidstackSound_fluid_vaporize"
+                },
+                "method": "machine"
+              },
+              "sound_fluid_vaporize": {
+                "rawString": "{sound_fluid_vaporize}",
+                "tokens": {
+                  "sound_fluid_vaporize": "sound_fluid_vaporize"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid vaporize sound",
+              "fluid fluidstack vaporize sound",
+              "fluidstack fluid vaporize sound",
+              "fluidstack fluidstack vaporize sound",
+              "fluid vaporize sound",
+              "fluidstack vaporize sound",
+              "fluidstack verdampt geluid"
+            ],
+            "entries": {
+              "fluid fluid vaporize sound": {
+                "rawString": "vloeistof vloeistof verdamp klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack vaporize sound": {
+                "rawString": "vloeistof fluidstack verdamp klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid vaporize sound": {
+                "rawString": "fluidstack vloeistof verdamp klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack vaporize sound": {
+                "rawString": "fluidstack fluidstack verdamp klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid vaporize sound": {
+                "rawString": "vloeistof verdamp klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack vaporize sound": {
+                "rawString": "fluidstack verdamp klank",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack verdampt geluid": {
+                "rawString": "{fluidstack} verdampt geluid",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Sound"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Fluid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sound": {
+                "rawString": "Geluid",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": {
+            "rawString": "Fluid Tag Name",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackTag",
+              "FluidstackTag",
+              "fluidstackTags",
+              "fluidTag",
+              "fluid_tag",
+              "fluidstack_tag",
+              "fluidstack_tags"
+            ],
+            "entries": {
+              "fluidstackTag": {
+                "rawString": "{fluidstackTag}",
+                "tokens": {
+                  "fluidstackTag": "fluidstackTag"
+                },
+                "method": "machine"
+              },
+              "FluidstackTag": {
+                "rawString": "{FluidstackTag}",
+                "tokens": {
+                  "FluidstackTag": "FluidstackTag"
+                },
+                "method": "machine"
+              },
+              "fluidstackTags": {
+                "rawString": "{fluidstackTags}",
+                "tokens": {
+                  "fluidstackTags": "fluidstackTags"
+                },
+                "method": "machine"
+              },
+              "fluidTag": {
+                "rawString": "{fluidTag}",
+                "tokens": {
+                  "fluidTag": "fluidTag"
+                },
+                "method": "machine"
+              },
+              "fluid_tag": {
+                "rawString": "{fluid_tag}",
+                "tokens": {
+                  "fluid_tag": "fluid_tag"
+                },
+                "method": "machine"
+              },
+              "fluidstack_tag": {
+                "rawString": "{fluidstack_tag}",
+                "tokens": {
+                  "fluidstack_tag": "fluidstack_tag"
+                },
+                "method": "machine"
+              },
+              "fluidstack_tags": {
+                "rawString": "{fluidstack_tags}",
+                "tokens": {
+                  "fluidstack_tags": "fluidstack_tags"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid tag names",
+              "fluid fluidstack tag names",
+              "fluid fluidstack tag name",
+              "vloeistof itemstack tag name",
+              "fluidstack fluid tag names",
+              "itemstack vloeistof tag names",
+              "fluidstack fluidstack tag names",
+              "itemstack itemstack tag names",
+              "fluidstack fluidstack tag name",
+              "fluid tag names",
+              "fluidstack tag names"
+            ],
+            "entries": {
+              "fluid fluid tag names": {
+                "rawString": "fluid fluid tag name",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack tag names": {
+                "rawString": "fluid fluidstack tag names",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack tag name": {
+                "rawString": "fluid fluidstack tag name",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistof itemstack tag name": {
+                "rawString": "vloeistof {itemstack} tag name",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluid tag names": {
+                "rawString": "itemstack vloeistof tag name",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemstack vloeistof tag names": {
+                "rawString": "itemstack vloeistof tag names",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack tag names": {
+                "rawString": "itemstack itemstack tag name",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemstack itemstack tag names": {
+                "rawString": "itemstack itemstack tag names",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack tag name": {
+                "rawString": "fluidstack {fluidstack} tag name",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluid tag names": {
+                "rawString": "vloeistof tag name",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack tag names": {
+                "rawString": "fluidstack tag name",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Tags"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Tags": {
+                "rawString": "Tags",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "temperature": {
+          "displayName": {
+            "rawString": "Temperatuur",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackTemperature",
+              "fluidStackTemperature",
+              "FluidstackTemperature",
+              "fluidTemperature",
+              "temperature",
+              "fluid_stack_temperature",
+              "fluid_temperature",
+              "fluidstack_temperature"
+            ],
+            "entries": {
+              "fluidstackTemperature": {
+                "rawString": "{fluidstackTemperatuur}",
+                "tokens": {
+                  "fluidstackTemperatuur": "fluidstackTemperatuur"
+                },
+                "method": "machine"
+              },
+              "fluidStackTemperature": {
+                "rawString": "{fluidStackTemperatuur}",
+                "tokens": {
+                  "fluidStackTemperatuur": "fluidStackTemperatuur"
+                },
+                "method": "machine"
+              },
+              "FluidstackTemperature": {
+                "rawString": "{FluidstackTemperatuur}",
+                "tokens": {
+                  "FluidstackTemperatuur": "FluidstackTemperatuur"
+                },
+                "method": "machine"
+              },
+              "fluidTemperature": {
+                "rawString": "{vloeistofTemperatuur}",
+                "tokens": {
+                  "vloeistofTemperatuur": "vloeistofTemperatuur"
+                },
+                "method": "machine"
+              },
+              "temperature": {
+                "rawString": "temperatuur",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid_stack_temperature": {
+                "rawString": "{fluid_stack_temperatuur}",
+                "tokens": {
+                  "fluid_stack_temperatuur": "fluid_stack_temperatuur"
+                },
+                "method": "machine"
+              },
+              "fluid_temperature": {
+                "rawString": "{vloeistof_temperatuur}",
+                "tokens": {
+                  "vloeistof_temperatuur": "vloeistof_temperatuur"
+                },
+                "method": "machine"
+              },
+              "fluidstack_temperature": {
+                "rawString": "{fluidstack_temperatuur}",
+                "tokens": {
+                  "fluidstack_temperatuur": "fluidstack_temperatuur"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid temperature",
+              "fluidstack temperature",
+              "temperature"
+            ],
+            "entries": {
+              "fluid temperature": {
+                "rawString": "vloeistof temperatuur",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack temperature": {
+                "rawString": "fluidstack temperatuur",
+                "tokens": {},
+                "method": "machine"
+              },
+              "temperature": {
+                "rawString": "temperatuur",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Temperature"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Temperature": {
+                "rawString": "Temperatuur",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "viscosity": {
+          "displayName": {
+            "rawString": "Viskositeit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die vloeistofviskositeit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidstackViscosity",
+              "fluidStackViscosity",
+              "FluidstackViscosity",
+              "fluidViscosity",
+              "viscosity",
+              "fluid_stack_viscosity",
+              "fluid_viscosity",
+              "fluidstack_viscosity"
+            ],
+            "entries": {
+              "fluidstackViscosity": {
+                "rawString": "{fluidstackViscosity}",
+                "tokens": {
+                  "fluidstackViscosity": "fluidstackViscosity"
+                },
+                "method": "machine"
+              },
+              "fluidStackViscosity": {
+                "rawString": "{fluidStackViscosity}",
+                "tokens": {
+                  "fluidStackViscosity": "fluidStackViscosity"
+                },
+                "method": "machine"
+              },
+              "FluidstackViscosity": {
+                "rawString": "{FluidstackViscosity}",
+                "tokens": {
+                  "FluidstackViscosity": "FluidstackViscosity"
+                },
+                "method": "machine"
+              },
+              "fluidViscosity": {
+                "rawString": "{fluidViscosity}",
+                "tokens": {
+                  "fluidViscosity": "fluidViscosity"
+                },
+                "method": "machine"
+              },
+              "viscosity": {
+                "rawString": "viskositeit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid_stack_viscosity": {
+                "rawString": "{fluid_stack_viscosity}",
+                "tokens": {
+                  "fluid_stack_viscosity": "fluid_stack_viscosity"
+                },
+                "method": "machine"
+              },
+              "fluid_viscosity": {
+                "rawString": "{fluid_viscosity}",
+                "tokens": {
+                  "fluid_viscosity": "fluid_viscosity"
+                },
+                "method": "machine"
+              },
+              "fluidstack_viscosity": {
+                "rawString": "{fluidstack_viscosity}",
+                "tokens": {
+                  "fluidstack_viscosity": "fluidstack_viscosity"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid viscosity",
+              "vloeistof viskositeit",
+              "fluidstack viscosity",
+              "viscosity"
+            ],
+            "entries": {
+              "fluid viscosity": {
+                "rawString": "vloeistofviskositeit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistof viskositeit": {
+                "rawString": "vloeistof viskositeit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack viscosity": {
+                "rawString": "fluidstack viskositeit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "viscosity": {
+                "rawString": "viskositeit",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Viscosity"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Viscosity": {
+                "rawString": "Viskositeit",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "with_amount": {
+          "displayName": {
+            "rawString": "Vloeistof Met Hoeveelheid",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Kopieer die gegewe vloeistof met die gegewe hoeveelheid",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidstackWithAmount",
+              "fluidStackWithAmount",
+              "FluidstackWithAmount",
+              "fluidWithAmount",
+              "withAmount",
+              "fluid_stack_with_amount",
+              "fluid_with_amount",
+              "fluidstack_with_amount",
+              "fluidstackWith_amount",
+              "with_amount"
+            ],
+            "entries": {
+              "fluidstackWithAmount": {
+                "rawString": "{fluidstackWithAmount}",
+                "tokens": {
+                  "fluidstackWithAmount": "fluidstackWithAmount"
+                },
+                "method": "machine"
+              },
+              "fluidStackWithAmount": {
+                "rawString": "{fluidStackWithAmount}",
+                "tokens": {
+                  "fluidStackWithAmount": "fluidStackWithAmount"
+                },
+                "method": "machine"
+              },
+              "FluidstackWithAmount": {
+                "rawString": "{FluidstackWithAmount}",
+                "tokens": {
+                  "FluidstackWithAmount": "FluidstackWithAmount"
+                },
+                "method": "machine"
+              },
+              "fluidWithAmount": {
+                "rawString": "{fluidWithAmount}",
+                "tokens": {
+                  "fluidWithAmount": "fluidWithAmount"
+                },
+                "method": "machine"
+              },
+              "withAmount": {
+                "rawString": "{metHoeveelheid}",
+                "tokens": {
+                  "metHoeveelheid": "metHoeveelheid"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_with_amount": {
+                "rawString": "{fluid_stack_with_amount}",
+                "tokens": {
+                  "fluid_stack_with_amount": "fluid_stack_with_amount"
+                },
+                "method": "machine"
+              },
+              "fluid_with_amount": {
+                "rawString": "{fluid_with_amount}",
+                "tokens": {
+                  "fluid_with_amount": "fluid_with_amount"
+                },
+                "method": "machine"
+              },
+              "fluidstack_with_amount": {
+                "rawString": "{fluidstack_with_amount}",
+                "tokens": {
+                  "fluidstack_with_amount": "fluidstack_with_amount"
+                },
+                "method": "machine"
+              },
+              "fluidstackWith_amount": {
+                "rawString": "{fluidstackWith_amount}",
+                "tokens": {
+                  "fluidstackWith_amount": "fluidstackWith_amount"
+                },
+                "method": "machine"
+              },
+              "with_amount": {
+                "rawString": "{met_hoeveelheid}",
+                "tokens": {
+                  "met_hoeveelheid": "met_hoeveelheid"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid with amount",
+              "fluid fluidstack with amount",
+              "fluidstack fluid with amount",
+              "fluidstack fluidstack with amount",
+              "fluid with amount",
+              "fluidstack with amount",
+              "vloeistofstapel met hoeveelheid"
+            ],
+            "entries": {
+              "fluid fluid with amount": {
+                "rawString": "vloeistof vloeistof met hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack with amount": {
+                "rawString": "vloeistof fluidstack met hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid with amount": {
+                "rawString": "fluidstack vloeistof met hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack with amount": {
+                "rawString": "fluidstack fluidstack met hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid with amount": {
+                "rawString": "fluid met hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack with amount": {
+                "rawString": "fluidstack met hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "vloeistofstapel met hoeveelheid": {
+                "rawString": "vloeistofstapel met hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Amount", "Result"],
+            "entries": {
+              "Fluid": {
+                "rawString": "Vloeistof",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Amount": {
+                "rawString": "Hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

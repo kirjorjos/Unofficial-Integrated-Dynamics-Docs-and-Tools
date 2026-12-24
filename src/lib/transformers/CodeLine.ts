@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
 import {
   InvalidArityParseError,
@@ -129,18 +130,30 @@ export const ASTToCodeLine = (
     const binder = paramStack[paramStack.length - 1 - depth];
     if (!binder) {
       throw new StructuralParseError(
-        `Parameter #${node.index + 1} has no enclosing lambda for binder depth ${depth}`
+        localize(
+          "message.error.codeline.parameter-s-has-no-enclosing-lambda-for-binder-depth",
+          node.index + 1,
+          depth
+        )
       );
     }
     const param = binder[node.index];
     if (!param) {
       throw new StructuralParseError(
-        `Parameter index ${node.index} is out of range for the enclosing lambda`
+        localize(
+          "message.error.codeline.parameter-index-s-is-out-of-range-for-the-enclosing-",
+          node.index
+        )
       );
     }
     if (node.name !== undefined && node.name !== param.name) {
       throw new StructuralParseError(
-        `Parameter #${node.index + 1} is named "${node.name}" but its binder calls it "${param.name}"`
+        localize(
+          "message.error.codeline.parameter-s-is-named-s-but-its-binder-calls-it-s",
+          node.index + 1,
+          node.name,
+          param.name
+        )
       );
     }
     return param.name;
@@ -214,7 +227,9 @@ export const ASTToCodeLine = (
         const refName = node.label ?? node.id;
         if (refName === undefined) {
           throw new StructuralParseError(
-            "A Variable node requires an id or a label"
+            localize(
+              "message.error.codeline.a-variable-node-requires-an-id-or-a-label"
+            )
           );
         }
         if (node.promise === true) {
@@ -633,9 +648,11 @@ export const CodeLineToAST = (
     if (!aliasKey) return;
     if ((opts.operatorShadow ?? "error") === "error") {
       throw new StructuralParseError(
-        `Variable name "${name}" clashes with an existing operator nickname (${operatorLabel(
-          aliasKey
-        )}). Rename it, or set "Operator shadow" to Warn.`
+        localize(
+          "message.error.codeline.variable-name-s-clashes-with-an-existing-operator-ni",
+          name,
+          operatorLabel(aliasKey)
+        )
       );
     }
     opts.warnings?.push(
@@ -680,7 +697,10 @@ export const CodeLineToAST = (
           const param = parseLambdaParamEntry(parts, index);
           if (!/^[A-Za-z0-9\\._&|]+$/.test(param.name)) {
             throw new StructuralParseError(
-              `Invalid lambda parameter name: "${param.name}"`
+              localize(
+                "message.error.codeline.invalid-lambda-parameter-name-s",
+                param.name
+              )
             );
           }
           checkParamShadow(param.name);
@@ -754,7 +774,9 @@ export const CodeLineToAST = (
     }
     if (close === -1) return undefined;
     if (commas.length > 3) {
-      throw new StructuralParseError("Delay takes at most four arguments");
+      throw new StructuralParseError(
+        localize("message.error.codeline.delay-takes-at-most-four-arguments")
+      );
     }
 
     pos += 2; // consume name and '('
@@ -787,13 +809,17 @@ export const CodeLineToAST = (
       }
       const argToken = tokens[pos];
       if (argToken === undefined || argToken === ")") {
-        throw new StructuralParseError("Expected ')' after Delay argument");
+        throw new StructuralParseError(
+          localize("message.error.codeline.expected-after-delay-argument")
+        );
       }
       pos++;
       args.push(parseDelayArgument(args.length + 1, sign + argToken));
     }
     if (tokens[pos] !== ")") {
-      throw new StructuralParseError("Expected ')' after Delay argument");
+      throw new StructuralParseError(
+        localize("message.error.codeline.expected-after-delay-argument")
+      );
     }
     pos++; // consume ')'
     return {
@@ -836,20 +862,24 @@ export const CodeLineToAST = (
       pos++; // consume ','
       const argToken = tokens[pos];
       if (argToken === undefined || argToken === ")") {
-        throw new StructuralParseError("Expected ')' after Proxy part id");
+        throw new StructuralParseError(
+          localize("message.error.codeline.expected-after-proxy-part-id")
+        );
       }
       pos++;
       const parsed = Number(argToken);
       if (!Number.isInteger(parsed) || parsed < 0) {
         throw new StructuralParseError(
-          "Proxy's part id must be a non-negative integer"
+          localize(
+            "message.error.codeline.proxy-s-part-id-must-be-a-non-negative-integer"
+          )
         );
       }
       proxyId = parsed;
     }
     if (tokens[pos] !== ")") {
       throw new StructuralParseError(
-        `Expected ')' after ${canonical} argument`
+        localize("message.error.codeline.expected-after-s-argument", canonical)
       );
     }
     pos++; // consume ')'
@@ -891,11 +921,17 @@ export const CodeLineToAST = (
     if (readerExpr !== undefined) return readerExpr;
 
     const token = tokens[pos++];
-    if (!token) throw new StructuralParseError("Unexpected end of input");
+    if (!token)
+      throw new StructuralParseError(
+        localize("message.error.codeline.unexpected-end-of-input")
+      );
 
     if (token === "(") {
       const result = parseSequence(scope, false);
-      if (tokens[pos] !== ")") throw new StructuralParseError("Expected ')'");
+      if (tokens[pos] !== ")")
+        throw new StructuralParseError(
+          localize("message.error.codeline.expected")
+        );
       pos++;
       return result;
     }
@@ -906,11 +942,16 @@ export const CodeLineToAST = (
         values.push(parseExpression(scope));
         if (tokens[pos] === ",") pos++;
       }
-      if (tokens[pos] !== "]") throw new StructuralParseError("Expected ']'");
+      if (tokens[pos] !== "]")
+        throw new StructuralParseError(
+          localize("message.error.codeline.expected-2")
+        );
       pos++;
       if (values.some((value) => value.type === "Card")) {
         throw new StructuralParseError(
-          "Card(...) cannot be used inside a list; give it a name of its own"
+          localize(
+            "message.error.codeline.card-cannot-be-used-inside-a-list-give-it-a-name-of-"
+          )
         );
       }
       return { type: "List", value: values };
@@ -935,11 +976,16 @@ export const CodeLineToAST = (
           args.push(parseExpression(scope));
           if (tokens[pos] === ",") pos++;
         }
-        if (tokens[pos] !== ")") throw new StructuralParseError("Expected ')'");
+        if (tokens[pos] !== ")")
+          throw new StructuralParseError(
+            localize("message.error.codeline.expected")
+          );
         pos++; // consume )
         if (args.length !== 1 || args[0]!.type !== "String") {
           throw new InvalidArityParseError(
-            "Variable(...) expects exactly one string argument"
+            localize(
+              "message.error.codeline.variable-expects-exactly-one-string-argument"
+            )
           );
         }
         return variableFromName(
@@ -961,7 +1007,9 @@ export const CodeLineToAST = (
     if (operandIndex !== null) {
       const operand = operands[operandIndex];
       if (operand === undefined) {
-        throw new StructuralParseError(`Unknown card operand ${token}`);
+        throw new StructuralParseError(
+          localize("message.error.codeline.unknown-card-operand-s", token)
+        );
       }
       return parseCardOperand(operand) as InternalAST;
     }
@@ -998,7 +1046,10 @@ export const CodeLineToAST = (
           args.push(parseExpression(scope));
           if (tokens[pos] === ",") pos++;
         }
-        if (tokens[pos] !== ")") throw new StructuralParseError("Expected ')'");
+        if (tokens[pos] !== ")")
+          throw new StructuralParseError(
+            localize("message.error.codeline.expected")
+          );
         pos++; // consume )
         return handleCallInternal({ type: "Identifier", value: token }, args);
       }
@@ -1027,7 +1078,9 @@ export const CodeLineToAST = (
       return calculationValueRefNode(token) as InternalAST;
     }
 
-    throw new UnknownIdentifierParseError(`Unknown identifier: ${token}`);
+    throw new UnknownIdentifierParseError(
+      localize("message.error.codeline.unknown-identifier-s", token)
+    );
   }
 
   const parenHasTopLevelComma = (): boolean => {
@@ -1059,7 +1112,9 @@ export const CodeLineToAST = (
       callArgDepth--;
     }
     if (tokens[pos] !== ")") {
-      throw new StructuralParseError("Expected ')' after arguments");
+      throw new StructuralParseError(
+        localize("message.error.codeline.expected-after-arguments")
+      );
     }
     pos++; // consume ')'
     return args;
@@ -1101,7 +1156,10 @@ export const CodeLineToAST = (
       }
     }
 
-    if (result === undefined) throw new StructuralParseError("Empty sequence");
+    if (result === undefined)
+      throw new StructuralParseError(
+        localize("message.error.codeline.empty-sequence")
+      );
     return result;
   }
 
@@ -1117,7 +1175,9 @@ export const CodeLineToAST = (
       if (arg.type === "NBT") {
         if (settings !== undefined) {
           throw new InvalidArityParseError(
-            "Reader call may only contain one settings json object"
+            localize(
+              "message.error.codeline.reader-call-may-only-contain-one-settings-json-objec"
+            )
           );
         }
         const value = arg.value;
@@ -1127,14 +1187,18 @@ export const CodeLineToAST = (
           Array.isArray(value)
         ) {
           throw new InvalidArityParseError(
-            "Reader settings must be a json object"
+            localize(
+              "message.error.codeline.reader-settings-must-be-a-json-object"
+            )
           );
         }
         settings = value as Record<string, number | boolean | string>;
       } else {
         if (simulatedOutput !== undefined) {
           throw new InvalidArityParseError(
-            "Reader call may only contain one simulated output"
+            localize(
+              "message.error.codeline.reader-call-may-only-contain-one-simulated-output"
+            )
           );
         }
         simulatedOutput = arg;
@@ -1167,7 +1231,9 @@ export const CodeLineToAST = (
       if (tokens[pos] === ",") pos++;
     }
     if (!tokens[pos])
-      throw new StructuralParseError("Expected ')' after reader aspect args");
+      throw new StructuralParseError(
+        localize("message.error.codeline.expected-after-reader-aspect-args")
+      );
     pos++; // consume )
     return parseReaderExtraArgs(args);
   };
@@ -1187,13 +1253,17 @@ export const CodeLineToAST = (
   const consumeDotAspectName = (): string => {
     const next = tokens[pos];
     if (next === undefined) {
-      throw new StructuralParseError("Expected '.' before aspect name");
+      throw new StructuralParseError(
+        localize("message.error.codeline.expected-before-aspect-name")
+      );
     }
     if (next === ".") {
       pos++;
       const after = tokens[pos];
       if (after === undefined) {
-        throw new StructuralParseError("Expected aspect name after '.'");
+        throw new StructuralParseError(
+          localize("message.error.codeline.expected-aspect-name-after")
+        );
       }
       pos++;
       return after;
@@ -1202,7 +1272,9 @@ export const CodeLineToAST = (
       pos++;
       return next.slice(1);
     }
-    throw new StructuralParseError("Expected '.' before aspect name");
+    throw new StructuralParseError(
+      localize("message.error.codeline.expected-before-aspect-name")
+    );
   };
 
   const tryParseReaderExpression = (
@@ -1223,30 +1295,43 @@ export const CodeLineToAST = (
         if (tokens[pos] === ",") pos++;
       }
       if (!tokens[pos])
-        throw new StructuralParseError("Expected ')' in reader(...)");
+        throw new StructuralParseError(
+          localize("message.error.codeline.expected-in-reader")
+        );
       pos++; // consume )
       if (args.length < 2) {
         throw new InvalidArityParseError(
-          "reader(...) requires a reader name and an aspect"
+          localize(
+            "message.error.codeline.reader-requires-a-reader-name-and-an-aspect"
+          )
         );
       }
       const readerNameArg = args[0]!;
       const aspectArg = args[1]!;
       if (readerNameArg.type !== "String" || aspectArg.type !== "String") {
         throw new InvalidArityParseError(
-          "reader(...) expects reader name and aspect as strings"
+          localize(
+            "message.error.codeline.reader-expects-reader-name-and-aspect-as-strings"
+          )
         );
       }
       const readerClass = getReaderClassByName(readerNameArg.value);
       if (!readerClass) {
         throw new UnknownIdentifierParseError(
-          `Unknown reader: ${readerNameArg.value}`
+          localize(
+            "message.error.codeline.unknown-reader-s",
+            readerNameArg.value
+          )
         );
       }
       const aspectKey = getReaderAspectKey(readerClass, aspectArg.value);
       if (!aspectKey) {
         throw new UnknownIdentifierParseError(
-          `Unknown aspect "${aspectArg.value}" for ${readerClass.typeName}`
+          localize(
+            "message.error.codeline.unknown-aspect-s-for-s",
+            aspectArg.value,
+            readerClass.typeName
+          )
         );
       }
       const { settings, simulatedOutput } = parseReaderExtraArgs(args.slice(2));
@@ -1290,13 +1375,17 @@ export const CodeLineToAST = (
         if (tokens[pos] === ",") pos++;
       }
       if (!tokens[pos])
-        throw new StructuralParseError("Expected ')' after reader name");
+        throw new StructuralParseError(
+          localize("message.error.codeline.expected-after-reader-name")
+        );
       pos++; // consume )
 
       if (peekDotAspectName() !== undefined) {
         if (args.length > 1) {
           throw new InvalidArityParseError(
-            "Reader constructor takes at most one part id"
+            localize(
+              "message.error.codeline.reader-constructor-takes-at-most-one-part-id"
+            )
           );
         }
         let partId: string | undefined;
@@ -1309,13 +1398,18 @@ export const CodeLineToAST = (
             a.type !== "String"
           ) {
             throw new InvalidArityParseError(
-              "Reader part id must be a literal value"
+              localize(
+                "message.error.codeline.reader-part-id-must-be-a-literal-value"
+              )
             );
           }
           partId = (a as { value: string }).value;
           if (!/^\d+$/.test(partId)) {
             throw new StructuralParseError(
-              `Reader part id must be a non-negative integer, got "${partId}"`
+              localize(
+                "message.error.codeline.reader-part-id-must-be-a-non-negative-integer-got-s",
+                partId
+              )
             );
           }
         }
@@ -1323,7 +1417,11 @@ export const CodeLineToAST = (
         const aspectKey = getReaderAspectKey(readerClass, aspectName);
         if (!aspectKey) {
           throw new UnknownIdentifierParseError(
-            `Unknown aspect "${aspectName}" for ${readerClass.typeName}`
+            localize(
+              "message.error.codeline.unknown-aspect-s-for-s",
+              aspectName,
+              readerClass.typeName
+            )
           );
         }
         const { settings, simulatedOutput } = parseReaderCallArgs(scope);
@@ -1346,17 +1444,25 @@ export const CodeLineToAST = (
 
       if (args.length < 1) {
         throw new InvalidArityParseError(
-          "Reader constructor requires an aspect"
+          localize(
+            "message.error.codeline.reader-constructor-requires-an-aspect"
+          )
         );
       }
       const aspectArg = args[0]!;
       if (aspectArg.type !== "String") {
-        throw new InvalidArityParseError("Reader aspect must be a string");
+        throw new InvalidArityParseError(
+          localize("message.error.codeline.reader-aspect-must-be-a-string")
+        );
       }
       const aspectKey = getReaderAspectKey(readerClass, aspectArg.value);
       if (!aspectKey) {
         throw new UnknownIdentifierParseError(
-          `Unknown aspect "${aspectArg.value}" for ${readerClass.typeName}`
+          localize(
+            "message.error.codeline.unknown-aspect-s-for-s",
+            aspectArg.value,
+            readerClass.typeName
+          )
         );
       }
       const { settings, simulatedOutput } = parseReaderExtraArgs(args.slice(1));
@@ -1383,7 +1489,11 @@ export const CodeLineToAST = (
     const aspectKey = getReaderAspectKey(readerClass, aspectName);
     if (!aspectKey) {
       throw new UnknownIdentifierParseError(
-        `Unknown aspect "${aspectName}" for ${readerClass.typeName}`
+        localize(
+          "message.error.codeline.unknown-aspect-s-for-s",
+          aspectName,
+          readerClass.typeName
+        )
       );
     }
     const { settings, simulatedOutput } = parseReaderCallArgs(scope);
@@ -1406,7 +1516,9 @@ export const CodeLineToAST = (
     for (const arg of args) {
       if (arg.type === "Card") {
         throw new StructuralParseError(
-          "Card(...) cannot be used inside a call; give it a name of its own"
+          localize(
+            "message.error.codeline.card-cannot-be-used-inside-a-call-give-it-a-name-of-"
+          )
         );
       }
     }
@@ -1454,7 +1566,11 @@ export const CodeLineToAST = (
           resultType === "Any";
         if (!resultIsCallable) {
           throw new InvalidArityParseError(
-            `Incorrect arity: operator expects ${arity} arguments but received ${args.length}.`
+            localize(
+              "message.error.codeline.incorrect-arity-operator-expects-s-arguments-but-rec",
+              arity,
+              args.length
+            )
           );
         }
       }
@@ -1493,7 +1609,9 @@ export const CodeLineToAST = (
         const opName = (args[0] as { value: string }).value;
         const internalKey = operatorRegistry.operatorByNickname(opName);
         if (!internalKey) {
-          throw new UnknownIdentifierParseError(`Unknown operator: ${opName}`);
+          throw new UnknownIdentifierParseError(
+            localize("message.error.codeline.unknown-operator-s", opName)
+          );
         }
         return setOperatorSourceName(
           { type: "Operator", opName: internalKey as TypeOperatorKey },
@@ -1503,7 +1621,9 @@ export const CodeLineToAST = (
       if (lowerName === "variable") {
         if (args.length !== 1 || args[0]!.type !== "String") {
           throw new InvalidArityParseError(
-            "Variable(...) expects exactly one string argument"
+            localize(
+              "message.error.codeline.variable-expects-exactly-one-string-argument"
+            )
           );
         }
         const varName = (args[0] as { value: string }).value;
@@ -1517,9 +1637,11 @@ export const CodeLineToAST = (
         if (aliasKey) {
           if ((opts.operatorShadow ?? "error") === "error") {
             throw new StructuralParseError(
-              `Variable("${varName}") overshadows an operator nickname (${operatorLabel(
-                aliasKey
-              )}). Rename it, or set "Operator shadow" to Warn.`
+              localize(
+                "message.error.codeline.variable-s-overshadows-an-operator-nickname-s-rename",
+                varName,
+                operatorLabel(aliasKey)
+              )
             );
           }
           opts.warnings?.push(
@@ -1594,7 +1716,10 @@ export const CodeLineToAST = (
   }
   if (pos < tokens.length) {
     throw new StructuralParseError(
-      `Unexpected trailing tokens: ${tokens.slice(pos).join(" ")}`
+      localize(
+        "message.error.codeline.unexpected-trailing-tokens-s",
+        tokens.slice(pos).join(" ")
+      )
     );
   }
 

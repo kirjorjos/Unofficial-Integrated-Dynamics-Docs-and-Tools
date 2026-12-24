@@ -10,39 +10,9 @@ export class OPERATOR_OBJECT_FLUIDSTACK_AMOUNT extends BaseOperator<
   static override internalName =
     "integrateddynamics:fluidstack_amount" as const;
   static override numericID = 37;
-  static override nicknames = [
-    "amount",
-    "fluidAmount",
-    "fluidstackAmount",
-    "fluidStackAmount",
-    "FluidstackAmount",
-    "fluid_amount",
-    "fluid_stack_amount",
-    "fluidstack_amount",
-  ];
   static override symbol = "amount";
   static override interactName = "fluidstackAmount";
   static override operatorName = "amount" as const;
-  static override displayName = "Amount" as const;
-  static override fullDisplayName = "Fluid Amount" as const;
-  static override stringDisplayNames = [
-    "fluid amount",
-    "fluid Amount",
-    "Fluid amount",
-    "Fluid Amount",
-    "fluidstack amount",
-    "fluidstack Amount",
-    "Fluidstack amount",
-    "Fluidstack Amount",
-    "fluidStack amount",
-    "fluidStack Amount",
-    "FluidStack amount",
-    "FluidStack Amount",
-    "amount",
-    "Amount",
-  ];
-  static override signatureNames = ["Fluid", "Amount"];
-  static override tooltipInfo = "The amount of mB" as const;
 
   static override kind = "fluidstack" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

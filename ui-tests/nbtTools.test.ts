@@ -246,13 +246,11 @@ test.describe("nbtToolsPage", () => {
     const param = () => new URL(page.url()).searchParams.get("nbt");
 
     await paste(page, "{a:1}");
-    await page
-      .getByRole("button", { name: "Transformers", exact: true })
-      .click();
-    await page.waitForURL(/#transformers/);
+    await page.getByRole("link", { name: "Transformers", exact: true }).click();
+    await page.waitForURL((url) => url.pathname.endsWith("/en_US/"));
     await expect.poll(param).not.toBeNull();
 
-    await page.getByRole("button", { name: "NBT tools", exact: true }).click();
+    await page.getByRole("link", { name: "NBT tools", exact: true }).click();
     await expect(page.locator('textarea[aria-label="SNBT input"]')).toHaveValue(
       "{a:1}"
     );
@@ -266,7 +264,7 @@ test.describe("nbtToolsPage", () => {
     await nameSelection(page, "a");
 
     await page.getByTestId("open-transformer").click();
-    await page.waitForURL(/#transformers/);
+    await page.waitForURL((url) => url.pathname.endsWith("/en_US/"));
 
     await expect(
       page.locator('textarea[aria-label="Transformer input"]')

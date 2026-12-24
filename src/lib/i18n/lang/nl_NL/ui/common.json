@@ -1,0 +1,467 @@
+{
+  "ui": {
+    "common": {
+      "resetLayout": {
+        "rawString": "Indeling herstellen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "clear": {
+        "rawString": "Wissen",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "visual": {
+        "apply": {
+          "rawString": "Toepassen",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe": {
+          "rawString": "Leiding",
+          "tokens": {},
+          "method": "machine"
+        },
+        "pipe2": {
+          "rawString": "Leiding2",
+          "tokens": {},
+          "method": "machine"
+        },
+        "flip": {
+          "rawString": "Omkeren",
+          "tokens": {},
+          "method": "machine"
+        },
+        "list": {
+          "rawString": "Lijst",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "variable": {
+          "rawString": "Variabele",
+          "tokens": {},
+          "method": "machine"
+        },
+        "variableCard": {
+          "rawString": "Variabelekaart",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "proxy": {
+          "rawString": "Proxy",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delayer": {
+          "rawString": "Vertrager",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "materializer": {
+          "rawString": "Materialisator",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "labeller": {
+          "rawString": "Labeler",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "ticksPerOperation": {
+          "rawString": "Ticks/bewerking",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "capacity": {
+          "rawString": "Capaciteit",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "any": {
+          "rawString": "Willekeurig",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "named": {
+          "rawString": "Benoemd",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "uniquelyNamed": {
+          "rawString": "Uniek benoemd",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "variableIdLine": {
+          "rawString": "{color_e}{color_o#1}Variabele-{ID}: {color_r}{color_o#2}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o#1": "§o",
+            "color_r": "§r",
+            "color_o#2": "§o",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "typeLine": {
+          "rawString": "{color_e}Type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "valueLine": {
+          "rawString": "{color_e}{color_o}Waarde: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_o": "§o",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "operatorLine": {
+          "rawString": "{color_e}Operator: {color_r}{format_s#1} ({format_s#2})",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "categoryLine": {
+          "rawString": "{color_e}Categorie: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "outputTypeLine": {
+          "rawString": "{color_e}Uitvoertype: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "variableIdsLine": {
+          "rawString": "{color_e}Variabele IDs: {color_r}{color_o}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "color_o": "§o",
+            "format_s": "%s"
+          },
+          "method": "upstream"
+        },
+        "aspectLine": {
+          "rawString": "{color_e}Aspect: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "partIdLine": {
+          "rawString": "{color_e}Onderdeel-{ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "proxyIdLine": {
+          "rawString": "{color_e}Proxy-{ID}: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "signatureLine": {
+          "rawString": "{color_e}Handtekening: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "inputTypeLine": {
+          "rawString": "{color_e}Invoertype {format_s#1}: {color_r}{format_s#2}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInputLine": {
+          "rawString": "{color_e}Verwacht type: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLine": {
+          "rawString": "{color_e}Verwachte uitvoer: {color_r}{format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "color_r": "§r",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedTypeLinePlain": {
+          "rawString": "{color_e}Verwacht type: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedOutputLinePlain": {
+          "rawString": "{color_e}Verwachte uitvoer: {format_s}",
+          "tokens": {
+            "color_e": "§e",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expectedInput": {
+          "rawString": "Verwachte invoer",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expectedOutput": {
+          "rawString": "Verwachte uitvoer",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "add": {
+        "rawString": "Toevoegen",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "remove": {
+        "rawString": "Verwijderen",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "none": {
+        "rawString": "Geen",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "search": {
+        "rawString": "Zoeken...",
+        "tokens": {},
+        "method": "machine"
+      },
+      "selectPage": {
+        "rawString": "Selecteer een pagina",
+        "tokens": {},
+        "method": "machine"
+      },
+      "settings": {
+        "rawString": "Instellingen",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "signature": {
+        "rawString": "Handtekening",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyOutput": {
+        "rawString": "Uitvoer kopiëren",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyPath": {
+        "rawString": "Pad kopiëren",
+        "tokens": {},
+        "method": "machine"
+      },
+      "copyLogic": {
+        "rawString": "Logica kopiëren",
+        "tokens": {},
+        "method": "machine"
+      },
+      "openInTransformer": {
+        "rawString": "Openen in transformator",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expandAll": {
+        "rawString": "Alles uitvouwen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapseAll": {
+        "rawString": "Alles samenvouwen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "expand": {
+        "rawString": "Uitvouwen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "collapse": {
+        "rawString": "Samenvouwen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "detected": {
+        "rawString": "Gedetecteerd: {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "step": {
+        "rawString": "Stap {format_s}",
+        "tokens": {
+          "format_s": "%s"
+        },
+        "method": "machine"
+      },
+      "move": {
+        "rawString": "Verplaatsen",
+        "tokens": {},
+        "method": "machine"
+      },
+      "dragTile": {
+        "rawString": "Sleep om te herschikken",
+        "tokens": {},
+        "method": "machine"
+      },
+      "options": {
+        "error": {
+          "rawString": "Fout",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "warn": {
+          "rawString": "Waarschuwing",
+          "tokens": {},
+          "method": "machine"
+        },
+        "hardError": {
+          "rawString": "Ernstige fout",
+          "tokens": {},
+          "method": "machine"
+        },
+        "varId": {
+          "rawString": "Var-{ID}",
+          "tokens": {
+            "ID": "ID"
+          },
+          "method": "machine"
+        }
+      },
+      "tree": {
+        "entryCount": {
+          "one": {
+            "rawString": "{format_s} vermelding",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "{format_s} vermeldingen",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        },
+        "elementCount": {
+          "one": {
+            "rawString": "{format_s} element",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          },
+          "other": {
+            "rawString": "{format_s} elementen",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "status": {
+        "copiedPath": {
+          "rawString": "Pad gekopieerd.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedLogic": {
+          "rawString": "Logica gekopieerd.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "copiedOutput": {
+          "rawString": "Uitvoer gekopieerd.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "detected": {
+          "rawString": "{format_s#1} gedetecteerd. Uitvoer als {format_s#2}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "loadedState": {
+          "rawString": "Status geladen van {URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        },
+        "loadedOutput": {
+          "rawString": "Uitvoer geladen van {URL}.",
+          "tokens": {
+            "URL": "URL"
+          },
+          "method": "machine"
+        }
+      },
+      "confirm": {
+        "replaceInput": {
+          "rawString": "Huidige invoer vervangen door dit voorbeeld?",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expandLarge": {
+          "rawString": "Dit object is erg groot; alles uitvouwen kan traag zijn. Doorgaan?",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

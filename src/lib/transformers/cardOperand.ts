@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { parseSnbtInput } from "lib/transformers/inputParser";
 import { StructuralParseError } from "lib/transformers/parseErrors";
 
@@ -140,7 +141,9 @@ const findClosingParen = (text: string, open: number): number => {
 export const parseCardOperand = (operand: string): TypeAST.Card => {
   const trimmed = operand.trim();
   if (trimmed === "") {
-    throw new StructuralParseError("Card(...) needs a pasted card or source");
+    throw new StructuralParseError(
+      localize("message.error.parser.card-needs-a-pasted-card-or-source")
+    );
   }
 
   let parsed;
@@ -149,7 +152,7 @@ export const parseCardOperand = (operand: string): TypeAST.Card => {
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error);
     throw new StructuralParseError(
-      `Card(...) could not read its operand: ${detail}`
+      localize("message.error.parser.card-could-not-read-its-operand-s", detail)
     );
   }
 
@@ -157,9 +160,10 @@ export const parseCardOperand = (operand: string): TypeAST.Card => {
   for (const card of parsed.cards) {
     if (card.ast === undefined) {
       throw new StructuralParseError(
-        `Card(...) holds a card it cannot decode${
+        localize(
+          "message.error.parser.card-holds-a-card-it-cannot-decode-s",
           card.id === undefined ? "" : ` (variable ${card.id})`
-        }`
+        )
       );
     }
     definitions.push({

@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import {
   BitReader,
   BitWriter,
@@ -263,7 +264,9 @@ export const decodeSettingsOpts = (
   }
 
   if (!reader.isExhausted()) {
-    throw new Error("Trailing non-zero bits in opts param");
+    throw new Error(
+      localize("message.error.parser.trailing-non-zero-bits-in-opts-param")
+    );
   }
 
   return settings;

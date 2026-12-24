@@ -14,34 +14,9 @@ export class OPERATOR_OPERATOR_APPLY_3 extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:operator_apply3" as const;
   static override numericID = 141;
-  static override nicknames = [
-    "apply3",
-    "operatorApply3",
-    "operator_apply3",
-    "operatorApply_3",
-  ];
   static override symbol = "apply3";
   static override interactName = "operatorApply3";
   static override operatorName = "apply3" as const;
-  static override displayName = "Apply 3" as const;
-  static override fullDisplayName = "Operator Apply 3" as const;
-  static override stringDisplayNames = [
-    "apply 3",
-    "Apply 3",
-    "operator apply 3",
-    "operator Apply 3",
-    "Operator apply 3",
-    "Operator Apply 3",
-  ];
-  static override signatureNames = [
-    "Operator",
-    "Value1",
-    "Value2",
-    "Value3",
-    "Applied",
-  ];
-  static override tooltipInfo =
-    "Apply for a given operator the given three value." as const;
 
   static override kind = "operator" as const;
   static override renderPattern = "INFIX_3" as const;

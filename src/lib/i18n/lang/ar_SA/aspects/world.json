@@ -1,0 +1,743 @@
+{
+  "aspect": {
+    "world": {
+      "BOOLEAN_ISDAY": {
+        "displayName": {
+          "rawString": "{isDay}",
+          "tokens": {
+            "isDay": "isDay"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "نههار",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "إذا كان الوقت نهاراً في العالم المستهدف",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["isDay", "is_day", "day"],
+          "entries": {
+            "isDay": {
+              "rawString": "{isDay}",
+              "tokens": {
+                "isDay": "isDay"
+              },
+              "method": "machine"
+            },
+            "is_day": {
+              "rawString": "{is_day}",
+              "tokens": {
+                "is_day": "is_day"
+              },
+              "method": "machine"
+            },
+            "day": {
+              "rawString": "نهار",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISNIGHT": {
+        "displayName": {
+          "rawString": "{isNight}",
+          "tokens": {
+            "isNight": "isNight"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "ليل",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "إذا كان الوقت ليلاً في العالم المستهدف",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["isNight", "is_night", "night"],
+          "entries": {
+            "isNight": {
+              "rawString": "{isNight}",
+              "tokens": {
+                "isNight": "isNight"
+              },
+              "method": "machine"
+            },
+            "is_night": {
+              "rawString": "{is_night}",
+              "tokens": {
+                "is_night": "is_night"
+              },
+              "method": "machine"
+            },
+            "night": {
+              "rawString": "ليل",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_WEATHER_CLEAR": {
+        "displayName": {
+          "rawString": "{weatherClear}",
+          "tokens": {
+            "weatherClear": "weatherClear"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "الطقس: صحو",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "إذا كان الطقس صحواً في العالم",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "weatherClear",
+            "weather_clear",
+            "clearWeather",
+            "clear_weather"
+          ],
+          "entries": {
+            "weatherClear": {
+              "rawString": "{weatherClear}",
+              "tokens": {
+                "weatherClear": "weatherClear"
+              },
+              "method": "machine"
+            },
+            "weather_clear": {
+              "rawString": "{weather_clear}",
+              "tokens": {
+                "weather_clear": "weather_clear"
+              },
+              "method": "machine"
+            },
+            "clearWeather": {
+              "rawString": "{clearWeather}",
+              "tokens": {
+                "clearWeather": "clearWeather"
+              },
+              "method": "machine"
+            },
+            "clear_weather": {
+              "rawString": "{clear_weather}",
+              "tokens": {
+                "clear_weather": "clear_weather"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_WEATHER_RAINING": {
+        "displayName": {
+          "rawString": "{weatherRain}",
+          "tokens": {
+            "weatherRain": "weatherRain"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "الطقس: مطر",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "إذا كان الوقت ممطراً في العالم",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "weatherRain",
+            "weather_rain",
+            "isRaining",
+            "raining",
+            "weather_raining"
+          ],
+          "entries": {
+            "weatherRain": {
+              "rawString": "{weatherRain}",
+              "tokens": {
+                "weatherRain": "weatherRain"
+              },
+              "method": "machine"
+            },
+            "weather_rain": {
+              "rawString": "{weather_rain}",
+              "tokens": {
+                "weather_rain": "weather_rain"
+              },
+              "method": "machine"
+            },
+            "isRaining": {
+              "rawString": "{isRaining}",
+              "tokens": {
+                "isRaining": "isRaining"
+              },
+              "method": "machine"
+            },
+            "raining": {
+              "rawString": "ممطر",
+              "tokens": {},
+              "method": "machine"
+            },
+            "weather_raining": {
+              "rawString": "{weather_raining}",
+              "tokens": {
+                "weather_raining": "weather_raining"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_WEATHER_THUNDER": {
+        "displayName": {
+          "rawString": "{weatherThunder}",
+          "tokens": {
+            "weatherThunder": "weatherThunder"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "الطقس: رعد",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "إذا كان هناك عاصفة رعدية في العالم",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "weatherThunder",
+            "weather_thunder",
+            "isThundering",
+            "thundering",
+            "thunder"
+          ],
+          "entries": {
+            "weatherThunder": {
+              "rawString": "{weatherThunder}",
+              "tokens": {
+                "weatherThunder": "weatherThunder"
+              },
+              "method": "machine"
+            },
+            "weather_thunder": {
+              "rawString": "{weather_thunder}",
+              "tokens": {
+                "weather_thunder": "weather_thunder"
+              },
+              "method": "machine"
+            },
+            "isThundering": {
+              "rawString": "{isThundering}",
+              "tokens": {
+                "isThundering": "isThundering"
+              },
+              "method": "machine"
+            },
+            "thundering": {
+              "rawString": "يعصف بالرعد",
+              "tokens": {},
+              "method": "machine"
+            },
+            "thunder": {
+              "rawString": "رعد",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_TPS": {
+        "displayName": {
+          "rawString": "tps",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "{TPS}",
+          "tokens": {
+            "TPS": "TPS"
+          },
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "عدد التكتات في الثانية في هذا العالم",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["tps", "tickRate", "ticksPerSecond", "ticks_per_second"],
+          "entries": {
+            "tps": {
+              "rawString": "tps",
+              "tokens": {},
+              "method": "machine"
+            },
+            "tickRate": {
+              "rawString": "{tickRate}",
+              "tokens": {
+                "tickRate": "tickRate"
+              },
+              "method": "machine"
+            },
+            "ticksPerSecond": {
+              "rawString": "{ticksPerSecond}",
+              "tokens": {
+                "ticksPerSecond": "ticksPerSecond"
+              },
+              "method": "machine"
+            },
+            "ticks_per_second": {
+              "rawString": "{ticks_per_second}",
+              "tokens": {
+                "ticks_per_second": "ticks_per_second"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_DAYTIME": {
+        "displayName": {
+          "rawString": "{dayTime}",
+          "tokens": {
+            "dayTime": "dayTime"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "وقت النهار",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "الوقت الذي انقضى في يوم العالم المستهدف",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["dayTime", "day_time", "timeOfDay", "time_of_day"],
+          "entries": {
+            "dayTime": {
+              "rawString": "{dayTime}",
+              "tokens": {
+                "dayTime": "dayTime"
+              },
+              "method": "machine"
+            },
+            "day_time": {
+              "rawString": "{day_time}",
+              "tokens": {
+                "day_time": "day_time"
+              },
+              "method": "machine"
+            },
+            "timeOfDay": {
+              "rawString": "{timeOfDay}",
+              "tokens": {
+                "timeOfDay": "timeOfDay"
+              },
+              "method": "machine"
+            },
+            "time_of_day": {
+              "rawString": "{time_of_day}",
+              "tokens": {
+                "time_of_day": "time_of_day"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_LIGHTLEVEL": {
+        "displayName": {
+          "rawString": "{lightLevel}",
+          "tokens": {
+            "lightLevel": "lightLevel"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "مستوى الإضاءة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "مستوى الإضاءة عند الهدف",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["lightLevel", "light_level", "skyLight", "sky_light"],
+          "entries": {
+            "lightLevel": {
+              "rawString": "{lightLevel}",
+              "tokens": {
+                "lightLevel": "lightLevel"
+              },
+              "method": "machine"
+            },
+            "light_level": {
+              "rawString": "{light_level}",
+              "tokens": {
+                "light_level": "light_level"
+              },
+              "method": "machine"
+            },
+            "skyLight": {
+              "rawString": "{skyLight}",
+              "tokens": {
+                "skyLight": "skyLight"
+              },
+              "method": "machine"
+            },
+            "sky_light": {
+              "rawString": "{sky_light}",
+              "tokens": {
+                "sky_light": "sky_light"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_RAINCOUNTDOWN": {
+        "displayName": {
+          "rawString": "{rainCountdown}",
+          "tokens": {
+            "rainCountdown": "rainCountdown"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "عد التنازل للمطر",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "عدد التكات حتى يبدأ المطر في هذا العالم",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["rainCountdown", "rain_countdown", "countdown"],
+          "entries": {
+            "rainCountdown": {
+              "rawString": "{rainCountdown}",
+              "tokens": {
+                "rainCountdown": "rainCountdown"
+              },
+              "method": "machine"
+            },
+            "rain_countdown": {
+              "rawString": "{rain_countdown}",
+              "tokens": {
+                "rain_countdown": "rain_countdown"
+              },
+              "method": "machine"
+            },
+            "countdown": {
+              "rawString": "countdown",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_TICKTIME": {
+        "displayName": {
+          "rawString": "{tickTime}",
+          "tokens": {
+            "tickTime": "tickTime"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "وقت التكة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "متوسط وقت التكة بالميللي ثانية لهذا العالم",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["tickTime", "tick_time", "tick"],
+          "entries": {
+            "tickTime": {
+              "rawString": "{tickTime}",
+              "tokens": {
+                "tickTime": "tickTime"
+              },
+              "method": "machine"
+            },
+            "tick_time": {
+              "rawString": "{tick_time}",
+              "tokens": {
+                "tick_time": "tick_time"
+              },
+              "method": "machine"
+            },
+            "tick": {
+              "rawString": "tick",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_PLAYERS": {
+        "displayName": {
+          "rawString": "players",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "اللاعبون",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "اللاعبون الموجودون في هذا العالم",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "players",
+            "playerList",
+            "player_list",
+            "worldPlayers",
+            "world_players"
+          ],
+          "entries": {
+            "players": {
+              "rawString": "players",
+              "tokens": {},
+              "method": "machine"
+            },
+            "playerList": {
+              "rawString": "{playerList}",
+              "tokens": {
+                "playerList": "playerList"
+              },
+              "method": "machine"
+            },
+            "player_list": {
+              "rawString": "{player_list}",
+              "tokens": {
+                "player_list": "player_list"
+              },
+              "method": "machine"
+            },
+            "worldPlayers": {
+              "rawString": "{worldPlayers}",
+              "tokens": {
+                "worldPlayers": "worldPlayers"
+              },
+              "method": "machine"
+            },
+            "world_players": {
+              "rawString": "{world_players}",
+              "tokens": {
+                "world_players": "world_players"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LONG_TIME": {
+        "displayName": {
+          "rawString": "time",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "الوقت",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "وقت العالم المعتمِد على أمر ضبط الوقت",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["time", "worldTime", "world_time", "gameTime", "game_time"],
+          "entries": {
+            "time": {
+              "rawString": "time",
+              "tokens": {},
+              "method": "machine"
+            },
+            "worldTime": {
+              "rawString": "{worldTime}",
+              "tokens": {
+                "worldTime": "worldTime"
+              },
+              "method": "machine"
+            },
+            "world_time": {
+              "rawString": "{world_time}",
+              "tokens": {
+                "world_time": "world_time"
+              },
+              "method": "machine"
+            },
+            "gameTime": {
+              "rawString": "{gameTime}",
+              "tokens": {
+                "gameTime": "gameTime"
+              },
+              "method": "machine"
+            },
+            "game_time": {
+              "rawString": "{game_time}",
+              "tokens": {
+                "game_time": "game_time"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LONG_TOTALTIME": {
+        "displayName": {
+          "rawString": "{totalTime}",
+          "tokens": {
+            "totalTime": "totalTime"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "الوقت الإجمالي",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "وقت العالم المستقل عن أمر ضبط الوقت",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "totalTime",
+            "total_time",
+            "worldTotalTime",
+            "world_total_time"
+          ],
+          "entries": {
+            "totalTime": {
+              "rawString": "{totalTime}",
+              "tokens": {
+                "totalTime": "totalTime"
+              },
+              "method": "machine"
+            },
+            "total_time": {
+              "rawString": "{total_time}",
+              "tokens": {
+                "total_time": "total_time"
+              },
+              "method": "machine"
+            },
+            "worldTotalTime": {
+              "rawString": "{worldTotalTime}",
+              "tokens": {
+                "worldTotalTime": "worldTotalTime"
+              },
+              "method": "machine"
+            },
+            "world_total_time": {
+              "rawString": "{world_total_time}",
+              "tokens": {
+                "world_total_time": "world_total_time"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "STRING_NAME": {
+        "displayName": {
+          "rawString": "{worldName}",
+          "tokens": {
+            "worldName": "worldName"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "اسم العالم",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "اسم العالم المستهدف",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["worldName", "world_name", "name"],
+          "entries": {
+            "worldName": {
+              "rawString": "{worldName}",
+              "tokens": {
+                "worldName": "worldName"
+              },
+              "method": "machine"
+            },
+            "world_name": {
+              "rawString": "{world_name}",
+              "tokens": {
+                "world_name": "world_name"
+              },
+              "method": "machine"
+            },
+            "name": {
+              "rawString": "name",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}

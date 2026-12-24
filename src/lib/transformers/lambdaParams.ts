@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { StructuralParseError } from "lib/transformers/parseErrors";
 
 export const KNOWN_PARAM_TYPE_NAMES = [
@@ -67,7 +68,11 @@ const tokenizeParamType = (input: string): TypeToken[] => {
       continue;
     }
     throw new StructuralParseError(
-      `Unexpected character "${char}" in parameter type "${input}"`
+      localize(
+        "message.error.parser.unexpected-character-s-in-parameter-type-s",
+        char,
+        input
+      )
     );
   }
   return tokens;
@@ -81,14 +86,24 @@ export const parseParamType = (
   const text = raw.trim();
   if (text.length === 0) {
     throw new StructuralParseError(
-      `Missing type for parameter ${paramIndex + 1} ("${paramName}")`
+      localize(
+        "message.error.parser.missing-type-for-parameter-s-s",
+        paramIndex + 1,
+        paramName
+      )
     );
   }
   const tokens = tokenizeParamType(text);
   let pos = 0;
   const fail = (detail: string): never => {
     throw new StructuralParseError(
-      `Invalid type "${text}" for parameter ${paramIndex + 1} ("${paramName}"): ${detail}`
+      localize(
+        "message.error.parser.invalid-type-s-for-parameter-s-s-s",
+        text,
+        paramIndex + 1,
+        paramName,
+        detail
+      )
     );
   };
   const peek = (): TypeToken | undefined => tokens[pos];
@@ -148,7 +163,10 @@ export const parseLambdaParamEntry = (
   const first = parts[0];
   if (first === undefined) {
     throw new StructuralParseError(
-      `Missing parameter name at position ${paramIndex + 1}`
+      localize(
+        "message.error.parser.missing-parameter-name-at-position-s",
+        paramIndex + 1
+      )
     );
   }
 
@@ -158,7 +176,10 @@ export const parseLambdaParamEntry = (
   const colonIndex = first.indexOf(":");
   if (colonIndex === 0) {
     throw new StructuralParseError(
-      `Missing parameter name at position ${paramIndex + 1}`
+      localize(
+        "message.error.parser.missing-parameter-name-at-position-s",
+        paramIndex + 1
+      )
     );
   } else if (colonIndex > 0) {
     colonSeen = true;
@@ -175,7 +196,11 @@ export const parseLambdaParamEntry = (
   if (typeText.length === 0) {
     if (colonSeen) {
       throw new StructuralParseError(
-        `Missing type for parameter ${paramIndex + 1} ("${name}")`
+        localize(
+          "message.error.parser.missing-type-for-parameter-s-s",
+          paramIndex + 1,
+          name
+        )
       );
     }
     return { name };

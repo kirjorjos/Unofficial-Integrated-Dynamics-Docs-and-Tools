@@ -1,0 +1,874 @@
+{
+  "aspect": {
+    "fluid": {
+      "BLOCK": {
+        "displayName": {
+          "rawString": "{blockFluid}",
+          "tokens": {
+            "blockFluid": "blockFluid"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Bloc de fluid",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "El fluid del bloc objectiu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["blockFluid", "block_fluid", "fluidBlock", "fluid_block"],
+          "entries": {
+            "blockFluid": {
+              "rawString": "{blockFluid}",
+              "tokens": {
+                "blockFluid": "blockFluid"
+              },
+              "method": "machine"
+            },
+            "block_fluid": {
+              "rawString": "{block_fluid}",
+              "tokens": {
+                "block_fluid": "block_fluid"
+              },
+              "method": "machine"
+            },
+            "fluidBlock": {
+              "rawString": "{fluidBlock}",
+              "tokens": {
+                "fluidBlock": "fluidBlock"
+              },
+              "method": "machine"
+            },
+            "fluid_block": {
+              "rawString": "{fluid_block}",
+              "tokens": {
+                "fluid_block": "fluid_block"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_APPLICABLE": {
+        "displayName": {
+          "rawString": "{isTank}",
+          "tokens": {
+            "isTank": "isTank"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "És tanc",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si l'objectiu té un tanc de fluids",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["isTank", "is_tank", "tankApplicable", "tank_applicable"],
+          "entries": {
+            "isTank": {
+              "rawString": "{isTank}",
+              "tokens": {
+                "isTank": "isTank"
+              },
+              "method": "machine"
+            },
+            "is_tank": {
+              "rawString": "{is_tank}",
+              "tokens": {
+                "is_tank": "is_tank"
+              },
+              "method": "machine"
+            },
+            "tankApplicable": {
+              "rawString": "{tankApplicable}",
+              "tokens": {
+                "tankApplicable": "tankApplicable"
+              },
+              "method": "machine"
+            },
+            "tank_applicable": {
+              "rawString": "{tank_applicable}",
+              "tokens": {
+                "tank_applicable": "tank_applicable"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_EMPTY": {
+        "displayName": {
+          "rawString": "{tankEmpty}",
+          "tokens": {
+            "tankEmpty": "tankEmpty"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tanc buit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si el tanc de fluids objectiu està buit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "tankEmpty",
+            "tank_empty",
+            "isEmpty",
+            "fluidEmpty",
+            "fluid_empty"
+          ],
+          "entries": {
+            "tankEmpty": {
+              "rawString": "{tankEmpty}",
+              "tokens": {
+                "tankEmpty": "tankEmpty"
+              },
+              "method": "machine"
+            },
+            "tank_empty": {
+              "rawString": "{tank_empty}",
+              "tokens": {
+                "tank_empty": "tank_empty"
+              },
+              "method": "machine"
+            },
+            "isEmpty": {
+              "rawString": "{isEmpty}",
+              "tokens": {
+                "isEmpty": "isEmpty"
+              },
+              "method": "machine"
+            },
+            "fluidEmpty": {
+              "rawString": "{fluidEmpty}",
+              "tokens": {
+                "fluidEmpty": "fluidEmpty"
+              },
+              "method": "machine"
+            },
+            "fluid_empty": {
+              "rawString": "{fluid_empty}",
+              "tokens": {
+                "fluid_empty": "fluid_empty"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_FULL": {
+        "displayName": {
+          "rawString": "{tankFull}",
+          "tokens": {
+            "tankFull": "tankFull"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tanc ple",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si el tanc de fluids objectiu està ple",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "tankFull",
+            "tank_full",
+            "isFull",
+            "fluidFull",
+            "fluid_full"
+          ],
+          "entries": {
+            "tankFull": {
+              "rawString": "{tankFull}",
+              "tokens": {
+                "tankFull": "tankFull"
+              },
+              "method": "machine"
+            },
+            "tank_full": {
+              "rawString": "{tank_full}",
+              "tokens": {
+                "tank_full": "tank_full"
+              },
+              "method": "machine"
+            },
+            "isFull": {
+              "rawString": "{isFull}",
+              "tokens": {
+                "isFull": "isFull"
+              },
+              "method": "machine"
+            },
+            "fluidFull": {
+              "rawString": "{fluidFull}",
+              "tokens": {
+                "fluidFull": "fluidFull"
+              },
+              "method": "machine"
+            },
+            "fluid_full": {
+              "rawString": "{fluid_full}",
+              "tokens": {
+                "fluid_full": "fluid_full"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONEMPTY": {
+        "displayName": {
+          "rawString": "{tankNotEmpty}",
+          "tokens": {
+            "tankNotEmpty": "tankNotEmpty"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tanc no buit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si el tanc de fluids objectiu té alguna cosa",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "tankNotEmpty",
+            "tank_not_empty",
+            "hasFluid",
+            "has_fluid",
+            "fluidNotEmpty",
+            "fluid_not_empty"
+          ],
+          "entries": {
+            "tankNotEmpty": {
+              "rawString": "{tankNotEmpty}",
+              "tokens": {
+                "tankNotEmpty": "tankNotEmpty"
+              },
+              "method": "machine"
+            },
+            "tank_not_empty": {
+              "rawString": "{tank_not_empty}",
+              "tokens": {
+                "tank_not_empty": "tank_not_empty"
+              },
+              "method": "machine"
+            },
+            "hasFluid": {
+              "rawString": "{hasFluid}",
+              "tokens": {
+                "hasFluid": "hasFluid"
+              },
+              "method": "machine"
+            },
+            "has_fluid": {
+              "rawString": "{has_fluid}",
+              "tokens": {
+                "has_fluid": "has_fluid"
+              },
+              "method": "machine"
+            },
+            "fluidNotEmpty": {
+              "rawString": "{fluidNotEmpty}",
+              "tokens": {
+                "fluidNotEmpty": "fluidNotEmpty"
+              },
+              "method": "machine"
+            },
+            "fluid_not_empty": {
+              "rawString": "{fluid_not_empty}",
+              "tokens": {
+                "fluid_not_empty": "fluid_not_empty"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_FILLRATIO": {
+        "displayName": {
+          "rawString": "{fluidFillRatio}",
+          "tokens": {
+            "fluidFillRatio": "fluidFillRatio"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Relació d'ompliment del fluid",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "La quantitat de fluid al tanc actiu dividida per la seva capacitat",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "fluidFillRatio",
+            "fluid_fill_ratio",
+            "fillRatio",
+            "fill_ratio"
+          ],
+          "entries": {
+            "fluidFillRatio": {
+              "rawString": "{fluidFillRatio}",
+              "tokens": {
+                "fluidFillRatio": "fluidFillRatio"
+              },
+              "method": "machine"
+            },
+            "fluid_fill_ratio": {
+              "rawString": "{fluid_fill_ratio}",
+              "tokens": {
+                "fluid_fill_ratio": "fluid_fill_ratio"
+              },
+              "method": "machine"
+            },
+            "fillRatio": {
+              "rawString": "{fillRatio}",
+              "tokens": {
+                "fillRatio": "fillRatio"
+              },
+              "method": "machine"
+            },
+            "fill_ratio": {
+              "rawString": "{fill_ratio}",
+              "tokens": {
+                "fill_ratio": "fill_ratio"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "{ID} del tanc",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "FLUIDSTACK": {
+        "displayName": {
+          "rawString": "{tankFluid}",
+          "tokens": {
+            "tankFluid": "tankFluid"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Fluid del tanc",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "El fluid del tanc objectiu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "tankFluid",
+            "tank_fluid",
+            "fluidStack",
+            "fluid_stack",
+            "fluid"
+          ],
+          "entries": {
+            "tankFluid": {
+              "rawString": "{tankFluid}",
+              "tokens": {
+                "tankFluid": "tankFluid"
+              },
+              "method": "machine"
+            },
+            "tank_fluid": {
+              "rawString": "{tank_fluid}",
+              "tokens": {
+                "tank_fluid": "tank_fluid"
+              },
+              "method": "machine"
+            },
+            "fluidStack": {
+              "rawString": "{fluidStack}",
+              "tokens": {
+                "fluidStack": "fluidStack"
+              },
+              "method": "machine"
+            },
+            "fluid_stack": {
+              "rawString": "{fluid_stack}",
+              "tokens": {
+                "fluid_stack": "fluid_stack"
+              },
+              "method": "machine"
+            },
+            "fluid": {
+              "rawString": "fluid",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "{ID} del tanc",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "INTEGER_AMOUNT": {
+        "displayName": {
+          "rawString": "{fluidAmount}",
+          "tokens": {
+            "fluidAmount": "fluidAmount"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Quantitat de fluid",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "La quantitat de fluid en mB al tanc actiu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "fluidAmount",
+            "fluid_amount",
+            "amount",
+            "fluidLevel",
+            "fluid_level"
+          ],
+          "entries": {
+            "fluidAmount": {
+              "rawString": "{fluidAmount}",
+              "tokens": {
+                "fluidAmount": "fluidAmount"
+              },
+              "method": "machine"
+            },
+            "fluid_amount": {
+              "rawString": "{fluid_amount}",
+              "tokens": {
+                "fluid_amount": "fluid_amount"
+              },
+              "method": "machine"
+            },
+            "amount": {
+              "rawString": "quantitat",
+              "tokens": {},
+              "method": "machine"
+            },
+            "fluidLevel": {
+              "rawString": "{fluidLevel}",
+              "tokens": {
+                "fluidLevel": "fluidLevel"
+              },
+              "method": "machine"
+            },
+            "fluid_level": {
+              "rawString": "{fluid_level}",
+              "tokens": {
+                "fluid_level": "fluid_level"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "{ID} del tanc",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "INTEGER_AMOUNTTOTAL": {
+        "displayName": {
+          "rawString": "{totalFluidAmount}",
+          "tokens": {
+            "totalFluidAmount": "totalFluidAmount"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Quantitat total de fluid",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "La quantitat total de fluid en mB",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "totalFluidAmount",
+            "total_fluid_amount",
+            "totalAmount",
+            "total_amount"
+          ],
+          "entries": {
+            "totalFluidAmount": {
+              "rawString": "{totalFluidAmount}",
+              "tokens": {
+                "totalFluidAmount": "totalFluidAmount"
+              },
+              "method": "machine"
+            },
+            "total_fluid_amount": {
+              "rawString": "{total_fluid_amount}",
+              "tokens": {
+                "total_fluid_amount": "total_fluid_amount"
+              },
+              "method": "machine"
+            },
+            "totalAmount": {
+              "rawString": "{totalAmount}",
+              "tokens": {
+                "totalAmount": "totalAmount"
+              },
+              "method": "machine"
+            },
+            "total_amount": {
+              "rawString": "{total_amount}",
+              "tokens": {
+                "total_amount": "total_amount"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_CAPACITY": {
+        "displayName": {
+          "rawString": "{fluidCapacity}",
+          "tokens": {
+            "fluidCapacity": "fluidCapacity"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Capacitat de fluid",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Capacitat total del tanc actiu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "fluidCapacity",
+            "fluid_capacity",
+            "capacity",
+            "tankCapacity",
+            "tank_capacity"
+          ],
+          "entries": {
+            "fluidCapacity": {
+              "rawString": "{fluidCapacity}",
+              "tokens": {
+                "fluidCapacity": "fluidCapacity"
+              },
+              "method": "machine"
+            },
+            "fluid_capacity": {
+              "rawString": "{fluid_capacity}",
+              "tokens": {
+                "fluid_capacity": "fluid_capacity"
+              },
+              "method": "machine"
+            },
+            "capacity": {
+              "rawString": "capacitat",
+              "tokens": {},
+              "method": "machine"
+            },
+            "tankCapacity": {
+              "rawString": "{tankCapacity}",
+              "tokens": {
+                "tankCapacity": "tankCapacity"
+              },
+              "method": "machine"
+            },
+            "tank_capacity": {
+              "rawString": "{tank_capacity}",
+              "tokens": {
+                "tank_capacity": "tank_capacity"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "{ID} del tanc",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "INTEGER_CAPACITYTOTAL": {
+        "displayName": {
+          "rawString": "{totalFluidCapacity}",
+          "tokens": {
+            "totalFluidCapacity": "totalFluidCapacity"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Capacitat total de fluid",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Capacitat total del tanc",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "totalFluidCapacity",
+            "total_fluid_capacity",
+            "totalCapacity",
+            "total_capacity"
+          ],
+          "entries": {
+            "totalFluidCapacity": {
+              "rawString": "{totalFluidCapacity}",
+              "tokens": {
+                "totalFluidCapacity": "totalFluidCapacity"
+              },
+              "method": "machine"
+            },
+            "total_fluid_capacity": {
+              "rawString": "{total_fluid_capacity}",
+              "tokens": {
+                "total_fluid_capacity": "total_fluid_capacity"
+              },
+              "method": "machine"
+            },
+            "totalCapacity": {
+              "rawString": "{totalCapacity}",
+              "tokens": {
+                "totalCapacity": "totalCapacity"
+              },
+              "method": "machine"
+            },
+            "total_capacity": {
+              "rawString": "{total_capacity}",
+              "tokens": {
+                "total_capacity": "total_capacity"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_TANKS": {
+        "displayName": {
+          "rawString": "tanks",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Tancs",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "El nombre de tancs trobats a l'objectiu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["tanks", "tankCount", "tank_count"],
+          "entries": {
+            "tanks": {
+              "rawString": "tanks",
+              "tokens": {},
+              "method": "machine"
+            },
+            "tankCount": {
+              "rawString": "{tankCount}",
+              "tokens": {
+                "tankCount": "tankCount"
+              },
+              "method": "machine"
+            },
+            "tank_count": {
+              "rawString": "{tank_count}",
+              "tokens": {
+                "tank_count": "tank_count"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_TANKCAPACITIES": {
+        "displayName": {
+          "rawString": "{tankCapacities}",
+          "tokens": {
+            "tankCapacities": "tankCapacities"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Capacitats dels tancs",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "La llista de capacitats de tots els tancs",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["tankCapacities", "tank_capacities", "capacities"],
+          "entries": {
+            "tankCapacities": {
+              "rawString": "{tankCapacities}",
+              "tokens": {
+                "tankCapacities": "tankCapacities"
+              },
+              "method": "machine"
+            },
+            "tank_capacities": {
+              "rawString": "{tank_capacities}",
+              "tokens": {
+                "tank_capacities": "tank_capacities"
+              },
+              "method": "machine"
+            },
+            "capacities": {
+              "rawString": "capacitats",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_TANKFLUIDS": {
+        "displayName": {
+          "rawString": "{tankFluids}",
+          "tokens": {
+            "tankFluids": "tankFluids"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Fluids dels tancs",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "La llista de fluids de tots els tancs",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "tankFluids",
+            "tank_fluids",
+            "fluids",
+            "fluidList",
+            "fluid_list"
+          ],
+          "entries": {
+            "tankFluids": {
+              "rawString": "{tankFluids}",
+              "tokens": {
+                "tankFluids": "tankFluids"
+              },
+              "method": "machine"
+            },
+            "tank_fluids": {
+              "rawString": "{tank_fluids}",
+              "tokens": {
+                "tank_fluids": "tank_fluids"
+              },
+              "method": "machine"
+            },
+            "fluids": {
+              "rawString": "fluids",
+              "tokens": {},
+              "method": "machine"
+            },
+            "fluidList": {
+              "rawString": "{fluidList}",
+              "tokens": {
+                "fluidList": "fluidList"
+              },
+              "method": "machine"
+            },
+            "fluid_list": {
+              "rawString": "{fluid_list}",
+              "tokens": {
+                "fluid_list": "fluid_list"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}

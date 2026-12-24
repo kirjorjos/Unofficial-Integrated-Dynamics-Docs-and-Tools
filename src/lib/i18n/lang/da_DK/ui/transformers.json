@@ -1,0 +1,575 @@
+{
+  "ui": {
+    "transformers": {
+      "title": {
+        "rawString": "Transformere",
+        "tokens": {},
+        "method": "machine"
+      },
+      "subtitle": {
+        "rawString": "Transformer fra automatisk detekteret inputform til valgt outputform.",
+        "tokens": {},
+        "method": "machine"
+      },
+      "input": {
+        "rawString": "Input",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputAria": {
+        "rawString": "Transformer-input",
+        "tokens": {},
+        "method": "machine"
+      },
+      "outputFormat": {
+        "rawString": "Outputformat",
+        "tokens": {},
+        "method": "machine"
+      },
+      "transform": {
+        "rawString": "Transformer",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputReference": {
+        "rawString": "Inputreference",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputSyntaxAria": {
+        "rawString": "Inputsyntaksreference",
+        "tokens": {},
+        "method": "machine"
+      },
+      "formats": {
+        "condensed": {
+          "rawString": "Kondenseret",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded": {
+          "rawString": "Udvidet",
+          "tokens": {},
+          "method": "machine"
+        },
+        "codeline": {
+          "rawString": "Kodelinje",
+          "tokens": {},
+          "method": "machine"
+        },
+        "compressed": {
+          "rawString": "Komprimeret",
+          "tokens": {},
+          "method": "machine"
+        },
+        "snbt": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "visual": {
+          "rawString": "Visuel",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "label": {
+            "rawString": "Startvariabel-{ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Startvariabel-{ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "label": {
+            "rawString": "Materialiser",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Materialiser",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "label": {
+            "rawString": "Mærker",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Mærker",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "label": {
+            "rawString": "Mål-tick",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Mål-tick",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "label": {
+            "rawString": "Outputform",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Outputform",
+            "tokens": {},
+            "method": "machine"
+          },
+          "cards": {
+            "rawString": "Variabelkort",
+            "tokens": {},
+            "method": "machine"
+          },
+          "varstore": {
+            "rawString": "Variabellagre",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "label": {
+            "rawString": "Layout",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Layout",
+            "tokens": {},
+            "method": "machine"
+          },
+          "minimize": {
+            "rawString": "Én linje",
+            "tokens": {},
+            "method": "machine"
+          },
+          "readable": {
+            "rawString": "Læselig",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "label": {
+            "rawString": "Indrykning",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Indrykning",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "label": {
+            "rawString": "Entitets-{UUID}-seed",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Entitets-{UUID}-seed",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "label": {
+            "rawString": "Variabel-{ID}'er",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Variabel-{ID}'er",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "remap": {
+            "rawString": "Omnummerer fra start-{ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "preserve": {
+            "rawString": "Behold de indsatte {ID}'er",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "label": {
+            "rawString": "Manglende dele",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Manglende dele",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "label": {
+            "rawString": "Duplikatkonflikter",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Duplikatkonflikter",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warn": {
+            "rawString": "Behold den første og advar",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "label": {
+            "rawString": "Signaturdybde (-1 = ubegrænset)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Signaturdybde",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "label": {
+            "rawString": "Mærkater for operatørdybde",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Mærkater for operatørdybde",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "label": {
+            "rawString": "Pilsymbol",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Pilsymbol",
+            "tokens": {},
+            "method": "machine"
+          },
+          "unicode": {
+            "rawString": "→ (unicode)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ascii": {
+            "rawString": "-> (ascii)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "label": {
+            "rawString": "Signaturlinjer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Signaturlinjer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ownLine": {
+            "rawString": "Egen linje",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inline": {
+            "rawString": "Lejlighedsvis",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "label": {
+            "rawString": "Placering af signatur på linje",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Placering af signatur på linje",
+            "tokens": {},
+            "method": "machine"
+          },
+          "after": {
+            "rawString": "Efter definition",
+            "tokens": {},
+            "method": "machine"
+          },
+          "before": {
+            "rawString": "Før definition",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "label": {
+            "rawString": "Erklæringslayout",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Erklæringslayout",
+            "tokens": {},
+            "method": "machine"
+          },
+          "sameLine": {
+            "rawString": "Samme linje",
+            "tokens": {},
+            "method": "machine"
+          },
+          "newline": {
+            "rawString": "Én pr. linje",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "label": {
+            "rawString": "Referencestil",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Referencestil",
+            "tokens": {},
+            "method": "machine"
+          },
+          "refs": {
+            "rawString": "@refs",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "label": {
+            "rawString": "Udvidet referenceform",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Udvidet referenceform",
+            "tokens": {},
+            "method": "machine"
+          },
+          "name": {
+            "rawString": "@name",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "label": {
+            "rawString": "Ombrydning vs. rulning",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Ombrydning vs. rulning",
+            "tokens": {},
+            "method": "machine"
+          },
+          "scroll": {
+            "rawString": "Rul",
+            "tokens": {},
+            "method": "machine"
+          },
+          "wrap": {
+            "rawString": "Ombryd",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "label": {
+            "rawString": "Bevar kommentarer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Bevar kommentarer",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "label": {
+            "rawString": "Variable(\"name\")-omslag",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Variabelomslag",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "label": {
+            "rawString": "Lambda-param-syntatisk sukker",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lambda-param-syntatisk sukker",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "label": {
+            "rawString": "Lambda-udvidelsestrin",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lambda-udvidelsestrin",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "label": {
+            "rawString": "Dublerede navne",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Dublerede navne",
+            "tokens": {},
+            "method": "machine"
+          },
+          "allow": {
+            "rawString": "Tillad + advarsel",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "label": {
+            "rawString": "Operatørskygge",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operatørskygge",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warnRename": {
+            "rawString": "Advar + omdøb",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "label": {
+            "rawString": "Hærder logik",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Hærder logik",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inGame": {
+            "rawString": "{I} spillet (v.s.)",
+            "tokens": {
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "full": {
+            "rawString": "Fuld (h.s.)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "label": {
+            "rawString": "Skjul operatøromslag",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Skjul operatøromslag",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "label": {
+            "rawString": "Løs (visningsside)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Løs visningsside",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "label": {
+            "rawString": "Præference for kildenavn",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Præference for kildenavn",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}
