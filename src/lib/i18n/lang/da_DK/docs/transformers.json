@@ -1,0 +1,3960 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "Oversigt",
+          "tokens": {},
+          "method": "machine"
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "Hvad denne dokumentation dækker",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Disse faner beskriver hvert input, som hver af transformatorerne accepterer. Formen detekteres automatisk ud fra det, du skriver, så vælg et outputformat og klik på transformér, når du er klar. <code>{SNBT}</code> er anderledes: den tager in-game output i stedet for et udtryk.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "Delte vs. unikke syntakser",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "De fleste ting deles, men ikke alt. De vigtigste forskelle er definitioner og argumentgruppering.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "Navne og referencer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Hver forms egen fane viser, hvordan definitioner og referencer skrives der.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Expanded</code> erklærer variabelnavne med {varName} = {someValue}, og @name knytter til variabel-id'et for en tidligere definition.",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Code Line</code> har ingen definitioner: på topniveauet er det udsagn adskilt af semikoloner, og @&lt;statement number&gt; knytter til variabel-id'et for det endelige kort fra et tidligere udsagn.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "<code>Condensed</code> har ingen definitioner, men @&lt;statement number&gt; henviser til det sidste kort i et tidligere udsagn, på samme måde som i Code Line.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "{I} <code>Expanded</code> pakkes et navn, der kræver anførelsestegn, ind som Variable(\"name\") både hvor det defineres og hvor det bruges, og Operator(\"name\") slår en operatørværdi op efter navn i alle formater.",
+              "tokens": {
+                "I": "I"
+              },
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Materialize(expression) pakker et udtryk ind i en materializer. Alt indeni er statisk som standard, læsere inkluderet. Pak et udtryk ind i Dynamic(...) for at gøre det til en parameter for den materialiserede operatør i stedet, eller i Static(...) for at annullere en Dynamic omkring det.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "Forsinkelse",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Delay(expression, {tickInterval#1}, capacity, {freezeAt}) opbygger en forsinket værdi fra en forsinkelsesenhed, hvor det angivne {tickInterval#2} (operationer pr. tick), kapacitet og trin, der skal fryses ved, alle er valgfrie, forudsat at der ikke bruges nogen værdi ved et senere argument.",
+            "tokens": {
+              "tickInterval#1": "tickInterval",
+              "freezeAt": "freezeAt",
+              "tickInterval#2": "tickInterval"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Indstillingen Måltick (Target tick) afgør, hvor mange ticks der simuleres fra tick 0. En indsat forsinkelsesenhed potter listen med de samples, den allerede har gemt, så en forsinkelse indsat med fuld historik viser den historik i stedet for at sample fra begyndelsen.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "{freezeAt#1} angiver det tick, hvor et Materalize-kald træder i kraft: Delay(5, 1, 5, 3) bevarer den historik, den havde ved tick 3 for hvert senere måltick. Argumentet {freezeAt#2} er kun gyldigt, når Materalized bruges i kombination.",
+              "tokens": {
+                "freezeAt#1": "freezeAt",
+                "freezeAt#2": "freezeAt"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "standarder: interval 1 og kapacitet 5; navnet er ikke-forskel på store og små bogstaver, ligesom Materialize",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "Rotationsnavne",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En rotation er et navn, der omordner argumenterne for den operatør, den tildeles, og den er tilgængelig uden at blive defineret nogen steder. Cifrene efter rotation angiver argumentpositioner, og hver position fra 1 til n skal optræde præcist én gang. Definitionen genereres ud fra cifrene, så der er ingen fast liste at tjekke: <code>{rotate_1_2_4_3}</code>, <code>{rotate_1_2_4_3_6_5}</code> og <code>{rotate_2_3_4_5_6_1}</code> fungerer alle som skrevet.",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_2_3_4_5_6_1": "rotate_2_3_4_5_6_1"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Hvert ciffer angiver, hvilket af rotationens argumenter der lander i det pågældende felt hos den operatør, den omslutter: {rotate_3_1_2}(t) er den operatør, der kalder t(z, x, y), så {rotate_2_1}(t) er et flip.",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Kun cifrene betyder noget. {rotate_1_3_2} og {rotate_132} er to stavemåder af den samme genererede definition, og understregningerne eller de sammentrykte cifre må ikke blandes inden for det samme navn.",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Et navn kan nå et vilkårligt antal argumenter. Den adskilte stavemåde tager ét tal pr. position, så {rotate_10_1_2_3_4_5_6_7_8_9} bringer det tiende argument til fronten, mens den sammentrykte stavemåde stopper ved ni, fordi hver position der er et enkelt ciffer. {rotate_1_2_10} og {rotate_12_3} afvises stadig: 10 og 12 er ikke positioner i en rotation med tre eller to argumenter.",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Alle tre tekstformater accepterer en rotation, hvor der forventes en operatør, og en din egen definition med det samme navn har prioritet over den genererede.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "{pipe_N#1} er det andet navn, der kan bruges uden en definition, genereret for ethvert N fra 2 og opefter. {pipe_2}(f, g) sender det udvidede resultat af f videre til g i stedet for den operatør, som f returnerer, og ethvert senere {pipe_N#2} gør det samme for en operatør, der tager N argumenter: {pipe_5}(f, g) er den operatør, der kalder g(f(x, y, z, w, v)).",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_2": "pipe_2",
+                "pipe_N#2": "pipe_N",
+                "pipe_5": "pipe_5"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "én position pr. argument, skrevet {rotate_3_1_2} eller {rotate_312}",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "den korte stavemåde: {r_3_1_2} eller r312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "Indstillingspanelet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Indstillingspanelet giver dig mulighed for at styre, hvordan outputtet ser ud inden for den form, du vælger, og har også nogle indstillinger for input. Hver indstilling har et svævende værktøjstip med en beskrivelse.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "Krævet vs. valgfrit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Hvert strukturelt skelet er farvekodet:",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "krævet",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Nødvendige data for at kunne transformere",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "valgfrit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Ekstra data, du kan vælge at tilføje",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "almindelig",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Normal syntaks",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "Læsning af eksemplerne",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Hver informationsfane viser syntaksskeletter og eksempler, der kan køres. Hvis du klikker på et eksekverbart eksempel, køres det gennem transformatoren og viser, hvad det producerer; en lang kommando vises forkortet, og et klik på den indlæser hele teksten.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "forkortet",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "et langt eksempel, vist med midten fjernet",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentarer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "-- starter en kommentar, der løber til slutningen af linjen. Alle tre tekstformater accepterer dem, og en efterstillet kommentar tilhører det udtryk, den følger efter. Slå <code>Bevar kommentarer</code> til for at beholde dem i <code>Expanded</code>-output; <code>Code Line</code>- og <code>Condensed</code>-output genskaber dem ikke i øjeblikket.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {},
+          "method": "machine"
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "Definitioner",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Én definition pr. linje. Et navn tildeles et udtryk med =, og kan bære en typesignatur skrevet med ::. {I} output får hver definition også en udledet signaturlinje: Signaturdybde 0 reducerer typen til dens bare navn, men fjerner aldrig linjen, og Signaturlinjer placerer den linje på sin egen linje eller indlejret (inline), hvor Indlejret signaturplacering vælger før eller efter.",
+            "tokens": {
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Giv et navn til et udtryk",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Typet definition",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "henvis til en tidligere definition ved navn",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "Output- og genererede navne",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Et unavngivet udtryk får et genereret navn i outputtet: navnet bygges af udtrykkets dele og variabel-{ID}'et, så add(3, 4) bliver {addBy3}by4. Klammerne er en del af navnet, så outputtet fortolkes igen. Wrappers tilføjer deres eget præfiks, så Materialize bliver Materialized{expression}, Dynamic bliver Dynamic{expression} og Static bliver Static{expression}, og klammerne kan fordobles. Et råt literaltal er ikke et navn: det skrives inline uden en definition, så 5 forbliver 5, selvom et literaltal kan optræde inde i et genereret navn ({addBy3#1}). En Block, Item, Fluid eller Entity bruger sit visningsnavn fra registret i {camelCase} (Oak Log bliver {oakLog}); når registret ikke har et visningsnavn, falder det tilbage på item0, block0, fluid0 eller entity0, talt per type.",
+              "tokens": {
+                "ID": "ID",
+                "addBy3#1": "addBy3",
+                "camelCase": "camelCase",
+                "oakLog": "oakLog"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "En udleddet signatur er altid den beregnede type, selv når en typet definition erklærer en bredere type såsom Number.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Udvidet output kan tilføje hjælpedefinitioner, som inputtet ikke skrev: en indlejret Materialize flytter sin operand først ({addBy1}by2 = {numberAdd}(1, 2)), og et lambda-udtryk, hvis parameter abstraherer et 'flip', udsteder {flipNumberSubtract} = {operatorFlip}({numberSubtract}). Senere linjer henviser til disse hjælpere ved deres genererede navne.",
+              "tokens": {
+                "numberAdd": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorFlip": "operatorFlip",
+                "numberSubtract": "numberSubtract"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Input accepterer @name-referencer (og @variable(\"name\") som den samme reference) og @calculation; @0 og andre numeriske referencer afvises. @calculation er det sidste kort i den endelige sætning, så kun en tidligere definition kan bruge det; i selve den endelige definition afvises det, fordi det kort ikke findes endnu. Udvidet ref-form vælger @name (standard) eller det løste kort-id for hver definition i outputtet: med Var {ID} skrives b = add(a, 1) som b = add(0, 1). Et numerisk id læses tilbage som et literaltal snarere end en reference.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "Anvendelse",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Et kald er operatornavnet efterfulgt af dets argumenter. Udtryksdelen af en tildeling kan være i enten <code>Code Line</code>- eller <code>Condensed</code>-form. En operator kan navngives med et vilkårligt unikt navn eller symbol, og flip&lt;Nickname&gt; giver dens vendte form; store og små bogstaver har betydning, så {flipAdd} virker og flipadd gør ikke.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "parentes",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "mellemrumssepareret",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "et rotate-navn behøver ingen definition",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "Typesignaturer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En typet definition håndhæves: den erklærede type skal matche udtrykkets udledte type. {I} en typet definition skal typen være konkret, så den skal være en af typerne i spillet (Any, Integer, Long, Double, Number, String, Boolean, Null, {NBT}, Block, Item, Fluid, Entity, Ingredients, Recipe, Operator eller List). Number accepterer en Integer-, Long- eller Double-værdi, hvorimod Integer, Long og Double kun accepterer deres egen type. List&lt;type&gt; tjekker hvert element, ikke kun det første, og List&lt;Integer&gt; er en gyldig definitionstype. En navngivet typevariabel såsom A eller Any&lt;A&gt; er kun gyldig inde i en funktionssignatur: f :: A -&gt; A og f :: List&lt;A&gt; -&gt; A kan fortolkes, mens x :: List&lt;A&gt; = [1] og x :: Any&lt;A&gt; = 5 afvises.",
+            "tokens": {
+              "I": "I",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "signaturen kan også følge efter udtrykket",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "fritstående linje; navnet skal allerede være defineret eller være en indbygget operator set på referencesiderne",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "typet definition",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "signatur efter udtrykket",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "A og B er generiske pladser",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "fritstående signatur for en indbygget operator",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Værdier",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Tal, strenge, lister og {NBT}-objekter skrives på samme måde i både <code>Code Line</code> og <code>Condensed</code>, hvilket betyder, at de er de samme for et <code>Expanded</code>-udtryk.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "et almindeligt tal er et Heltal, når det passer i -2147483648 til 2147483647, en Long, når det passer i long-intervallet, og en Double ud over det; enhver brøkdel er en Double, og .5, 3. og 1e3 accepteres som Doubles (skrevet tilbage som 0.5, 3.0 og 1000.0); 5l eller 5L tvinger en Long og 3d eller 3D tvinger en Double; foranstillede nuller læses som tallet (03 er 3); 3f og 1_0 er ikke tal",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "enhver anførelsestegn-stil afkoder \\n \\r \\t \\b \\f \\\\ \\/ og sit eget anførelsestegn, og afviser enhver anden undvigelse, herunder \\\" inde i enkelte anførelsestegn og \\' inde i dobbelte anførelsestegn; inde i tredobbelte anførelsestegn er et bart \" et bogstaveligt anførelsestegn hvor som helst, selv som det første eller sidste tegn, og \\\" accepteres kun, når yderligere to anførelsestegn følger efter, hvilket skriver et bogstaveligt tredobbelt anførelsestegn; ethvert andet undviget anførelsestegn afvises der.",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT}-objekt; nøgler er citerede {JSON}-strenge, værdier nestes (en liste eller et andet objekt), og {} er gyldigt",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "long",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tredobbelt citeret streng",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tomt {NBT}-objekt",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nestejet {NBT}-objekt",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lister inde i et {NBT}-objekt",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "In-game værdier",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Blokke, items, væsker og entiteter skrives som et konstruktorkald: typens navn, en citeret id, derefter en valgfri heltalsstørrelse for items og blokke, et valgfrit heltalstalsbeløb for væsker, og et valgfrit tag- eller egenskabsobjekt; størrelsen eller beløbet kan udelades, når et tag- eller egenskabsobjekt er angivet, som i Block(\"{minecraft_oak_log}\", {NBT#1}). Typens navn er versalfølsomt, id'et skal være citeret, og ingen ekstra argumenter accepteres; Operator slår en operatorværdi op ved et hvilket som helst af dens navne, der er unikke for én operator. Et symbol som + kan kun bruges, mens præcis én operator gør krav på det. Entity tager kun sin id og tag: den har ingen størrelse. Ingredients(items, fluids?, energies?) tager en liste af items, valgfrie lister af væsker og valgfrie energier skrevet som longs; Recipe(input, output) tager to Ingredients-værdier.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{f.eks}. Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "f.eks": "f.eks",
+                  "minecraft_stone": "minecraft:stone"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{f.eks}. Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "f.eks": "f.eks",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{f.eks}. Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "f.eks": "f.eks",
+                  "minecraft_water": "minecraft:water"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{f.eks}. Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "f.eks": "f.eks",
+                  "minecraft_cow": "minecraft:cow"
+                },
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "item med en størrelse",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tag-objekt uden en størrelse",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "blok med en størrelse",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null
+            },
+            "4": {
+              "kind": null,
+              "text": null
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kalvenavn, officielt navn, visningsnavn og symbol fungerer alle, så længe navnet er unikt",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Læsere",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Et læserkald angiver et læsernavn, et valgfrit del-id, et aspekt, valgfrie aspektindstillinger og et valgfrit simuleret resultat. Læsernavne versalufølsomme, og aspektet kan skrevet som sin enum-nøgle eller sit visningsnavn. Et del-id er et ikke-negativt heltal og kan også skrives som en citeret streng, såsom {InventoryReader}(\"0\").{slotItem}. Det simulerede resultat er den cachen værdi, som Materialize kan bage ind i kortet.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "prikket form; () er det samme som at udelade del-id'et, og et del-id kan være en citeret streng",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "læserens kornavn med et Reader-suffiks",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "del-id 0, aspektindstillinger",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kort navn og aspektvisningsnavn",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generisk form",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt;-form",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventory-læser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item-aspekt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "Citerede navne og referencer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Et almindeligt navn kan bruge bogstaver, cifre, understreger, punktummer, klammer, bindestreger og mest tegnlæsning, men ikke blanktegn, parenteser, kantede parenteser, kommaer, backslashes, anførelsestegn, @ eller ;, samt sekvenserne --, ::, =&gt; eller -&gt;. Det kan heller ikke være et operatørkalvenavn som {f.eks}. add eller apply, fordi det ville skjule operatøren; den eneste undtagelse er en definition, der tildeler den samme operatør, som i add = Operator(\"add\"). En definition kan navngives som et literalt (123 = 5), og dens egen linje skrives uden klemmer; en reference til den skrives stadig som Variable(\"123\"), fordi et bart 123 er tallet. Ethvert andet navn, der ikke er almindeligt, eller som indeholder = eller ', skrives som Variable(\"...\"), både hvor det defineres, og hvor det bruges. @name henviser til variabel-id'et for en tidligere definition, og @calculation til det sidste kort i den endelige sætning, som kun en tidligere definition må bruge; numeriske @0-referencer afvises i Expanded, fordi der ikke er nogen sætningsnumre. @variable(\"name\") er den samme reference som @name.",
+            "tokens": {
+              "f.eks": "f.eks"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "almindelig identifikator, {f.eks}. picked",
+                "tokens": {
+                  "f.eks": "f.eks"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "erklær et navn, der kræver anførelsestegn",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "sidste kort i en tidligere definition, {f.eks}. @step0",
+                "tokens": {
+                  "f.eks": "f.eks"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "citeret navn defineret og brugt",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@name inde i en liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdaer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En lambda skrives som param =&gt; expression, param -&gt; expression eller \\{param.expression}, eller som en definition, hvis parametre navngiver dens argumenter. Flere parentesomkransede parametre er tilladt, som i (x, y) =&gt; expression, og en parameter kan bære en type som (x: integer). En definition med flere parametre opbygger én lambda, ikke en kæde af indlejrede lambdaer, og output bruger altid pilformen. En lambda-definition beholder sit navn fra venstre side. En toplevel-lambda uden navn bliver til lambda, lambda2 og så videre. Indlejrede lambdaer forbliver inline og tildeles aldrig deres egen definition, fordi det at flytte en indfangende lambda ud ville gøre dens indfangede parametre til frie variabler.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "definitionsform; parametrene bliver lambdaens argumenter",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pilform",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "samme ting, definitionsform",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "parentesparametre",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "to parametre, udskrevet som én lambda",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "typerepræsentation af parameter",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ingen parametre",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "indlejret lambda forbliver på én linje",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materialisering af læsere",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) sætter en materialisator omkring udtrykket. Alt indeni er statisk som standard, så læsere aflæses og indbygges i kortet. Dynamic(expression) gør i stedet et udtryk til en parameter for den materialiserede operator, og Static(expression) holder et udtryk fastlåst og ophæver en Dynamic omkring det. Parametre navngives efter udtrykket inde i Dynamic(...) og følger rækkefølgen, hvori disse udtryk først optræder; et identisk udtryk, der bruges mere end én gang, deler én parameter, og et udtryk uden et anvendeligt navn bliver til arg0, arg1 osv. En Materialize inde i en anden Materialize opsluges af den inderste, hvilket efterlader den statisk for den yderste.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "alt indeni er statisk, medmindre det er omsluttet af Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "gør et udtryk til en parameter for den materialiserede operator",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ophæv en Dynamic omkring et udtryk og hold det fastlåst",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "materialisatorens resultat er en lambda over læseren",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "læseren bliver til parameteren, 2'eren indbygges i kortet",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static ophæver Dynamic og holder læseren inde i kortet",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic tilføjer en parameter, som ikke indeholder nogen læser",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lagerlæser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspektet Lagerantal",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Skærm og kort",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "To identifikatorer, der kun gør noget, når outputtet er <code>{SNBT}</code>. Display(expression) siger \"sæt dette i et display panel\"; Card(paste) eller Cards(paste) \"udpakker\" noget, du har indsat, og udtrækker kortene i delene i stedet for at fortolke selve delene.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card skal stå alene som en hel linje, værdien af en definition eller direkte inde i Materialize; det afvises, hvis det er indlejret i et kald eller placeret i en liste. Card, Cards og omslutningsnavnene Materialize, Dynamic, Static og Display er ufølsomme over for store og små bogstaver. Display accepteres overalt: indlejret i et kald udsender det intet panel og står for sit udtryk, nøjagtigt som om omslutningen ikke var der.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display udsender panelet først, hvor identifikatorer sidder, og derefter de kort, udtrykket har brug for.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize og Display indlejres i en vilkårlig rækkefølge og betyder det samme: det materialiserede kort i et display panel. Dette gælder kun for værdier, som outputtet kan bage; en læser uden en cachelagret værdi forbliver en læser, så Materialize og Display kombineres ikke til en materializer for den.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "display panelet først, derefter de kort, udtrykket har brug for",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards accepteres som et alias; outputtet er de kort, det udpakker, aldrig en Card(...) omslutning",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentarer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En kommentar kan stå på sin egen linje eller efter en definition.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "egen linje",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "efterfølgende",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "Sætter det sammen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En definition kan kun henvise ved navn til definitioner, der er skrevet før den; en senere definition er ikke i omfang endnu.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "et lille program",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "typen af definition, der bruges af en senere definition",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "Kodelinje",
+          "tokens": {},
+          "method": "machine"
+        },
+        "application": {
+          "heading": {
+            "rawString": "Anvendelse",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Skriv operatøren først, derefter dens argumenter adskilt af mellemrum. Parenteser kan bruges til at lave underkald som argumenter som vist i Gruppering. Angivelse af flere argumenter, end operatøren tager, er en fejl, medmindre operatørens resultat i sig selv kan kaldes, i hvilket tilfælde de ekstra argumenter anvendes venstreassociativt.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "Gruppering",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Omgiv et undereksempel i parentes for at bruge dets resultat som et argument.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Værdier",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En værdi er det enklest mulige argument: et tal, en anført streng, true, false eller null (enhver store-/småbogstavsskrivning), en [ ... ] liste eller {NBT#1} {NBT} objekt.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "et almindeligt tal er et Heltal (Integer), når det passer i -2147483648 til 2147483647, et Langt tal (Long), når det passer i det lange interval, og et Flydende tal (Double) ud over det; enhver brøkdel er et Flydende tal (Double), og .5, 3. og 1e3 accepteres som Flydende tal (Double) (skrevet tilbage som 0.5, 3.0 og 1000.0); 5l eller 5L tvinger et Langt tal (Long) og 3d eller 3D tvinger et Flydende tal (Double); foranstillede nuller læses som tallet (03 er 3); 3f og 1_0 er ikke tal",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "enhver citationstegnsstil afkoder \\n \\r \\t \\b \\f \\\\ \\/ og sit eget citationstegn, og afviser enhver anden undvigelse, herunder \\\" inde i enkeltcitationstegn og \\' inde i dobbelte citationstegn; inde i tredobbelte citationstegn er et rent \" et bogstaveligt citationstegn overalt, selv som det første eller sidste tegn, og \\\" accepteres kun, når to citationstegn mere følger det, hvilket skriver et bogstaveligt tredobbelt citationstegn; ethvert andet undviget citationstegn afvises der; -- inde i en streng er ikke en kommentar",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lang",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT}-objekt som et argument",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "enkeltciteret streng med et undtagelsestegn",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tredobbelt citeret streng",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Spilværdier",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Blokke, genstande, væsker og enheder skrives som et konstruktorkald: typens navn, et citeret id, derefter en valgfrie heltalsstørrelse for genstande og blokke, en valgfri heltalsmængde for væsker og et valgfrit tag- eller egenskabsobjekt; størrelsen eller mængden kan udelades, når et tag- eller egenskabsobjekt angives, som i Block(\"{minecraft_oak_log}\", {NBT#1}). Typens navn er ufølsomt over for store og små bogstaver, id'et skal være citeret, og der accepteres ikke ekstra argumenter. Et symbol som + kan kun bruges, mens præcis én operatør gør krav på det. Entity tager kun sit id og tag: det har ingen størrelse. Ingredients(items, fluids?, energies?) tager en liste af genstande, valgfrie lister af væsker og valgfri energier skrevet som longs; Recipe(input, output) tager to Ingredients-værdier.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "en reference, hvis navn skal citeres",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "konstruktor i en argumentposition",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "med et tag-objekt",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "væske med en mængde",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Operatørnavne",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En operatør skrives med et hvilken som helst af dens navne: et kælenavn som add, dens officielle navn, dens visningsnavn, dens symbol eller dens interaktionsnavn, så længe det navn tilhører kun én operatør. Et delt symbol som + afvises derfor i stedet for at blive gættet. apply, pipe og flip er almindelige operatører skrevet på samme måde, og vendte operatører har en genvej, flip&lt;Nickname&gt;, for at få den vendte form; kælenavnet skal beholde store og små bogstaver, så {flipAdd} virker og flipadd gør ikke.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "implicit flip: flip + operatørens kælenavn",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generer en rotation ud fra dens cifre: {rotate_21} er {rotate_2_1}",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "anvend",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "rør",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "vend",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Læsere",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Et læserkald angiver en læser, et valgfrit del-id, et aspekt, valgfrie aspektegenskaber og et valgfrit simuleret resultat. Læsernavne er store/små bogstaver-uafhængige, og aspektet kan skrives som sin enum-nøgle eller sit visningsnavn. Et del-id er et ikke-negativt heltal og kan også skrives som en citeret streng, {f.eks}. {InventoryReader}(\"0\").{slotItem}. Det simulerede resultat er den cacheret værdi, som Materialize kan indlejre i kortet.",
+            "tokens": {
+              "f.eks": "f.eks",
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "prikket form; () er det samme som at udelade del-id'et, og et del-id kan være en citeret streng",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "læserens kortnavn med et Reader-suffiks",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "prikket form, del-id 0",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kortnavn og aspektets visningsnavn",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generisk form",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt;-form",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lagerlæser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item-aspekt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdaer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En lambda skrives param =&gt; expression; de ældre skrivemåder param -&gt; expression og \\{param.expression} accepteres også, men outputtet bruger altid pilformen. Kroppen følger Code Lines mellemrumsregler, og flere parametre kan skrives som (x, y) =&gt; expression. En parameter kan have en type, som i (x: integer) =&gt; expression, og () =&gt; expression danner en lambda uden parametre. En lambda forbliver en lambda: den udskrives i pilform i stedet for at blive omskrevet til pipe- eller apply-kald. Indlejrede lambdaer forbliver inline, og en parameter beholder sit navn. En funktionsværdi kaldes med en apply-operator, ikke ved at skrive f x.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pilform",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "alias, udskrives som =&gt;",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "typede parametre",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ingen parametre",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "et lambda-argument er parentesomgivet",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nesteledt lambda forbliver på linje",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materialiserer læsere",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) sætter en materialisator omkring udtrykket. Alt indeni er som standard statisk, så læsere læses og indbygges i kortet. Dynamic(expression) gør i stedet et udtryk til en parameter for den materialiserede operator, og Static(expression) holder et udtryk fast, hvorved en Dynamic omkring det ophæves. Omslaget skrives på samme måde som i <code>Condensed</code>; et <code>Code Line</code>-udtryk inde i parenteserne beholder linjen <code>Code Line</code>, hvorimod et parentesomgivet kald indeni gør det til <code>Condensed</code>, så Materialize({numberAdd#1} 1 2) er <code>Code Line</code> og Materialize({numberAdd#2}(1, 2)) er <code>Condensed</code>.",
+            "tokens": {
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "alt indeni er statisk, medmindre det er omsluttet af Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "gør et udtryk til en parameter for den materialiserede operator",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ophæv en Dynamic omkring et udtryk og hold det fast",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "anvend den materialiserede lambda på en værdi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "brug den materialiserede lambda som et argument",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "læseren er indbygget i kortet",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static ophæver Dynamic og holder alt indeni kortet",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic tilføjer en parameter, som ikke har nogen læser i sig",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventarlæser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Inventartællingsaspekt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "tilføj / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "anvend",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "4": {
+              "label": {
+                "rawString": "før igennem",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Udsagn",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Adskil udsagn med et semikolon; det sidste udsagn er programmets resultat.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Referencer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Inden for et input med flere udsagn henviser @&lt;statement number&gt; til variabel-id'et for det sidste kort i et tidligere udsagn, hvor udsagn er 0-indekserede, og @calculation henviser til det sidste kort i det afsluttende udsagn, hvilket kun et tidligere udsagn må bruge; selve det afsluttende udsagn kan ikke henvise til sit eget sidste kort. {I} output udskriver standard-numerisk referencestil det pågældende kort-id, hvilket er et råt bogstaveligt literal, når teksten læses igen; brug @n, når outputtet skal genfortolke som en reference. #&lt;statement number&gt; er værdireferencen: den står for værdien af det pågældende udsagns sidste kort ved det tick, der ses på.",
+            "tokens": {
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 og @1 er de to tidligere udsagn",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 er værdien af det første udsagns kort",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Skærm og kort",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "To identifikatorer, der kun gør noget, når outputtet er <code>{SNBT}</code>. Display(expression) siger \"sæt dette i et skærmpanel\"; Card(paste) eller Cards(paste) \"udpakker\" noget, du har indsat, og udtrækker kortene i delene i stedet for at fortolke delene selv.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card skal stå alene som en hel linje, værdien af en definition eller direkte inde i Materialize; indlejret inde i et kald eller placeret i en liste afvises det. Card, Cards og wrapper-navnene Materialize, Dynamic, Static og Display er store/små bogstaver-uafhængige. Display accepteres overalt: indlejret inde i et kald udsender det intet panel og står for sit udtryk, præcis som om wrapperen ikke var der.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display udsender panelet først, hvor identifikatoren sidder, og derefter de kort, som udtrykket behøver.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize og Display indlejres i begge rækkefølger og betyder det samme: det materialiserede kort i et skærmpanel. Dette gælder kun for værdier, som outputtet kan bage; en læser uden en cachet værdi forbliver en læser, så Materialize og Display kombineres ikke til en materializer for den.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "skærmpanelet først, derefter de kort, som udtrykket behøver",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards accepteres som et alias; outputtet er de kort, den udpakker, aldrig en Card(...) wrapper",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentarer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En efterstillet kommentar hører til det udtryk, den følger efter, så flyt den til sin egen linje for at knytte den til et tidligere argument. Med Bevar kommentarer slået til udsendes argumentkommentarer i Udskrevet output som -- [argument N] lige før kommentaren.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kommentaren hører til 3",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kommentaren hører til 2",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "Kondenseret",
+          "tokens": {},
+          "method": "machine"
+        },
+        "calls": {
+          "heading": {
+            "rawString": "Kald",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Skriv operatornavnet efterfulgt af dets argumenter i parentes, kommasepareret.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{operatorName}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "operatorName": "operatorName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "Indlejring",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kald indlejres direkte; ingen ekstra grupperingstegn er nødvendige.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>outer</required>(<required>inner</required>(x), y)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Værdier",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "De samme værdier som de andre tekstformater gælder i <code>Condensed</code>: tal, anførselstegn, true, false og null i enhver store/små bogstav-kombination, [ ... ] lister og {NBT#1} {NBT}-objekter.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "et rent tal er et Heltal (Integer), når det passer i -2147483648 til 2147483647, et Langt heltal (Long), når det passer i det lange område, og et Decimaltal (Double) ud over det; enhver brøkdel er et Decimaltal, og .5, 3. og 1e3 accepteres som Decimaltal (skrevet tilbage som 0.5, 3.0 og 1000.0); 5l eller 5L tvinger et Langt heltal og 3d eller 3D tvinger et Decimaltal; foranstillede nuller læses som tallet (03 er 3); 3f og 1_0 er ikke tal",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "enhver anførselsstil afkoder \\n \\r \\t \\b \\f \\\\ \\/ og sin egen anførselsstreg og afviser enhver anden undvigelse, herunder \\\" inde i enkelte anførselstegn og \\' inde i dobbelte anførselstegn; triple anførselstegn bruger \\\" som deres anførselsstreg",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT}-objekt; nøgler er i anførselsstegn og værdier indlejres",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "decimaltal",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "booleans",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lister",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT}-objekt",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Spilværdier",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Blokke, genstande, væsker og entiteter skrives som et konstruktorkald: typens navn, en id i citationstegn, efterfulgt af en valgfri heltalsstørrelse for genstande og blokke, en valgfri heltalmængde for væsker og et valgfrit tag- eller egenskabsobjekt; størrelsen eller mængden kan udelades, når der angives et tag- eller egenskabsobjekt, som i Block(\"{minecraft_oak_log}\", {NBT#1}). Typens navn er ufølsomt over for store og små bogstaver, id'et skal være i citationstegn, og der accepteres ingen ekstra argumenter. Operator slår en operatørværdi op via et navn, der er unikt for én operatør, inklusive symbol. Entity tager kun sit id og tag: den har ingen størrelse. Ingredients(items, fluids?, energies?) tager en liste af genstande, valgfrie lister af væsker og valgfrie energier skrevet som heltal (longs); Recipe(input, output) tager to Ingredients-værdier.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kælenavn, officielt navn, vist navn og symbol fungerer alle, så længe navnet er unikt",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "konstruktor som et kaldeargument",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Operatørnavne",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En operatør skrives med et af dens navne: et kælenavn såsom add, dens officielle navn, dens viste navn, dens symbol eller dens interaktionsnavn, efterfulgt af dens argumenter i parentes; et navn, der deles af flere operatører, er tvetydigt og accepteres ikke. flip&lt;Nickname&gt; giver den omvendte form, og kælenavnet beholder store og små bogstaver, så {flipAdd} virker, og flipadd gør ikke det.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generer et rotation ud fra cifrene: r21 er {rotate_2_1}",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "flip",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Læsere",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Et læserkald navngiver en læser, et valgfrit del-id (part id), et aspekt, valgfrie aspektindstillinger og et valgfrit simuleret resultat. Læsernavne er ufølsomme over for store og små bogstaver, og aspektet kan skrives som sin enum-nøgle eller sit viste navn. Et del-id er et ikke-negativt heltal og kan også skrives som en streng i citationstegn, såsom {InventoryReader}(\"0\").{slotItem}. Det simulerede resultat er den cacherende værdi, som Materialize kan indlejre i kortet.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "læserens korte navn med et Reader-suffiks",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "del-id 0, aspect-indstillinger",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kort navn og aspect-visningsnavn",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generisk form",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt;-form",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventory-læser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item-aspect",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdaer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En lambda skrives param =&gt; expression; de ældre stavemåder param -&gt; expression og \\{param.expression} accepteres også, men outputtet bruger altid pileformen. Flere parametre kan skrives (x, y) =&gt; expression, en parameter kan indeholde en type såsom (x: integer) eller (x: List&lt;integer&gt;), og () =&gt; expression laver en lambda uden parametre. En lambda bevares nu som lambda ved rundtur: den udskrives ikke længere som pipe- eller apply-kald. Indlejrede lambdaer forbliver inline, parameternavne bevares, og en parameter udskrives fra den lambda, der binder den. En funktionsværdi kaldes med en apply-operatør, ikke ved at skrive f(x).",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Når lambda-udvidelsestrin er slået til, udskrives en definition, der indeholder en lambda, som gentagne definitioner af det samme navn, fra den givne lambda til den point-free form.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pileform som kaldsargument",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "typerepræsenteret parameter",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ingen parametre",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "indlejret lambda forbliver inline",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materialisering af læsere",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) placerer en materialiseringsenhed omkring udtrykket. Alt indeni er som standard statisk, så læsere aflæses og indbygges i kortet. Dynamic(expression) gør i stedet et udtryk til en parameter for den materialiserede operatør, og Static(expression) holder et udtryk fast og ophæver en Dynamic omkring det. Parametre navngives efter udtrykket inde i Dynamic(...) og følger rækkefølgen, som disse udtryk dukker op i første gang; et identisk udtryk, der bruges mere end én gang, deler én parameter, og et udtryk uden et brugbart navn bliver til arg0, arg1 og så videre. En Materialize inde i en anden Materialize opsluges af den inderste, hvilket efterlader den statisk for den yderste.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "alt indeni er statisk, medmindre det er omsluttet af Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "gør et udtryk til en parameter for den materialiserede operatør",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ophæv en Dynamic omkring et udtryk og hold det fast",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "læseren bliver parameteren, totallers-tallet er indbygget i kortet",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static ophæver Dynamic og holder læseren inde i kortet",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic tilføjer en parameter, som ikke indeholder nogen læser",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventarlæser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Inventartæller-aspekt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Udsagn",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Adskil udsagn med et semikolon.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Referencer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Inden for et input med flere udsagn refererer @&lt;statement number&gt; til variabel-{ID}'et for det sidste kort i et tidligere udsagn, hvor udsagn er 0-indekserede, og @calculation refererer til det sidste kort i det endelige udsagn, hvilket kun et tidligere udsagn må bruge; det endelige udsagn selv kan ikke referere til sit eget sidste kort. {I} output udskriver standard-nummereringsreferencestilen det pågældende kort-id, som er et råt bogstaveligt element, når teksten læses tilbage; brug @n, når outputtet skal fortolkes igen som en reference. #&lt;statement number&gt; er værdireferencen: den står for værdien af det pågældende udsagns sidste kort ved det tick, der ses på.",
+            "tokens": {
+              "ID": "ID",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 er det første udsagns kort",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 er værdien af det første udsagns kort",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Skærm og kort",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "To identifikatorer, der kun gør noget, når outputtet er <code>{SNBT}</code>. Display(expression) betyder \"sæt dette i et skærmpanel\"; Card(paste) eller Cards(paste) \"udpakker\" noget, du har indsat, og udtrækker kortene i delene i stedet for at fortolke selve delene.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Kortet skal stå alene som en hel linje, værdien af en definition eller direkte inde i Materialize; det afvises, hvis det er begravet inde i et kald eller placeret i en liste. Card, Cards og omslutningsnavnene Materialize, Dynamic, Static og Display er ufølsomme over for store og små bogstaver. Display accepteres overalt: begravet inde i et kald udsender det intet panel og står for sit udtryk, nøjagtigt som hvis omslutningen ikke var der.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display udsender panelet først, hvor identifikatoren sidder, og derefter de kort, som udtrykket har brug for.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize og Display indlejres i begge rækkefølger og betyder det samme: det materialiserede kort i et skærmpanel. Dette gælder kun for værdier, som outputtet kan bage; en læser uden en cachet værdi forbliver en læser, så Materialize og Display kombineres ikke til en materialiser for den.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "skærmpanelet først, derefter de kort, som udtrykket har brug for",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards accepteres som et alias; outputtet er de kort, det udpakker, aldrig et Card(...)-omslag",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentarer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "En efterfølgende kommentar løber til enden af linjen.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "Det, du indsætter",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Indsæt det, spillet giver dig: {keybind_F3_I}, chat-outputtet fra <code>data get</code> eller en <code>/give</code>-linje, som dette værktøj gav dig. Outputtet er den <code>/give</code>-liste, der genskaber det, og et klik på et eksempel kører det og skifter outputtet til <code>{SNBT}</code>.",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "{keybind_F3_I} på en blok giver en <code>/setblock</code>-linje; på en entitet giver det en samling med <code>Pos</code>, <code>{UUID}</code> og <code>Item</code>.",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>data get</code> giver blokkens interne navn, derefter dens data: id, koordinater og slot-huller. De formaterede blok- og entitetsdatalinjer accepteres, og det samme er en indholdslinje, hvis nyttelast er en samling (Chest has the following contents: {NBT#1}); en indholdslinje med en listes med parenteser og den rå /data get …-kommando er det ikke.",
+              "tokens": {
+                "NBT#1": "{…}"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Et enkeltstående {NBT#1}-objekt registreres altid som {SNBT}, så en rå {NBT#2}-værdi kan ikke indtastes som et Expanded-, Code Line- eller Condensed-udtryk.",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "Kuverter",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Omslaget omkring {NBT} angiver, hvad det er, og vare-id'et angiver, hvad nyttelasten er.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[state]</optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{keybind_F3_I} på en blok",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> targets <required>item-id</required><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Hvad dette værktøj udsender, og hvad {keybind_F3_I} giver på en vare",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "En rå samling, identificeret ud fra sin egen <code>Pos</code> / <code>{UUID}</code> / <code>Item</code>; en rå kortsamling scannes efter kort, så den behøver ingen /give-linje, men hvert kort har stadig brug for sit <code>_id</code> og en genkendt <code>_type</code>.",
+                "tokens": {
+                  "UUID": "UUID"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server has the following block data: </optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Eksempel på <code>data get</code>-output",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "<code>/give</code>-outputtet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Hvert kort, og de dele dets læsere behøver, kommer ud som <code>/give</code>-kommandoer. Kort-id'er starter ved <code>Initial variable {ID}</code>; <code>Output shape</code> kan pakke kortene ind i lagre i stedet.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Duplicate conflicts</code> bestemmer, hvad der sker, når to indsættelser definerer én variabel forskelligt: en fejl, eller behold den første og advar.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Missing parts</code> bestemmer, hvad der sker, når et kort læser en del, som indsættelsen ikke indeholder.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Grænsefladedele udgives aldrig; de kort, de indeholder, kommer ud af sig selv. En del, der indsættes to gange, tæller som én gang.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "En reference (@name eller @&lt;statement&gt;) kommer ud som et almindeligt kort, der indeholder det refererede kort-id som sin værdi. Id'et er et tal, ikke et live-link, så kopien beregner med dette tal i stedet for med det andet kort.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Kort- og del-id'er numreres om fra <code>Initial variable {ID}</code>, medmindre <code>Variable IDs</code> er indstillet til at beholde de indsatte id'er, i hvilket tilfælde et indsat kort og en indsat del beholder id'erne fra indsættelsen. En læser, du skriver, tildeles altid et del-id.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "En del, der beholder sit inventar, når den placeres, kommer ud som én linje med kortene indeni; et indsat panel, en læser, skriver, eksportør eller importør er altid én linje, aldrig en bar del efterfulgt af løse kort. Kort som ingen udgivet del indeholder, såsom kortene inde i en grænsefladedel, kommer ud for sig selv, fordi et udtryk kræver ét kort pr. trin, og et panels tilstands-<code>inventory</code> har én slot. Med <code>Output shape = Variable stores</code> pakkes disse løse kort i lagre i stedet.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "én kommando pr. kort",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "et lager indeholder op til 45 kort (9x5); det sidste lager indeholder resten",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "et panel med de tilstandsfelter, spillet læser, og de kort, det indeholdt",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "den del, som dens aspektkort læser, med aspektets indstillinger",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "en skriver, eksportør eller importør med de kort, den indeholdt",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> og materialiser",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Vælg én linje til at kopiere og indsætte, eller indryk {NBT}'en for at læse den ved et øjekast; <code>Indentation</code> angiver hvor meget. Materialisering bager læserværdier ind i kortene, så et læserkort bærer sin cacherende værdi i stedet for det aspekt, det læste. Et udtryk, der kan evalueres, foldes til sit resultat, og de kort, der kun fandtes for at opbygge det, kasseres.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Et materialiseret kort behøver sin cacherede værdi: giv læseren et simuleret resultat i udtrykket. Et kort, der ikke har nogen, beholder sin anvendelse og siger det, og Display(Materialize(reader)) med Materialize slået til udsteder stadig læser- og aspektkortene i stedet for en materialiserer. Uden en Dynamic-parameter foldes materialiseren til selve værdien: Materialize(add(1, 2)) udstedes som heltalskortet 3. Med en Dynamic-parameter beholder man hele kæden, fordi resultatet afhænger af en værdi, som læseren leverer.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "En tekstblok bliver et bloktilstandstag ({NBT#1}); Properties vises kun, når bloktilstande leveres, og størrelsen har ingen betydning i spillet. En tekstenhed bliver til en {UUID#1}-streng i sit kort, og outputtet starter med en /summon-linje, medmindre inputtet allerede bar en {UUID#2} eller {NBT}-{UUID#3}. Indstillingen for Entity {UUID#4}-startværdi gør genererede {UUID#5}'er gentagelige.",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "NBT": "NBT",
+                "UUID#3": "UUID",
+                "UUID#4": "UUID",
+                "UUID#5": "UUID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "At droppe læserne er det, Materialize er til for; en skriver eller eksportør har sideeffekter og beholder uanset hvad.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdaer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "{SNBT} har intet lambdakort, så en lambda reduceres til den operatorkæde, der beregner den, før et kort skrives. En parameter bliver til det argument, der fødes ind i den kæde, og en indlejret lambda reduceres inde i sin omsluttende lambda. Outputtet er de sædvanlige adskillige kort, aldrig et enkelt lambda- eller parameterkort. En navngivet reference (@name) omdøbes til det kort for definitionen, den navngiver; en reference til et navn, der ikke er en del af inputtet, stopper outputtet med en fejl i stedet for at gætte et kort. Numeriske referencer (@5) bevarer betydningen af kort-id 5.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lambda, Param og en uløst Variable kan ikke vises i {SNBT}. Reducering rapporterer hver blokering, den finder, og skriver intet, før de er rettet.",
+              "tokens": {
+                "SNBT": "SNBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display og Card",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Disse skrives i et udtryksformat (<code>Expanded</code>, <code>Code Line</code> eller <code>Condensed</code>) og gør kun noget, når outputtet er <code>{SNBT#1}</code>. Det er sådan, du siger \"put dette program i et displaypanel\" eller \"pak denne indsættelse ud til kort\"; de er den ene del af <code>{SNBT#2}</code>-outputtet, der ikke kommer fra en indsættelse.",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Display giver panelet først, derefter de kort, som udtrykket behøver; kortene kan ikke gå ind i det, fordi et panels tilstands-<code>inventory</code> har én slot, og spillet taber det, der ikke passer.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Card pakker en indsættelse ud til de kort, den indeholder, og intet andet; den tager et panel, en skriver, eksportør, importør eller et lager eller et bart /give … {integrateddynamics_variable}{NBT#1}-kort fra indsættelsen, men ikke en læser, som ikke indeholder noget kort.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Card skal stå alene: en hel linje, en definitions værdi eller direkte inde i Materialize; begravet inde i et kald eller placeret i en liste afvises den, fordi der ikke er noget enkelt panel at putte resten i. Card, Cards og wrapper-navnene Materialize, Dynamic, Static og Display er store/små bogstaver-uafhængige. Display accepteres overalt: begravet inde i et kald udsteder det intet panel og står for sit udtryk, så kun det udtryks kort kommer ud.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "displaypanelet først, derefter de kort, som udtrykket behøver",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards accepteres som et alias; outputtet er de kort, den pakker ud, aldrig en Card(...)-wrapper",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "Grænsen på 256 tegn",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "256 er klientchatboksens grænse, så en længere kommando kan ikke skrives der, selvom den er gyldig. Enhver kommando over den markeres inline med dens længde og en påmindelse om at bruge en kommandoblok, som højst tager 32.767 tegn; markøren fjernes igen, når indsættelsen læses tilbage.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "Visuel",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "Læsning af det visuelle output",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Hvert trin er et spil-kort, du placerer.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Hvert kort har et svævende værktøjstip, der viser dets type og signatur.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Navngivning af kortene i spillet kræver en labelmager; tænk på dem som variabelnavne på et andet sprog.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Et rødt X-overlejring på et visningspanel peger på det input, der er forkert. Du kan holde musen over det røde X for at se, hvad feilen er.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Det venstre visningspanel viser, hvad der ses i spillet, det højre visningspanel bruger ekstra logik i dette projekt til at hælde mere mod at vise, hvad der reelt forventes.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "En reference (@name eller @&lt;statement&gt;) vises som et almindeligt værdikort, der indeholder det refererede kort-id, ikke som et link til det andet kort.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "6": {
+              "rawString": "Et materialiseringstrin viser den lambda, der opbygges: kortet, du materialiserer, sidder øverst, variabelpladsen som lambdaens parameter udfylder er til venstre, og det resulterende lambdakort er til højre. Hvert dynamisk hul, den abstraherede, får derefter sit eget kort og et anvendelsestrin, der fodrer det til den lambda.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "7": {
+              "rawString": "Et forsinkelsestrin viser inputkortet øverst, historiklisten i højre plads og selve listen i visningspanelet, med den aktuelle tick ved siden af titlen og intervallet og kapaciteten under pladserne.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "Prøv det",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "At klikke på eksemplet indlæser det og skifter automatisk output til Visuel på egen hånd, så de kort, det producerer, vises med det samme.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "et lille <code>Code Line</code>-program",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "Det {ID}, der gives til det første kort i outputtet",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "Begrænser, hvor mange indlejrede &lt;...&gt; generiske niveauer en signatur viser, før den falder sammen til et bart typenavn. -1 beholder den fulde, ubegrænsede opløsning.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "Gengiver {typeID}#-etiketterne på typevariabler (den mærkede a&lt;List&lt;b&gt;&gt;-form) i stedet for almindelig Any.",
+            "tokens": {
+              "typeID": "typeID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "Vælger funktionspil-glyffen: unicode eller {ASCII} -&gt;.",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "Viser hver definitions signatur på sin egen linje eller på linje med definitionen.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "Når signaturer er på linje, placeres signaturen efter definitionen eller før den.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output og kun når Signaturlinjer er På linje.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "Samler de ;-separerede udsagn på én linje eller placerer hvert udsagn på sin egen linje uden semikoloner.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Code Line og Kondenseret output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "Gengiver kortreferencer som numeriske variabel-{ID}'er eller som @refs.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Code Line og Kondenseret output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "For Udbygget output gengiver kortreferencer som @name eller som det løste numeriske kort-id for definitionen. Udbygget input accepterer @name-referencer og @calculation, ikke numeriske @0-referencer.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "Gør hver tekstboks enten blød-ombrydelig eller vandret rullebar.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "Beholder inputkommentarer.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "Forældet: en fristående operatordeklaration opretter altid sit kort nu, uanset hvor den sidder. Den gamle indstilling dekodes stadig fra ældre links, men har ingen effekt.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "Gengiver definitionsnavne i Variable(\"name\")-form i stedet for bare navne.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "Skriver en delvist anvendt operator som inc x = ... param-sukker i stedet for den punktfrie form.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output og kun for den punktfrie operatorkæde. En lambda, der blev skrevet som en lambda, beholder sin pilform, selv når dette er slået til.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "Udskriver hver definition, der indeholder en lambda, som en kæde af gentagne definitioner, fra den givne lambda til den endelige punktfrie form.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "Hvordan et navn, der er omdefineret med en anden definition, håndteres: en hård fejl, eller den første definition beholder og de senere droppes med en advarsel.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "Hvad et variabelnavn, der matcher et indbygget operatornavn, gør: en hård fejl, eller en advarsel hvorefter outputtet bruger et andet navn til den operator. Det sidste brugbare navn på en operator kan aldrig skygges.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "Hvilken herdningslogik signaturgengivelsen bruger: {I}-spil-logikken eller Den fulde herdningslogik.",
+            "tokens": {
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "Skjuler Operator&lt;...&gt;-omslag, hvor operatør-mod-funktion-skellet ikke er belastningsbærende.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for Udbygget output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "Løs en Anys type hvor det er muligt.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for udvidet output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "Viser operatørværdier med brugerens angivne kaldenavn i stedet for det kanoniske navn.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for udvidet output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "Indpakker hele programmet i Materialize(...) før udsendelse, så læserværdier bages ind, og de læsere, de kom fra, fjernes. En værdi, der kan evalueres, reduceres til sit resultat, og de kort, der kun opbyggede den, fjernes; dynamiske parametre beholder kæden.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for {SNBT}-output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "Viser navngivning som sit eget mærkattrin efter læser- og materialisatortrin.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for visuelt output.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "Udsender én /give pr. variabelkort, eller fylder variabellagre med 45 pladser (9×5), hvor det sidste lager indeholder resten.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for {SNBT}-output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "Skriver hver kommando på én linje, eller opdeler {NBT} over indrykkede linjer.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for {SNBT}-output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "Hvor mange mellemrum hvert indlejringsniveau indrykkes med i læsevenligt layout.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for {SNBT}-output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "Beholder de variabel- og del-id'er, som indsætningen brugte, eller omnummererer dem fra det initiale variabel-id.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for {SNBT}-output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "Hvad et kort, der læser en del, som indsætningen ikke indeholder, gør: slår fejl eller fortsætter med en advarsel.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for {SNBT}-output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "Slå fejl eller advar, når inputtet har 2 kort med samme id og forskellige værdier.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for {SNBT}-output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "Frø til de {UUID#1}'er, der genereres for tekst-entitetsværdier. Det samme frø og entitets-id producerer altid den samme {UUID#2}, så summon-kommandoen og kortet forbliver synkroniserede.",
+            "tokens": {
+              "UUID#1": "UUID",
+              "UUID#2": "UUID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Gælder kun for {SNBT}-output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "Hvor mange ticks der skal simuleres fra tick 0. Forsinkelser sampler hver N ticks og beholder de seneste C samples.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Påvirker kun forsinkelser i det visuelle og {SNBT}-output.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

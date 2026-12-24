@@ -10,39 +10,9 @@ export class OPERATOR_OBJECT_ITEMSTACK_ISENCHANTED extends BaseOperator<
   static override internalName =
     "integrateddynamics:itemstack_enchanted" as const;
   static override numericID = 53;
-  static override nicknames = [
-    "enchanted",
-    "isEnchanted",
-    "itemstackEnchanted",
-    "itemstackIsEnchanted",
-    "ItemstackIsenchanted",
-    "is_enchanted",
-    "itemstack_enchanted",
-    "itemstack_is_enchanted",
-    "itemstack_isenchanted",
-  ];
   static override symbol = "enchanted";
   static override interactName = "itemstackIsEnchanted";
   static override operatorName = "enchanted" as const;
-  static override displayName = "Enchanted" as const;
-  static override fullDisplayName = "Item Enchanted" as const;
-  static override stringDisplayNames = [
-    "item enchanted",
-    "item Enchanted",
-    "Item enchanted",
-    "Item Enchanted",
-    "itemstack enchanted",
-    "itemstack Enchanted",
-    "Itemstack enchanted",
-    "Itemstack Enchanted",
-    "itemStack enchanted",
-    "itemStack Enchanted",
-    "ItemStack enchanted",
-    "ItemStack Enchanted",
-    "enchanted",
-    "Enchanted",
-  ];
-  static override tooltipInfo = "If the item is enchanted" as const;
 
   static override kind = "itemstack" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

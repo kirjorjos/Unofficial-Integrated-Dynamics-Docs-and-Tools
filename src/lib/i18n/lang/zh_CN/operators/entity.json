@@ -1,0 +1,2140 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "entity": {
+          "name": {
+            "rawString": "实体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "实体{format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "entity": {
+        "age": {
+          "displayName": {
+            "rawString": "实体年龄",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定实体的年龄.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["age", "entityAge", "EntityAge", "entity_age"],
+            "entries": {
+              "age": null,
+              "entityAge": null,
+              "EntityAge": null,
+              "entity_age": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity age", "实体年龄", "entity entity age"],
+            "entries": {
+              "entity age": null,
+              "实体年龄": {
+                "rawString": "实体年龄",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity age": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Age"],
+            "entries": {
+              "Entity": null,
+              "Age": null
+            }
+          }
+        },
+        "armorinventory": {
+          "displayName": {
+            "rawString": "盔甲栏",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体作为盔甲携带的物品列表",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "armorinventory",
+              "armorInventory",
+              "entityArmor",
+              "entityArmorinventory",
+              "entityArmorInventory",
+              "EntityArmorinventory",
+              "armor_inventory",
+              "entity_armor",
+              "entity_armor_inventory",
+              "entity_armorinventory"
+            ],
+            "entries": {
+              "armorinventory": null,
+              "armorInventory": null,
+              "entityArmor": null,
+              "entityArmorinventory": null,
+              "entityArmorInventory": null,
+              "EntityArmorinventory": null,
+              "armor_inventory": null,
+              "entity_armor": null,
+              "entity_armor_inventory": null,
+              "entity_armorinventory": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["armor inventory", "盔甲栏", "entity armor inventory"],
+            "entries": {
+              "armor inventory": null,
+              "盔甲栏": {
+                "rawString": "盔甲栏",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity armor inventory": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Armor"],
+            "entries": {
+              "Entity": null,
+              "Armor": null
+            }
+          }
+        },
+        "canbreed": {
+          "displayName": {
+            "rawString": "实体可以繁殖",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "如果指定实体已经准备好繁殖.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "canbreed",
+              "canBreed",
+              "entityCanbreed",
+              "entityCanBreed",
+              "EntityCanbreed",
+              "can_breed",
+              "entity_can_breed",
+              "entity_canbreed"
+            ],
+            "entries": {
+              "canbreed": null,
+              "canBreed": null,
+              "entityCanbreed": null,
+              "entityCanBreed": null,
+              "EntityCanbreed": null,
+              "can_breed": null,
+              "entity_can_breed": null,
+              "entity_canbreed": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity can breed",
+              "实体可以繁殖",
+              "entity entity can breed"
+            ],
+            "entries": {
+              "entity can breed": null,
+              "实体可以繁殖": {
+                "rawString": "实体可以繁殖",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity can breed": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Breedable"],
+            "entries": {
+              "Entity": null,
+              "Breedable": null
+            }
+          }
+        },
+        "canbreedwith": {
+          "displayName": {
+            "rawString": "实体可以用__喂养",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "canbreedwith",
+              "canBreedWith",
+              "entityCanbreedwith",
+              "entityCanBreedWith",
+              "EntityCanbreedwith",
+              "can_breed_with",
+              "entity_can_breed_with",
+              "entity_canbreedwith"
+            ],
+            "entries": {
+              "canbreedwith": null,
+              "canBreedWith": null,
+              "entityCanbreedwith": null,
+              "entityCanBreedWith": null,
+              "EntityCanbreedwith": null,
+              "can_breed_with": null,
+              "entity_can_breed_with": null,
+              "entity_canbreedwith": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity can breed with",
+              "实体可以用__喂养",
+              "entity entity can breed with"
+            ],
+            "entries": {
+              "entity can breed with": null,
+              "实体可以用__喂养": {
+                "rawString": "实体可以用__喂养",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity can breed with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item", "Breedable"],
+            "entries": {
+              "Entity": null,
+              "Item": null,
+              "Breedable": null
+            }
+          }
+        },
+        "deathsound": {
+          "displayName": {
+            "rawString": "实体死亡声",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定实体死亡的声音",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "deathsound",
+              "entityDeathsound",
+              "entityDeathSound",
+              "EntityDeathsound",
+              "entity_death_sound",
+              "entity_deathsound"
+            ],
+            "entries": {
+              "deathsound": null,
+              "entityDeathsound": null,
+              "entityDeathSound": null,
+              "EntityDeathsound": null,
+              "entity_death_sound": null,
+              "entity_deathsound": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity death sound",
+              "实体死亡声",
+              "entity entity death sound"
+            ],
+            "entries": {
+              "entity death sound": null,
+              "实体死亡声": {
+                "rawString": "实体死亡声",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity death sound": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Sound"],
+            "entries": {
+              "Entity": null,
+              "Sound": {
+                "rawString": "音乐",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityenergycapacity": {
+          "displayName": {
+            "rawString": "实体能量容量",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体可存储能量的上限.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityenergycapacity",
+              "entityEnergyCapacity",
+              "EntityEnergyCapacity",
+              "entityEntityenergycapacity",
+              "entity_energy_capacity",
+              "entity_entityenergycapacity"
+            ],
+            "entries": {
+              "entityenergycapacity": null,
+              "entityEnergyCapacity": null,
+              "EntityEnergyCapacity": null,
+              "entityEntityenergycapacity": null,
+              "entity_energy_capacity": null,
+              "entity_entityenergycapacity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity energy capacity",
+              "实体能量容量",
+              "entity entity energy capacity"
+            ],
+            "entries": {
+              "entity energy capacity": null,
+              "实体能量容量": {
+                "rawString": "实体能量容量",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity energy capacity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Capacity"],
+            "entries": {
+              "Entity": null,
+              "Capacity": {
+                "rawString": "容量",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityenergystored": {
+          "displayName": {
+            "rawString": "实体存储能量",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体中存储的能量.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEnergy",
+              "entityenergystored",
+              "entityEnergyStored",
+              "EntityEnergyStored",
+              "entityEntityenergystored",
+              "entity_energy",
+              "entity_energy_stored",
+              "entity_entityenergystored"
+            ],
+            "entries": {
+              "entityEnergy": null,
+              "entityenergystored": null,
+              "entityEnergyStored": null,
+              "EntityEnergyStored": null,
+              "entityEntityenergystored": null,
+              "entity_energy": null,
+              "entity_energy_stored": null,
+              "entity_entityenergystored": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity energy stored",
+              "实体存储能量",
+              "entity entity energy stored"
+            ],
+            "entries": {
+              "entity energy stored": null,
+              "实体存储能量": {
+                "rawString": "实体存储能量",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity energy stored": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Stored"],
+            "entries": {
+              "Entity": null,
+              "Stored": null
+            }
+          }
+        },
+        "entityfluids": {
+          "displayName": {
+            "rawString": "实体流体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体中包含的流体.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntityfluids",
+              "entityfluids",
+              "entityFluids",
+              "EntityFluids",
+              "entity_entityfluids",
+              "entity_fluids"
+            ],
+            "entries": {
+              "entityEntityfluids": null,
+              "entityfluids": null,
+              "entityFluids": null,
+              "EntityFluids": null,
+              "entity_entityfluids": null,
+              "entity_fluids": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity fluids", "实体流体", "entity entity fluids"],
+            "entries": {
+              "entity fluids": null,
+              "实体流体": {
+                "rawString": "实体流体",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity fluids": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Fluids"],
+            "entries": {
+              "Entity": null,
+              "Fluids": {
+                "rawString": "流体",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityitems": {
+          "displayName": {
+            "rawString": "实体所有物",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体中包含的物品.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntityitems",
+              "entityItemList",
+              "entityitems",
+              "entityItems",
+              "EntityItems",
+              "entity_entityitems",
+              "entity_item_list",
+              "entity_items"
+            ],
+            "entries": {
+              "entityEntityitems": null,
+              "entityItemList": null,
+              "entityitems": null,
+              "entityItems": null,
+              "EntityItems": null,
+              "entity_entityitems": null,
+              "entity_item_list": null,
+              "entity_items": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity items", "实体所有物", "entity entity items"],
+            "entries": {
+              "entity items": null,
+              "实体所有物": {
+                "rawString": "实体所有物",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity items": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Items"],
+            "entries": {
+              "Entity": null,
+              "Items": {
+                "rawString": "物品",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "entityitemtooltip": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "entityEntityitemtooltip",
+              "entityEntityItemTooltip",
+              "entityitemtooltip",
+              "itemEntityTooltip",
+              "itemstackEntityTooltip",
+              "ItemstackEntityTooltip",
+              "entity_entity_item_tooltip",
+              "entity_entityitemtooltip",
+              "item_entity_tooltip",
+              "itemstack_entity_tooltip"
+            ],
+            "entries": {
+              "entityEntityitemtooltip": null,
+              "entityEntityItemTooltip": null,
+              "entityitemtooltip": null,
+              "itemEntityTooltip": null,
+              "itemstackEntityTooltip": null,
+              "ItemstackEntityTooltip": null,
+              "entity_entity_item_tooltip": null,
+              "entity_entityitemtooltip": null,
+              "item_entity_tooltip": null,
+              "itemstack_entity_tooltip": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity tooltip", "entity entity tooltip"],
+            "entries": {
+              "entity tooltip": null,
+              "entity entity tooltip": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item", "Tooltip"],
+            "entries": {
+              "Entity": null,
+              "Item": null,
+              "Tooltip": null
+            }
+          }
+        },
+        "entitytype": {
+          "displayName": {
+            "rawString": "实体种类",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体种类的名称.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityEntitytype",
+              "entitytype",
+              "entityType",
+              "EntityType",
+              "entity_entitytype",
+              "entity_type"
+            ],
+            "entries": {
+              "entityEntitytype": null,
+              "entitytype": null,
+              "entityType": null,
+              "EntityType": null,
+              "entity_entitytype": null,
+              "entity_type": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity type", "实体种类", "entity entity type"],
+            "entries": {
+              "entity type": null,
+              "实体种类": {
+                "rawString": "实体种类",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity type": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Type"],
+            "entries": {
+              "Entity": null,
+              "Type": null
+            }
+          }
+        },
+        "hasguiopen": {
+          "displayName": {
+            "rawString": "{GUI}是否打开",
+            "tokens": {
+              "GUI": "GUI"
+            },
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定玩家是否开着{GUI}",
+            "tokens": {
+              "GUI": "GUI"
+            },
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHasguiopen",
+              "entityHasGuiOpen",
+              "hasguiopen",
+              "hasGuiOpen",
+              "playerHasGuiOpen",
+              "PlayerHasguiopen",
+              "entity_has_gui_open",
+              "entity_hasguiopen",
+              "has_gui_open",
+              "player_has_gui_open",
+              "player_hasguiopen"
+            ],
+            "entries": {
+              "entityHasguiopen": null,
+              "entityHasGuiOpen": null,
+              "hasguiopen": null,
+              "hasGuiOpen": null,
+              "playerHasGuiOpen": null,
+              "PlayerHasguiopen": null,
+              "entity_has_gui_open": null,
+              "entity_hasguiopen": null,
+              "has_gui_open": null,
+              "player_has_gui_open": null,
+              "player_hasguiopen": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["has gui open", "gui是否打开", "entity has gui open"],
+            "entries": {
+              "has gui open": null,
+              "gui是否打开": {
+                "rawString": "{gui}是否打开",
+                "tokens": {
+                  "gui": "gui"
+                },
+                "method": "upstream"
+              },
+              "entity has gui open": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Has GUI"],
+            "entries": {
+              "Entity": null,
+              "Has GUI": null
+            }
+          }
+        },
+        "health": {
+          "displayName": {
+            "rawString": "生命值",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体生命值",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHealth",
+              "EntityHealth",
+              "entityHealthValue",
+              "health",
+              "entity_health",
+              "entity_health_value",
+              "hp"
+            ],
+            "entries": {
+              "entityHealth": null,
+              "EntityHealth": null,
+              "entityHealthValue": null,
+              "health": null,
+              "entity_health": null,
+              "entity_health_value": null,
+              "hp": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["health", "生命值", "entity health"],
+            "entries": {
+              "health": null,
+              "生命值": {
+                "rawString": "生命值",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity health": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Health"],
+            "entries": {
+              "Entity": null,
+              "Health": {
+                "rawString": "生命值",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "height": {
+          "displayName": {
+            "rawString": "高度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体高度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHeight",
+              "EntityHeight",
+              "height",
+              "entity_height"
+            ],
+            "entries": {
+              "entityHeight": null,
+              "EntityHeight": null,
+              "height": null,
+              "entity_height": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["height", "高度", "entity height"],
+            "entries": {
+              "height": null,
+              "高度": {
+                "rawString": "高度",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity height": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Height"],
+            "entries": {
+              "Entity": null,
+              "Height": {
+                "rawString": "高度",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "helditem": {
+          "displayName": {
+            "rawString": "手持物品",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体正手持的物品",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHelditem",
+              "entityHeldItem",
+              "entityHeldItemMain",
+              "EntityHelditemMain",
+              "helditem",
+              "heldItemMain",
+              "entity_held_item",
+              "entity_held_item_main",
+              "entity_helditem",
+              "entity_helditem_main",
+              "held_item_1",
+              "held_item_main"
+            ],
+            "entries": {
+              "entityHelditem": null,
+              "entityHeldItem": null,
+              "entityHeldItemMain": null,
+              "EntityHelditemMain": null,
+              "helditem": null,
+              "heldItemMain": null,
+              "entity_held_item": null,
+              "entity_held_item_main": null,
+              "entity_helditem": null,
+              "entity_helditem_main": null,
+              "held_item_1": null,
+              "held_item_main": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "held item mainhand",
+              "手持物品",
+              "held itemstack mainhand",
+              "entity held item mainhand",
+              "entity held itemstack mainhand"
+            ],
+            "entries": {
+              "held item mainhand": null,
+              "手持物品": {
+                "rawString": "手持物品",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "held itemstack mainhand": null,
+              "entity held item mainhand": null,
+              "entity held itemstack mainhand": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Main Hand"],
+            "entries": {
+              "Entity": null,
+              "Main Hand": null
+            }
+          }
+        },
+        "helditemoffhand": {
+          "displayName": {
+            "rawString": "次要手持物品",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "entityHeldItemOff",
+              "EntityHelditemOff",
+              "entityHelditemoffhand",
+              "entityHeldItemOffHand",
+              "heldItemOff",
+              "helditemoffhand",
+              "entity_held_item_off",
+              "entity_held_item_off_hand",
+              "entity_helditem_off",
+              "entity_helditemoffhand",
+              "held_item_2",
+              "held_item_off"
+            ],
+            "entries": {
+              "entityHeldItemOff": null,
+              "EntityHelditemOff": null,
+              "entityHelditemoffhand": null,
+              "entityHeldItemOffHand": null,
+              "heldItemOff": null,
+              "helditemoffhand": null,
+              "entity_held_item_off": null,
+              "entity_held_item_off_hand": null,
+              "entity_helditem_off": null,
+              "entity_helditemoffhand": null,
+              "held_item_2": null,
+              "held_item_off": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "held item offhand",
+              "次要手持物品",
+              "held itemstack offhand",
+              "entity held item offhand",
+              "entity held itemstack offhand"
+            ],
+            "entries": {
+              "held item offhand": null,
+              "次要手持物品": {
+                "rawString": "次要手持物品",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "held itemstack offhand": null,
+              "entity held item offhand": null,
+              "entity held itemstack offhand": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Off Hand"],
+            "entries": {
+              "Entity": null,
+              "Off Hand": null
+            }
+          }
+        },
+        "hurtsound": {
+          "displayName": {
+            "rawString": "实体受伤声",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定实体受伤的声音",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityHurtsound",
+              "entityHurtSound",
+              "EntityHurtsound",
+              "hurtsound",
+              "entity_hurt_sound",
+              "entity_hurtsound"
+            ],
+            "entries": {
+              "entityHurtsound": null,
+              "entityHurtSound": null,
+              "EntityHurtsound": null,
+              "hurtsound": null,
+              "entity_hurt_sound": null,
+              "entity_hurtsound": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity hurt sound",
+              "实体受伤声",
+              "entity entity hurt sound"
+            ],
+            "entries": {
+              "entity hurt sound": null,
+              "实体受伤声": {
+                "rawString": "实体受伤声",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity hurt sound": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Hurt Sound"],
+            "entries": {
+              "Entity": null,
+              "Hurt Sound": null
+            }
+          }
+        },
+        "inventory": {
+          "displayName": {
+            "rawString": "玩家物品栏",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "玩家携带的物品列表",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityInventory",
+              "entityInventoryContents",
+              "EntityInventoryContents",
+              "entity_inventory",
+              "entity_inventory_contents"
+            ],
+            "entries": {
+              "entityInventory": null,
+              "entityInventoryContents": null,
+              "EntityInventoryContents": null,
+              "entity_inventory": null,
+              "entity_inventory_contents": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "player inventory",
+              "玩家物品栏",
+              "entity player inventory"
+            ],
+            "entries": {
+              "player inventory": null,
+              "玩家物品栏": {
+                "rawString": "玩家物品栏",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity player inventory": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Inventory"],
+            "entries": {
+              "Entity": null,
+              "Inventory": {
+                "rawString": "物品栏",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "isanimal": {
+          "displayName": {
+            "rawString": "是否动物",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体是否为动物",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsanimal",
+              "entityIsAnimal",
+              "EntityIsanimal",
+              "isanimal",
+              "isAnimal",
+              "entity_is_animal",
+              "entity_isanimal",
+              "is_animal"
+            ],
+            "entries": {
+              "entityIsanimal": null,
+              "entityIsAnimal": null,
+              "EntityIsanimal": null,
+              "isanimal": null,
+              "isAnimal": null,
+              "entity_is_animal": null,
+              "entity_isanimal": null,
+              "is_animal": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is animal", "是否动物", "entity is animal"],
+            "entries": {
+              "is animal": null,
+              "是否动物": {
+                "rawString": "是否动物",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is animal": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Animal"],
+            "entries": {
+              "Entity": null,
+              "Animal": null
+            }
+          }
+        },
+        "isburning": {
+          "displayName": {
+            "rawString": "是否燃烧",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体是否在燃烧",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsburning",
+              "entityIsBurning",
+              "EntityIsburning",
+              "isburning",
+              "isBurning",
+              "entity_is_burning",
+              "entity_isburning",
+              "is_burning"
+            ],
+            "entries": {
+              "entityIsburning": null,
+              "entityIsBurning": null,
+              "EntityIsburning": null,
+              "isburning": null,
+              "isBurning": null,
+              "entity_is_burning": null,
+              "entity_isburning": null,
+              "is_burning": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is burning", "是否燃烧", "entity is burning"],
+            "entries": {
+              "is burning": null,
+              "是否燃烧": {
+                "rawString": "是否燃烧",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is burning": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Burning"],
+            "entries": {
+              "Entity": null,
+              "Burning": null
+            }
+          }
+        },
+        "ischild": {
+          "displayName": {
+            "rawString": "实体是幼体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "如果指定实体是幼体.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIschild",
+              "entityIsChild",
+              "EntityIschild",
+              "ischild",
+              "isChild",
+              "entity_is_child",
+              "entity_ischild",
+              "is_child"
+            ],
+            "entries": {
+              "entityIschild": null,
+              "entityIsChild": null,
+              "EntityIschild": null,
+              "ischild": null,
+              "isChild": null,
+              "entity_is_child": null,
+              "entity_ischild": null,
+              "is_child": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is child",
+              "实体是幼体",
+              "entity entity is child"
+            ],
+            "entries": {
+              "entity is child": null,
+              "实体是幼体": {
+                "rawString": "实体是幼体",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity is child": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Child"],
+            "entries": {
+              "Entity": null,
+              "Child": null
+            }
+          }
+        },
+        "iscrouching": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "entityIscrouching",
+              "entityIsCrouching",
+              "EntityIscrouching",
+              "iscrouching",
+              "isCrouching",
+              "entity_is_crouching",
+              "entity_iscrouching",
+              "is_crouching"
+            ],
+            "entries": {
+              "entityIscrouching": null,
+              "entityIsCrouching": null,
+              "EntityIscrouching": null,
+              "iscrouching": null,
+              "isCrouching": null,
+              "entity_is_crouching": null,
+              "entity_iscrouching": null,
+              "is_crouching": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is crouching", "entity is crouching"],
+            "entries": {
+              "is crouching": null,
+              "entity is crouching": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Crouching"],
+            "entries": {
+              "Entity": null,
+              "Crouching": null
+            }
+          }
+        },
+        "iseating": {
+          "displayName": {
+            "rawString": "是否进食",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体是否在进食",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIseating",
+              "entityIsEating",
+              "EntityIseating",
+              "iseating",
+              "isEating",
+              "entity_is_eating",
+              "entity_iseating",
+              "is_eating"
+            ],
+            "entries": {
+              "entityIseating": null,
+              "entityIsEating": null,
+              "EntityIseating": null,
+              "iseating": null,
+              "isEating": null,
+              "entity_is_eating": null,
+              "entity_iseating": null,
+              "is_eating": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is eating", "是否进食", "entity is eating"],
+            "entries": {
+              "is eating": null,
+              "是否进食": {
+                "rawString": "是否进食",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is eating": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Eating"],
+            "entries": {
+              "Entity": null,
+              "Eating": null
+            }
+          }
+        },
+        "isinlove": {
+          "displayName": {
+            "rawString": "实体处于求爱模式",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "如果指定实体已经进入求爱模式并准备好繁殖.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsinlove",
+              "entityIsInLove",
+              "EntityIsinlove",
+              "isinlove",
+              "isInLove",
+              "entity_is_in_love",
+              "entity_isinlove",
+              "is_in_love"
+            ],
+            "entries": {
+              "entityIsinlove": null,
+              "entityIsInLove": null,
+              "EntityIsinlove": null,
+              "isinlove": null,
+              "isInLove": null,
+              "entity_is_in_love": null,
+              "entity_isinlove": null,
+              "is_in_love": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is in love",
+              "实体处于求爱模式",
+              "entity entity is in love"
+            ],
+            "entries": {
+              "entity is in love": null,
+              "实体处于求爱模式": {
+                "rawString": "实体处于求爱模式",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity is in love": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "In Love"],
+            "entries": {
+              "Entity": null,
+              "In Love": null
+            }
+          }
+        },
+        "isitem": {
+          "displayName": {
+            "rawString": "是否掉落物",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体是否为掉落物",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsitem",
+              "entityIsItem",
+              "EntityIsitem",
+              "isitem",
+              "isItem",
+              "entity_is_item",
+              "entity_isitem",
+              "is_item"
+            ],
+            "entries": {
+              "entityIsitem": null,
+              "entityIsItem": null,
+              "EntityIsitem": null,
+              "isitem": null,
+              "isItem": null,
+              "entity_is_item": null,
+              "entity_isitem": null,
+              "is_item": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "is item",
+              "是否掉落物",
+              "is itemstack",
+              "entity is item",
+              "entity is itemstack"
+            ],
+            "entries": {
+              "is item": null,
+              "是否掉落物": {
+                "rawString": "是否掉落物",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "is itemstack": null,
+              "entity is item": null,
+              "entity is itemstack": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item"],
+            "entries": {
+              "Entity": null,
+              "Item": null
+            }
+          }
+        },
+        "isminecart": {
+          "displayName": {
+            "rawString": "是否矿车",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体是否为矿车",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsminecart",
+              "entityIsMinecart",
+              "EntityIsminecart",
+              "isminecart",
+              "isMinecart",
+              "entity_is_minecart",
+              "entity_isminecart",
+              "is_minecart"
+            ],
+            "entries": {
+              "entityIsminecart": null,
+              "entityIsMinecart": null,
+              "EntityIsminecart": null,
+              "isminecart": null,
+              "isMinecart": null,
+              "entity_is_minecart": null,
+              "entity_isminecart": null,
+              "is_minecart": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is minecart", "是否矿车", "entity is minecart"],
+            "entries": {
+              "is minecart": null,
+              "是否矿车": {
+                "rawString": "是否矿车",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is minecart": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Is Minecart"],
+            "entries": {
+              "Entity": null,
+              "Is Minecart": {
+                "rawString": "是否矿车",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "ismob": {
+          "displayName": {
+            "rawString": "是否怪物",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体是否为怪物",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsmob",
+              "entityIsMob",
+              "EntityIsmob",
+              "ismob",
+              "isMob",
+              "entity_is_mob",
+              "entity_ismob",
+              "is_mob"
+            ],
+            "entries": {
+              "entityIsmob": null,
+              "entityIsMob": null,
+              "EntityIsmob": null,
+              "ismob": null,
+              "isMob": null,
+              "entity_is_mob": null,
+              "entity_ismob": null,
+              "is_mob": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is mob", "是否怪物", "entity is mob"],
+            "entries": {
+              "is mob": null,
+              "是否怪物": {
+                "rawString": "是否怪物",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is mob": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mob"],
+            "entries": {
+              "Entity": null,
+              "Mob": null
+            }
+          }
+        },
+        "isplayer": {
+          "displayName": {
+            "rawString": "是否玩家",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体是否为玩家",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsplayer",
+              "entityIsPlayer",
+              "EntityIsplayer",
+              "isplayer",
+              "isPlayer",
+              "entity_is_player",
+              "entity_isplayer",
+              "is_player"
+            ],
+            "entries": {
+              "entityIsplayer": null,
+              "entityIsPlayer": null,
+              "EntityIsplayer": null,
+              "isplayer": null,
+              "isPlayer": null,
+              "entity_is_player": null,
+              "entity_isplayer": null,
+              "is_player": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is player", "是否玩家", "entity is player"],
+            "entries": {
+              "is player": null,
+              "是否玩家": {
+                "rawString": "是否玩家",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is player": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Player"],
+            "entries": {
+              "Entity": null,
+              "Player": null
+            }
+          }
+        },
+        "isshearable": {
+          "displayName": {
+            "rawString": "实体可以被使用剪刀",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "如果指定实体可以被使用剪刀",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIsshearable",
+              "entityIsShearable",
+              "EntityIsshearable",
+              "entity_is_shearable",
+              "entity_isshearable"
+            ],
+            "entries": {
+              "entityIsshearable": null,
+              "entityIsShearable": null,
+              "EntityIsshearable": null,
+              "entity_is_shearable": null,
+              "entity_isshearable": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity is shearable",
+              "实体可以被使用剪刀",
+              "entity entity is shearable"
+            ],
+            "entries": {
+              "entity is shearable": null,
+              "实体可以被使用剪刀": {
+                "rawString": "实体可以被使用剪刀",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity entity is shearable": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Shearable"],
+            "entries": {
+              "Entity": null,
+              "Shearable": null
+            }
+          }
+        },
+        "iswet": {
+          "displayName": {
+            "rawString": "是否在水中",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体是否在水中",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityIswet",
+              "entityIsWet",
+              "EntityIswet",
+              "iswet",
+              "isWet",
+              "entity_is_wet",
+              "entity_iswet",
+              "is_wet"
+            ],
+            "entries": {
+              "entityIswet": null,
+              "entityIsWet": null,
+              "EntityIswet": null,
+              "iswet": null,
+              "isWet": null,
+              "entity_is_wet": null,
+              "entity_iswet": null,
+              "is_wet": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is wet", "是否在水中", "entity is wet"],
+            "entries": {
+              "is wet": null,
+              "是否在水中": {
+                "rawString": "是否在水中",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity is wet": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Wet"],
+            "entries": {
+              "Entity": null,
+              "Wet": null
+            }
+          }
+        },
+        "item": {
+          "displayName": {
+            "rawString": "对应物品",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "掉落物对应物品",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityItem",
+              "entityItemstack",
+              "entityItemStack",
+              "EntityItemstack",
+              "item",
+              "entity_item",
+              "entity_item_stack",
+              "entity_itemstack"
+            ],
+            "entries": {
+              "entityItem": null,
+              "entityItemstack": null,
+              "entityItemStack": null,
+              "EntityItemstack": null,
+              "item": null,
+              "entity_item": null,
+              "entity_item_stack": null,
+              "entity_itemstack": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity item", "entity itemstack"],
+            "entries": {
+              "entity item": null,
+              "entity itemstack": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Item"],
+            "entries": {
+              "Entity": null,
+              "Item": null
+            }
+          }
+        },
+        "itemframecontents": {
+          "displayName": {
+            "rawString": "物品展示框内容",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定物品展示框的内容",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityItemframecontents",
+              "entityItemFrameContents",
+              "itemframecontents",
+              "itemframeContents",
+              "itemFrameContents",
+              "ItemframeContents",
+              "entity_item_frame_contents",
+              "entity_itemframecontents",
+              "item_frame_contents",
+              "itemframe_contents"
+            ],
+            "entries": {
+              "entityItemframecontents": null,
+              "entityItemFrameContents": null,
+              "itemframecontents": null,
+              "itemframeContents": null,
+              "itemFrameContents": null,
+              "ItemframeContents": null,
+              "entity_item_frame_contents": null,
+              "entity_itemframecontents": null,
+              "item_frame_contents": null,
+              "itemframe_contents": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity item frame contents",
+              "entity itemstack frame contents",
+              "item frame contents",
+              "物品展示框内容",
+              "itemstack frame contents"
+            ],
+            "entries": {
+              "entity item frame contents": null,
+              "entity itemstack frame contents": null,
+              "item frame contents": null,
+              "物品展示框内容": {
+                "rawString": "物品展示框内容",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack frame contents": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item Frame", "Contents"],
+            "entries": {
+              "Item Frame": {
+                "rawString": "物品展示框",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Contents": null
+            }
+          }
+        },
+        "itemframerotation": {
+          "displayName": {
+            "rawString": "物品展示框物品选择",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定物品展示框内物品的旋转情况",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityItemframerotation",
+              "entityItemFrameRotation",
+              "itemframerotation",
+              "itemframeRotation",
+              "itemFrameRotation",
+              "ItemframeRotation",
+              "entity_item_frame_rotation",
+              "entity_itemframerotation",
+              "item_frame_rotation",
+              "itemframe_rotation"
+            ],
+            "entries": {
+              "entityItemframerotation": null,
+              "entityItemFrameRotation": null,
+              "itemframerotation": null,
+              "itemframeRotation": null,
+              "itemFrameRotation": null,
+              "ItemframeRotation": null,
+              "entity_item_frame_rotation": null,
+              "entity_itemframerotation": null,
+              "item_frame_rotation": null,
+              "itemframe_rotation": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "entity item frame rotation",
+              "entity itemstack frame rotation",
+              "item frame rotation",
+              "itemstack frame rotation"
+            ],
+            "entries": {
+              "entity item frame rotation": null,
+              "entity itemstack frame rotation": null,
+              "item frame rotation": null,
+              "itemstack frame rotation": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item Frame", "Rotation"],
+            "entries": {
+              "Item Frame": {
+                "rawString": "物品展示框",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Rotation": null
+            }
+          }
+        },
+        "mod": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "所给实体对应的mod",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityMod",
+              "EntityMod",
+              "entityModName",
+              "entity_mod",
+              "entity_mod_name"
+            ],
+            "entries": {
+              "entityMod": null,
+              "EntityMod": null,
+              "entityModName": null,
+              "entity_mod": null,
+              "entity_mod_name": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity mod"],
+            "entries": {
+              "entity mod": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mod"],
+            "entries": {
+              "Entity": null,
+              "Mod": null
+            }
+          }
+        },
+        "mounted": {
+          "displayName": {
+            "rawString": "骑行实体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "骑在实体上的实体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityMounted",
+              "EntityMounted",
+              "entitysMounted",
+              "mounted",
+              "entity_mounted",
+              "entitys_mounted"
+            ],
+            "entries": {
+              "entityMounted": null,
+              "EntityMounted": null,
+              "entitysMounted": null,
+              "mounted": null,
+              "entity_mounted": null,
+              "entitys_mounted": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "mounted entities",
+              "骑行实体",
+              "entity mounted entities"
+            ],
+            "entries": {
+              "mounted entities": null,
+              "骑行实体": {
+                "rawString": "骑行实体",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity mounted entities": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Mounted"],
+            "entries": {
+              "Entity": null,
+              "Mounted": null
+            }
+          }
+        },
+        "nbt": {
+          "displayName": {
+            "rawString": "实体{NBT}标签",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "获取指定实体的{NBT}标签.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityNbt",
+              "entityNBT",
+              "EntityNbt",
+              "entity_n_b_t",
+              "entity_nbt"
+            ],
+            "entries": {
+              "entityNbt": null,
+              "entityNBT": null,
+              "EntityNbt": null,
+              "entity_n_b_t": null,
+              "entity_nbt": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["entity nbt", "实体nbt标签", "entity entity nbt"],
+            "entries": {
+              "entity nbt": null,
+              "实体nbt标签": {
+                "rawString": "实体{nbt}标签",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "upstream"
+              },
+              "entity entity nbt": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "NBT"],
+            "entries": {
+              "Entity": null,
+              "NBT": {
+                "rawString": "{NBT}标签",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "targetblock": {
+          "displayName": {
+            "rawString": "目标方块",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体正在看的方块",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityTargetblock",
+              "entityTargetBlock",
+              "playerTargetBlock",
+              "PlayerTargetblock",
+              "targetblock",
+              "entity_target_block",
+              "entity_targetblock",
+              "player_target_block",
+              "player_targetblock"
+            ],
+            "entries": {
+              "entityTargetblock": null,
+              "entityTargetBlock": null,
+              "playerTargetBlock": null,
+              "PlayerTargetblock": null,
+              "targetblock": null,
+              "entity_target_block": null,
+              "entity_targetblock": null,
+              "player_target_block": null,
+              "player_targetblock": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["target block", "目标方块", "entity target block"],
+            "entries": {
+              "target block": null,
+              "目标方块": {
+                "rawString": "目标方块",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity target block": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Target"],
+            "entries": {
+              "Entity": null,
+              "Target": null
+            }
+          }
+        },
+        "targetentity": {
+          "displayName": {
+            "rawString": "目标实体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体正在看的实体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "entityTargetentity",
+              "entityTargetEntity",
+              "EntityTargetentity",
+              "playerTargetEntity",
+              "targetentity",
+              "entity_target_entity",
+              "entity_targetentity",
+              "player_target_entity"
+            ],
+            "entries": {
+              "entityTargetentity": null,
+              "entityTargetEntity": null,
+              "EntityTargetentity": null,
+              "playerTargetEntity": null,
+              "targetentity": null,
+              "entity_target_entity": null,
+              "entity_targetentity": null,
+              "player_target_entity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["target entity", "目标实体", "entity target entity"],
+            "entries": {
+              "target entity": null,
+              "目标实体": {
+                "rawString": "目标实体",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity target entity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Target"],
+            "entries": {
+              "Entity": null,
+              "Target": null
+            }
+          }
+        },
+        "width": {
+          "displayName": {
+            "rawString": "宽度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "实体宽度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["entityWidth", "EntityWidth", "width", "entity_width"],
+            "entries": {
+              "entityWidth": null,
+              "EntityWidth": null,
+              "width": null,
+              "entity_width": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["width", "宽度", "entity width"],
+            "entries": {
+              "width": null,
+              "宽度": {
+                "rawString": "宽度",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "entity width": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Entity", "Width"],
+            "entries": {
+              "Entity": null,
+              "Width": {
+                "rawString": "宽度",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

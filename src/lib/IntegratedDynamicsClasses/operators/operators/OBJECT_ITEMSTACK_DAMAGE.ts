@@ -9,34 +9,9 @@ export class OPERATOR_OBJECT_ITEMSTACK_DAMAGE extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:itemstack_damage" as const;
   static override numericID = 50;
-  static override nicknames = [
-    "damage",
-    "itemstackDamage",
-    "ItemstackDamage",
-    "itemstack_damage",
-  ];
   static override symbol = "damage";
   static override interactName = "itemstackDamage";
   static override operatorName = "damage" as const;
-  static override displayName = "Damage" as const;
-  static override fullDisplayName = "Item Damage" as const;
-  static override stringDisplayNames = [
-    "item damage",
-    "item Damage",
-    "Item damage",
-    "Item Damage",
-    "itemstack damage",
-    "itemstack Damage",
-    "Itemstack damage",
-    "Itemstack Damage",
-    "itemStack damage",
-    "itemStack Damage",
-    "ItemStack damage",
-    "ItemStack Damage",
-    "damage",
-    "Damage",
-  ];
-  static override tooltipInfo = "The current item damage" as const;
 
   static override kind = "itemstack" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

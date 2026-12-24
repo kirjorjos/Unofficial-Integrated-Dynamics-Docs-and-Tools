@@ -10,31 +10,10 @@ export class OPERATOR_RELATIONAL_EQUALS extends BaseOperator<
   static override internalName =
     "integrateddynamics:relational_equals" as const;
   static override numericID = 72;
-  static override nicknames = [
-    "anyEquals",
-    "eq",
-    "equals",
-    "equal",
-    "relationalEquals",
-    "any_equals",
-    "relational_equals",
-    "==",
-  ];
   static override symbol = "==";
 
   static override interactName = "anyEquals";
   static override operatorName = "equals" as const;
-  static override displayName = "Equals" as const;
-  static override fullDisplayName = "Relational Equals" as const;
-  static override stringDisplayNames = [
-    "equals",
-    "Equals",
-    "relational equals",
-    "relational Equals",
-    "Relational equals",
-    "Relational Equals",
-  ];
-  static override tooltipInfo = "Type one and two must be equal." as const;
 
   static override kind = "relational" as const;
   static override renderPattern = "INFIX" as const;

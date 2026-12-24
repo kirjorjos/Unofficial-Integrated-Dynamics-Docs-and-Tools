@@ -13,7 +13,7 @@ import {
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { iError } from "lib/IntegratedDynamicsClasses/typeWrappers/iError";
 import { ASTtoOperator } from "lib/transformers/Operator";
-import { INTERNAL_BUG_MESSAGE } from "lib/transformers/parseErrors";
+import { internalBugMessage } from "lib/transformers/parseErrors";
 import {
   setLastInternalBugDetail,
   setLastInternalBugStep,
@@ -22,6 +22,12 @@ import {
   BaseOperator,
   type LogicProgrammerRenderPatternKey,
 } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
+import { getAspectStrings } from "lib/i18n/aspects";
+import {
+  getOperatorStringsForClass,
+  operatorFallbackLabel,
+} from "lib/i18n/operators";
+import { localizeUi } from "lib/i18n/ui";
 import {
   getExpandedVarName,
   resetExpandedVarCounter,
@@ -57,10 +63,9 @@ type OperatorClassLike = {
   new (normalizeSignature?: boolean): BaseOperator<any, any>;
   internalName?: string;
   operatorName?: string;
+  stringsKey?: string;
   interactName?: string;
-  displayName?: string;
-  fullDisplayName?: string;
-  tooltipInfo?: string;
+  kind?: string;
   symbol?: string;
   renderPattern?: LogicProgrammerRenderPatternKey;
 };
@@ -129,18 +134,25 @@ export type PatternBox = {
   canvas: { left: number; top: number; width: number; height: number } | null;
 };
 
-const VARIABLE_CARD_NAME = "Variable Card";
-const VARIABLE_CARD_ID_TEMPLATE = "§e§oVariable ID: §r§o%s";
+const VARIABLE_CARD_NAME_KEY = "ui.common.visual.variableCard";
+const VARIABLE_CARD_ID_TEMPLATE_KEY = "ui.common.visual.variableIdLine";
 const VARIABLE_CARD_INFO_KEY = "item.integrateddynamics.variable.info";
 const SHIFT_HELD_TOOLTIP_INFO = tooltipInfo as Record<string, string>;
-const VALUE_TYPE_NAME_TEMPLATE = "§eType: §r%s";
-const VALUE_TEMPLATE = "§e§oValue: §r%s";
-const ASPECT_NAME_TEMPLATE = "§eAspect: §r%s";
-const PART_ID_TEMPLATE = "§ePart ID: §r%s";
-const PROXY_ID_TEMPLATE = "§eProxy ID: §r%s";
-const OPERATOR_SIGNATURE_TEMPLATE = "§eSignature: §r%s";
-const EXPECTED_INPUT_TYPE_TEMPLATE = "§eExpected Type: %s";
-const EXPECTED_OUTPUT_TYPE_TEMPLATE = "§eExpected Output: %s";
+const VALUE_TYPE_NAME_TEMPLATE_KEY = "ui.common.visual.typeLine";
+const VALUE_TEMPLATE_KEY = "ui.common.visual.valueLine";
+const ASPECT_NAME_TEMPLATE_KEY = "ui.common.visual.aspectLine";
+const PART_ID_TEMPLATE_KEY = "ui.common.visual.partIdLine";
+const PROXY_ID_TEMPLATE_KEY = "ui.common.visual.proxyIdLine";
+const OPERATOR_NAME_TEMPLATE_KEY = "ui.common.visual.operatorLine";
+const OPERATOR_CATEGORY_TEMPLATE_KEY = "ui.common.visual.categoryLine";
+const OPERATOR_INPUT_TYPE_TEMPLATE_KEY = "ui.common.visual.inputTypeLine";
+const OPERATOR_OUTPUT_TYPE_TEMPLATE_KEY = "ui.common.visual.outputTypeLine";
+const OPERATOR_VARIABLE_IDS_TEMPLATE_KEY = "ui.common.visual.variableIdsLine";
+const OPERATOR_SIGNATURE_TEMPLATE_KEY = "ui.common.visual.signatureLine";
+const EXPECTED_INPUT_TYPE_TEMPLATE_KEY =
+  "ui.common.visual.expectedTypeLinePlain";
+const EXPECTED_OUTPUT_TYPE_TEMPLATE_KEY =
+  "ui.common.visual.expectedOutputLinePlain";
 
 const runtimeErrors = new WeakMap<
   TypeAST.AST,
@@ -168,10 +180,16 @@ export const getOperatorDisplay = (opName: TypeOperatorKey) => {
     opName as keyof typeof operatorRegistry
   ] as unknown as OperatorClassLike | undefined;
 
+  const strings = operatorClass
+    ? getOperatorStringsForClass(operatorClass)
+    : undefined;
+
   return {
-    title: operatorClass?.interactName ?? opName,
+    title:
+      strings?.displayName ||
+      (operatorClass ? operatorFallbackLabel(operatorClass) : opName),
     searchLabel: operatorClass?.operatorName ?? "Filter",
-    panelLabel: operatorClass?.fullDisplayName ?? opName,
+    panelLabel: strings?.fullDisplayName || opName,
     symbol: operatorClass?.symbol ?? opName,
     renderPattern: operatorClass?.renderPattern ?? "NONE",
   };
@@ -181,7 +199,7 @@ export const getVirtualOperatorDisplay = (
   key: "apply" | "pipe" | "pipe2" | "flip"
 ) => {
   const displayNames: Record<typeof key, string> = {
-    apply: "Apply",
+    apply: localizeUi("ui.common.visual.apply"),
     pipe: "Virtual Piped",
     pipe2: "Virtual Piped 2",
     flip: "Virtual Flipped",
@@ -252,7 +270,7 @@ export const getOperatorTooltipMeta = (
     symbol: operator.symbol,
     inputTypes,
     outputType: signature.getOutput(-1).getRootType(),
-    tooltipInfo: operatorClass.tooltipInfo,
+    tooltipInfo: operator.tooltipInfo,
     fullName: operator.getFullDisplayName(),
   };
 };
@@ -660,8 +678,8 @@ export const getMaterializerResultCard = (
   const typeMeta = getValueTypeMetaForAst(typeName as TypeAST.AST["type"]);
 
   const lines = [
-    formatTemplate(
-      VALUE_TYPE_NAME_TEMPLATE,
+    localizeUi(
+      VALUE_TYPE_NAME_TEMPLATE_KEY,
       `${typeMeta.altColorCode ?? typeMeta.colorCode}${typeMeta.label}`
     ),
   ];
@@ -669,15 +687,15 @@ export const getMaterializerResultCard = (
   if (node && isOperator) {
     const valueText = (panelLines[0] ?? "").replace(/\s*::\s*$/, "");
     if (signature) {
-      lines.push(formatTemplate(OPERATOR_SIGNATURE_TEMPLATE, signature));
+      lines.push(localizeUi(OPERATOR_SIGNATURE_TEMPLATE_KEY, signature));
     }
-    lines.push(formatTemplate(VALUE_TEMPLATE, valueText));
+    lines.push(localizeUi(VALUE_TEMPLATE_KEY, valueText));
   } else if (node) {
     const panelValue = (panelLines[0] ?? "").replace(/\s*::\s*$/, "");
     const valueText = MATERIALIZER_OPERATOR_LIKE_TYPES.has(valueType)
       ? panelValue || getCompactValueTextForAst(node)
       : getCompactValueTextForAst(node);
-    lines.push(formatTemplate(VALUE_TEMPLATE, valueText));
+    lines.push(localizeUi(VALUE_TEMPLATE_KEY, valueText));
   }
 
   lines.push(...getBaseTooltipLines(variableId));
@@ -703,11 +721,11 @@ export const buildProxyCardTooltip = (input: {
   return {
     title: getCardTitle(input.labeller ? "" : (input.name ?? "")),
     lines: [
-      formatTemplate(
-        PROXY_ID_TEMPLATE,
+      localizeUi(
+        PROXY_ID_TEMPLATE_KEY,
         proxyId === undefined ? "" : `${proxyId}`
       ),
-      formatTemplate(VARIABLE_CARD_ID_TEMPLATE, `${input.variableId}`),
+      localizeUi(VARIABLE_CARD_ID_TEMPLATE_KEY, `${input.variableId}`),
       ...getTooltipInfoLines(VARIABLE_CARD_INFO_KEY),
     ],
   };
@@ -752,11 +770,11 @@ export const getDelayResultCard = (
   const typeLabel = elementType ? `List<${elementType}>` : "List";
   const typeMeta = getValueTypeMeta("List");
   const lines = [
-    formatTemplate(
-      VALUE_TYPE_NAME_TEMPLATE,
+    localizeUi(
+      VALUE_TYPE_NAME_TEMPLATE_KEY,
       `${typeMeta.altColorCode ?? typeMeta.colorCode}${typeLabel}`
     ),
-    formatTemplate(VALUE_TEMPLATE, getDelayHistoryText(step)),
+    localizeUi(VALUE_TEMPLATE_KEY, getDelayHistoryText(step)),
   ];
   if (step.delayError) {
     lines.push(`§c${step.delayError}`);
@@ -969,7 +987,7 @@ export const getCumulativeStepError = (
     setLastInternalBugStep(
       nativeErrors[0]!.variableId - (steps[0]?.variableId ?? 0) + 1
     );
-    return INTERNAL_BUG_MESSAGE;
+    return internalBugMessage();
   }
 
   return undefined;
@@ -996,12 +1014,7 @@ export const getDisplayPanelAlignment = (_sourceType: string): string => {
 
 export const getCardTitle = (name: string): string => {
   const trimmed = name.trim();
-  return trimmed ? `§o${trimmed}` : VARIABLE_CARD_NAME;
-};
-
-const formatTemplate = (template: string, ...values: string[]): string => {
-  let currentIndex = 0;
-  return template.replace(/%s/g, () => values[currentIndex++] ?? "");
+  return trimmed ? `§o${trimmed}` : localizeUi(VARIABLE_CARD_NAME_KEY);
 };
 
 const getTooltipInfoLines = (infoKey?: string): string[] => {
@@ -1012,7 +1025,7 @@ const getTooltipInfoLines = (infoKey?: string): string[] => {
 
 export const getBaseTooltipLines = (variableId: number): string[] => {
   return [
-    formatTemplate(VARIABLE_CARD_ID_TEMPLATE, `${variableId}`),
+    localizeUi(VARIABLE_CARD_ID_TEMPLATE_KEY, `${variableId}`),
     ...getTooltipInfoLines(VARIABLE_CARD_INFO_KEY),
   ];
 };
@@ -1040,24 +1053,24 @@ export const buildValueCardTooltip = (
 ): TooltipData => {
   const typeMeta = getValueTypeMetaForAst(step.sourceType);
   const lines = [
-    formatTemplate(
-      VALUE_TYPE_NAME_TEMPLATE,
+    localizeUi(
+      VALUE_TYPE_NAME_TEMPLATE_KEY,
       `${typeMeta.altColorCode ?? typeMeta.colorCode}${typeMeta.label}`
     ),
   ];
 
   if (step.sourceType === "Operator" && step.detail) {
     lines.push(
-      formatTemplate(
-        OPERATOR_SIGNATURE_TEMPLATE,
+      localizeUi(
+        OPERATOR_SIGNATURE_TEMPLATE_KEY,
         getOperatorValueSignatureText(step.detail as TypeOperatorKey)
       )
     );
   }
 
   lines.push(
-    formatTemplate(
-      VALUE_TEMPLATE,
+    localizeUi(
+      VALUE_TEMPLATE_KEY,
       getCompactValueTextForAst(
         step.node ?? ({ type: step.sourceType } as TypeAST.AST)
       )
@@ -1081,30 +1094,30 @@ export const buildAspectCardTooltip = (input: {
   const lines: string[] = [];
 
   if (input.aspectName) {
-    lines.push(formatTemplate(ASPECT_NAME_TEMPLATE, input.aspectName));
+    lines.push(localizeUi(ASPECT_NAME_TEMPLATE_KEY, input.aspectName));
   }
 
   lines.push(
-    formatTemplate(
-      VALUE_TYPE_NAME_TEMPLATE,
+    localizeUi(
+      VALUE_TYPE_NAME_TEMPLATE_KEY,
       `${typeMeta.altColorCode ?? typeMeta.colorCode}${typeMeta.label}`
     )
   );
 
   if (input.partId !== undefined && input.partId !== "") {
-    lines.push(formatTemplate(PART_ID_TEMPLATE, `${input.partId}`));
+    lines.push(localizeUi(PART_ID_TEMPLATE_KEY, `${input.partId}`));
   }
 
   if (input.variableId !== undefined) {
     lines.push(
-      formatTemplate(VARIABLE_CARD_ID_TEMPLATE, `${input.variableId}`)
+      localizeUi(VARIABLE_CARD_ID_TEMPLATE_KEY, `${input.variableId}`)
     );
   }
 
   lines.push(...getTooltipInfoLines(VARIABLE_CARD_INFO_KEY));
 
   return {
-    title: VARIABLE_CARD_NAME,
+    title: localizeUi(VARIABLE_CARD_NAME_KEY),
     lines,
   };
 };
@@ -1257,21 +1270,28 @@ export const buildOperatorCardTooltip = (
         }
 
         const lines = [
-          `§eOperator: §r${displayName} (${symbol})`,
-          `§eCategory: §r${categoryName}`,
+          localizeUi(OPERATOR_NAME_TEMPLATE_KEY, displayName, symbol),
+          localizeUi(OPERATOR_CATEGORY_TEMPLATE_KEY, categoryName),
           ...resolvedInputTypes.map((inputType, index) => {
             const inputMeta = getValueTypeMeta(inputType);
-            return `§eInput Type ${index + 1}: §r${inputMeta.altColorCode ?? inputMeta.colorCode}${inputMeta.label}`;
+            return localizeUi(
+              OPERATOR_INPUT_TYPE_TEMPLATE_KEY,
+              `${index + 1}`,
+              `${inputMeta.altColorCode ?? inputMeta.colorCode}${inputMeta.label}`
+            );
           }),
-          `§eOutput Type: §r${
-            getValueTypeMeta(resolvedOutputType).altColorCode ??
-            getValueTypeMeta(resolvedOutputType).colorCode
-          }${getValueTypeMeta(resolvedOutputType).label}`,
-          formatTemplate(
-            "§eVariable IDs: §r§o{%s}",
-            step.inputs
+          localizeUi(
+            OPERATOR_OUTPUT_TYPE_TEMPLATE_KEY,
+            `${
+              getValueTypeMeta(resolvedOutputType).altColorCode ??
+              getValueTypeMeta(resolvedOutputType).colorCode
+            }${getValueTypeMeta(resolvedOutputType).label}`
+          ),
+          localizeUi(
+            OPERATOR_VARIABLE_IDS_TEMPLATE_KEY,
+            `{${step.inputs
               .map((input) => `${input.name}:${input.variableId}`)
-              .join(",")
+              .join(",")}}`
           ),
           ...getBaseTooltipLines(variableId),
         ];
@@ -1290,19 +1310,33 @@ export const buildOperatorCardTooltip = (
         if (flattened?.operator.type === "Operator") {
           const baseMeta = getOperatorTooltipMeta(flattened.operator.opName);
           const lines = [
-            `§eOperator: §r${baseMeta.displayName} (${baseMeta.symbol})`,
-            `§eCategory: §r${baseMeta.categoryName}`,
+            localizeUi(
+              OPERATOR_NAME_TEMPLATE_KEY,
+              baseMeta.displayName,
+              baseMeta.symbol
+            ),
+            localizeUi(OPERATOR_CATEGORY_TEMPLATE_KEY, baseMeta.categoryName),
             ...baseMeta.inputTypes.map((inputType, index) => {
               const inputMeta = getValueTypeMeta(inputType);
-              return `§eInput Type ${index + 1}: §r${inputMeta.altColorCode ?? inputMeta.colorCode}${inputMeta.label}`;
+              return localizeUi(
+                OPERATOR_INPUT_TYPE_TEMPLATE_KEY,
+                `${index + 1}`,
+                `${inputMeta.altColorCode ?? inputMeta.colorCode}${inputMeta.label}`
+              );
             }),
-            `§eOutput Type: §r${
-              getValueTypeMeta(baseMeta.outputType).altColorCode ??
-              getValueTypeMeta(baseMeta.outputType).colorCode
-            }${getValueTypeMeta(baseMeta.outputType).label}`,
-            `§eVariable IDs: §r§o{${step.inputs
-              .map((input) => `${input.name}:${input.variableId}`)
-              .join(",")}}`,
+            localizeUi(
+              OPERATOR_OUTPUT_TYPE_TEMPLATE_KEY,
+              `${
+                getValueTypeMeta(baseMeta.outputType).altColorCode ??
+                getValueTypeMeta(baseMeta.outputType).colorCode
+              }${getValueTypeMeta(baseMeta.outputType).label}`
+            ),
+            localizeUi(
+              OPERATOR_VARIABLE_IDS_TEMPLATE_KEY,
+              `{${step.inputs
+                .map((input) => `${input.name}:${input.variableId}`)
+                .join(",")}}`
+            ),
             ...getBaseTooltipLines(variableId),
           ];
           return {
@@ -1316,19 +1350,32 @@ export const buildOperatorCardTooltip = (
 
   const operatorMeta = getOperatorTooltipMeta(operatorKey);
   const lines = [
-    `§eOperator: §r${operatorMeta.displayName} (${operatorMeta.symbol})`,
-    `§eCategory: §r${operatorMeta.categoryName}`,
+    localizeUi(
+      OPERATOR_NAME_TEMPLATE_KEY,
+      operatorMeta.displayName,
+      operatorMeta.symbol
+    ),
+    localizeUi(OPERATOR_CATEGORY_TEMPLATE_KEY, operatorMeta.categoryName),
     ...operatorMeta.inputTypes.map((inputType, index) => {
       const inputMeta = getValueTypeMeta(inputType);
-      return `§eInput Type ${index + 1}: §r${inputMeta.altColorCode ?? inputMeta.colorCode}${inputMeta.label}`;
+      return localizeUi(
+        OPERATOR_INPUT_TYPE_TEMPLATE_KEY,
+        `${index + 1}`,
+        `${inputMeta.altColorCode ?? inputMeta.colorCode}${inputMeta.label}`
+      );
     }),
-    `§eOutput Type: §r${
-      getValueTypeMeta(operatorMeta.outputType).altColorCode ??
-      getValueTypeMeta(operatorMeta.outputType).colorCode
-    }${getValueTypeMeta(operatorMeta.outputType).label}`,
-    formatTemplate(
-      "§eVariable IDs: §r§o{%s}",
-      step.inputs.map((input) => `${input.name}:${input.variableId}`).join(",")
+    localizeUi(
+      OPERATOR_OUTPUT_TYPE_TEMPLATE_KEY,
+      `${
+        getValueTypeMeta(operatorMeta.outputType).altColorCode ??
+        getValueTypeMeta(operatorMeta.outputType).colorCode
+      }${getValueTypeMeta(operatorMeta.outputType).label}`
+    ),
+    localizeUi(
+      OPERATOR_VARIABLE_IDS_TEMPLATE_KEY,
+      `{${step.inputs
+        .map((input) => `${input.name}:${input.variableId}`)
+        .join(",")}}`
     ),
     ...getBaseTooltipLines(variableId),
   ];
@@ -1378,7 +1425,10 @@ export const buildStepTooltip = (
       : undefined;
 
     return buildAspectCardTooltip({
-      aspectName: aspect?.fullDisplayName ?? step.node.value.aspect,
+      aspectName: readerClass
+        ? getAspectStrings(readerClass.shortName, step.node.value.aspect)
+            .fullDisplayName
+        : step.node.value.aspect,
       typeName: aspect?.outputType ?? getReaderOutputType(step.node),
       partId,
       variableId,
@@ -1395,10 +1445,10 @@ export const buildStepTooltip = (
 export const getExpectedInputTooltip = (typeName: string): TooltipData => {
   const typeMeta = getValueTypeMeta(typeName);
   return {
-    title: "Expected Input",
+    title: localizeUi("ui.common.visual.expectedInput"),
     lines: [
-      formatTemplate(
-        EXPECTED_INPUT_TYPE_TEMPLATE,
+      localizeUi(
+        EXPECTED_INPUT_TYPE_TEMPLATE_KEY,
         `${typeMeta.altColorCode ?? typeMeta.colorCode}${typeMeta.label}`
       ),
     ],
@@ -1408,10 +1458,10 @@ export const getExpectedInputTooltip = (typeName: string): TooltipData => {
 export const getExpectedOutputTooltip = (typeName: string): TooltipData => {
   const typeMeta = getValueTypeMeta(typeName);
   return {
-    title: "Expected Output",
+    title: localizeUi("ui.common.visual.expectedOutput"),
     lines: [
-      formatTemplate(
-        EXPECTED_OUTPUT_TYPE_TEMPLATE,
+      localizeUi(
+        EXPECTED_OUTPUT_TYPE_TEMPLATE_KEY,
         `${typeMeta.altColorCode ?? typeMeta.colorCode}${typeMeta.label}`
       ),
     ],
@@ -2005,9 +2055,9 @@ export const generateVisualSteps = (
         };
         result.push({
           id: `${stepId}-labeller`,
-          title: "Labeller",
-          searchLabel: "Labeller",
-          panelLabel: "Labeller",
+          title: localizeUi("ui.common.visual.labeller"),
+          searchLabel: localizeUi("ui.common.visual.labeller"),
+          panelLabel: localizeUi("ui.common.visual.labeller"),
           symbol: "L",
           kind: "labeller",
           sourceType: labellerCard.type,
@@ -2256,7 +2306,7 @@ export const generateVisualSteps = (
         let finalCard = register({
           title: "Materialize",
           searchLabel: "Materialize",
-          panelLabel: "Materializer",
+          panelLabel: localizeUi("ui.common.visual.materializer"),
           symbol: "M",
           kind: "value",
           sourceType: "Materialize",
@@ -2290,9 +2340,9 @@ export const generateVisualSteps = (
         const inputCard =
           ast.value === undefined ? undefined : visit(ast.value);
         return register({
-          title: "Proxy",
-          searchLabel: "Proxy",
-          panelLabel: "Proxy",
+          title: localizeUi("ui.common.visual.proxy"),
+          searchLabel: localizeUi("ui.common.visual.proxy"),
+          panelLabel: localizeUi("ui.common.visual.proxy"),
           symbol: "P",
           kind: "value",
           sourceType: ast.type,
@@ -2308,7 +2358,7 @@ export const generateVisualSteps = (
         return register({
           title: "Delay",
           searchLabel: "Delay",
-          panelLabel: "Delayer",
+          panelLabel: localizeUi("ui.common.visual.delayer"),
           symbol: "D",
           kind: "value",
           sourceType: ast.type,

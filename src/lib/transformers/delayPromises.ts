@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { astChildren } from "lib/transformers/astTraversal";
 import { StructuralParseError } from "lib/transformers/parseErrors";
 
@@ -115,10 +116,10 @@ export const brokenDelayPromise = (name: string): string =>
   `Delay(...) promises "${name}", but the input never defines it`;
 
 export const brokenPromise = (name: string): string =>
-  `"${name}" is promised, but the input never defines it`;
+  localize("message.error.parser.broken-promise", name);
 
 export const directSelfReferenceMessage = (name: string): string =>
-  `Delay "${name}" cannot take its own value directly; read it through a card instead, such as getOrDefault(${name}, ...)`;
+  localize("message.error.parser.direct-self-reference", name, name);
 
 export const delayPromiseNode = (name: string): TypeAST.Variable =>
   ({ type: "Variable", label: name, promise: true }) as TypeAST.Variable;

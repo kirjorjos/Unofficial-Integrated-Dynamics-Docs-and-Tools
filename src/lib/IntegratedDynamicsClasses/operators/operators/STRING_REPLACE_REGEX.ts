@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { iString } from "lib/IntegratedDynamicsClasses/typeWrappers/iString";
@@ -16,33 +17,9 @@ export class OPERATOR_STRING_REPLACE_REGEX extends BaseOperator<
   static override internalName =
     "integrateddynamics:string_replace_regex" as const;
   static override numericID = 169;
-  static override nicknames = [
-    "replaceRegex",
-    "stringReplaceRegex",
-    "replace_regex",
-    "string_replace_regex",
-  ];
   static override symbol = "replace_regex";
   static override interactName = "stringReplaceRegex";
   static override operatorName = "replace_regex" as const;
-  static override displayName = "Replace Regex" as const;
-  static override fullDisplayName = "String Replace Regex" as const;
-  static override stringDisplayNames = [
-    "replace regex",
-    "replace Regex",
-    "Replace regex",
-    "Replace Regex",
-    "string replace regex",
-    "string replace Regex",
-    "string Replace regex",
-    "string Replace Regex",
-    "String replace regex",
-    "String replace Regex",
-    "String Replace regex",
-    "String Replace Regex",
-  ];
-  static override tooltipInfo =
-    "Find all matches of the search pattern and replace them with the given string, in the given string." as const;
 
   static override kind = "string" as const;
   static override renderPattern = "PREFIX_3_LONG" as const;
@@ -89,7 +66,11 @@ export class OPERATOR_STRING_REPLACE_REGEX extends BaseOperator<
               .some((n) => n > groupCount && n !== 0);
 
             if (badRef) {
-              throw new iError("Invalid replacement group reference");
+              throw new iError(
+                localize(
+                  "message.error.values.invalid-replacement-group-reference"
+                )
+              );
             }
 
             replacement = sanitizeReplacement(replacement);

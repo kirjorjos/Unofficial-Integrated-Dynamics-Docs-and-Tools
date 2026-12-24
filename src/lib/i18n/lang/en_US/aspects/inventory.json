@@ -1,0 +1,514 @@
+{
+  "aspect": {
+    "inventory": {
+      "BOOLEAN_APPLICABLE": {
+        "displayName": {
+          "rawString": "{isInventory}",
+          "tokens": {
+            "isInventory": "isInventory"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Is Inventory",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If the target has an inventory",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "isInventory",
+            "inventoryApplicable",
+            "inventory_applicable",
+            "is_inventory"
+          ],
+          "entries": {
+            "isInventory": {
+              "rawString": "{isInventory}",
+              "tokens": {
+                "isInventory": "isInventory"
+              }
+            },
+            "inventoryApplicable": {
+              "rawString": "{inventoryApplicable}",
+              "tokens": {
+                "inventoryApplicable": "inventoryApplicable"
+              }
+            },
+            "inventory_applicable": {
+              "rawString": "{inventory_applicable}",
+              "tokens": {
+                "inventory_applicable": "inventory_applicable"
+              }
+            },
+            "is_inventory": {
+              "rawString": "{is_inventory}",
+              "tokens": {
+                "is_inventory": "is_inventory"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_EMPTY": {
+        "displayName": {
+          "rawString": "{inventoryEmpty}",
+          "tokens": {
+            "inventoryEmpty": "inventoryEmpty"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Inventory Empty",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If all slots are empty",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["inventoryEmpty", "inventory_empty", "empty", "isEmpty"],
+          "entries": {
+            "inventoryEmpty": {
+              "rawString": "{inventoryEmpty}",
+              "tokens": {
+                "inventoryEmpty": "inventoryEmpty"
+              }
+            },
+            "inventory_empty": {
+              "rawString": "{inventory_empty}",
+              "tokens": {
+                "inventory_empty": "inventory_empty"
+              }
+            },
+            "empty": {
+              "rawString": "empty",
+              "tokens": {}
+            },
+            "isEmpty": {
+              "rawString": "{isEmpty}",
+              "tokens": {
+                "isEmpty": "isEmpty"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_FULL": {
+        "displayName": {
+          "rawString": "{inventoryFull}",
+          "tokens": {
+            "inventoryFull": "inventoryFull"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Inventory Full",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If all slots have at least one item",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["inventoryFull", "inventory_full", "full", "isFull"],
+          "entries": {
+            "inventoryFull": {
+              "rawString": "{inventoryFull}",
+              "tokens": {
+                "inventoryFull": "inventoryFull"
+              }
+            },
+            "inventory_full": {
+              "rawString": "{inventory_full}",
+              "tokens": {
+                "inventory_full": "inventory_full"
+              }
+            },
+            "full": {
+              "rawString": "full",
+              "tokens": {}
+            },
+            "isFull": {
+              "rawString": "{isFull}",
+              "tokens": {
+                "isFull": "isFull"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONEMPTY": {
+        "displayName": {
+          "rawString": "{inventoryNotEmpty}",
+          "tokens": {
+            "inventoryNotEmpty": "inventoryNotEmpty"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Inventory Not Empty",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "If there is at least one item",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "inventoryNotEmpty",
+            "inventory_not_empty",
+            "nonEmpty",
+            "hasItems"
+          ],
+          "entries": {
+            "inventoryNotEmpty": {
+              "rawString": "{inventoryNotEmpty}",
+              "tokens": {
+                "inventoryNotEmpty": "inventoryNotEmpty"
+              }
+            },
+            "inventory_not_empty": {
+              "rawString": "{inventory_not_empty}",
+              "tokens": {
+                "inventory_not_empty": "inventory_not_empty"
+              }
+            },
+            "nonEmpty": {
+              "rawString": "{nonEmpty}",
+              "tokens": {
+                "nonEmpty": "nonEmpty"
+              }
+            },
+            "hasItems": {
+              "rawString": "{hasItems}",
+              "tokens": {
+                "hasItems": "hasItems"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_FILLRATIO": {
+        "displayName": {
+          "rawString": "{fillRatio}",
+          "tokens": {
+            "fillRatio": "fillRatio"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Fill Ratio",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The number of non-empty slots divided by the total number of slots",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "fillRatio",
+            "fill_ratio",
+            "inventoryFillRatio",
+            "inventory_fill_ratio"
+          ],
+          "entries": {
+            "fillRatio": {
+              "rawString": "{fillRatio}",
+              "tokens": {
+                "fillRatio": "fillRatio"
+              }
+            },
+            "fill_ratio": {
+              "rawString": "{fill_ratio}",
+              "tokens": {
+                "fill_ratio": "fill_ratio"
+              }
+            },
+            "inventoryFillRatio": {
+              "rawString": "{inventoryFillRatio}",
+              "tokens": {
+                "inventoryFillRatio": "inventoryFillRatio"
+              }
+            },
+            "inventory_fill_ratio": {
+              "rawString": "{inventory_fill_ratio}",
+              "tokens": {
+                "inventory_fill_ratio": "inventory_fill_ratio"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_COUNT": {
+        "displayName": {
+          "rawString": "{inventoryCount}",
+          "tokens": {
+            "inventoryCount": "inventoryCount"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Inventory Count",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "Get the total amount of items",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["inventoryCount", "inventory_count", "count", "itemCount"],
+          "entries": {
+            "inventoryCount": {
+              "rawString": "{inventoryCount}",
+              "tokens": {
+                "inventoryCount": "inventoryCount"
+              }
+            },
+            "inventory_count": {
+              "rawString": "{inventory_count}",
+              "tokens": {
+                "inventory_count": "inventory_count"
+              }
+            },
+            "count": {
+              "rawString": "count",
+              "tokens": {}
+            },
+            "itemCount": {
+              "rawString": "{itemCount}",
+              "tokens": {
+                "itemCount": "itemCount"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_SLOTS": {
+        "displayName": {
+          "rawString": "slots",
+          "tokens": {}
+        },
+        "fullDisplayName": {
+          "rawString": "Slots",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The number of slots in the inventory",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": ["slots", "inventorySlots", "inventory_slots", "slotCount"],
+          "entries": {
+            "slots": {
+              "rawString": "slots",
+              "tokens": {}
+            },
+            "inventorySlots": {
+              "rawString": "{inventorySlots}",
+              "tokens": {
+                "inventorySlots": "inventorySlots"
+              }
+            },
+            "inventory_slots": {
+              "rawString": "{inventory_slots}",
+              "tokens": {
+                "inventory_slots": "inventory_slots"
+              }
+            },
+            "slotCount": {
+              "rawString": "{slotCount}",
+              "tokens": {
+                "slotCount": "slotCount"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_SLOTSFILLED": {
+        "displayName": {
+          "rawString": "{slotsFilled}",
+          "tokens": {
+            "slotsFilled": "slotsFilled"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Slots Filled",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "The number of slots that have an item",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "slotsFilled",
+            "slots_filled",
+            "filledSlots",
+            "filled_slots"
+          ],
+          "entries": {
+            "slotsFilled": {
+              "rawString": "{slotsFilled}",
+              "tokens": {
+                "slotsFilled": "slotsFilled"
+              }
+            },
+            "slots_filled": {
+              "rawString": "{slots_filled}",
+              "tokens": {
+                "slots_filled": "slots_filled"
+              }
+            },
+            "filledSlots": {
+              "rawString": "{filledSlots}",
+              "tokens": {
+                "filledSlots": "filledSlots"
+              }
+            },
+            "filled_slots": {
+              "rawString": "{filled_slots}",
+              "tokens": {
+                "filled_slots": "filled_slots"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "LIST_ITEMSTACKS": {
+        "displayName": {
+          "rawString": "items",
+          "tokens": {}
+        },
+        "fullDisplayName": {
+          "rawString": "Items",
+          "tokens": {}
+        },
+        "tooltipInfo": {
+          "rawString": "Get a list of the items in the inventory",
+          "tokens": {}
+        },
+        "nicknames": {
+          "order": [
+            "items",
+            "itemStacks",
+            "inventoryItems",
+            "inventory_items",
+            "itemstacks",
+            "item_stacks"
+          ],
+          "entries": {
+            "items": {
+              "rawString": "items",
+              "tokens": {}
+            },
+            "itemStacks": {
+              "rawString": "{itemStacks}",
+              "tokens": {
+                "itemStacks": "itemStacks"
+              }
+            },
+            "inventoryItems": {
+              "rawString": "{inventoryItems}",
+              "tokens": {
+                "inventoryItems": "inventoryItems"
+              }
+            },
+            "inventory_items": {
+              "rawString": "{inventory_items}",
+              "tokens": {
+                "inventory_items": "inventory_items"
+              }
+            },
+            "itemstacks": {
+              "rawString": "itemstacks",
+              "tokens": {}
+            },
+            "item_stacks": {
+              "rawString": "{item_stacks}",
+              "tokens": {
+                "item_stacks": "item_stacks"
+              }
+            }
+          }
+        },
+        "settings": {}
+      },
+      "OBJECT_ITEM_STACK_SLOT": {
+        "displayName": {
+          "rawString": "{slotItem}",
+          "tokens": {
+            "slotItem": "slotItem"
+          }
+        },
+        "fullDisplayName": {
+          "rawString": "Slot Item",
+          "tokens": {}
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "slotItem",
+            "slot_item",
+            "itemStackSlot",
+            "item_stack_slot",
+            "inventorySlotItem",
+            "inventory_slot_item"
+          ],
+          "entries": {
+            "slotItem": {
+              "rawString": "{slotItem}",
+              "tokens": {
+                "slotItem": "slotItem"
+              }
+            },
+            "slot_item": {
+              "rawString": "{slot_item}",
+              "tokens": {
+                "slot_item": "slot_item"
+              }
+            },
+            "itemStackSlot": {
+              "rawString": "{itemStackSlot}",
+              "tokens": {
+                "itemStackSlot": "itemStackSlot"
+              }
+            },
+            "item_stack_slot": {
+              "rawString": "{item_stack_slot}",
+              "tokens": {
+                "item_stack_slot": "item_stack_slot"
+              }
+            },
+            "inventorySlotItem": {
+              "rawString": "{inventorySlotItem}",
+              "tokens": {
+                "inventorySlotItem": "inventorySlotItem"
+              }
+            },
+            "inventory_slot_item": {
+              "rawString": "{inventory_slot_item}",
+              "tokens": {
+                "inventory_slot_item": "inventory_slot_item"
+              }
+            }
+          }
+        },
+        "settings": {
+          "slotid": {
+            "displayName": {
+              "rawString": "Slot {ID}",
+              "tokens": {
+                "ID": "ID"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -9,36 +9,9 @@ export class OPERATOR_OBJECT_ENTITY_ISBURNING extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:entity_isburning" as const;
   static override numericID = 24;
-  static override nicknames = [
-    "entityIsburning",
-    "entityIsBurning",
-    "EntityIsburning",
-    "isburning",
-    "isBurning",
-    "entity_is_burning",
-    "entity_isburning",
-    "is_burning",
-  ];
   static override symbol = "is_burning";
   static override interactName = "entityIsBurning";
   static override operatorName = "isburning" as const;
-  static override displayName = "Is Burning" as const;
-  static override fullDisplayName = "Entity Is Burning" as const;
-  static override stringDisplayNames = [
-    "is burning",
-    "is Burning",
-    "Is burning",
-    "Is Burning",
-    "entity is burning",
-    "entity is Burning",
-    "entity Is burning",
-    "entity Is Burning",
-    "Entity is burning",
-    "Entity is Burning",
-    "Entity Is burning",
-    "Entity Is Burning",
-  ];
-  static override tooltipInfo = "If the entity is burning" as const;
 
   static override kind = "entity" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

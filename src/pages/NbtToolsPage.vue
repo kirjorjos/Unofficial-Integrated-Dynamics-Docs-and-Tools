@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { getActiveLocale, localize } from "lib/i18n";
+import { localizeDoc } from "lib/i18n/docs";
+import { localize as localizeMessage } from "lib/i18n/messages";
 import Tile from "../components/Tile.vue";
 import TileGrid from "../components/TileGrid.vue";
 import NbtTreeView from "../components/NbtTreeView.vue";
@@ -7,6 +10,7 @@ import LogicProgrammerVisualOutput from "../components/LogicProgrammerVisualOutp
 import NbtToolsGuide from "../components/NbtToolsGuide.vue";
 import { FULL_TILE_SPAN } from "pages-lib/tileLayout";
 import { compressWithInputState } from "lib/transformers/Compressed";
+import { getStringCodecForLocale } from "lib/transformers/stringCodec";
 import {
   buildCallString,
   buildExpandedSource,
@@ -26,11 +30,13 @@ import {
 import type { NbtGuideExampleLoad } from "lib/transformers/nbtToolsGuide";
 
 const NBT_PARAM = "nbt";
+const templateHintBefore = localizeDoc("docs.nbtTools.hints.templateBefore");
 const NBT_URL_WRITE_DELAY = 300;
+const currentStringCodec = () => getStringCodecForLocale(getActiveLocale());
 
 const readSnbtFromUrl = (): string => {
   const raw = new URL(window.location.href).searchParams.get(NBT_PARAM);
-  return raw === null ? "" : (decodeNbtPaste(raw) ?? "");
+  return raw === null ? "" : (decodeNbtPaste(raw, currentStringCodec()) ?? "");
 };
 
 const snbtInput = ref(readSnbtFromUrl());
@@ -66,7 +72,7 @@ const writeSnbtToUrl = (): void => {
     try {
       url.searchParams.set(
         NBT_PARAM,
-        encodeNbtPaste(blobs.value, snbtInput.value)
+        encodeNbtPaste(blobs.value, snbtInput.value, currentStringCodec())
       );
     } catch {
       return;
@@ -128,9 +134,7 @@ const expandAll = (): void => {
   if (!tree.value) return;
   if (
     countNodes(tree.value) > 5000 &&
-    !window.confirm(
-      "This blob is very large; expanding everything may be slow. Continue?"
-    )
+    !window.confirm(localize("ui.common.confirm.expandLarge"))
   ) {
     return;
   }
@@ -191,19 +195,21 @@ const addName = (): void => {
   const name = nameDraft.value.trim();
   const node = selectedNode.value;
   if (!node) {
-    nameError.value = "Select a key in the tree first.";
+    nameError.value = localizeMessage("message.error.snbt.nbt-select-key");
     return;
   }
   if (node.path === null) {
-    nameError.value = "This node cannot be addressed by a 1.19.2 path.";
+    nameError.value = localizeMessage(
+      "message.error.snbt.nbt-node-not-addressable"
+    );
     return;
   }
   if (!isValidSelectionName(name)) {
-    nameError.value = "Names must match [A-Za-z_][A-Za-z0-9_]*.";
+    nameError.value = localizeMessage("message.error.snbt.nbt-invalid-name");
     return;
   }
   if (namedEntries.value.some((entry) => entry.name === name)) {
-    nameError.value = `The name "${name}" is already used.`;
+    nameError.value = localizeMessage("message.error.snbt.nbt-name-used", name);
     return;
   }
   namedEntries.value = [
@@ -219,7 +225,7 @@ const renameName = (index: number, value: string, target: HTMLInputElement) => {
   const entry = namedEntries.value[index];
   if (!entry) return;
   if (!isValidSelectionName(name)) {
-    nameError.value = "Names must match [A-Za-z_][A-Za-z0-9_]*.";
+    nameError.value = localizeMessage("message.error.snbt.nbt-invalid-name");
     target.value = entry.name;
     return;
   }
@@ -228,7 +234,7 @@ const renameName = (index: number, value: string, target: HTMLInputElement) => {
       (other, otherIndex) => otherIndex !== index && other.name === name
     )
   ) {
-    nameError.value = `The name "${name}" is already used.`;
+    nameError.value = localizeMessage("message.error.snbt.nbt-name-used", name);
     target.value = entry.name;
     return;
   }
@@ -335,7 +341,7 @@ const pathResult = computed<GeneratedPath>(() => {
     return minimizeNamedPath(tree.value, namedNodes.value);
   }
   if (templateText.value.trim() === "") {
-    return { error: "Write a logic template, for example $a > 5." };
+    return { error: localizeMessage("message.error.snbt.nbt-template-empty") };
   }
   const result = substituteTemplate(templateText.value, nameToPath.value);
   return result.ok ? { path: result.path } : { error: result.error };
@@ -421,11 +427,13 @@ watch(
     }
     if (dropped.length > 0) {
       namedEntries.value = kept;
-      droppedNotice.value = `Dropped ${dropped.length} ${
+      droppedNotice.value = localize(
         dropped.length === 1
-          ? "name that no longer resolves"
-          : "names that no longer resolve"
-      }: ${dropped.join(", ")}`;
+          ? "message.error.snbt.nbt-dropped-one"
+          : "message.error.snbt.nbt-dropped-other",
+        dropped.length,
+        dropped.join(", ")
+      );
     } else {
       droppedNotice.value = "";
     }
@@ -475,11 +483,16 @@ const openInTransformer = (): void => {
   if (generatedPath.value === null) return;
   const ast = buildPreviewAst(operator.value, generatedPath.value);
   const rawText = buildExpandedSource(operator.value, generatedPath.value);
-  const code = compressWithInputState(ast, "visual", {
-    format: "expanded",
-    mode: "raw",
-    rawText,
-  });
+  const code = compressWithInputState(
+    ast,
+    "visual",
+    {
+      format: "expanded",
+      mode: "raw",
+      rawText,
+    },
+    currentStringCodec()
+  );
   const url = new URL(window.location.href);
   url.searchParams.set("code", code);
   url.searchParams.set("output", "visual");
@@ -494,15 +507,12 @@ const openInTransformer = (): void => {
       <Tile id="title" :span="FULL_TILE_SPAN">
         <div class="tile-title-block">
           <div class="tile-title-text">
-            <h2>NBT tools</h2>
-            <p>
-              Paste SNBT, format it like JSON.stringify(…, null, 2), click a key
-              to get the NBT path the 1.19.2 operators expect.
-            </p>
+            <h2>{{ localize("ui.nbtTools.title") }}</h2>
+            <p>{{ localize("ui.nbtTools.subtitle") }}</p>
           </div>
           <div class="tile-actions">
             <button type="button" class="tile-reset" @click="resetLayout">
-              Reset layout
+              {{ localize("ui.common.resetLayout") }}
             </button>
           </div>
         </div>
@@ -511,22 +521,22 @@ const openInTransformer = (): void => {
       <Tile id="input" :span="2">
         <NbtToolsGuide ref="guideRef" @load-example="loadGuideExample" />
         <label class="field">
-          <span>SNBT input</span>
+          <span>{{ localize("ui.nbtTools.snbtInput") }}</span>
           <textarea
             v-model="snbtInput"
             class="editor nbt-input"
             spellcheck="false"
-            aria-label="SNBT input"
-            placeholder="Paste SNBT, a /give, /setblock or data get command here…"
+            :aria-label="localize('ui.nbtTools.snbtInput')"
+            :placeholder="localize('ui.nbtTools.snbtPlaceholder')"
           />
         </label>
 
         <div v-if="blobs.length > 1" class="field nbt-blob-select">
-          <label for="nbt-blob">Blob</label>
+          <label for="nbt-blob">{{ localize("ui.nbtTools.blob") }}</label>
           <select
             id="nbt-blob"
             v-model.number="activeBlobIndex"
-            aria-label="Blob"
+            :aria-label="localize('ui.nbtTools.blob')"
           >
             <option v-for="blob in blobs" :key="blob.index" :value="blob.index">
               {{ blob.index + 1 }}: {{ blob.label }}
@@ -544,13 +554,13 @@ const openInTransformer = (): void => {
 
       <Tile id="tree" :span="2">
         <div class="nbt-tree-header">
-          <span>Formatted tree</span>
+          <span>{{ localize("ui.nbtTools.formattedTree") }}</span>
           <span class="tile-actions">
             <button type="button" :disabled="!tree" @click="expandAll">
-              Expand all
+              {{ localize("ui.common.expandAll") }}
             </button>
             <button type="button" :disabled="!tree" @click="collapseAll">
-              Collapse all
+              {{ localize("ui.common.collapseAll") }}
             </button>
           </span>
         </div>
@@ -563,33 +573,34 @@ const openInTransformer = (): void => {
             @select="selectNode"
           />
         </div>
-        <p v-else class="nbt-empty">Paste SNBT to see the formatted tree.</p>
+        <p v-else class="nbt-empty">{{ localize("ui.nbtTools.emptyTree") }}</p>
       </Tile>
 
       <Tile id="selection" :span="1">
         <div class="field">
-          <span>Selection</span>
+          <span>{{ localize("ui.nbtTools.selection") }}</span>
           <template v-if="selectedNode">
             <code class="nbt-path" data-testid="selected-path">{{
-              selectedPath ?? "not addressable"
+              selectedPath ?? localize("ui.nbtTools.notAddressable")
             }}</code>
             <p v-if="selectedIsArray" class="nbt-note">
-              Array elements are not addressable in 1.19.2; the array tag itself
-              is addressed as a whole.
+              {{ localize("ui.nbtTools.arrayNote") }}
             </p>
           </template>
-          <p v-else class="nbt-empty">Select a key in the tree.</p>
+          <p v-else class="nbt-empty">
+            {{ localize("ui.nbtTools.emptySelection") }}
+          </p>
         </div>
 
         <div class="field">
-          <label for="nbt-name">Name</label>
+          <label for="nbt-name">{{ localize("ui.nbtTools.name") }}</label>
           <div class="nbt-name-row">
             <input
               id="nbt-name"
               v-model="nameDraft"
               type="text"
-              placeholder="name"
-              aria-label="Selection name"
+              :placeholder="localize('ui.nbtTools.namePlaceholder')"
+              :aria-label="localize('ui.nbtTools.selectionNameAria')"
               :disabled="!selectedNode || selectedPath === null"
               @keydown.enter="addName"
             />
@@ -598,28 +609,30 @@ const openInTransformer = (): void => {
               :disabled="!selectedNode || selectedPath === null"
               @click="addName"
             >
-              Add
+              {{ localize("ui.common.add") }}
             </button>
           </div>
           <p v-if="nameError" class="nbt-error">{{ nameError }}</p>
         </div>
 
         <div class="field">
-          <span>Named paths</span>
+          <span>{{ localize("ui.nbtTools.namedPaths") }}</span>
           <ul v-if="namedEntries.length > 0" class="nbt-name-list">
             <li v-for="(entry, index) in namedEntries" :key="index">
               <input
                 :value="entry.name"
                 type="text"
-                aria-label="Path name"
+                :aria-label="localize('ui.nbtTools.pathNameAria')"
                 @change="onRenameInput(index, $event)"
               />
               <code data-testid="named-path">{{ nodeFor(entry)?.path }}</code>
-              <button type="button" @click="removeName(index)">Remove</button>
+              <button type="button" @click="removeName(index)">
+                {{ localize("ui.common.remove") }}
+              </button>
             </li>
           </ul>
           <p v-else class="nbt-empty">
-            Name one or more selections to build a path.
+            {{ localize("ui.nbtTools.emptyNamedPaths") }}
           </p>
           <p v-if="droppedNotice" class="nbt-note">{{ droppedNotice }}</p>
         </div>
@@ -629,15 +642,21 @@ const openInTransformer = (): void => {
             type="button"
             :disabled="!literalPath"
             data-testid="copy-path"
-            @click="copy(literalPath ?? '', 'Copied path.')"
+            @click="
+              copy(literalPath ?? '', localize('ui.common.status.copiedPath'))
+            "
           >
-            Copy path
+            {{ localize("ui.common.copyPath") }}
           </button>
         </div>
       </Tile>
 
       <Tile id="output" :span="2">
-        <div class="nbt-operator-row" role="radiogroup" aria-label="Operator">
+        <div
+          class="nbt-operator-row"
+          role="radiogroup"
+          :aria-label="localize('ui.nbtTools.operatorAria')"
+        >
           <label v-for="option in operatorOptions" :key="option.value">
             <input
               v-model="operator"
@@ -650,26 +669,31 @@ const openInTransformer = (): void => {
         </div>
 
         <div v-if="operator === 'test'" class="field">
-          <label for="nbt-template">Logic template</label>
+          <label for="nbt-template">{{
+            localize("ui.nbtTools.logicTemplate")
+          }}</label>
           <textarea
             id="nbt-template"
             :value="templateText"
             class="editor nbt-template"
             spellcheck="false"
-            aria-label="Logic template"
-            placeholder="$name > 5"
+            :aria-label="localize('ui.nbtTools.logicTemplate')"
+            :placeholder="localize('ui.nbtTools.templatePlaceholder')"
             @input="onTemplateInput"
           />
           <p class="nbt-note" data-testid="template-guide-hint">
-            Templates accept a path literal or <code>$name</code> placeholders;
-            <button
+            <template v-for="(span, index) in templateHintBefore" :key="index"
+              ><code v-if="span.code">{{ span.text }}</code
+              ><template v-else>{{ span.text }}</template></template
+            >{{ " "
+            }}<button
               type="button"
               class="nbt-guide-link"
               @click="openGuideSection('logic-templates')"
             >
-              see Logic templates
+              {{ localize("docs.nbtTools.hints.templateLink") }}
             </button>
-            in the guide above.
+            {{ localize("docs.nbtTools.hints.templateAfter") }}
           </p>
         </div>
 
@@ -678,7 +702,7 @@ const openInTransformer = (): void => {
         </p>
 
         <p v-if="previewIsStale" class="nbt-note" data-testid="stale-preview">
-          Showing the last valid preview.
+          {{ localize("ui.nbtTools.stalePreview") }}
         </p>
 
         <div v-if="previewAst" class="nbt-preview">
@@ -705,9 +729,9 @@ const openInTransformer = (): void => {
             type="button"
             :disabled="!logicText"
             data-testid="copy-logic"
-            @click="copy(logicText, 'Copied logic.')"
+            @click="copy(logicText, localize('ui.common.status.copiedLogic'))"
           >
-            Copy logic
+            {{ localize("ui.common.copyLogic") }}
           </button>
           <button
             type="button"
@@ -715,7 +739,7 @@ const openInTransformer = (): void => {
             data-testid="open-transformer"
             @click="openInTransformer"
           >
-            Open in transformer
+            {{ localize("ui.common.openInTransformer") }}
           </button>
         </div>
       </Tile>

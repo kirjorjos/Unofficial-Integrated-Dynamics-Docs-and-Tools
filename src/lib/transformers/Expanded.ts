@@ -1,6 +1,8 @@
+import { localize } from "lib/i18n/messages";
 import { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
 import { RegistryHub } from "lib/IntegratedDynamicsClasses/registries/registryHub";
 import { getReaderClassByTypeName } from "lib/IntegratedDynamicsClasses/readers/readerRegistry";
+import { getAspectStrings } from "lib/i18n/aspects";
 import { ASTToCodeLine, CodeLineToAST } from "lib/transformers/CodeLine";
 import {
   ASTToCondensed,
@@ -115,7 +117,10 @@ const parseLambdaParamText = (
   const trimmed = text.trim();
   if (trimmed.length === 0) {
     throw new StructuralParseError(
-      `Missing parameter name at position ${index + 1}`
+      localize(
+        "message.error.expanded.missing-parameter-name-at-position-s",
+        index + 1
+      )
     );
   }
   const colon = trimmed.indexOf(":");
@@ -124,12 +129,19 @@ const parseLambdaParamText = (
   const type = trimmed.slice(colon + 1).trim();
   if (name.length === 0) {
     throw new StructuralParseError(
-      `Missing parameter name at position ${index + 1}`
+      localize(
+        "message.error.expanded.missing-parameter-name-at-position-s",
+        index + 1
+      )
     );
   }
   if (type.length === 0) {
     throw new StructuralParseError(
-      `Missing type for parameter ${index + 1} ("${name}")`
+      localize(
+        "message.error.expanded.missing-type-for-parameter-s-s",
+        index + 1,
+        name
+      )
     );
   }
   return { name, type: parseParamType(type, name, index) };
@@ -162,7 +174,10 @@ const parseDefinitionVarName = (
   if (rest.startsWith("(")) {
     if (!rest.endsWith(")")) {
       throw new StructuralParseError(
-        `Expected ')' after the parameter list of "${name}"`
+        localize(
+          "message.error.expanded.expected-after-the-parameter-list-of-s",
+          name
+        )
       );
     }
     rest = rest.slice(1, -1);
@@ -576,7 +591,10 @@ const computeSignature = (
     }
     case "Operator": {
       const internalKey = operatorRegistry.operatorByNickname(node.opName);
-      if (!internalKey) throw new Error(`Unknown operator: ${node.opName}`);
+      if (!internalKey)
+        throw new Error(
+          localize("message.error.expanded.unknown-operator-s", node.opName)
+        );
       const opClass = operatorRegistry[internalKey];
       const op = new opClass();
       signature = wrapInOperator(op.getSignatureNode(), resolve);
@@ -738,7 +756,11 @@ const computeSignature = (
     case "NetworkCards": {
       const root = node.definitions[node.definitions.length - 1]?.node;
       if (!root)
-        throw new Error("NetworkCards must contain at least one definition");
+        throw new Error(
+          localize(
+            "message.error.expanded.networkcards-must-contain-at-least-one-definition"
+          )
+        );
       signature = computeSignature(root, scope, resolve, binders);
       break;
     }
@@ -794,7 +816,11 @@ const computeSignature = (
       const cards = getSourceCards(node);
       if (cards.length !== 1) {
         throw new Error(
-          `A ${node.type} is not a value - it holds ${cards.length} cards`
+          localize(
+            "message.error.expanded.a-s-is-not-a-value-it-holds-s-cards",
+            node.type,
+            cards.length
+          )
         );
       }
       signature = computeSignature(cards[0]!, scope, resolve, binders);
@@ -1125,7 +1151,9 @@ const getVarName = (node: TypeAST.AST): string => {
     case "Reader": {
       const readerClass = getReaderClassByTypeName(node.value.reader);
       const shortName = readerClass?.shortName ?? "reader";
-      const displayName = readerClass?.aspects[node.value.aspect]?.displayName;
+      const displayName = readerClass
+        ? getAspectStrings(readerClass.shortName, node.value.aspect).displayName
+        : undefined;
       let readable = displayName ?? "";
       if (
         readable &&
@@ -1760,7 +1788,11 @@ const assertKnownDeclaredType = (text: string): void => {
     )
   ) {
     throw new Error(
-      `Unknown declared type "${trimmed}". Valid types: ${DECLARED_TYPE_NAMES.join(", ")}`
+      localize(
+        "message.error.expanded.unknown-declared-type-s-valid-types-s",
+        trimmed,
+        DECLARED_TYPE_NAMES.join(", ")
+      )
     );
   }
 };
@@ -1813,7 +1845,12 @@ const tokenizeDeclaredType = (input: string): DeclaredTypeToken[] => {
       i += char === "→" ? 1 : 2;
       continue;
     }
-    throw new Error(`Unexpected character "${char}" in declared type`);
+    throw new Error(
+      localize(
+        "message.error.expanded.unexpected-character-s-in-declared-type",
+        char
+      )
+    );
   }
   return tokens;
 };
@@ -1845,7 +1882,9 @@ const parseDeclaredType = (input: string): DeclaredTypeNode => {
       const inner = parseArrow();
       const close = peek();
       if (!close || close.type !== "punctuation" || close.value !== ")") {
-        throw new Error("Expected ')' in declared type");
+        throw new Error(
+          localize("message.error.expanded.expected-in-declared-type")
+        );
       }
       next();
       return inner;
@@ -1856,7 +1895,9 @@ const parseDeclaredType = (input: string): DeclaredTypeNode => {
   const parseAtom = (): DeclaredTypeNode => {
     const nameToken = next();
     if (!nameToken || nameToken.type !== "id") {
-      throw new Error("Expected a type name in declared type");
+      throw new Error(
+        localize("message.error.expanded.expected-a-type-name-in-declared-type")
+      );
     }
     const name = nameToken.value;
 
@@ -1866,11 +1907,15 @@ const parseDeclaredType = (input: string): DeclaredTypeNode => {
         next();
         const inner = next();
         if (!inner || inner.type !== "id") {
-          throw new Error("Expected a type name inside Any<...>");
+          throw new Error(
+            localize("message.error.expanded.expected-a-type-name-inside-any")
+          );
         }
         const close = peek();
         if (!close || close.type !== "punctuation" || close.value !== ">") {
-          throw new Error("Expected '>' in declared type");
+          throw new Error(
+            localize("message.error.expanded.expected-in-declared-type-2")
+          );
         }
         next();
         return { kind: "anyVar", name: inner.value };
@@ -1882,7 +1927,10 @@ const parseDeclaredType = (input: string): DeclaredTypeNode => {
       const lt = peek();
       if (lt?.type === "punctuation" && lt.value === "<") {
         throw new Error(
-          `Type "${name}" is not a declared type; generic types must be written as Any<...>`
+          localize(
+            "message.error.expanded.type-s-is-not-a-declared-type-generic-types-must-be-",
+            name
+          )
         );
       }
       return { kind: "anyVar", name };
@@ -1900,7 +1948,9 @@ const parseDeclaredType = (input: string): DeclaredTypeNode => {
       }
       const close = peek();
       if (!close || close.type !== "punctuation" || close.value !== ">") {
-        throw new Error("Expected '>' in declared type");
+        throw new Error(
+          localize("message.error.expanded.expected-in-declared-type-2")
+        );
       }
       next();
       return { kind: "param", name, args };
@@ -1910,7 +1960,11 @@ const parseDeclaredType = (input: string): DeclaredTypeNode => {
 
   const result = parseArrow();
   if (pos !== tokens.length) {
-    throw new Error("Unexpected trailing characters in declared type");
+    throw new Error(
+      localize(
+        "message.error.expanded.unexpected-trailing-characters-in-declared-type"
+      )
+    );
   }
   return result;
 };
@@ -2000,7 +2054,10 @@ const assertNoNumericAtRefs = (node: TypeAST.AST): void => {
   const visit = (current: TypeAST.AST): void => {
     if (current.type === "Variable" && current.id !== undefined) {
       throw new Error(
-        `Expanded references use names, not numbers: "@${current.id}" is not allowed. Use @name to target a definition.`
+        localize(
+          "message.error.expanded.expanded-references-use-names-not-numbers-s-is-not-a",
+          current.id
+        )
       );
     }
     if (isSourceNode(current)) {
@@ -2154,7 +2211,7 @@ export const ExpandedToAST = (
   }
 
   if (processedLines.length === 0 && standaloneSignatures.length === 0)
-    throw new Error("Empty expanded input");
+    throw new Error(localize("message.error.expanded.empty-expanded-input"));
 
   type ExpandedEntry = {
     name: string;
@@ -2220,11 +2277,19 @@ export const ExpandedToAST = (
         (char, next) => char === "=" && next !== ">"
       );
       if (!lhs || restEqIdx === -1) {
-        throw new Error(`Invalid typed definition on line ${i + 1}: "${line}"`);
+        throw new Error(
+          localize(
+            "message.error.expanded.invalid-typed-definition-on-line-s-s",
+            i + 1,
+            line
+          )
+        );
       }
       const parsedLhs = parseDefinitionVarName(lhs, false);
       if (!parsedLhs.quoted && !getNicknameRegex().test(parsedLhs.name)) {
-        throw new Error(`Invalid variable name: "${lhs}"`);
+        throw new Error(
+          localize("message.error.expanded.invalid-variable-name-s", lhs)
+        );
       }
       declaredType = rest.substring(0, restEqIdx).trim();
       exprStr = rest.substring(restEqIdx + 1).trim();
@@ -2250,7 +2315,9 @@ export const ExpandedToAST = (
       }
 
       if (!varNameQuoted && !getNicknameRegex().test(varName)) {
-        throw new Error(`Invalid variable name: "${varName}"`);
+        throw new Error(
+          localize("message.error.expanded.invalid-variable-name-s", varName)
+        );
       }
       exprStr = applyLambdaParams(rhs, parsedVarName.params);
     } else {
@@ -2270,9 +2337,12 @@ export const ExpandedToAST = (
     } catch (e) {
       if (!(e instanceof StructuralParseError)) {
         throw new Error(
-          `Failed to parse line ${i + 1}: "${exprStr}"\n${
+          localize(
+            "message.error.expanded.failed-to-parse-line-s-s-s",
+            i + 1,
+            exprStr,
             e instanceof Error ? e.message : String(e)
-          }`
+          )
         );
       }
       try {
@@ -2283,9 +2353,12 @@ export const ExpandedToAST = (
       } catch (e2) {
         console.error(e);
         throw new Error(
-          `Failed to parse line ${i + 1}: "${exprStr}"\n${
+          localize(
+            "message.error.expanded.failed-to-parse-line-s-s-s",
+            i + 1,
+            exprStr,
             e2 instanceof Error ? e2.message : String(e2)
-          }`
+          )
         );
       }
     }
@@ -2301,7 +2374,10 @@ export const ExpandedToAST = (
 
     if (lineAST.type === "NetworkCards") {
       throw new Error(
-        `Line ${i + 1} contains semicolon-separated statements, which are only valid at the top level`
+        localize(
+          "message.error.expanded.line-s-contains-semicolon-separated-statements-which",
+          i + 1
+        )
       );
     }
 
@@ -2310,13 +2386,23 @@ export const ExpandedToAST = (
       const declared = parseDeclaredType(declaredType);
       if (declared.kind !== "fn" && hasDeclaredTypeVariable(declared)) {
         throw new Error(
-          `Line ${i + 1}: named type variables are only valid inside a signature; declare a concrete type for "${varName}"`
+          localize(
+            "message.error.expanded.line-s-named-type-variables-are-only-valid-inside-a-",
+            i + 1,
+            varName
+          )
         );
       }
       const signature = computeSignature(lineAST);
       if (!declaredMatchesComputed(declared, signature)) {
         throw new Error(
-          `Line ${i + 1}: variable "${varName}" is declared as type "${declaredType.trim()}" but the expression has type "${signature.getAst().type}"`
+          localize(
+            "message.error.expanded.line-s-variable-s-is-declared-as-type-s-but-the-expr",
+            i + 1,
+            varName,
+            declaredType.trim(),
+            signature.getAst().type
+          )
         );
       }
     }
@@ -2332,11 +2418,19 @@ export const ExpandedToAST = (
         if (priorUse) {
           if (!opts.allowDuplicateNames) {
             throw new Error(
-              `Variable "${varName}" is already used as an operator on line ${priorUse.firstLine + 1}; redefinition is only allowed if the new definition resolves to the same AST`
+              localize(
+                "message.error.expanded.variable-s-is-already-used-as-an-operator-on-line-s-",
+                varName,
+                priorUse.firstLine + 1
+              )
             );
           }
           warnings.push(
-            `Variable "${varName}" is already used as an operator on line ${priorUse.firstLine + 1}; the definition was dropped.`
+            localize(
+              "message.warning.expanded.variable-s-is-already-used-as-an-operator-on-line-s-",
+              varName,
+              priorUse.firstLine + 1
+            )
           );
           continue;
         }
@@ -2359,7 +2453,12 @@ export const ExpandedToAST = (
           )[0] ??
           getOpName(aliasKey);
         warnings.push(
-          `Variable "${varName}" shadows the operator ${operatorLabel(aliasKey)}. Output will use "${fallback}" for the operator.`
+          localize(
+            "message.warning.expanded.variable-s-shadows-the-operator-s-output-will-use-s-",
+            varName,
+            operatorLabel(aliasKey),
+            fallback
+          )
         );
       }
     }
@@ -2385,11 +2484,17 @@ export const ExpandedToAST = (
           if (isChainStep) continue;
           if (!opts.allowDuplicateNames) {
             throw new Error(
-              `Variable "${varName}" is already defined; redefinition is only allowed if the new definition resolves to the same AST`
+              localize(
+                "message.error.expanded.variable-s-is-already-defined-redefinition-is-only-a",
+                varName
+              )
             );
           }
           warnings.push(
-            `Variable "${varName}" was defined twice; the first definition was kept and the later one was dropped.`
+            localize(
+              "message.warning.expanded.variable-s-was-defined-twice-the-first-definition-wa",
+              varName
+            )
           );
         }
         continue;
@@ -2424,7 +2529,11 @@ export const ExpandedToAST = (
       const nicknameKey = operatorRegistry.operatorByNickname(sig.name);
       if (!nicknameKey) {
         throw new Error(
-          `Signature line ${sig.lineNum}: variable "${sig.name}" is not defined`
+          localize(
+            "message.error.expanded.signature-line-s-variable-s-is-not-defined",
+            sig.lineNum,
+            sig.name
+          )
         );
       }
       const opNode: TypeAST.AST = setOperatorSourceName(
@@ -2439,7 +2548,12 @@ export const ExpandedToAST = (
         )
       ) {
         throw new Error(
-          `Signature line ${sig.lineNum}: variable "${sig.name}" is declared as type "${sig.declared}" but the expression has a different signature`
+          localize(
+            "message.error.expanded.signature-line-s-variable-s-is-declared-as-type-s-bu",
+            sig.lineNum,
+            sig.name,
+            sig.declared
+          )
         );
       }
       declarations.push({
@@ -2469,7 +2583,12 @@ export const ExpandedToAST = (
         );
       if (!matchesStep) {
         throw new Error(
-          `Signature line ${sig.lineNum}: variable "${sig.name}" is declared as type "${sig.declared}" but the expression has a different signature`
+          localize(
+            "message.error.expanded.signature-line-s-variable-s-is-declared-as-type-s-bu",
+            sig.lineNum,
+            sig.name,
+            sig.declared
+          )
         );
       }
     }
@@ -2482,7 +2601,10 @@ export const ExpandedToAST = (
 
   const kept = entries;
 
-  if (kept.length === 0) throw new Error("Could not determine final AST");
+  if (kept.length === 0)
+    throw new Error(
+      localize("message.error.expanded.could-not-determine-final-ast")
+    );
 
   const names = kept.map((entry) => entry.name);
   const network = buildNetworkCards(
@@ -2536,9 +2658,15 @@ export const ExpandedToAST = (
     const usage = countOperatorUses(name);
     if (usage.count > 0) {
       warnings.push(
-        `Variable "${name}" is still used as an operator ${usage.count} time${
-          usage.count === 1 ? "" : "s"
-        }${usage.firstLine !== undefined ? `, first on line ${usage.firstLine}` : ""}.`
+        localize(
+          "message.warning.expanded.variable-s-is-still-used-as-an-operator-s-time-s-s",
+          name,
+          usage.count,
+          usage.count === 1 ? "" : "s",
+          usage.firstLine !== undefined
+            ? `, first on line ${usage.firstLine}`
+            : ""
+        )
       );
     }
   }

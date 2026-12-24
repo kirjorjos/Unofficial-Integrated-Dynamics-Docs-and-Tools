@@ -6,19 +6,9 @@ import { Integer } from "lib/JavaNumberClasses/Integer";
 export class OPERATOR_STRING_LENGTH extends BaseOperator<iString, Integer> {
   static override internalName = "integrateddynamics:string_length" as const;
   static override numericID = 79;
-  static override nicknames = ["stringLength", "string_length", "strlen"];
   static override symbol = "len";
   static override interactName = "stringLength";
   static override operatorName = "length" as const;
-  static override displayName = "Length" as const;
-  static override fullDisplayName = "String Length" as const;
-  static override stringDisplayNames = [
-    "string length",
-    "string Length",
-    "String length",
-    "String Length",
-  ];
-  static override tooltipInfo = "The length of the given String" as const;
 
   static override kind = "string" as const;
   static override renderPattern = "PREFIX_1" as const;

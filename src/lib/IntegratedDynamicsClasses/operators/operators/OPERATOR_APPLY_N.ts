@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { Operator } from "lib/IntegratedDynamicsClasses/operators/Operator";
@@ -10,33 +11,10 @@ export class OPERATOR_OPERATOR_APPLY_N extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:operator_apply_n" as const;
   static override numericID = 280;
-  static override nicknames = [
-    "applyn",
-    "applyN",
-    "operatorApplyN",
-    "apply_n",
-    "operator_apply_n",
-    "operatorApply_n",
-  ];
   static override symbol = "apply_n";
   static override interactName = "operatorApply_n";
   static override operatorName = "apply_n" as const;
-  static override displayName = "Apply N" as const;
-  static override fullDisplayName = "Operator Apply N" as const;
-  static override stringDisplayNames = [
-    "apply n",
-    "apply N",
-    "Apply n",
-    "Apply N",
-    "operator apply n",
-    "operator apply N",
-    "operator Apply n",
-    "operator Apply N",
-    "Operator apply n",
-    "Operator apply N",
-    "Operator Apply n",
-    "Operator Apply N",
-  ];
+
   static override kind = "operator" as const;
   static override renderPattern = "INFIX" as const;
   constructor(normalizeSignature = true) {
@@ -75,11 +53,15 @@ export class OPERATOR_OPERATOR_APPLY_N extends BaseOperator<
           for (const arg of args.valueOf()) {
             if (arg === undefined || arg === null) {
               throw new iError(
-                "applyn requires all arguments to be defined and non-null."
+                localize(
+                  "message.error.values.applyn-requires-all-arguments-to-be-defined-and-non-"
+                )
               );
             }
             if (!(result instanceof Operator)) {
-              throw new iError(`apply_n got too big a list`);
+              throw new iError(
+                localize("message.error.values.apply-n-got-too-big-a-list")
+              );
             }
             result = result.apply(arg);
           }

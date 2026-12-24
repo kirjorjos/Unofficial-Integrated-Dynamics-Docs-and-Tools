@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { iString } from "lib/IntegratedDynamicsClasses/typeWrappers/iString";
@@ -14,33 +15,9 @@ export class OPERATOR_STRING_REGEX_GROUP extends BaseOperator<
   static override internalName =
     "integrateddynamics:string_regex_group" as const;
   static override numericID = 159;
-  static override nicknames = [
-    "regexGroup",
-    "stringRegexGroup",
-    "regex_group",
-    "string_regex_group",
-  ];
   static override symbol = "regex_group";
   static override interactName = "stringRegexGroup";
   static override operatorName = "regex_group" as const;
-  static override displayName = "Regex Group" as const;
-  static override fullDisplayName = "String Regex Group" as const;
-  static override stringDisplayNames = [
-    "regex group",
-    "regex Group",
-    "Regex group",
-    "Regex Group",
-    "string regex group",
-    "string regex Group",
-    "string Regex group",
-    "string Regex Group",
-    "String regex group",
-    "String regex Group",
-    "String Regex group",
-    "String Regex Group",
-  ];
-  static override tooltipInfo =
-    "Search for the given regular expression and return in that match the group at the given index, in the given string." as const;
 
   static override kind = "string" as const;
   static override renderPattern = "PREFIX_3_LONG" as const;
@@ -75,7 +52,10 @@ export class OPERATOR_STRING_REGEX_GROUP extends BaseOperator<
           return (fullString: iString) => {
             if (groupIndex.toJSNumber() < 0)
               throw new iError(
-                `Group index cannot be negative, got ${groupIndex.toJSNumber()}`
+                localize(
+                  "message.error.values.group-index-cannot-be-negative-got-s",
+                  groupIndex.toJSNumber()
+                )
               );
 
             const regex = new RE2(sanitizeForRe2(regexString.valueOf()), "u");
@@ -83,13 +63,22 @@ export class OPERATOR_STRING_REGEX_GROUP extends BaseOperator<
 
             if (!match) {
               throw new iError(
-                `No match found for group index ${groupIndex.valueOf()} in regex "${regexString.valueOf()}" on string "${fullString.valueOf()}"`
+                localize(
+                  "message.error.values.no-match-found-for-group-index-s-in-regex-s-on-strin",
+                  groupIndex.valueOf(),
+                  regexString.valueOf(),
+                  fullString.valueOf()
+                )
               );
             }
 
             if (groupIndex.toJSNumber() > match.length - 1)
               throw new iError(
-                `Index ${groupIndex} not found in regex ${regexString.valueOf()}`
+                localize(
+                  "message.error.values.index-s-not-found-in-regex-s",
+                  groupIndex,
+                  regexString.valueOf()
+                )
               );
 
             const m = match[groupIndex.toJSNumber()];

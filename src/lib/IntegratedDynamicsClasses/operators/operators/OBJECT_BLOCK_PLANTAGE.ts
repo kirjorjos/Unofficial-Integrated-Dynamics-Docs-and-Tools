@@ -9,48 +9,9 @@ export class OPERATOR_OBJECT_BLOCK_PLANTAGE extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:block_plantage" as const;
   static override numericID = 122;
-  static override nicknames = [
-    "blockPlantage",
-    "blockPlantAge",
-    "BlockPlantage",
-    "plantage",
-    "plantAge",
-    "block_plant_age",
-    "block_plantage",
-    "plant_age",
-  ];
   static override symbol = "plant_age";
   static override interactName = "blockPlantAge";
   static override operatorName = "plantage" as const;
-  static override displayName = "Block Plant Age" as const;
-  static override fullDisplayName = "Block Block Plant Age" as const;
-  static override stringDisplayNames = [
-    "block block plant age",
-    "block block plant Age",
-    "block block Plant age",
-    "block block Plant Age",
-    "block Block plant age",
-    "block Block plant Age",
-    "block Block Plant age",
-    "block Block Plant Age",
-    "Block block plant age",
-    "Block block plant Age",
-    "Block block Plant age",
-    "Block block Plant Age",
-    "Block Block plant age",
-    "Block Block plant Age",
-    "Block Block Plant age",
-    "Block Block Plant Age",
-    "block plant age",
-    "block plant Age",
-    "block Plant age",
-    "block Plant Age",
-    "Block plant age",
-    "Block plant Age",
-    "Block Plant age",
-    "Block Plant Age",
-  ];
-  static override tooltipInfo = "The age of the given plant block" as const;
 
   static override kind = "block" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

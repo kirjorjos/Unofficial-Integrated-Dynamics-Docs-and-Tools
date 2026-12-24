@@ -1,4 +1,4 @@
-import { INTERNAL_BUG_MESSAGE } from "lib/transformers/parseErrors";
+import { internalBugMessage } from "lib/transformers/parseErrors";
 import {
   buildInternalBugIssueBody,
   buildInternalBugIssueUrl,
@@ -10,7 +10,7 @@ import {
 
 describe("isInternalBugMessage", () => {
   it("testMatchesInternalBugMessage", () => {
-    expect(isInternalBugMessage(INTERNAL_BUG_MESSAGE)).toBe(true);
+    expect(isInternalBugMessage(internalBugMessage())).toBe(true);
   });
 
   it("testRejectsUserFacingErrors", () => {

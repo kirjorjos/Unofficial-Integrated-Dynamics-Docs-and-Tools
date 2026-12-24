@@ -1,5 +1,7 @@
-export const INTERNAL_BUG_MESSAGE =
-  "This is an internal bug, please report to the github";
+import { localize } from "lib/i18n/messages";
+
+export const internalBugMessage = (): string =>
+  localize("message.error.parser.internal-bug");
 
 export type ParseErrorType =
   | "structural"
@@ -50,7 +52,7 @@ export class InternalParseError extends ParseError {
   readonly detail: string;
 
   constructor(detail: string) {
-    super("internal", INTERNAL_BUG_MESSAGE);
+    super("internal", internalBugMessage());
     this.name = "InternalParseError";
     this.detail = detail;
     console.error("[InternalParseError]", detail);

@@ -27,6 +27,7 @@ jobs:
         id: resolve
         env:
           GH_TOKEN: ${{ github.token }}
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message || '' }}
         run: |
           set -euo pipefail
 
@@ -40,6 +41,10 @@ jobs:
             echo "workflow_dispatch: regenerating all visual specs"
             SHOULD_SYNC="true"
             SPECS="ALL"
+          elif [[ "${HEAD_COMMIT_MESSAGE}" == "chore(i18n): merge translations into development"* ]]; then
+            echo "i18n translation merge — regenerating non-English visual baselines"
+            SHOULD_SYNC="true"
+            SPECS="ui-tests/visual-rtl.test.ts"
           elif [ "${{ github.event.head_commit.author.name }}" = "github-actions[bot]" ]; then
             echo "head commit authored by the baseline bot — skipping sync"
             BOT_PUSH="true"

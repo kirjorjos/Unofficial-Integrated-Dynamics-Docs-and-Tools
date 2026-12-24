@@ -1,3 +1,6 @@
+import { localizeDoc, localize } from "lib/i18n/docs";
+import type { MarkupSpan } from "lib/i18n/types";
+
 export type NbtGuideOperator = "test" | "matchFirst" | "matchAll";
 
 export interface NbtGuideExample {
@@ -24,9 +27,7 @@ export interface NbtGuideTable {
   rows: string[][];
 }
 
-export type NbtGuideBullet =
-  | string
-  | (string | { label: string; href: string })[];
+export type NbtGuideBullet = MarkupSpan[];
 
 export interface NbtGuideSection {
   id: string;
@@ -40,91 +41,81 @@ export interface NbtGuideSection {
   nbt?: string;
 }
 
-const GUIDE_BASE_NBT =
-  '{stats:{health:20,name:"Steve"},Inventory:[{Count:3,id:"minecraft:stone"},{Count:64,id:"minecraft:dirt"}],"my key":"value"}';
-
 export const NBT_GUIDE_TOKEN_ROWS: readonly {
   tokens: string[];
   meaning: string;
 }[] = [
   {
     tokens: ["$name"],
-    meaning:
-      "That selection's path, substituted in before validation: $a becomes .stats.health.",
+    meaning: localize("docs.nbtTools.tokenRows.0.meaning"),
   },
   {
     tokens: ["> 5", ">= 5", "< 5", "<= 5"],
-    meaning:
-      "Compares the value at that point to a number: 1b when it holds, else 0b.",
+    meaning: localize("docs.nbtTools.tokenRows.1.meaning"),
   },
   {
     tokens: ['== "Steve"'],
-    meaning: "Compares the value to a string literal: 1b when equal, else 0b.",
+    meaning: localize("docs.nbtTools.tokenRows.2.meaning"),
   },
   {
     tokens: [".length"],
-    meaning: "Entry count of the list or compound at that point.",
+    meaning: localize("docs.nbtTools.tokenRows.3.meaning"),
   },
   {
     tokens: ["[?(…)]"],
-    meaning: "Keeps only the children the inner expression matches.",
+    meaning: localize("docs.nbtTools.tokenRows.4.meaning"),
   },
   {
     tokens: ["@"],
-    meaning: "The node the surrounding filter is checking.",
+    meaning: localize("docs.nbtTools.tokenRows.5.meaning"),
   },
 ];
 
 export const NBT_GUIDE_SECTIONS: readonly NbtGuideSection[] = [
   {
     id: "what-this-tool-does",
-    heading: "What this tool does",
-    paragraphs: [
-      "Paste an SNBT blob, inspect it as a formatted tree, click the key you care about, name one or more selections, and read the exact NBT path string the path operators expect.",
-    ],
+    heading: localize("docs.nbtTools.what-this-tool-does.heading"),
+    paragraphs: [localize("docs.nbtTools.what-this-tool-does.paragraphs.0")],
     bullets: [
-      "nbtPathMatchFirst takes an exact path built from one named selection.",
-      "nbtPathMatchAll takes a minimal exact path built across several named selections.",
-      "nbtPathTest takes a validated test path. A logic template is provided to assist in assembling.",
+      localizeDoc("docs.nbtTools.what-this-tool-does.bullets.0"),
+      localizeDoc("docs.nbtTools.what-this-tool-does.bullets.1"),
+      localizeDoc("docs.nbtTools.what-this-tool-does.bullets.2"),
     ],
   },
   {
     id: "snbt-input",
-    heading: "SNBT input",
-    paragraphs: ["SNBT is the text form of NBT."],
+    heading: localize("docs.nbtTools.snbt-input.heading"),
+    paragraphs: [localize("docs.nbtTools.snbt-input.paragraphs.0")],
     bullets: [
-      [
-        "Any format the game gives should be valid input. If you find one doesn't work, please open an issue on the ",
-        {
-          label: "GitHub issue tracker",
-          href: "https://github.com/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues",
-        },
-        ".",
-      ],
-      "With more than one blob, use the Blob selector; the first blob is active by default.",
-      "A blob that cannot be parsed is skipped with a warning under the input, allowing the other blobs to still load.",
-      "The paste is stored in the URL (?nbt=…) and restored on reload. Clearing the input removes the parameter.",
+      localizeDoc("docs.nbtTools.snbt-input.bullets.0"),
+      localizeDoc("docs.nbtTools.snbt-input.bullets.1"),
+      localizeDoc("docs.nbtTools.snbt-input.bullets.2"),
+      localizeDoc("docs.nbtTools.snbt-input.bullets.3"),
     ],
     samples: [
       {
         code: '{stats:{health:20,name:"Steve"}}',
-        note: "A bare compound.",
+        note: localize("docs.nbtTools.snbt-input.samples.0.note"),
         examples: [
           {
             code: ".stats.name",
             operator: "test",
-            note: "the name entry inside stats",
+            note: localize(
+              "docs.nbtTools.snbt-input.samples.0.examples.0.note"
+            ),
           },
         ],
       },
       {
-        code: `/give @p minecraft:stone{display:{Name:'"Stone"'}}`,
-        note: "Command text.",
+        code: "/give @p minecraft:stone{display:{Name:'\"Stone\"'}}",
+        note: localize("docs.nbtTools.snbt-input.samples.1.note"),
         examples: [
           {
             code: ".display.Name",
             operator: "test",
-            note: "the display name of the item",
+            note: localize(
+              "docs.nbtTools.snbt-input.samples.1.examples.0.note"
+            ),
           },
         ],
       },
@@ -132,104 +123,161 @@ export const NBT_GUIDE_SECTIONS: readonly NbtGuideSection[] = [
   },
   {
     id: "tree-and-selection",
-    heading: "The tree and selection",
-    nbt: GUIDE_BASE_NBT,
+    heading: localize("docs.nbtTools.tree-and-selection.heading"),
     paragraphs: [
-      "The tree formats the blob similar to JSON.stringify(value, null, 2) for ease of mental parsing. Empty containers are written {}. Type suffixes are preserved: 1b, 5s, 1L, 1.5f, 1.0d, quoted strings, and [B;…], [I;…] and [L;…].",
-      "The tree is read-only: clicking a row selects it and shows its path under Selection.",
+      localize("docs.nbtTools.tree-and-selection.paragraphs.0"),
+      localize("docs.nbtTools.tree-and-selection.paragraphs.1"),
     ],
+    nbt: '{stats:{health:20,name:"Steve"},Inventory:[{Count:3,id:"minecraft:stone"},{Count:64,id:"minecraft:dirt"}],"my key":"value"}',
     bullets: [
-      "Byte, int and long arrays are shown as one literal; their elements are not addressable.",
-      "Select a value or key to add, give it a name, and press Add to add to the selection list. Names must be unique.",
-      "Named entries can be renamed inline or removed.",
+      localizeDoc("docs.nbtTools.tree-and-selection.bullets.0"),
+      localizeDoc("docs.nbtTools.tree-and-selection.bullets.1"),
+      localizeDoc("docs.nbtTools.tree-and-selection.bullets.2"),
     ],
     examples: [
       {
         code: ".stats.health",
         operator: "test",
-        note: "a compound child",
+        note: localize("docs.nbtTools.tree-and-selection.examples.0.note"),
       },
       {
         code: ".Inventory[0].Count",
         operator: "test",
-        note: "a list element",
+        note: localize("docs.nbtTools.tree-and-selection.examples.1.note"),
       },
       {
         code: '["my key"]',
         operator: "test",
-        note: "a key that needs quotes",
+        note: localize("docs.nbtTools.tree-and-selection.examples.2.note"),
       },
     ],
   },
   {
     id: "path-syntax",
-    heading: "Path syntax",
-    nbt: GUIDE_BASE_NBT,
-    paragraphs: [
-      "A path is a chain of segments. $ is the root and may be left out when the path starts there.",
+    heading: localize("docs.nbtTools.path-syntax.heading"),
+    paragraphs: [localize("docs.nbtTools.path-syntax.paragraphs.0")],
+    nbt: '{stats:{health:20,name:"Steve"},Inventory:[{Count:3,id:"minecraft:stone"},{Count:64,id:"minecraft:dirt"}],"my key":"value"}',
+    bullets: [
+      localizeDoc("docs.nbtTools.path-syntax.bullets.0"),
+      localizeDoc("docs.nbtTools.path-syntax.bullets.1"),
+      localizeDoc("docs.nbtTools.path-syntax.bullets.2"),
     ],
     table: {
-      headers: ["Syntax", "Matches"],
+      headers: [
+        localize("docs.nbtTools.path-syntax.table.headers.0"),
+        localize("docs.nbtTools.path-syntax.table.headers.1"),
+      ] as NbtGuideTable["headers"],
       rows: [
-        ["$", "the root of the blob"],
-        [".key", "a compound child with a plain name"],
         [
-          '["key"]',
-          "a compound child with any name (quotes and backslashes escaped)",
+          localize("docs.nbtTools.path-syntax.table.rows.0.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.0.1"),
         ],
-        ["[n]", "the list element at index n"],
-        ["[start:end]", "a list slice; [start:end:step] adds a step"],
-        ["[a,b]", "several sibling names or indices"],
-        [".length", "the number of entries in a list or compound"],
-        ["* or .*", "every child"],
-        ["..", "the parent"],
-        ["@", "the current node inside a filter"],
-        ["[?(…)]", "the children for which the inner expression holds"],
-        ["> n, >= n, < n, <= n", "numeric comparison"],
-        ['== "text"', "string equality"],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.1.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.1.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.2.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.2.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.3.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.3.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.4.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.4.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.5.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.5.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.6.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.6.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.7.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.7.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.8.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.8.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.9.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.9.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.10.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.10.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.11.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.11.1"),
+        ],
+        [
+          localize("docs.nbtTools.path-syntax.table.rows.12.0"),
+          localize("docs.nbtTools.path-syntax.table.rows.12.1"),
+        ],
       ],
     },
-    bullets: [
-      "Segments compose left to right: .stats.health, .Inventory[0].Count, .stats[health,name] and .Inventory[0:2].",
-      "&&, ||, ! and grouping parentheses are not supported.",
-      "Arrays are addressed as a whole; their elements are not individually addressable.",
-    ],
     examples: [
-      ".stats.health",
-      ".Inventory[0:2]",
-      ".stats[health,name]",
-      ".Inventory[?(@.Count > 10)]",
-      ".stats.health > 5",
-    ].map((code) => ({ code, operator: "test" as const })),
+      {
+        code: ".stats.health",
+        operator: "test",
+      },
+      {
+        code: ".Inventory[0:2]",
+        operator: "test",
+      },
+      {
+        code: ".stats[health,name]",
+        operator: "test",
+      },
+      {
+        code: ".Inventory[?(@.Count > 10)]",
+        operator: "test",
+      },
+      {
+        code: ".stats.health > 5",
+        operator: "test",
+      },
+    ],
   },
   {
     id: "operators",
-    heading: "The three operators",
-    nbt: GUIDE_BASE_NBT,
+    heading: localize("docs.nbtTools.operators.heading"),
     paragraphs: [
-      "The page generates only the partial application: the operator and its path string. Make sure you pick the operator before copying.",
-      "Each example below sets its own operator when it is clicked.",
+      localize("docs.nbtTools.operators.paragraphs.0"),
+      localize("docs.nbtTools.operators.paragraphs.1"),
     ],
+    nbt: '{stats:{health:20,name:"Steve"},Inventory:[{Count:3,id:"minecraft:stone"},{Count:64,id:"minecraft:dirt"}],"my key":"value"}',
     table: {
-      headers: ["Call", "Signature", "Returns", "Use it when"],
+      headers: [
+        localize("docs.nbtTools.operators.table.headers.0"),
+        localize("docs.nbtTools.operators.table.headers.1"),
+        localize("docs.nbtTools.operators.table.headers.2"),
+        localize("docs.nbtTools.operators.table.headers.3"),
+      ] as NbtGuideTable["headers"],
       rows: [
         [
-          "nbtPathTest",
-          "String → NBT → Boolean",
-          "true when the path matches anything, false otherwise",
-          "you need a condition",
+          localize("docs.nbtTools.operators.table.rows.0.0"),
+          localize("docs.nbtTools.operators.table.rows.0.1"),
+          localize("docs.nbtTools.operators.table.rows.0.2"),
+          localize("docs.nbtTools.operators.table.rows.0.3"),
         ],
         [
-          "nbtPathMatchFirst",
-          "String → NBT → NBT",
-          "the first matching node",
-          "you need one value",
+          localize("docs.nbtTools.operators.table.rows.1.0"),
+          localize("docs.nbtTools.operators.table.rows.1.1"),
+          localize("docs.nbtTools.operators.table.rows.1.2"),
+          localize("docs.nbtTools.operators.table.rows.1.3"),
         ],
         [
-          "nbtPathMatchAll",
-          "String → NBT → NBT",
-          "all matching nodes",
-          "you need several values, including a minimized sibling selection",
+          localize("docs.nbtTools.operators.table.rows.2.0"),
+          localize("docs.nbtTools.operators.table.rows.2.1"),
+          localize("docs.nbtTools.operators.table.rows.2.2"),
+          localize("docs.nbtTools.operators.table.rows.2.3"),
         ],
       ],
     },
@@ -237,45 +285,52 @@ export const NBT_GUIDE_SECTIONS: readonly NbtGuideSection[] = [
       {
         code: ".stats.health > 5",
         operator: "test",
-        note: "nbtPathTest",
+        note: localize("docs.nbtTools.operators.examples.0.note"),
       },
       {
         code: ".stats.health",
         operator: "matchFirst",
-        note: "nbtPathMatchFirst: also selects and names the node selection1",
+        note: localize("docs.nbtTools.operators.examples.1.note"),
       },
       {
         code: ".stats[health,name]",
         operator: "matchAll",
-        note: "nbtPathMatchAll: a static reference, built from two named selections",
+        note: localize("docs.nbtTools.operators.examples.2.note"),
       },
     ],
   },
   {
     id: "logic-templates",
-    heading: "Logic templates",
-    nbt: GUIDE_BASE_NBT,
-    paragraphs: [
-      "Logic templates only apply to nbtPathTest. $name is replaced by the path of a named selection, and a template with no $name is just a path. An invalid template shows an inline error, keeps the last valid preview on screen, and disables Copy logic.",
+    heading: localize("docs.nbtTools.logic-templates.heading"),
+    paragraphs: [localize("docs.nbtTools.logic-templates.paragraphs.0")],
+    nbt: '{stats:{health:20,name:"Steve"},Inventory:[{Count:3,id:"minecraft:stone"},{Count:64,id:"minecraft:dirt"}],"my key":"value"}',
+    bullets: [
+      localizeDoc("docs.nbtTools.logic-templates.bullets.0"),
+      localizeDoc("docs.nbtTools.logic-templates.bullets.1"),
     ],
     tokenTable: true,
-    bullets: [
-      "&&, ||, ! and grouping parentheses are not part of the grammar.",
-      "The $name forms are shown in the table below.",
-    ],
     examples: [
-      { code: ".stats.health > 5", operator: "test" },
-      { code: '.stats.health == "full"', operator: "test" },
-      { code: ".stats.health.length", operator: "test" },
+      {
+        code: ".stats.health > 5",
+        operator: "test",
+      },
+      {
+        code: '.stats.health == "full"',
+        operator: "test",
+      },
+      {
+        code: ".stats.health.length",
+        operator: "test",
+      },
     ],
   },
   {
     id: "outputs-and-sharing",
-    heading: "Outputs and sharing",
+    heading: localize("docs.nbtTools.outputs-and-sharing.heading"),
     bullets: [
-      "Copy path copies the string to use in-game.",
-      "Copy logic copies a representation of applying the path/test string to the operator.",
-      "Open in transformer opens the Transformers page with a full chain to the applied NBT operator chosen.",
+      localizeDoc("docs.nbtTools.outputs-and-sharing.bullets.0"),
+      localizeDoc("docs.nbtTools.outputs-and-sharing.bullets.1"),
+      localizeDoc("docs.nbtTools.outputs-and-sharing.bullets.2"),
     ],
   },
 ];

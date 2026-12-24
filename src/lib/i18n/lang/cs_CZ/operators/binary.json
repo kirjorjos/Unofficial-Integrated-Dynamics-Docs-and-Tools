@@ -1,0 +1,706 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "binary": {
+          "name": {
+            "rawString": "Binární",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Binární {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "binary": {
+        "and": {
+          "displayName": {
+            "rawString": "A",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryAnd",
+              "integerBinaryAnd",
+              "binary_and",
+              "integer_binary_and",
+              "&"
+            ],
+            "entries": {
+              "binaryAnd": {
+                "rawString": "{binaryAnd}",
+                "tokens": {
+                  "binaryAnd": "binaryAnd"
+                },
+                "method": "machine"
+              },
+              "integerBinaryAnd": {
+                "rawString": "{integerBinaryAnd}",
+                "tokens": {
+                  "integerBinaryAnd": "integerBinaryAnd"
+                },
+                "method": "machine"
+              },
+              "binary_and": {
+                "rawString": "{binary_and}",
+                "tokens": {
+                  "binary_and": "binary_and"
+                },
+                "method": "machine"
+              },
+              "integer_binary_and": {
+                "rawString": "{integer_binary_and}",
+                "tokens": {
+                  "integer_binary_and": "integer_binary_and"
+                },
+                "method": "machine"
+              },
+              "&": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["binary and"],
+            "entries": {
+              "binary and": {
+                "rawString": "binární a",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer1", "Integer2", "Masked"],
+            "entries": {
+              "Integer1": {
+                "rawString": "Celé číslo 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Integer2": {
+                "rawString": "Celé číslo 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Masked": {
+                "rawString": "Maskováno",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "complement": {
+          "displayName": {
+            "rawString": "Doplněk",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryComplement",
+              "complement",
+              "integerComplement",
+              "binary_complement",
+              "integer_complement",
+              "~0"
+            ],
+            "entries": {
+              "binaryComplement": {
+                "rawString": "{binaryComplement}",
+                "tokens": {
+                  "binaryComplement": "binaryComplement"
+                },
+                "method": "machine"
+              },
+              "complement": {
+                "rawString": "complement",
+                "tokens": {},
+                "method": "machine"
+              },
+              "integerComplement": {
+                "rawString": "{integerComplement}",
+                "tokens": {
+                  "integerComplement": "integerComplement"
+                },
+                "method": "machine"
+              },
+              "binary_complement": {
+                "rawString": "{binary_complement}",
+                "tokens": {
+                  "binary_complement": "binary_complement"
+                },
+                "method": "machine"
+              },
+              "integer_complement": {
+                "rawString": "{integer_complement}",
+                "tokens": {
+                  "integer_complement": "integer_complement"
+                },
+                "method": "machine"
+              },
+              "~0": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["complement", "binary complement"],
+            "entries": {
+              "complement": {
+                "rawString": "complement",
+                "tokens": {},
+                "method": "machine"
+              },
+              "binary complement": {
+                "rawString": "binární doplněk",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Value", "Complement"],
+            "entries": {
+              "Value": {
+                "rawString": "Hodnota",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Complement": {
+                "rawString": "Doplněk",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lshift": {
+          "displayName": {
+            "rawString": "Posun vlevo",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryLshift",
+              "integerLeftShift",
+              "lshift",
+              "binary_lshift",
+              "integer_left_shift",
+              "leftShift",
+              "left_shift",
+              "<<"
+            ],
+            "entries": {
+              "binaryLshift": {
+                "rawString": "{binaryLshift}",
+                "tokens": {
+                  "binaryLshift": "binaryLshift"
+                },
+                "method": "machine"
+              },
+              "integerLeftShift": {
+                "rawString": "{integerLeftShift}",
+                "tokens": {
+                  "integerLeftShift": "integerLeftShift"
+                },
+                "method": "machine"
+              },
+              "lshift": {
+                "rawString": "lshift",
+                "tokens": {},
+                "method": "machine"
+              },
+              "binary_lshift": {
+                "rawString": "{binary_lshift}",
+                "tokens": {
+                  "binary_lshift": "binary_lshift"
+                },
+                "method": "machine"
+              },
+              "integer_left_shift": {
+                "rawString": "{integer_left_shift}",
+                "tokens": {
+                  "integer_left_shift": "integer_left_shift"
+                },
+                "method": "machine"
+              },
+              "leftShift": {
+                "rawString": "{leftShift}",
+                "tokens": {
+                  "leftShift": "leftShift"
+                },
+                "method": "machine"
+              },
+              "left_shift": {
+                "rawString": "{left_shift}",
+                "tokens": {
+                  "left_shift": "left_shift"
+                },
+                "method": "machine"
+              },
+              "<<": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["left shift", "binary left shift"],
+            "entries": {
+              "left shift": {
+                "rawString": "posun vlevo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "binary left shift": {
+                "rawString": "binární posun vlevo",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Shift Amount", "Shifted"],
+            "entries": {
+              "Number": {
+                "rawString": "Číslo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Shift Amount": {
+                "rawString": "Míra posunu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Shifted": {
+                "rawString": "Posunuté",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "or": {
+          "displayName": {
+            "rawString": "Nebo",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryOr",
+              "integerBinaryOr",
+              "binary_or",
+              "integer_binary_or",
+              "|"
+            ],
+            "entries": {
+              "binaryOr": {
+                "rawString": "binárníNebo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "integerBinaryOr": {
+                "rawString": "celočíselnéBinárníNebo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "binary_or": {
+                "rawString": "{binarni_nebo}",
+                "tokens": {
+                  "binarni_nebo": "binarni_nebo"
+                },
+                "method": "machine"
+              },
+              "integer_binary_or": {
+                "rawString": "{celociselne_binarni_nebo}",
+                "tokens": {
+                  "celociselne_binarni_nebo": "celociselne_binarni_nebo"
+                },
+                "method": "machine"
+              },
+              "|": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["binary or"],
+            "entries": {
+              "binary or": {
+                "rawString": "binární nebo",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer1", "Integer2", "Combined"],
+            "entries": {
+              "Integer1": {
+                "rawString": "Celé číslo 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Integer2": {
+                "rawString": "Celé číslo 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Combined": {
+                "rawString": "Kombinováno",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rshift": {
+          "displayName": {
+            "rawString": "Posun vpravo",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Posun vpravo s doplněním jedniček",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "binaryRshift",
+              "integerRightShift",
+              "rshift",
+              "binary_rshift",
+              "integer_right_shift",
+              "rightShift",
+              "right_shift",
+              ">>"
+            ],
+            "entries": {
+              "binaryRshift": {
+                "rawString": "{binarniPospravu}",
+                "tokens": {
+                  "binarniPospravu": "binarniPospravu"
+                },
+                "method": "machine"
+              },
+              "integerRightShift": {
+                "rawString": "{celociselnyPosunVpravo}",
+                "tokens": {
+                  "celociselnyPosunVpravo": "celociselnyPosunVpravo"
+                },
+                "method": "machine"
+              },
+              "rshift": {
+                "rawString": "posprava",
+                "tokens": {},
+                "method": "machine"
+              },
+              "binary_rshift": {
+                "rawString": "{binarni_pospravu}",
+                "tokens": {
+                  "binarni_pospravu": "binarni_pospravu"
+                },
+                "method": "machine"
+              },
+              "integer_right_shift": {
+                "rawString": "{celociselny_posun_vpravo}",
+                "tokens": {
+                  "celociselny_posun_vpravo": "celociselny_posun_vpravo"
+                },
+                "method": "machine"
+              },
+              "rightShift": {
+                "rawString": "{posunVpravo}",
+                "tokens": {
+                  "posunVpravo": "posunVpravo"
+                },
+                "method": "machine"
+              },
+              "right_shift": {
+                "rawString": "{posun_vpravo}",
+                "tokens": {
+                  "posun_vpravo": "posun_vpravo"
+                },
+                "method": "machine"
+              },
+              ">>": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["right shift", "binary right shift"],
+            "entries": {
+              "right shift": {
+                "rawString": "posun vpravo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "binary right shift": {
+                "rawString": "binární posun vpravo",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Shift Amount", "Shifted"],
+            "entries": {
+              "Number": {
+                "rawString": "Číslo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Shift Amount": {
+                "rawString": "Míra posunu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Shifted": {
+                "rawString": "Posunuté",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rzshift": {
+          "displayName": {
+            "rawString": "Posun vpravo s nulami",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Posun vpravo s doplněním nul",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "binaryRzshift",
+              "binaryUnsignedRightShift",
+              "integerRzshift",
+              "integerUnsignedRightShift",
+              "rzshift",
+              "binary_rzshift",
+              "binary_unsigned_right_shift",
+              "integer_rzshift",
+              "integer_unsigned_right_shift",
+              "unsignedRightShift",
+              "unsigned_right_shift",
+              ">>>"
+            ],
+            "entries": {
+              "binaryRzshift": {
+                "rawString": "{binarniPospravuNulami}",
+                "tokens": {
+                  "binarniPospravuNulami": "binarniPospravuNulami"
+                },
+                "method": "machine"
+              },
+              "binaryUnsignedRightShift": {
+                "rawString": "{binarniBezteznyPosunVpravo}",
+                "tokens": {
+                  "binarniBezteznyPosunVpravo": "binarniBezteznyPosunVpravo"
+                },
+                "method": "machine"
+              },
+              "integerRzshift": {
+                "rawString": "{celociselnyPospravuNulami}",
+                "tokens": {
+                  "celociselnyPospravuNulami": "celociselnyPospravuNulami"
+                },
+                "method": "machine"
+              },
+              "integerUnsignedRightShift": {
+                "rawString": "{celociselnyBezteznyPosunVpravo}",
+                "tokens": {
+                  "celociselnyBezteznyPosunVpravo": "celociselnyBezteznyPosunVpravo"
+                },
+                "method": "machine"
+              },
+              "rzshift": {
+                "rawString": "{pospravuNulami}",
+                "tokens": {
+                  "pospravuNulami": "pospravuNulami"
+                },
+                "method": "machine"
+              },
+              "binary_rzshift": {
+                "rawString": "{binarni_pospravu_nulami}",
+                "tokens": {
+                  "binarni_pospravu_nulami": "binarni_pospravu_nulami"
+                },
+                "method": "machine"
+              },
+              "binary_unsigned_right_shift": {
+                "rawString": "{binarni_beztezny_posun_vpravo}",
+                "tokens": {
+                  "binarni_beztezny_posun_vpravo": "binarni_beztezny_posun_vpravo"
+                },
+                "method": "machine"
+              },
+              "integer_rzshift": {
+                "rawString": "{celociselny_pospravu_nulami}",
+                "tokens": {
+                  "celociselny_pospravu_nulami": "celociselny_pospravu_nulami"
+                },
+                "method": "machine"
+              },
+              "integer_unsigned_right_shift": {
+                "rawString": "{celociselny_beztezny_posun_vpravo}",
+                "tokens": {
+                  "celociselny_beztezny_posun_vpravo": "celociselny_beztezny_posun_vpravo"
+                },
+                "method": "machine"
+              },
+              "unsignedRightShift": {
+                "rawString": "{bezteznyPosunVpravo}",
+                "tokens": {
+                  "bezteznyPosunVpravo": "bezteznyPosunVpravo"
+                },
+                "method": "machine"
+              },
+              "unsigned_right_shift": {
+                "rawString": "{beztezny_posun_vpravo}",
+                "tokens": {
+                  "beztezny_posun_vpravo": "beztezny_posun_vpravo"
+                },
+                "method": "machine"
+              },
+              ">>>": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["right zero shift", "binary right zero shift"],
+            "entries": {
+              "right zero shift": {
+                "rawString": "posun doprava s doplněním nulami",
+                "tokens": {},
+                "method": "machine"
+              },
+              "binary right zero shift": {
+                "rawString": "binární posun doprava s doplněním nulami",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Shift Amount", "Shifted"],
+            "entries": {
+              "Number": {
+                "rawString": "Číslo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Shift Amount": {
+                "rawString": "Množství posunu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Shifted": {
+                "rawString": "Posunuto",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "xor": {
+          "displayName": {
+            "rawString": "Xor",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "binaryXor",
+              "integerXor",
+              "xor",
+              "binary_xor",
+              "integer_xor",
+              "^"
+            ],
+            "entries": {
+              "binaryXor": {
+                "rawString": "{binaryXor}",
+                "tokens": {
+                  "binaryXor": "binaryXor"
+                },
+                "method": "machine"
+              },
+              "integerXor": {
+                "rawString": "{integerXor}",
+                "tokens": {
+                  "integerXor": "integerXor"
+                },
+                "method": "machine"
+              },
+              "xor": {
+                "rawString": "xor",
+                "tokens": {},
+                "method": "machine"
+              },
+              "binary_xor": {
+                "rawString": "{binary_xor}",
+                "tokens": {
+                  "binary_xor": "binary_xor"
+                },
+                "method": "machine"
+              },
+              "integer_xor": {
+                "rawString": "{integer_xor}",
+                "tokens": {
+                  "integer_xor": "integer_xor"
+                },
+                "method": "machine"
+              },
+              "^": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["xor", "binary xor"],
+            "entries": {
+              "xor": {
+                "rawString": "xor",
+                "tokens": {},
+                "method": "machine"
+              },
+              "binary xor": {
+                "rawString": "binární xor",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Integer1", "Integer2", "Differs"],
+            "entries": {
+              "Integer1": {
+                "rawString": "Integer1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Integer2": {
+                "rawString": "Integer2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Differs": {
+                "rawString": "Liší se",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

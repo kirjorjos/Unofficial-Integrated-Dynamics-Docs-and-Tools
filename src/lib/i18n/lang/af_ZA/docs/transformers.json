@@ -1,0 +1,3953 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "Oorsig",
+          "tokens": {},
+          "method": "machine"
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "Wat hierdie dokumentasie dek",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Hierdie oortjies beskryf elke invoer wat elkeen van die transformators aanvaar. Die vorm word outomaties gedetekteer vanaf wat jy tik, so kies 'n uitvoerformaat en klik op transformeer wanneer jy gereed is. <code>{SNBT}</code> is anders: dit neem in-speletjie-uitvoer eerder as 'n uitdrukking.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "Gedeelde teenoor unieke sintaksis",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Die meeste dinge word gedeel, maar nie alles nie. Die belangrikste verskille is definisies en argumentgroepering.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "Name en verwysings",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Elke vorm se eie oortjie wys hoe definisies en verwysings daar geskryf word.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Expanded</code> verklaar veranderlike name met {varName} = {someValue}, en @name los op na die veranderlike-{ID} vir 'n vroeëre definisie.",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue",
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Code Line</code> het geen definisies nie: op die boonste vlak is dit stellings geskei deur kommapunte, en @&lt;statement number&gt; los op na die veranderlike-{ID} van die finale kaart van 'n vroeëre stelling.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "<code>Condensed</code> het geen definisies nie, maar @&lt;statement number&gt; verwys na die laaste kaart van 'n vroeëre stelling, dieselfde as in Code Line.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "In <code>Expanded</code> word 'n naam wat aanhalingstekens benodig, omhul as Variable(\"name\") beide waar dit gedefinieer word en waar dit gebruik word, en Operator(\"name\") soek 'n operateurwaarde op volgens naam in elke vorm.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Materialize(expression) omhul 'n uitdrukking in 'n materialiseerder. Alles binne is by verstek staties, lesers ingesluit. Omhul 'n uitdrukking in Dynamic(...) om dit eerder 'n parameter van die gematerialiseerde operateur te maak, of in Static(...) om 'n Dynamic daarrondom te kanselleer.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "Vertraging",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Delay(expression, {tickInterval#1}, capacity, {freezeAt}) bou 'n vertraagde waarde van 'n vertrager met die ingestelde {tickInterval#2} (operasies per tiek), kapasiteit, en stap om by te vries alles synde opsioneel, mits geen waarde by 'n latere arg gebruik word nie.",
+            "tokens": {
+              "tickInterval#1": "tickInterval",
+              "freezeAt": "freezeAt",
+              "tickInterval#2": "tickInterval"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Die teikentiek-instelling besluit hoeveel tieke gesimuleer word vanaf tiek 0. 'n Gesteunde vertrager saai die lys met die monsters wat dit reeds gestoor het, so 'n vertraging wat met 'n volle geskiedenis gelaat is, wys daardie geskiedenis in plaas van om van voor af te monster.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "{freezeAt#1} spesifiseer die tiek waarop 'n Materalize-oproep in werking tree: Delay(5, 1, 5, 3) hou die geskiedenis wat dit gehad het by tiek 3 vir elke latere teikentiek. Die {freezeAt#2}-argument is slegs geldig wanneer Materalized in samehang gebruik word.",
+              "tokens": {
+                "freezeAt#1": "freezeAt",
+                "freezeAt#2": "freezeAt"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "verstekwaardes: interval 1 en kapasiteit 5; die naam is hoofletterongevoelig, soos Materialize",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "Roteer name",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "’n Roteer is 'n naam wat die argumente herskik van die operateur wat dit gegee word, en dit is beskikbaar sonder om iewers gedefinieer te word. Die syfers na rotate gee argumentposisies, en elke posisie van 1 tot n moet presisk een keer verskyn. Die definisie word gegenereer vanaf die syfers, so daar is geen vaste lys om te beproef nie: <code>{rotate_1_2_4_3}</code>, <code>{rotate_1_2_4_3_6_5}</code> en <code>{rotate_2_3_4_5_6_1}</code> werk almal soos geskryf.",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_2_3_4_5_6_1": "rotate_2_3_4_5_6_1"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Elke syfer sê watter van die rotasie se argumente in daardie gleuf land van die operateur wat dit omhul: {rotate_3_1_2}(t) is die operateur wat t(z, x, y) aanroep, so {rotate_2_1}(t) is 'n omdraai.",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Slegs die syfers maak saak. {rotate_1_3_2} en {rotate_132} is twee spellingwyses van dieselfde gegenereerde definisie, en die onderstrepe of die ineengestorte syfers mag nie binne een naam gemeng word nie.",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "'n Naam kan enige aantal argumente bereik. Die geskeide spelling neem een nommer per posisie, sodat {rotate_10_1_2_3_4_5_6_7_8_9} die tiende argument na vore bring, terwyl die ineengestorte spelling by nege stop omdat elke posisie daar 'n enkel syfer is. {rotate_1_2_10} en {rotate_12_3} word steeds geweier: 10 en 12 is nie posisies van 'n drie- of twee-argument-rotasie nie.",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Al drie teksvorms aanvaar 'n roteer waar 'n operateur verwag word, en 'n eie definisie met dieselfde naam geniet voorrang bo die gegenereerde een.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "{pipe_N#1} is die ander naam wat sonder 'n definisie bruikbaar is, gegenereer vir enige N vanaf 2 en op. {pipe_2}(f, g) gee aan g die uitgebreide resultaat van f deur in plaas van die operateur wat f teruggee, en elke latere {pipe_N#2} doen dieselfde vir 'n operateur wat N argumente neem: {pipe_5}(f, g) is die operateur wat g(f(x, y, z, w, v)) aanroep.",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_2": "pipe_2",
+                "pipe_N#2": "pipe_N",
+                "pipe_5": "pipe_5"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "een posisie per argument, geskryf {rotate_3_1_2} of {rotate_312}",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "die kort spelling: {r_3_1_2} of r312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "Die instellingspaneel",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Die instellingspaneel laat jou toe om te beheer hoe die uitvoer lyk binne die vorm wat jy kies, en het ook sommige opsies vir invoer. Elke instelling het 'n sweef-nutskits vir 'n beskrywing.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "Vereis teenoor opsioneel",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Elke strukturele skelet is kleurgekodeer:",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "vereis",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Nodige data om te kan transformeer",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "opsioneel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Ekstra data wat jy mag kies om by te voeg",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "gewoon",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Normale sintaksis",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "Lees van die voorbeelde",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Elke inligtingsoortjie wys sintaksisskelette en uitvoerbare voorbeelde. Deur op 'n uitvoerbare voorbeeld te klik, word dit deur die transformator laat loop en wys dit wat dit produseer; 'n lang opdrag word verkort gewys en deur daarop te klik word die volle teks gelaai.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "verkort",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "'n lang voorbeeld, gewys met sy middel verwyder",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentaar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "-- begin 'n kommentaar wat tot aan die einde van die reël loop. Al drie teksvorms aanvaar hulle, en 'n agtereenvolgende kommentaar behoort aan die uitdrukking wat dit volg. Skakel <code>Preserve comments</code> aan om hulle in <code>Expanded</code>-uitvoer te behou; <code>Code Line</code>- en <code>Condensed</code>-uitvoer heruitstraal hulle tans nie.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {},
+          "method": "machine"
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "Definisies",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Een definisie per reël. 'n Naam word aan 'n uitdrukking gegee met =, en kan 'n tipesignatuur dra wat met :: geskryf word. In uitvoer verkry elke definisie ook 'n afgeleide signatuurreël: Signatuurdiepte 0 vou die tipe in tot sy kaal naam maar verwyder nooit die reël nie, en Signatuurreëls plaas daardie reël op sy eie reël of inlyns, waar Inlyn-signatuurplasing voor of na kies.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Gee 'n naam aan 'n uitdrukking",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Getypte definisie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "verwys na 'n vroeër definisie volgens naam",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "Uitvoer en gegenereerde name",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "An unnamed expression gets a generated name in the output: the name is built from the pieces of the expression and the variable {ID}, so add(3, 4) becomes {addBy3}by4. The braces are part of the name, so the output re-parses. Wrappers add their own prefix, so Materialize becomes Materialized{expression}, Dynamic becomes Dynamic{expression} and Static becomes Static{expression}, and the braces can double up. A bare literal is not a name: it is written inline with no definition, so 5 stays 5, although a literal may appear inside a generated name ({addBy3#1}). A Block, Item, Fluid or Entity uses its registry display name in {camelCase} (Oak Log becomes {oakLog}); when the registry has no display name it falls back to item0, block0, fluid0 or entity0, counting per kind.",
+              "tokens": {
+                "ID": "ID",
+                "addBy3#1": "addBy3",
+                "camelCase": "camelCase",
+                "oakLog": "oakLog"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "An inferred signature is always the computed type, even when a typed definition declares a wider type such as Number.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Expanded output can add helper definitions that the input did not write: a nested Materialize hoists its operand first ({addBy1}by2 = {numberAdd}(1, 2)), and a lambda whose parameter abstracts a flip emits {flipNumberSubtract} = {operatorFlip}({numberSubtract}). Later lines refer to those helpers by their generated names.",
+              "tokens": {
+                "numberAdd": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorFlip": "operatorFlip",
+                "numberSubtract": "numberSubtract"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Input accepts @name references (and @variable(\"name\") as the same reference) and @calculation; @0 and other numeric references are rejected. @calculation is the last card of the final statement, so only an earlier definition can use it; in the final definition itself it is rejected, because that card does not exist yet. Expanded ref form chooses @name (the default) or the resolved card id of each definition in output: with Var {ID}, b = add(a, 1) is written b = add(0, 1). A numeric id is read back as a literal rather than a reference.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "Toepassing",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A call is the operator name followed by its arguments. The expression part of an assignment can be either <code>Code Line</code> or <code>Condensed</code> form. An operator can be named by any unique name or symbol, and flip&lt;Nickname&gt; gives its flipped form; capitalisation matters, so {flipAdd} works and flipadd does not.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "tussen hakies",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "spasie-geskei",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "'n draai-naam benodig geen definisie nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "Tipesanduidings",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A typed definition is enforced: the declared type must match the expression's inferred type. In a typed definition the type must be concrete, so it must be one of the in-game types (Any, Integer, Long, Double, Number, String, Boolean, Null, {NBT}, Block, Item, Fluid, Entity, Ingredients, Recipe, Operator or List). Number accepts an Integer, Long or Double value, while Integer, Long and Double accept only their own kind. List&lt;type&gt; checks every element, not just the first, and List&lt;Integer&gt; is a valid definition type. A named type variable such as A or Any&lt;A&gt; is only valid inside a function signature: f :: A -&gt; A and f :: List&lt;A&gt; -&gt; A parse, while x :: List&lt;A&gt; = [1] and x :: Any&lt;A&gt; = 5 are rejected.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "die aanduding kan ook die uitdrukking volg",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "losstaande reël; die naam moet reeds gedefinieer wees, of 'n ingeboude operator wees wat in die verwysingsbladsye gesien word",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "getypte definisie",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "aanduding na die uitdrukking",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "A en B is generiese gleuwe",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "losstaande aanduding van 'n ingeboude operator",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Waardes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Numbers, strings, lists and {NBT} objects are written the same way in both <code>Code Line</code> and <code>Condensed</code>, meaning they're the same for an <code>Expanded</code> expression.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "'n gewone getal is 'n Integer wanneer dit pas in -2147483648 tot 2147483647, 'n Long wanneer dit in die long-reeks pas, en 'n Double daarbuiten; enige breuk is 'n Double, en .5, 3. en 1e3 word as Doubles aanvaar (teruggeskryf as 0.5, 3.0 en 1000.0); 5l of 5L forseer 'n Long en 3d of 3D forseer 'n Double; voorloopzeros word as die getal gelees (03 is 3); 3f en 1_0 is nie getalle nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"teks\"</required> / <required>'teks'</required> / <required>\"\"\"teks\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "elke aanhalingsmerk-styl dekodeer \\n \\r \\t \\b \\f \\\\ \\/ en sy eie aanhalingsmerk, en verwerp alle ander ontsnappingstekens, insluitend \\\" binne enkelaanhalings en \\' binne dubbelaanhalings; binne driedubbele aanhalings is 'n kaal \" 'n letterlike aanhalingsmerk oral, selfs as die eerste of laaste karakter, en \\\" word slegs aanvaar wanneer nog twee aanhalingsmerke dit volg, wat 'n letterlike driedubbele aanhalingsmerk skryf; enige ander ontsnapte aanhalingsmerk word daar verwerp.",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>waarde</required>, <required>waarde</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lys",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"sleutel\"</required>: <required>waarde</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT}-objek; sleutels is aangehaalde {JSON}-stringe, waardes nes ('n lys of 'n ander objek), en {} is geldig",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "long",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "driedubbel-aangehaalde string",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lys",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "leë {NBT}-objek",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "geneste {NBT}-objek",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lyste binne 'n {NBT}-objek",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "In-spel waardes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Blokke, items, vloeistowwe en entiteite word geskryf as 'n konstruktor-aanroep: die tipenaam, 'n aangehaalde id, dan 'n opsionele heelgetalgrootte vir items en blokke, 'n opsionele heelgetalbedrag vir vloeistowwe, en 'n opsionele merker- of eienskappe-objek; die grootte of bedrag kan weggelaat word wanneer 'n merker- of eienskappe-objek gegee word, soos in Block(\"{minecraft_oak_log}\", {NBT#1}). Die tipenaam is hoofletterongevoelig, die id moet aangehaald wees, en geen ekstra argumente word aanvaar nie; Operator soek 'n operateurwaarde op volgens enige van sy name wat uniek is aan een operateur. 'n Simbool soos + is slegs bruikbaar terwyl presies een operateur dit eis. Entity neem slegs sy id en merker: dit het geen grootte nie. Ingredients(items, fluids?, energies?) neem 'n lys items, opsionele lyste vloeistowwe, en opsionele energieë geskryf as longs; Recipe(input, output) neem twee Ingredients-waardes.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "bv. Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "minecraft_stone": "minecraft:stone"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "bv. Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "bv. Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "minecraft_water": "minecraft:water"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "bv. Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "minecraft_cow": "minecraft:cow"
+                },
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"naam\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "item met 'n grootte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "merker-objek sonder 'n grootte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "blok met 'n grootte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null
+            },
+            "4": {
+              "kind": null,
+              "text": null
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "bynaam, amptelike naam, vertoonnaam en simbool werk almal, solank as wat die naam uniek is",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lesers",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "n Leseroproep benoem n leser, n opsionele onderdeel-id, n aspek, opsionele aspekeinstellings en n opsionele gesimuleerde resultaat. Lesername is hoofletterongevoelig en die aspek kan geskryf word as sy enumsleutel of sy vertoonnaam. n Onderdeel-id is n nie-negatiewe heelgetal, en kan ook geskryf word as n aanhalingstekenstring, soos {InventoryReader}(\"0\").{slotItem}. Die gesimuleerde resultaat is die gekasde waarde wat Materialize in die kaart kan inbak.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "puntvorm; () is dieselfde as om die onderdeel-id weg te laat, en n onderdeel-id kan n aanhalingstekenstring wees",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "die leser se kortnaam met n Reader-agtervoegsel",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "onderdeel-id 0, aspekeinstellings",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kortnaam en aspekvertoonnaam",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generieke vorm",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt;-vorm",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventarisleser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item-aspek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "Aangehaalde name en verwysings",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "n Vlak naam kan letters, syfers, onderstrepe, punte, hakies, strepies en meeste leestekens gebruik, maar geen witspruite, hakies, kommas, agtertrekke, aanhalings, @ of ;, nòg die rye --, ::, =&gt; of -&gt; nie. Dit kan ook nie n operatiewe bylae soos add of apply wees nie, omdat dit die operateur sou versteek; die een uitsondering is n definisie wat daardie selfde operateur toewys, soos in add = Operator(\"add\"). n Definisie kan soos n literaal genoem word (123 = 5) en sy eie lyn word kaal geskryf; n verwysing daarna word steeds geskryf as Variable(\"123\"), omdat n kaale 123 die getal is. Enige ander naam wat nie vlak is nie, of wat = of ' bevat, word geskryf as Variable(\"...\"), beide waar dit gedefinieer word en waar dit gebruik word. @name verwys na die veranderlike {ID} van n vroeëre definisie, en @calculation na die laaste kaart van die finale verklaring, wat slegs n vroeëre definisie mag gebruik; numeriese @0-verwysings word geweier in Expanded, omdat daar geen verklaringsnommers is nie. @variable(\"name\") is dieselfde verwysing as @name.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "vlak identifiseerder, bv. gekies",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "verklaar n naam wat aanhalings benodig",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "laaste kaart van n vroeëre definisie, bv. @step0",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "aangehaalde naam gedefinieer en gebruik",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@name binne n lys",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "n Lambda word geskryf as param =&gt; expression, param -&gt; expression of \\{param.expression}, of as n definisie waarvan die parameters sy argumente benoem. Verskeie geparenteerde parameters word toegelaat, soos in (x, y) =&gt; expression, en n parameter kan n tipe dra soos (x: integer). n Definisie met verskeie parameters bou een lambda, nie n ketting van geneste lambdas nie, en afvoer gebruik altyd die pylvorm. n Lambdadefinisie behou sy naam van die linkerant. n Topvlak-lambda sonder n naam word lambda, lambda2, ensovoorts. Geneste lambdas bly inlyn en word nooit hul eie definisie gegee nie, omdat die verskuiwing van n vasvangende lambda sy vasgevangde parameters in vrye veranderlikes sou omskep.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "definisievorm; die parameters word die lambda se argumente",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pylvorm",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "dieselfde ding, definisievorm",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "parameters tussen hakies",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "twee parameters, gedruk as een lambda",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "getipte parameter",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "geen parameters",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "geneste lambda bly inlyn",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "optel / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Lesers materialiseer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) plaas 'n materialiseerder om die uitdrukking. Alles binne is by verstek staties, sodat lesers gelees en in die kaart gebou word. Dynamic(expression) maak eerder 'n uitdrukking 'n parameter van die gematerialiseerde operator, en Static(expression) hou 'n uitdrukking vas, wat 'n Dynamic daaroor kanselleer. Parameters word genoem na die uitdrukking binne Dynamic(...) en volg die volgorde waarin daardie uitdrukkings die eerste keer verskyn; 'n identiese uitdrukking wat meer as een keer gebruik word, deel een parameter, en 'n uitdrukking sonder 'n bruikbare naam word arg0, arg1, en so aan. 'n Materialize binne 'n ander Materialize word deur die binneste een verbruik, wat dit staties laat vir die buitenste een.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "alles binne is staties tensy dit in Dynamic toegedraai is",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "maak 'n uitdrukking 'n parameter van die gematerialiseerde operator",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "kanselleer 'n Dynamic rondom 'n uitdrukking en hou dit vas",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "die materialiseerder se resultaat is 'n lambda oor die leser",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "die leser word die parameter, die 2 word in die kaart gebou",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static kanselleer Dynamic en hou die leser binne die kaart",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic voeg 'n parameter by wat geen leser daarin het nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Voorraadleser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Voorraadtelling-aspek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "optel / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Vertoning en Kaart",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Twee identifikators wat slegs iets doen wanneer die uitvoer <code>{SNBT}</code> is. Display(expression) sê \"plaas dit in 'n vertoonpaneel\"; Card(paste) of Cards(paste) \"vou iets uit\" wat jy geplak het, en ekstraheer die kaarte in die onderdele eerder as om die onderdele self te interpreteer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Kaart moet alleen staan as 'n hele reël, die waarde van 'n definisie, of direk binne Materialize; as dit diep binne 'n aanroep begrawe of in 'n lys geplaas word, word dit geweier. Card, Cards en die omhulselname Materialize, Dynamic, Static en Display is hoofletterongevoelig. Display word oral aanvaar: as dit diep binne 'n aanroep begrawe is, stuur dit geen paneel uit nie en staan dit vir sy uitdrukking, presies asof die omhulsel nie daar was nie.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display stuur die paneel eerste uit, waar die identifikator sit, en dan die kaarte wat die uitdrukking benodig.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize en Display nes in enige volgorde en beteken dieselfde ding: die gematerialiseerde kaart in 'n vertoonpaneel. Dit geld slegs vir waardes wat die uitvoer kan bak; 'n leser sonder 'n gekashte waarde bly 'n leser, sodat Materialize en Display nie kombineer in 'n materialiseerder daarvoor nie.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "die vertoonpaneel eerste, dan die kaarte wat die uitdrukking benodig",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards word aanvaar as 'n alias; die uitvoer is die kaarte wat dit uitvou, nooit 'n Card(...)-omhulsel nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentaar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n Kommentaar kan op sy eie reël sit of 'n definisie volg.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "eie reël",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "volgend",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "Alles by mekaar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n Definisie kan slegs by naam verwys na definisies wat voor dit geskryf is; 'n latere definisie is nog nie in bestek nie.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "'n klein program",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "getipte definisie gebruik deur 'n latere definisie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "Kode-reël",
+          "tokens": {},
+          "method": "machine"
+        },
+        "application": {
+          "heading": {
+            "rawString": "Toepassing",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Skryf die operateur eerste, dan sy argumente geskei deur spasies. Hakies kan gebruik word om sub-aanroeps as argumente te maak soos gewys in Groepering. Om meer argumente te verskaf as wat die operateur neem is 'n fout tensy die operateur se resultaat self aanroepbaar is, in welke geval die ekstra argumente links-assosiatief van toepassing is.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pas toe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "Groepering",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Vou 'n sub-uitdrukking in hakies toe om die resultaat daarvan as 'n argument te gebruik.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Waardes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n Waarde is die eenvoudigste moontlike argument: 'n nommer, 'n aanhalingsteken-string, true, false of null (enige kapitalisasie), 'n [ ... ] lys of {NBT#1} {NBT}-objek.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "'n eenvoudige getal is 'n Integer wanneer dit in -2147483648 tot 2147483647 pas, 'n Long wanneer dit in die long-omvang pas, en 'n Double daarbuiten; enige breuk is 'n Double, en .5, 3. en 1e3 word as Doubles aanvaar (teruggeskryf as 0.5, 3.0 en 1000.0); 5l of 5L forseer 'n Long en 3d of 3D forseer 'n Double; voorloopzero's word as die getal gelees (03 is 3); 3f en 1_0 is nie getalle nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"teks\"</required> / <required>'teks'</required> / <required>\"\"\"teks\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "elke aanhaeltekenstyl dekodeer \\n \\r \\t \\b \\f \\\\ \\/ en sy eie aanhaelteken, en verwerp alle ander ontsnappings, insluitend \\\" binne enkel-aanhaeltekens en \\' binne dubbel-aanhaeltekens; binne trippel-aanhaeltekens is 'n kaal \" oral 'n letterlike aanhaelteken, selfs as die eerste of laaste karakter, en \\\" word slegs aanvaar wanneer nog twee aanhaeltekens dit volg, wat 'n letterlike trippel-aanhaelteken skryf; enige ander ontsnapte aanhaelteken word daar verwerp; -- binne 'n string is nie 'n kommentaar nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lys",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lank",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "dubbel",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lys",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT} object as an argument",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "enkel-aangehaalde string met 'n ontsnapping",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "drievoudig-aangehaalde string",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "In-spel waardes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Blocks, items, fluids and entities are written as a constructor call: the type name, a quoted id, then an optional integer size for items and blocks, an optional integer amount for fluids, and an optional tag or properties object; the size or amount may be left out when a tag or properties object is given, as in Block(\"{minecraft_oak_log}\", {NBT#1}). The type name is case-insensitive, the id must be quoted, and no extra arguments are accepted. A symbol such as + is only usable while exactly one operator claims it. Entity takes only its id and tag: it has no size. Ingredients(items, fluids?, energies?) takes a list of items, optional lists of fluids, and optional energies written as longs; Recipe(input, output) takes two Ingredients values.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "'n verwysing waarvan die naam aanhalingstekens benodig",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "konstruktor in 'n argumentposisie",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "met 'n tag voorwerp",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "vloeistof met 'n hoeveelheid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Operator name",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "An operator is written by any of its names: a nickname such as add, its official name, its display name, its symbol or its interaction name, as long as that name belongs to only one operator. A shared symbol such as + is therefore rejected rather than guessed. apply, pipe and flip are ordinary operators written the same way, and flipped operators have a shorthand, flip&lt;Nickname&gt;, to obtain the flipped form; the nickname must keep its capitalisation, so {flipAdd} works and flipadd does not.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "implisiete flip: flip + die operateur se bynaam",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "genereer 'n rotate volgens sy syfers: {rotate_21} is {rotate_2_1}",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "pas toe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "pyp",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "omdraai",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lesers",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n Leser-aanroep benoem 'n leser, 'n opsionele onderdeelnommer (part id), 'n aspek, opsionele aspekinstellings en 'n opsionele gesimuleerde resultaat. Lesername is hoofletterongevoelig en die aspek kan geskryf word as sy enum-sleutel of sy vertoonnaam. 'n Onderdeelnommer is 'n nie-negatiewe geheelgetal, en kan ook geskryf word as 'n aangehaalde string, soos {InventoryReader}(\"0\").{slotItem}. Die gesimuleerde resultaat is die gekasde waarde wat Materialize in die kaart kan inbrand.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "gestippelde vorm; () is dieselfde as om die onderdeelnommer wel te laat, en 'n onderdeelnommer kan 'n aangehaalde string wees",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "die leser se kortnaam met 'n Reader-agtervoegsel",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "gestippelde vorm, onderdeelnommer 0",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kortnaam en aspek-vertoonnaam",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generiese vorm",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt;-vorm",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventarisleser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item-aspek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n Lambda word geskryf as param =&gt; expression; die ouer spelling param -&gt; expression en \\{param.expression} word ook aanvaar, maar uitvoer gebruik altyd die pyltjievorm. Die liggaam volg Code Line se witspatietoepassing, en verskeie parameters kan geskryf word as (x, y) =&gt; expression. 'n Parameter kan 'n tipe dra, soos in (x: integer) =&gt; expression, en () =&gt; expression maak 'n lambda sonder parameters. 'n Lambda bly 'n lambda: dit word teruggedruk in pyltjievorm in plaas daarvan om herskryf te word na pyp- of toepassingsoproepe. Geneste lambdas bly inlyn, en 'n parameter behou sy naam. 'n Funksiewaarde word geroep met 'n toepassingsoperateur, nie deur f x te skryf nie.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pyltjievorm",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "aliass, gedruk as =&gt;",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "getipte parameters",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "geen parameters",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "'n lambda-argument is tussen hakies",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "geneste lambda bly inlyn",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materialiseer van lesers",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) plaas 'n materialiseerder rondom die uitdrukking. Alles binne is verstek gewys staties, so lesers word gelees en in die kaart gebou. Dynamic(expression) maak eerder 'n uitdrukking 'n parameter van die gematerialiseerde operateur, en Static(expression) hou 'n uitdrukking vas, wat 'n Dynamic daarrondom kanselleer. Die omhulsel word op dieselfde manier geskryf as in <code>Condensed</code>; 'n <code>Code Line</code>-uitdrukking binne die hakies hou die lyn <code>Code Line</code>, terwyl 'n oproep tussen hakies daarin dit <code>Condensed</code> maak, so Materialize({numberAdd#1} 1 2) is <code>Code Line</code> en Materialize({numberAdd#2}(1, 2)) is <code>Condensed</code>.",
+            "tokens": {
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "alles binne is staties tensy dit in Dynamic omhul is",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "maak 'n uitdrukking 'n parameter van die gematerialiseerde operateur",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "kanselleer 'n Dynamic rondom 'n uitdrukking en hou dit vas",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pas die gematerialiseerde lambda toe op 'n waarde",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "gebruik die gematerialiseerde lambda as 'n argument",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "die leser is in die kaart gebou",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static kanselleer Dynamic en hou alles binne die kaart",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic voeg 'n parameter by wat geen leser daarin het nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Voorraadleser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Voorraadtelling-aspek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "optel / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "pas toe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "4": {
+              "label": {
+                "rawString": "pyp",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Verklarings",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Skei verklarings met 'n kommapunt; die laaste verklaring is die program se resultaat.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Verwysings",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Binne 'n meervoudige-verklaring-invoer verwys @&lt;statement number&gt; na die veranderlike {ID} van die laaste kaart van 'n vroeëre verklaring, waar verklarings 0-geïndekseer is, en @calculation verwys na die laaste kaart van die finale verklaring, wat slegs 'n vroeëre verklaring mag gebruik; die finale verklaring self kan nie na sy eie laaste kaart verwys nie. In afvoer druk die verstek numeriese verwysingstyl daardie kaart-id, wat 'n gewone letterlike is wanneer die teks teruggelees word; gebruik @n wanneer die afvoer as 'n verwysing moet herontleed. #&lt;statement number&gt; is die waardeverwysing: dit staan vir die waarde van daardie verklaring se laaste kaart teen die tikkie wat besigtig word.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 en @1 is die twee vroeëre verklarings",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 is die waarde van die eerste verklaring se kaart",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Vertoon en Kaart",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Twee identifiseerders wat slegs iets doen wanneer die uitvoer <code>{SNBT}</code> is. Display(expression) sê \"plaas dit in 'n vertoonpaneel\"; Card(paste) of Cards(paste) \"pak\" iets uit wat jy geplak het, en onttrek die kaarte in die onderdele eerder as om die onderdele self te interpreteer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Kaart moet alleen staan as 'n hele reël, die waarde van 'n definisie, of direk binne Materialize; begrawe binne 'n oproep of geplaas in 'n lys word dit geweier. Card, Cards en die omhulselname Materialize, Dynamic, Static en Display is nie-hooflettergevoelig. Display word oral aanvaar: begrawe binne 'n oproep stuur dit geen paneel uit nie en staan dit vir sy uitdrukking, presies asof die omhulsel nie daar was nie.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display stuur die paneel eerste uit, waar die identifiseerder sit, en dan die kaarte wat die uitdrukking benodig.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize en Display nes in enige volgorde en beteken dieselfde ding: die gematerialiseerde kaart in 'n vertoonpaneel. Dit geld slegs vir waardes wat die uitvoer kan bak; 'n leser sonder 'n gekaste waarde bly 'n leser, dus kombineer Materialize en Display nie in 'n materialiseerder daarvoor nie.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "die vertoonpaneel eerste, dan die kaarte wat die uitdrukking benodig",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards word aanvaar as 'n alias; die uitvoer is die kaarte wat dit uitpak, nooit 'n Card(...) omhulsel nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentaar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n Agtervoegkommentaar behoort aan die uitdrukking wat dit volg, so skuif dit na sy eie reël om dit aan 'n vroeër argument te heg. Met Preserve comments aan, word argumentkommentaar in Expanded uitvoer uitgestuur as -- [argument N] net voor die kommentaar.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "die kommentaar behoort aan die 3",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "die kommentaar behoort aan die 2",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "Verkorte",
+          "tokens": {},
+          "method": "machine"
+        },
+        "calls": {
+          "heading": {
+            "rawString": "Oproepe",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Skrif die operatovnaam gevolg deur sy argumente tussen hakies, geskei deur kommas.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{operatorName}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "operatorName": "operatorName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "Neste",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Oproepe nes direk in; geen ekstra groeperingstekens is nodig nie.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>buite</required>(<required>binne</required>(x), y)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Waardes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dieselfde waardes as die ander teksvorms geld in <code>Condensed</code>: getalle, aangehaalde stringe, true, false en null in enige hooflettergebruik, [ ... ] lyste, en {NBT#1} {NBT}-voorwerpe.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "'n gewone getal is 'n Integer wanneer dit tussen -2147483648 en 2147483647 pas, 'n Long wanneer dit in die long-bereik pas, en 'n Double daarbuite; enige breuk is 'n Double, en .5, 3. en 1e3 word as Doubles aanvaar (teruggeskryf as 0.5, 3.0 en 1000.0); 5l of 5L dwing 'n Long af en 3d of 3D dwing 'n Double af; voorafgaande nulle word gelees as die getal (03 is 3); 3f en 1_0 is nie getalle nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"teks\"</required> / <required>'teks'</required> / <required>\"\"\"teks\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "elke aanhalingstyl dekodeer \\n \\r \\t \\b \\f \\\\ \\/ en sy eie aanhalingsteken, en verwerp elke ander ontsnapping, insluitend \\\" binne enkelaanhalingstekens en \\' binne dubbele aanhalingstekens; driedubbele aanhalingstekens gebruik \\\" as hul aanhalingsteken",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>waarde</required>, <required>waarde</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lys",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"sleutel\"</required>: <required>waarde</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT}-voorwerp; sleutels is tussen aanhalingstekens en waardes nes in",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "doubles",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "booleans",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lyste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT}-voorwerp",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "In-speletjie-waardes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Blokke, items, vloeistowwe en entiteite word geskryf as 'n konstruktor-oproep: die tipe-naam, 'n id tussen aanhalingstekens, dan 'n opsionele heelgetal-grootte vir items en blokke, 'n opsionele heelgetal-hoeveelheid vir vloeistowwe, en 'n opsionele etiket- of eienskappe-voorwerp; die grootte of hoeveelheid kan weggelaat word wanneer 'n etiket- of eienskappe-voorwerp gegee word, soos in Block(\"{minecraft_oak_log}\", {NBT#1}). Die tipe-naam is nie kassensitief nie, die id moet tussen aanhalingstekens wees, en geen ekstra argumente word aanvaar nie. Operator soek 'n operateurwaarde op volgens enige naam wat uniek is aan een operateur, simbool ingesluit. Entity neem slegs sy id en etiket: dit het geen grootte nie. Ingredients(items, fluids?, energies?) neem 'n lys van items, opsionele lyste van vloeistowwe, en opsionele energieë geskryf as longs; Recipe(input, output) neem twee Ingredients-waardes.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"naam\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "bynaam, amptelike naam, vertoonnaam en simbool werk almal, solank die naam uniek is",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "konstruktor as 'n oproepargument",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Operateurname",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n Operateur word geskryf deur enige van sy name: 'n bynaam soos add, sy amptelike naam, sy vertoonnaam, sy simbool of sy interaksienaam, gevolg deur sy argumente tussen hakies; 'n naam wat deur verskeie operateurs gedeel word is dubbelsinnig en word nie aanvaar nie. flip&lt;Bynaam&gt; gee die omgekeerde vorm, en die bynaam behou sy hooflettergebruik, so {flipAdd} werk en flipadd werk nie.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "genereer 'n rotasie deur sy syfers: r21 is {rotate_2_1}",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "flip",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lesers",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n Leser-oproep noem 'n leser, 'n opsionele onderdeel-id, 'n aspek, opsionele aspekinstellings en 'n opsionele gesimuleerde resultaat. Lesername is nie kassensitief nie en die aspek kan geskryf word as sy enum-sleutel of sy vertoonnaam. 'n Onderdeel-id is 'n nie-negatiewe heelgetal, en kan ook geskryf word as 'n string tussen aanhalingstekens, soos {InventoryReader}(\"0\").{slotItem}. Die gesimuleerde resultaat is die gekasde waarde wat Materialize in die kaart kan inbak.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "die leser se kortnaam met 'n Reader-agtervoegsel",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>lesers</required>.<required>{kortNaam}</required>.<required>aspek</required>",
+                "tokens": {
+                  "kortNaam": "kortNaam"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "onderdeel-id 0, aspekinstellings",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "kortnaam en aspekvertoonnaam",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generiese vorm",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{kortNaam}&gt;-vorm",
+                "tokens": {
+                  "kortNaam": "kortNaam"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventarisleser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Item-aspek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n Lambda word geskryf as param =&gt; uitdrukking; die ouer param -&gt; uitdrukking en \\{param.uitdrukking} spelwyses word ook aanvaar, maar uitset gebruik altyd die pyltjievorm. Verskeie parameters kan geskryf word as (x, y) =&gt; uitdrukking, 'n parameter kan 'n tipe dra soos (x: integer) of (x: List&lt;integer&gt;), en () =&gt; uitdrukking maak 'n lambda sonder parameters. 'n Lambda word nou as 'n lambda behou: dit word nie meer as pipe- of apply-oproepe gedruk nie. Ingeslote lambdas bly inlyn, parametername word behou, en 'n parameter word gedruk vanaf die lambda wat dit bind. 'n Funksiewaarde word geroep met 'n apply-operateur, nie deur f(x) te skryf nie.",
+            "tokens": {
+              "param.uitdrukking": "param.uitdrukking"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Wanneer Lambda-uitbreidingstappe aan is, word 'n definisie wat 'n lambda bevat gedruk as herhaalde definisies van dieselfde naam, vanaf die gegewe lambda tot die puntvrye vorm.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pyltjievorm as 'n oproepargument",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "getipeerde parameter",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "geen parameters",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ingeslote lambda bly inlyn",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Lesers materialiseer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(uitdrukking) plaas 'n materialiseerder om die uitdrukking. Alles binne-in is verstek staties, so lesers word gelees en in die kaart ingebou. Dynamic(uitdrukking) maak 'n uitdrukking eerder 'n parameter van die gematerialiseerde operateur, en Static(uitdrukking) hou 'n uitdrukking vas, wat 'n Dynamic darum kanselleer. Parameters word genoem na die uitdrukking binne Dynamic(...) en volg die volgorde waarin daardie uitdrukkings die eerste keer verskyn; 'n identiese uitdrukking wat meer as een keer gebruik word, deel een parameter, en 'n uitdrukking sonder bruikbare naam word arg0, arg1, ensovoorts. 'n Materialize binne 'n ander Materialize word deur die binneste een verbruik, wat dit staties laat vir die buitenste een.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>uitdrukking</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "alles binne-in is staties tensy dit in Dynamic gehul is",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>uitdrukking</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "maak 'n uitdrukking 'n parameter van die gematerialiseerde operateur",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>uitdrukking</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "kanselleer 'n Dynamic om 'n uitdrukking, en hou dit vas",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "die leser word die parameter, die 2 word in die kaart ingebou",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static kanselleer Dynamic, wat die leser binne die kaart hou",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic voeg 'n parameter by wat geen leser daarin het nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Voorraadleser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Voorraadtelling-aspek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Verklarings",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Skkei verklarings met 'n kommapunt.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Verwysings",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Binne 'n multi-verklaring-invoer verwys @&lt;statement number&gt; na die veranderlike {ID#1} van die laaste kaart van 'n vroeër verklaring, waar verklarings 0-geïndekseer is, en @calculation verwys na die laaste kaart van die finale verklaring, wat slegs 'n vroeër verklaring mag gebruik; die finale verklaring self kan nie na sy eie laaste kaart verwys nie. In uitvoer druk die verstek numeriese verwysingstyl daardie kaart-{ID#2} uit, wat 'n gewone letterlike is wanneer die teks teruggelees word; gebruik @n wanneer die uitvoer as 'n verwysing moet herontleed. #&lt;statement number&gt; is die waardeverwysing: dit staan vir die waarde van daardie verklaring se laaste kaart teen die bosluis wat beskou word.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 is die kaart van die eerste stelling",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 is die waarde van die eerste stelling se kaart",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Vertoning en Kaart",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Twee identifikators wat slegs iets doen wanneer die uitvoer <code>{SNBT}</code> is. Display(expression) sê \"plaas dit in 'n vertoningspaneel\"; Card(paste) of Cards(paste) \"pak\" iets wat jy geplak het uit, en onttrek die kaarte in die dele in plaas daarvan om die dele self te interpreteer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Kaart moet alleen staande as 'n hele reël wees, die waarde van 'n definisie, of direk binne Materialize; begrawe binne 'n aanroep of geplaas in 'n lys word dit geweier. Kaart, Kaarte en die omsluitname Materialize, Dynamic, Static en Display is hoofletterongevoelig. Display word enige plek aanvaar: begrawe binne 'n aanroep stuur dit geen paneel uit nie en staan dit vir sy uitdrukking, presies asof die omsluitmiddel nie daar was nie.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display stuur die paneel eerste uit, waar die identifiseerder sit, en dan die kaarte wat die uitdrukking benodig.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize and Display nes in enige volgorde en beteken dieselfde ding: die gematerialiseerde kaart in 'n vertoningspaneel. Dit geld slegs vir waardes wat die uitvoer kan bak; 'n leser sonder 'n gekaste waarde bly 'n leser, sodat Materialize en Display nie kombineer in 'n materialiseerder daarvoor nie.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "die vertoningspaneel eerste, dan die kaarte wat die uitdrukking benodig",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards word as 'n alias aanvaar; die uitvoer is die kaarte wat dit uitpak, nooit 'n Card(...)-omsluitmiddel nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Kommentaar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n Agtereenvolgende kommentaar loop tot die einde van die reël.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "Wat jy plak",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Plak wat die spel jou gee: {keybind_F3_I}, die klets-uitvoer van <code>data get</code>, of 'n <code>/give</code>-reël wat hierdie hulpmiddel jou gegee het. Die uitvoer is die <code>/give</code>-lys wat dit herskep, en deur op 'n voorbeeld te klik word dit uitgevoer en die uitvoer na <code>{SNBT}</code> geskakel.",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "{keybind_F3_I} op 'n blok gee 'n <code>/setblock</code>-reël; op 'n entiteit gee dit 'n samestelling met <code>Pos</code>, <code>{UUID}</code> en <code>Item</code>.",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>data get</code> gee die blok se interne naam, dan sy data: id, koördinate en gleufgate. Die geformatteerde blok- en entiteitsdatalyne word aanvaar, en so ook 'n inhoudsreël waarvan die vrag 'n samestelling is (Chest has the following contents: {NBT#1}); 'n hakieslys-vrag en die rou /data get …-opdrag is nie.",
+              "tokens": {
+                "NBT#1": "{…}"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "'n Alleenstaande {NBT#1}-voorwerp word altyd as {SNBT} bespeur, sodat 'n kaal {NBT#2}-waarde nie as 'n Expanded-, Code Line- of Condensed-uitdrukking ingevoer kan word nie.",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "Koeverte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Die omsluitmiddel om die {NBT} sê wat dit is, en die item-id sê wat die vrag is.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[state]</optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{keybind_F3_I} op 'n blok",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> teikens <required>item-id</required><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Wat hierdie hulpmiddel uitstuur, and wat {keybind_F3_I} op 'n item gee",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "'n Kaal samestelling, geïdentifiseer uit sy eie <code>Pos</code> / <code>{UUID}</code> / <code>Item</code>; 'n kaal kaart-samestelling word vir kaarte geskandeer, dus benodig dit geen /give-reël nie, maar elke kaart benodig steeds sy <code>_id</code> en 'n erkende <code>_type</code>.",
+                "tokens": {
+                  "UUID": "UUID"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server has the following block data: </optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Voorbeeld <code>data get</code>-uitvoer",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "Die <code>/give</code>-uitvoer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Elke kaart, en die dele wat sy lesers benodig, kom uit as <code>/give</code>-opdragte. Kaart-id's begin by <code>Initial variable {ID}</code>; <code>Output shape</code> kan die kaarte in winkels pak in plaas daarvan.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Duplicate conflicts</code> besluit wat gebeur wanneer twee plakkers een veranderlike verskillend definieer: fout, of behou die eerste en waarsku.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Missing parts</code> bepaal wat gebeur wanneer 'n kaart 'n onderdeel lees wat die plakstuk nie bevat nie.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Interface onderdele word nooit uitgestuur nie; die kaarte wat hulle hou, kom vanself uit. 'n Onderdeel wat twee keer geplak word, tel een keer.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "'n Verwysing (@name of @&lt;statement&gt;) kom uit as 'n gewone kaart wat die verwysde kaart-id as sy waarde hou. Die id is 'n getal, nie 'n lewendige skakel nie, sodat die kopie met daardie getal bereken in plaas van met die ander kaart.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Kaart- en onderdeel-id's word hernommer vanaf <code>Initial variable {ID}</code> tensy <code>Variable IDs</code> ingestel is om die geplakte id's te behou, in welke geval 'n geplakte kaart en onderdeel die id's van die plakstuk behou. 'n Leser wat jy skryf kry altyd 'n onderdeel-id.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "'n Onderdeel wat sy inventaris behou wanneer dit geplaas word, kom uit as een reël met die kaarte daarin; 'n geplakte paneel, reader, writer, exporter of importer is altyd een reël, nooit 'n kaal onderdeel gevolg deur los kaarte nie. Kaarte wat geen uitgestuurde onderdeel hou nie, soos die kaarte binne 'n interface onderdeel, kom vanself uit, omdat 'n uitdrukking 'n kaart per stap nodig het en 'n paneel se toestand <code>inventory</code> een gleuf het. Met <code>Output shape = Variable stores</code> word daardie los kaarte in voorrade gepak in plaas daarvan.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "een opdrag per kaart",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "'n voorraad hou tot 45 kaarte (9x5); die laaste voorraad hou die res",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "'n paneel, met die toestandvelde wat die spel lees en die kaarte wat dit gehou het",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "die onderdeel wat sy aspektkaart lees, met die aspek se instellings",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "'n writer, exporter of importer, met die kaarte wat dit gehou het",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> en materialiseer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kies een reël om te kopieer-en-plak, of inkeping die {NBT} om dit in 'n oogopslag te lees; <code>Indentation</code> stel in hoe ver. Materialiseer bak leserwaardes in die kaarte in, sodat 'n leser se kaart sy gekasste waarde dra in plaas van die aspek wat dit gelees het. 'n Uitdrukking wat geëvalueer kan word, vou na sy resultaat toe, en die kaarte wat slegs bestaan het om dit te bou, word laat vaar.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "'n Gematerialiseerde kaart benodig sy gekasste waarde: gee die leser 'n gesimuleerde resultaat in die uitdrukking. 'n Kaart wat geen het nie behou sy toepassing en sê so, en Display(Materialize(reader)) met Materialize aangeskakel stuur steeds die leser- en aspektkaarte uit in plaas van 'n materialiseerder. Sonder 'n Dynamic parameter vou die materialiseerder na die waarde self toe: Materialize(add(1, 2)) word uitgevoer as die heelgetalkaart 3. Met 'n Dynamic parameter word die hele ketting behou, omdat die resultaat afhang van 'n waarde wat die leser verskaf.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "'n Teks Block word 'n blokstand-tag ({NBT#1}); Properties verskyn slegs wanneer blokstate verskaf word, en die grootte het geen betekenis in die spel nie. 'n Teks Entity word 'n {UUID#1}-string in sy kaart, en die uitvoer begin met 'n /summon reël tensy die inset reeds 'n {UUID#2} of {NBT} {UUID#3} gedra het. Die Entity {UUID#4} seed instelling maak gegenereerde {UUID#5}'s herhaalbaar.",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "NBT": "NBT",
+                "UUID#3": "UUID",
+                "UUID#4": "UUID",
+                "UUID#5": "UUID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Om die lesers te laat vaar is waarvoor Materialize is; 'n writer of exporter het sy-effekte en word ongeag behou.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "{SNBT} het geen lambda-kaart nie, dus word 'n lambda verlaag na die operatorketting wat dit bereken voordat enige kaart geskryf word. 'n Parameter word die argument wat in daardie ketting gevoer word, en 'n geneste lambda word binne sy omsluitende een verlaag. Die uitvoer is die usual verskeie kaarte, nooit 'n enkele lambda- of parameterkaart nie. 'n Genaamde verwysing (@name) word opgelos na die kaart van die definisie wat dit benoem; 'n verwysing na 'n naam wat nie deel van die inset is nie, stop die uitvoer met 'n fout in plaas daarvan om 'n kaart te raai. Numeriese verwysings (@5) behou die betekenis van kaart-id 5.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lambda, Param en 'n onopgeloste Variable kan nie in {SNBT} verskyn nie. Verlaging rapporteer elke blokkeerder wat dit vind en skryf niks totdat hulle reggemaak is nie.",
+              "tokens": {
+                "SNBT": "SNBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display en Card",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Hierdie word in 'n uitdrukkingsformaat geskryf (<code>Expanded</code>, <code>Code Line</code> of <code>Condensed</code>) en doen slegs iets wanneer die uitvoer <code>{SNBT#1}</code> is. Hulle is hoe jy sê \"plaas hierdie program in 'n vertoonpaneel\" of \"ontvou hierdie plakstuk in kaarte\"; hulle is die een deel van die <code>{SNBT#2}</code>-uitvoer wat nie van 'n plakstuk afkomstig is nie.",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Display gee eers die paneel, dan die kaarte wat die uitdrukking benodig; die kaarte kan nie daarin gaan nie, omdat 'n paneel se toestand <code>inventory</code> een gleuf het en die spel laat vaar wat nie pas nie.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Card ontvou 'n plakstuk in die kaarte wat dit hou en niks anders nie; dit neem 'n paneel, writer, exporter, importer of voorraad, of 'n kaal /give … {integrateddynamics_variable}{NBT#1}-kaart van die plakstuk af, maar nie 'n leser nie, wat geen kaart hou nie.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Card moet alleen staan: 'n hele reël, 'n definisie se waarde, of direk binne Materialize; diep binne 'n aanrop versteek of in 'n lys geplaas word dit verwerp, omdat daar geen enkel paneel is om die res in te sit nie. Card, Cards en die omhulselname Materialize, Dynamic, Static en Display is hoofletterongevoelig. Display word oral aanvaar: diep binne 'n aanrop versteek stuur dit geen paneel uit nie en staan dit vir sy uitdrukking, sodat slegs daardie uitdrukking se kaarte uitgevoer word.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "die vertoonpaneel eers, dan die kaarte wat die uitdrukking benodig",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards word as 'n alias aanvaar; die uitvoer is die kaarte wat dit ontvou, nooit 'n Card(...)-omhulsel nie",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "Die 256-karakterlimiet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "256 is die kliëntkletskassie se limiet, dus kan 'n langer opdrag nie daar getik word nie, selfs al is dit geldig. Enige opdrag daaroor word aangedui inlyn met sy lengte en 'n herinnering om 'n opdragblok te gebruik, wat ten most 32,767 karakters neem; die merker word weer gestrip wanneer die plakstuk teruggelees word.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "Visueel",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "Die visuele uitvoer lees",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Elke stap is 'n in-game kaart wat jy plaas.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Elke kaart het 'n swewe-nutsdingwenk wat sy tipe en handtekening wys.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Om die kaarte in die spel te noem benodig 'n labeller; dink aan hulle as veranderlike name in 'n ander taal.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "A rooi X-oorleg op 'n vertoonpaneel wys na die inset wat verkeerd is. Jy kan oor die rooi X swewe om te sien wat die fout is.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Die linker vertoonpaneel is wat in die spel wys, die regter vertoonpaneel gebruik ekstra logika in hierdie projek om meer te neig na om te wys wat regtig verwag word.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "'n Verwysing (@name of @&lt;statement&gt;) word gewys as 'n gewone waardekaart wat die verwysde kaart-id hou, nie as 'n skakel na die ander kaart nie.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "6": {
+              "rawString": "'n Materialiseerderstap wys die lambda wat gebou word: die kaart wat jy materialiseer sit bo-op, die veranderlike gleuf wat die lambda se parameter vul is aan die linkerkant, en die resulterende lambda-kaart is aan die regterkant. Elke Dynamic-opening wat dit geabstrareer het, kry dan sy eie kaart en 'n toepasstap wat dit aan daardie lambda voer.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "7": {
+              "rawString": "'n Vertragingstap wys die invoerkaart bo, die geskiedenislyskaart in die regtergleuf, en die lys self op die vertoonpaneel, met die huidige tikkie langs die titel en die interval en kapasiteit onder die gleuwe.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "Probeer dit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Deur op die voorbeeld te klik, laai dit en skakel die uitvoer vanself oor na Visueel, sodat die kaarte wat dit produseer dadelik gewys word.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "'n klein <code>Code Line</code> program",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "Die {ID} gegee aan die eerste kaart in die uitvoer",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "Bepaal hoeveel geneste &lt;...&gt; generieke vlakke 'n handtekening wys voordat dit tot 'n kaal tipenaam ineenstort. -1 behou die volle, onbeperkte resolusie.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "Rendeer die {typeID}#-etikette op tipeveranderlikes (die geëtiketteerde a&lt;List&lt;b&gt;&gt;-vorm) in plaas van gewone Any.",
+            "tokens": {
+              "typeID": "typeID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "Kies die funksie-pyltjie-glif: unicode of {ASCII} -&gt;.",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "Wys elke definisie se handtekening op sy eie reël, of inlyn met die definisie.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "Wanneer handtekeninge inlyn is, plaas dit die handtekening na die definisie of voor dit.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer, en slegs wanneer Handtekeningreëls Inlyn is.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "Verbind die ;-geskeide stellings op een reël, of plaas elke stelling op sy eie reël sonder kommapunte.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Code Line en Gekondenseerde uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "Rendeer kaartverwysings as numeriese veranderlike-{ID}'s of as @verwysings.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Code Line en Gekondenseerde uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "Vir Uitgebreide uitvoer, rendeer kaartverwysings as @name of as die opgeloste numeriese kaart-id van die definisie. Uitgebreide invoer aanvaar @name-verwysings en @calculation, nie numeriese @0-verwysings nie.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "Maak elke tekskassie óf sag-omdraai óf horisontaal laat blaai.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "Behou invoerkommentaar.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "Verouderd: 'n alleenstaande operateurdeklas skep altyd nou sy kaart, waar dit ook al sit. Die ou instelling word steeds van erfenisskakels gedekodeer maar het geen effek nie.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "Rendeer definisiename in Variable(\"name\")-vorm in plaas van kaal name.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "Skryf 'n gedeeltelik toegepaste operateur as die inc x = ...-paramsuiker in plaas van die puntvrye vorm.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer, en slegs tot die puntvrye operateurketting. 'n Lambda wat as 'n lambda geskryf is, behou sy pyltjievorm selfs wanneer dit aan is.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "Druk elke definisie wat 'n lambda bevat as 'n ketting van herhaalde definisies, van die gegewe lambda tot die finale puntvrye vorm.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "Hoe 'n naam wat met 'n ander definisie herdefinieer is, hanteer word: 'n harde fout, of die eerste definisie word behou en die latere word met 'n waarskuwing laat vaar.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "Wat 'n veranderlikenaam wat ooreenstem met 'n ingeboude operateurnaam maak: 'n harde fout, of 'n waarskuwing waarna die uitvoer 'n ander naam vir daardie operateur gebruik. Die laaste bruikbare naam van 'n operateur kan nooit oorskadu word nie.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "Watter verhardingslogika die handtekeningbenadering gebruik: Die In-game-logika of die Volledige verhardingslogika.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "Versteek Operator&lt;...&gt;-omhulsels waar die operateur-teenoor-funksie-onderskeid nie draend is nie.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "Los 'n Any se tipe op waar moontlik.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "Rendeer operateurwaardes met die gebruikerverskafde bynaam in plaas van die kanoniese naam.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir Uitgebreide uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "Verpak die hele program in Materialize(...) voor uitsturing, sodat leserswaardes ingebak word en die lesers waarvoor hulle gekom het, laat vaar word. 'n Waarde wat geëvalueer kan word, vou na sy resultaat en die kaarte wat dit slegs gebou het, word laat vaar; Dinamiese parameters behou die ketting.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir {SNBT}-uitvoer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "Wys benaming as sy eie etiketteerstap na leser- en materialiseerstappe.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir visuele uitvoer.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "Stuur een /give per veranderlikekaart uit, of vul veranderlikewinkels van 45 gleuwe (9×5) met die laaste winkel wat die oorblyfsel hou.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir {SNBT}-uitvoer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "Skryf elke opdrag op een reël, of breek die {NBT} oor ingekeepte reëls.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir {SNBT}-uitvoer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "Hoeveel spasies elke nestvlak ingekeep is in Leesbare uitleg.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir {SNBT}-uitvoer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "Behou die veranderbare en onderdeel-{ID#1}'s wat die plak gebruik het, of hernommer hulle vanaf die Aanvanklike veranderlike-{ID#2}.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir {SNBT}-uitvoer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "Wat 'n kaart wat 'n onderdeel lees wat die plak nie bevat nie, moet doen: misluk, of aanhou met 'n waarskuwing.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir {SNBT}-uitvoer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "Misluk of waarsku wanneer die inset 2 kaarte met dieselfde {ID} en verskillende waardes het.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir {SNBT}-uitvoer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "Saad vir die {UUID#1}'s wat gegenereer word vir teks Entity-waardes. Dieselfde saad en entiteit-{ID} produseer altyd dieselfde {UUID#2}, sodat die summon-opdrag en kaart in sinkronisasie bly.",
+            "tokens": {
+              "UUID#1": "UUID",
+              "ID": "ID",
+              "UUID#2": "UUID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir {SNBT}-uitvoer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "Hoeveel tikke om te simuleer vanaf tik 0. Vertragings neem monsters elke N tikke en behou die laaste C monsters.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Geld slegs vir vertragings in die visuele en {SNBT}-uitvoer.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

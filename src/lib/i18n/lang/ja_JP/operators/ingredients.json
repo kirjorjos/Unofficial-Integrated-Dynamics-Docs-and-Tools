@@ -1,0 +1,574 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "ingredients": {
+          "name": {
+            "rawString": "材料",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "材料 {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "ingredients": {
+        "energies": {
+          "displayName": {
+            "rawString": "材料エネルギー要素",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "エネルギー要素のリスト",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "energies",
+              "Ingr~1energies",
+              "ingredientsEnergies",
+              "ingredients_energies"
+            ],
+            "entries": {
+              "energies": null,
+              "Ingr~1energies": null,
+              "ingredientsEnergies": null,
+              "ingredients_energies": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "ingredient energy elements",
+              "材料エネルギー要素",
+              "ingredients ingredient energy elements"
+            ],
+            "entries": {
+              "ingredient energy elements": null,
+              "材料エネルギー要素": {
+                "rawString": "材料エネルギー要素",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "ingredients ingredient energy elements": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ingredients", "Energies"],
+            "entries": {
+              "Ingredients": {
+                "rawString": "材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Energies": null
+            }
+          }
+        },
+        "fluids": {
+          "displayName": {
+            "rawString": "材料流体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "流体のリスト",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "fluids",
+              "Ingr~1fluids",
+              "ingredientsFluids",
+              "ingredients_fluids"
+            ],
+            "entries": {
+              "fluids": null,
+              "Ingr~1fluids": null,
+              "ingredientsFluids": null,
+              "ingredients_fluids": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "ingredient fluids",
+              "材料流体",
+              "ingredients ingredient fluids"
+            ],
+            "entries": {
+              "ingredient fluids": null,
+              "材料流体": {
+                "rawString": "材料流体",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "ingredients ingredient fluids": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ingredients", "Fluids"],
+            "entries": {
+              "Ingredients": {
+                "rawString": "材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Fluids": {
+                "rawString": "流体",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "items": {
+          "displayName": {
+            "rawString": "材料アイテム",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "アイテムのリスト",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "Ingr~1items",
+              "ingredientsItems",
+              "items",
+              "ingredients_items"
+            ],
+            "entries": {
+              "Ingr~1items": null,
+              "ingredientsItems": null,
+              "items": null,
+              "ingredients_items": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "ingredient items",
+              "材料アイテム",
+              "ingredients ingredient items"
+            ],
+            "entries": {
+              "ingredient items": null,
+              "材料アイテム": {
+                "rawString": "材料アイテム",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "ingredients ingredient items": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ingredients", "Items"],
+            "entries": {
+              "Ingredients": {
+                "rawString": "材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Items": null
+            }
+          }
+        },
+        "with_energies": {
+          "displayName": {
+            "rawString": "エネルギー要素入り材料",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された成分の位置にあるエネルギー要素のリストとともに、指定された成分のコピーを取得",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "Ingr~1withEnergies",
+              "ingredientsWithEnergies",
+              "withEnergies",
+              "Ingr~1with_energies",
+              "ingredients_with_energies",
+              "ingredientsWith_energies",
+              "with_energies"
+            ],
+            "entries": {
+              "Ingr~1withEnergies": null,
+              "ingredientsWithEnergies": null,
+              "withEnergies": null,
+              "Ingr~1with_energies": null,
+              "ingredients_with_energies": null,
+              "ingredientsWith_energies": null,
+              "with_energies": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "ingredients with energy elements",
+              "エネルギー要素入り材料",
+              "ingredients ingredients with energy elements"
+            ],
+            "entries": {
+              "ingredients with energy elements": null,
+              "エネルギー要素入り材料": {
+                "rawString": "エネルギー要素入り材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "ingredients ingredients with energy elements": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ingredients", "Energies", "Result"],
+            "entries": {
+              "Ingredients": {
+                "rawString": "材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Energies": null,
+              "Result": null
+            }
+          }
+        },
+        "with_energy": {
+          "displayName": {
+            "rawString": "エネルギー入り材料",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された材料の位置に指定されたエネルギーを持つ材料のコピーを取得",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "Ingr~1withEnergy",
+              "ingredientsWithEnergy",
+              "withEnergy",
+              "Ingr~1with_energy",
+              "ingredients_with_energy",
+              "ingredientsWith_energy",
+              "with_energy"
+            ],
+            "entries": {
+              "Ingr~1withEnergy": null,
+              "ingredientsWithEnergy": null,
+              "withEnergy": null,
+              "Ingr~1with_energy": null,
+              "ingredients_with_energy": null,
+              "ingredientsWith_energy": null,
+              "with_energy": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "ingredients with energy",
+              "エネルギー入り材料",
+              "ingredients ingredients with energy"
+            ],
+            "entries": {
+              "ingredients with energy": null,
+              "エネルギー入り材料": {
+                "rawString": "エネルギー入り材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "ingredients ingredients with energy": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ingredients", "Index", "Energy", "Result"],
+            "entries": {
+              "Ingredients": {
+                "rawString": "材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Index": null,
+              "Energy": {
+                "rawString": "エネルギー",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "with_fluid": {
+          "displayName": {
+            "rawString": "流体入り材料",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された成分の位置にある指定された流体で指定された成分のコピーを取得",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "Ingr~1withFluid",
+              "ingredientsWithFluid",
+              "withFluid",
+              "Ingr~1with_fluid",
+              "ingredients_with_fluid",
+              "ingredientsWith_fluid",
+              "with_fluid"
+            ],
+            "entries": {
+              "Ingr~1withFluid": null,
+              "ingredientsWithFluid": null,
+              "withFluid": null,
+              "Ingr~1with_fluid": null,
+              "ingredients_with_fluid": null,
+              "ingredientsWith_fluid": null,
+              "with_fluid": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "ingredients with fluid",
+              "流体入り材料",
+              "ingredients with fluidstack",
+              "ingredients ingredients with fluid",
+              "ingredients ingredients with fluidstack"
+            ],
+            "entries": {
+              "ingredients with fluid": null,
+              "流体入り材料": {
+                "rawString": "流体入り材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "ingredients with fluidstack": null,
+              "ingredients ingredients with fluid": null,
+              "ingredients ingredients with fluidstack": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ingredients", "Index", "Fluid", "Result"],
+            "entries": {
+              "Ingredients": {
+                "rawString": "材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Index": null,
+              "Fluid": {
+                "rawString": "流体",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "with_fluids": {
+          "displayName": {
+            "rawString": "流体入り材料",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された成分の位置にある指定された流体のリストとともに、指定された成分のコピーを取得",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "Ingr~1withFluids",
+              "ingredientsWithFluids",
+              "withFluids",
+              "Ingr~1with_fluids",
+              "ingredients_with_fluids",
+              "ingredientsWith_fluids",
+              "with_fluids"
+            ],
+            "entries": {
+              "Ingr~1withFluids": null,
+              "ingredientsWithFluids": null,
+              "withFluids": null,
+              "Ingr~1with_fluids": null,
+              "ingredients_with_fluids": null,
+              "ingredientsWith_fluids": null,
+              "with_fluids": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "ingredients with fluids",
+              "流体入り材料",
+              "ingredients ingredients with fluids"
+            ],
+            "entries": {
+              "ingredients with fluids": null,
+              "流体入り材料": {
+                "rawString": "流体入り材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "ingredients ingredients with fluids": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ingredients", "Fluids", "Result"],
+            "entries": {
+              "Ingredients": {
+                "rawString": "材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Fluids": {
+                "rawString": "流体",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "with_item": {
+          "displayName": {
+            "rawString": "アイテム付き材料",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された材料の位置に指定されたアイテムを含む指定された材料のコピーを取得",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "Ingr~1withItem",
+              "ingredientsWithItem",
+              "withItem",
+              "Ingr~1with_item",
+              "ingredients_with_item",
+              "ingredientsWith_item",
+              "with_item"
+            ],
+            "entries": {
+              "Ingr~1withItem": null,
+              "ingredientsWithItem": null,
+              "withItem": null,
+              "Ingr~1with_item": null,
+              "ingredients_with_item": null,
+              "ingredientsWith_item": null,
+              "with_item": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "ingredients with item",
+              "アイテム付き材料",
+              "ingredients with itemstack",
+              "ingredients ingredients with item",
+              "ingredients ingredients with itemstack"
+            ],
+            "entries": {
+              "ingredients with item": null,
+              "アイテム付き材料": {
+                "rawString": "アイテム付き材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "ingredients with itemstack": null,
+              "ingredients ingredients with item": null,
+              "ingredients ingredients with itemstack": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ingredients", "Index", "Item", "Result"],
+            "entries": {
+              "Ingredients": {
+                "rawString": "材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Index": null,
+              "Item": {
+                "rawString": "アイテム",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "with_items": {
+          "displayName": {
+            "rawString": "アイテム付き材料",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された材料の位置にある指定されたアイテムのリストで、指定された材料のコピーを取得",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "Ingr~1withItems",
+              "ingredientsWithItems",
+              "withItems",
+              "Ingr~1with_items",
+              "ingredients_with_items",
+              "ingredientsWith_items",
+              "with_items"
+            ],
+            "entries": {
+              "Ingr~1withItems": null,
+              "ingredientsWithItems": null,
+              "withItems": null,
+              "Ingr~1with_items": null,
+              "ingredients_with_items": null,
+              "ingredientsWith_items": null,
+              "with_items": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "ingredients with items",
+              "アイテム付き材料",
+              "ingredients ingredients with items"
+            ],
+            "entries": {
+              "ingredients with items": null,
+              "アイテム付き材料": {
+                "rawString": "アイテム付き材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "ingredients ingredients with items": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ingredients", "Items", "Result"],
+            "entries": {
+              "Ingredients": {
+                "rawString": "材料",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Items": null,
+              "Result": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

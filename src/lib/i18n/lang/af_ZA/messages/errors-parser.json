@@ -1,0 +1,507 @@
+{
+  "message": {
+    "error": {
+      "parser": {
+        "malformed-function-node-in-remap": {
+          "rawString": "Verkeerdelik gevormde Funksie-nodus in heraanpassing",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-get-input-of-a-non-function-signature-got-s": {
+          "rawString": "Kan nie invoer van 'n nie-funksiehandtekening verkry nie. Het {format_s} gekry",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "no-input-at-index-s-in-signature-s": {
+          "rawString": "Geen invoer by indeks {format_s#1} in handtekening: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "cannot-get-output-of-a-non-function-signature-got-s": {
+          "rawString": "Kan nie uitvoer van 'n nie-funksiehandtekening verkry nie. Het {format_s} gekry",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expected-index-less-than-arity-got-index-s-and-arity": {
+          "rawString": "Indeks kleiner as ariteit word verwag, het indeks {format_s#1} en ariteit {format_s#2} gekry in handtekening: {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "flip-needs-at-least-2-inputs": {
+          "rawString": "Flip benodig ten minste 2 \"inputs\".",
+          "tokens": {},
+          "method": "machine"
+        },
+        "can-t-get-the-type-id-of-a-non-any-node": {
+          "rawString": "Kan nie die tipe-{ID} van 'n nie-Enige nodus verkry nie",
+          "tokens": {
+            "ID": "ID"
+          },
+          "method": "machine"
+        },
+        "type-error-during-rewrite-s": {
+          "rawString": "Tipefout tydens herskryf: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "a-variable-node-requires-an-id-or-a-label": {
+          "rawString": "'{NBT#1}' Veranderlike nodus benodig 'n {ID} of 'n etiket",
+          "tokens": {
+            "NBT#1": "{'n'}",
+            "ID": "ID"
+          },
+          "method": "machine"
+        },
+        "invalid-variable-id-s-expected-a-decimal-id": {
+          "rawString": "Ongeldige veranderlike-{ID#1} \"{format_s}\": 'n desimale {ID#2} word verwag",
+          "tokens": {
+            "ID#1": "ID",
+            "ID#2": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "networkcards-must-contain-at-least-one-definition": {
+          "rawString": "{NetworkCards} moet ten minste een definisie bevat",
+          "tokens": {
+            "NetworkCards": "NetworkCards"
+          },
+          "method": "machine"
+        },
+        "calculation-with-index-s-does-not-exist": {
+          "rawString": "Berekening met indeks {format_s} bestaan nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-reference-calculation-points-at-the-definition-": {
+          "rawString": "Kaartverwysing @calculation wys na die definisie waarin dit gebruik word, dus het dit geen kaart om na te verwys nie (definisie {format_s})",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unknown-card-reference-s": {
+          "rawString": "Onbekende kaartverwysing: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-reference-s-points-to-a-card-that-is-not-create": {
+          "rawString": "Kaartverwysing {format_s#1} wys na 'n kaart wat nog nie geskep is nie (verwys vanaf definisie {format_s#2})",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "references-are-only-valid-inside-a-multi-statement-n": {
+          "rawString": "@-verwysings is slegs geldig binne 'n meervoudige-stelling (netwerk) invoer",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unknown-operator-s": {
+          "rawString": "Onbekende operateur: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unsupported-ast-type-s": {
+          "rawString": "Ondersteunde {AST}-tipe: {format_s}",
+          "tokens": {
+            "AST": "AST",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-find-registry-key-for-operator-s": {
+          "rawString": "Kon nie register-sleutel vir operateur vind nie: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "cannot-transform-unknown-integratedvalue-type-s": {
+          "rawString": "Kan nie onbekende {IntegratedValue}-tipe transformeer nie: {format_s}",
+          "tokens": {
+            "IntegratedValue": "IntegratedValue",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-card-refers-to-s-which-is-not-part-of-this-input": {
+          "rawString": "Die kaart verwys na @{format_s}, wat nie deel van hierdie invoer is nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "entity-needs-a-quoted-entity-id-or-a-uuid": {
+          "rawString": "Entity(...) benodig 'n aangehaalde entiteit-{ID} of 'n {UUID}",
+          "tokens": {
+            "ID": "ID",
+            "UUID": "UUID"
+          },
+          "method": "machine"
+        },
+        "the-aspect-s-of-s-is-not-one-this-tool-knows": {
+          "rawString": "Die aspekt \"{format_s#1}\" van {format_s#2} is nie een wat hierdie hulpmiddel ken nie",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "card-cannot-be-used-inside-a-call-give-it-a-name-of-": {
+          "rawString": "Card(...) kan nie binne 'n oproep gebruik word nie; gee dit sy eie naam",
+          "tokens": {},
+          "method": "machine"
+        },
+        "s-is-not-an-item-this-tool-knows": {
+          "rawString": "{format_s} is nie 'n item wat hierdie hulpmiddel ken nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-holds-no-cards": {
+          "rawString": "Card(...) hou geen kaarte nie",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unhandled-ast-node-type-s": {
+          "rawString": "Onverwerkte {AST}-nodustipe: {format_s}",
+          "tokens": {
+            "AST": "AST",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-needs-a-pasted-card-or-source": {
+          "rawString": "Card(...) benodig 'n geplakte kaart of bron",
+          "tokens": {},
+          "method": "machine"
+        },
+        "card-could-not-read-its-operand-s": {
+          "rawString": "Card(...) kon nie sy operandi lees nie: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-holds-a-card-it-cannot-decode-s": {
+          "rawString": "Card(...) hou 'n kaart wat dit nie kan dekodeer nie{format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-expects-a-quoted-id-as-its-first-argument": {
+          "rawString": "{format_s}(...) verwag 'n aangehaalde {ID} as sy eerste argument",
+          "tokens": {
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-expects-at-most-s-arguments": {
+          "rawString": "{format_s#1}(...) verwag ten most {format_s#2} argumente",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "entity-accepts-only-a-quoted-id-and-an-optional-nbt-": {
+          "rawString": "Entity(...) aanvaar slegs 'n aangehaalde {ID} en 'n opsionele {NBT}-tag",
+          "tokens": {
+            "ID": "ID",
+            "NBT": "NBT"
+          },
+          "method": "machine"
+        },
+        "s-expects-an-nbt-object-as-its-third-argument": {
+          "rawString": "{format_s}(...) verwag 'n {NBT}-objek as sy derde argument",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-accepts-at-most-an-id-a-size-and-an-nbt-object": {
+          "rawString": "{format_s}(...) aanvaar hoogstens 'n {ID}, 'n grootte en 'n {NBT}-objek",
+          "tokens": {
+            "ID": "ID",
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-expects-its-second-argument-to-be-an-integer-size-": {
+          "rawString": "{format_s}(...) verwag dat sy tweede argument 'n heelgetalgrootte of 'n {NBT}-objek moet wees",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "ingredients-expects-a-list-of-item-as-its-first-argu": {
+          "rawString": "Ingredients(...) verwag 'n lys van Item(...) as sy eerste argument",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ingredients-expects-at-most-three-arguments-items-fl": {
+          "rawString": "Ingredients(...) verwag hoogstens drie argumente: items, vloeistowwe en energieë",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ingredients-expects-a-list-of-fluid-as-its-second-ar": {
+          "rawString": "Ingredients(...) verwag 'n lys van Fluid(...) as sy tweede argument",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ingredients-expects-a-list-of-long-values-as-its-thi": {
+          "rawString": "Ingredients(...) verwag 'n lys van Long-waardes as sy derde argument",
+          "tokens": {},
+          "method": "machine"
+        },
+        "recipe-expects-exactly-two-arguments-an-input-and-an": {
+          "rawString": "Recipe(...) verwag presies twee argumente: 'n invoer en 'n uitvoer Ingredients(...)",
+          "tokens": {},
+          "method": "machine"
+        },
+        "recipe-expects-an-ingredients-as-its-first-argument": {
+          "rawString": "Recipe(...) verwag 'n Ingredients(...) as sy eerste argument",
+          "tokens": {},
+          "method": "machine"
+        },
+        "recipe-expects-an-ingredients-as-its-second-argument": {
+          "rawString": "Recipe(...) verwag 'n Ingredients(...) as sy tweede argument",
+          "tokens": {},
+          "method": "machine"
+        },
+        "not-a-uuid-s": {
+          "rawString": "Nie 'n {UUID} nie: {format_s}",
+          "tokens": {
+            "UUID": "UUID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "numeric-literal-s-is-too-large-to-be-represented-as-": {
+          "rawString": "Numeriese literaal {format_s} is te groot om as 'n Double voorgestel te word",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-with-id-s-is-not-in-the-network": {
+          "rawString": "Veranderlike met {ID} {format_s} is nie in die netwerk nie",
+          "tokens": {
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "a-lambda-could-not-be-lowered-and-has-no-card-repres": {
+          "rawString": "'n Lambda kon nie verlaag word nie en het geen kaartvoorstelling nie",
+          "tokens": {},
+          "method": "machine"
+        },
+        "a-lambda-parameter-was-used-outside-of-its-lambda": {
+          "rawString": "'n Lambdaparameter is buite sy lambda gebruik",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-lower-the-lambda-s": {
+          "rawString": "Kon nie die lambda verlaag nie:\n- {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unexpected-character-s-in-parameter-type-s": {
+          "rawString": "Onverwagte karakter \"{format_s#1}\" in parametertype \"{format_s#2}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "missing-type-for-parameter-s-s": {
+          "rawString": "Ontbrekende tipe vir parameter {format_s#1} (\"{format_s#2}\")",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-type-s-for-parameter-s-s-s": {
+          "rawString": "Ongeldige tipe \"{format_s#1}\" vir parameter {format_s#2} (\"{format_s#3}\"): {format_s#4}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          },
+          "method": "machine"
+        },
+        "missing-parameter-name-at-position-s": {
+          "rawString": "Ontbrekende parameternaam by posisie {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "trailing-non-zero-bits-in-opts-param": {
+          "rawString": "Agtereenvolgende nie-nul bisse in opts-parameter",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reserved-name": {
+          "rawString": "\"{format_s}\" is 'n gereserveerde naam en kan nie gedefinieer word nie.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "shadow-operator-error": {
+          "rawString": "Veranderlignnaam \"{format_s#1}\" oorskadu 'n operateurbynaam ({format_s#2}). Hernoem dit, of stel \"Operateur-skadu\" op Waarsku.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "shadow-operator-last": {
+          "rawString": "Veranderlignnaam \"{format_s#1}\" sou die laaste oorblywende naam van operateur {format_s#2} oorskadu. Hernoem die veranderlike.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "duplicate-variable": {
+          "rawString": "Veranderlike _id:{format_s} is twee keer gedefinieer met verskillende waardes; weier om te raai watter een om te gebruik",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "duplicate-part": {
+          "rawString": "Onderdeel {format_s} is twee keer teenwoordig met verskillende inhoud; weier om te raai watter een om te gebruik",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "broken-promise": {
+          "rawString": "\"{format_s}\" word beloof, maar die invoer definieer dit nooit nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "direct-self-reference": {
+          "rawString": "Vertraging \"{format_s#1}\" kan nie sy eie waarde direk neem nie; lees dit liewer deur 'n kaart soos {getOrDefault}({format_s#2}, ...)",
+          "tokens": {
+            "getOrDefault": "getOrDefault",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "internal-bug": {
+          "rawString": "Hierdie is 'n interne fout, rapporteer dit asseblief aan die {GitHub}",
+          "tokens": {
+            "GitHub": "GitHub"
+          },
+          "method": "machine"
+        },
+        "no-variable-cards": {
+          "rawString": "Geen veranderlike kaarte is in die invoer gevind nie",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-lower-lambda-param": {
+          "rawString": "kan nie 'n lambda-parameter deur 'n {format_s}-nodus verlaag nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "node-cannot-appear-in-lambda": {
+          "rawString": "'n {format_s}-nodus kan nie binne 'n lambda verskyn nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "param-no-enclosing-lambda": {
+          "rawString": "Parameter #{format_s#1} het geen omsluitende lambda vir binderdiepte {format_s#2} nie",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "param-index-out-of-range": {
+          "rawString": "Parameterindeks {format_s} is buite bereik vir die omsluitende lambda",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "param-name-mismatch": {
+          "rawString": "Parameter #{format_s#1} is \"{format_s#2}\" genoem, maar sy binder noem dit \"{format_s#3}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "param-no-enclosing-lambda-lower": {
+          "rawString": "parameter #{format_s#1} het geen omsluitende lambda vir binderdiepte {format_s#2} nie",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "param-index-out-of-range-lower": {
+          "rawString": "parameterindeks {format_s} is buite bereik vir die omsluitende lambda",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "param-name-mismatch-lower": {
+          "rawString": "parameter #{format_s#1} is \"{format_s#2}\" genoem, maar sy binder noem dit \"{format_s#3}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

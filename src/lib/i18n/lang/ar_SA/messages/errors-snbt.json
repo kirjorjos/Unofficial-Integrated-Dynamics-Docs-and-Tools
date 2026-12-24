@@ -1,0 +1,260 @@
+{
+  "message": {
+    "error": {
+      "snbt": {
+        "s-found-s-at-line-s-column-s": {
+          "rawString": "{format_s#1}، تم العثور على {format_s#2} عند السطر {format_s#3}، العمود {format_s#4}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          },
+          "method": "machine"
+        },
+        "cannot-write-a-nulltag-as-snbt-nbt-has-no-null-repre": {
+          "rawString": "لا يمكن كتابة {NullTag} بتنسيق {SNBT}: لا يحتوي {NBT} على تمثيل قيم فارغة",
+          "tokens": {
+            "NullTag": "NullTag",
+            "SNBT": "SNBT",
+            "NBT": "NBT"
+          },
+          "method": "machine"
+        },
+        "cannot-write-a-tag-of-type-s-as-snbt": {
+          "rawString": "لا يمكن كتابة علامة من النوع {format_s} بتنسيق {SNBT}",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expected-a-compound-as-the-root-of-the-snbt-value-fo": {
+          "rawString": "توقعنا عنصر مركب كجذر لقيمة {SNBT}، ولكن تم العثور على {format_s}",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "target-tick-must-be-a-whole-number-of-at-least-0": {
+          "rawString": "يجب أن تكون التكتكة المستهدفة عدداً صحيحاً أكبر من أو يساوي 0",
+          "tokens": {},
+          "method": "machine"
+        },
+        "target-tick-is-too-large-to-simulate": {
+          "rawString": "التكتكة المستهدفة كبيرة جداً بحيث لا يمكن محاكاتها",
+          "tokens": {},
+          "method": "machine"
+        },
+        "invalid-escape-sequence-s-at-position-s": {
+          "rawString": "تسلسل هروب غير صالح \"\\{format_s#1}\" في الموضع {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "unexpected-character-s-at-position-s": {
+          "rawString": "حرف غير متوقع \"{format_s#1}\" في الموضع {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "expanded-overlay-has-a-canonical-signature-item-but-": {
+          "rawString": "التراكب الموسع يحتوي على عنصر ذو توقيع قانوني ولكن لا توجد أزرار توقيع مخزنة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unknown-signature-for-definition-s": {
+          "rawString": "توقيع غير معروف للتعريف \"{format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expanded-overlay-has-a-kind-7-def-preceding-matched-": {
+          "rawString": "التراكب الموسع يحتوي على تعريف من النوع 7 (توقيع متطابق سابق) ولكن لا توجد أزرار توقيع مخزنة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded-overlay-references-unknown-definition-s": {
+          "rawString": "التراكب الموسع يشير إلى تعريف غير معروف \"{format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expanded-overlay-references-unknown-name-index-s": {
+          "rawString": "التراكب الموسع يشير إلى فهرس اسم غير معروف {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unterminated-snbt-string-at-position-s": {
+          "rawString": "سلسلة {SNBT} غير منتهية في الموضع {format_s}",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "no-decodable-variable-cards-were-found-in-the-input": {
+          "rawString": "لم يتم العثور على بطاقات متغير قابلة فك التشفير في الإدخال",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delay-interval": {
+          "rawString": "يجب أن يكون فتر تكتكة التأخير عدداً صحيحاً موجباً لا يساوي صفراً",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delay-capacity": {
+          "rawString": "يجب أن تكون سعة التأخير عدداً صحيحاً من 1 إلى {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "delay-freeze-tick": {
+          "rawString": "يجب أن تكون تكتكة تجميد التأخير عدداً صحيحاً موجباً",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delay-min-tick": {
+          "rawString": "تعذر محاكاة التكتكات التي تسبق الإدخال الأولي",
+          "tokens": {},
+          "method": "machine"
+        },
+        "delay-freeze-shape": {
+          "rawString": "يجب لف Delay(..., {freezeAt}) كـ Materialize(Static(Delay(...))) حتى يتم تثبيت نقطة التجميد",
+          "tokens": {
+            "freezeAt": "freezeAt"
+          },
+          "method": "machine"
+        },
+        "the-generated-path-s-is-not-a-valid-1-19-2-path": {
+          "rawString": "المسار الذي تم إنشاؤه \"{format_s}\" ليس مساراً صالحاً لـ 1.19.2.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-shortest-path-also-matches-s-other-s-so-it-was-n": {
+          "rawString": "المسار الأقصر يطابق أيضاً {format_s#1} من {format_s#2} الآخرين، لذلك لم يتم استخدامه.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "the-shortest-path-does-not-match-exactly-the-selecte": {
+          "rawString": "المسار الأقصر لا يطابق العقد المحددة بالضبط.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "the-key-s-cannot-be-written-in-a-a-b-union-1-19-2-sp": {
+          "rawString": "المفتاح \"{format_s}\" لا يمكن كتابته في اتحاد [a,b] (إصدار 1.19.2 يقسم الاتحاد على الفواصل ويقرأ الأسماء الرقمية كفهارس).",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "these-selections-mix-keys-and-list-indexes-so-one-pa": {
+          "rawString": "هذه التحديدات تدمج المفاتيح وفهارس القوائم، لذلك لا يمكن لمسار واحد مطابقتها تماماً.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "select-a-key-in-the-tree-and-name-it-first": {
+          "rawString": "حدد مفتاحاً في الشجرة وقم بتسميته أولاً.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "this-node-cannot-be-addressed-by-a-1-19-2-path": {
+          "rawString": "لا يمكن الوصول إلى هذه العقدة عبر مسار 1.19.2.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "these-selections-do-not-share-a-parent-so-one-path-c": {
+          "rawString": "هذه التحديدات لا تشترك في عنصر أساسي، لذلك لا يمكن لمسار واحد مطابقتها تماماً.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "the-selections-parent-is-not-in-the-active-blob": {
+          "rawString": "العنصر الأساسي للتحديدات ليس موجوداً في البلوك النشط.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unknown-path-name-s": {
+          "rawString": "اسم مسار غير معروف \"${format_s}\"",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "1-19-2-nbt-paths-do-not-support-s": {
+          "rawString": "مسارات {NBT} لإصدار 1.19.2 لا تدعم \"{format_s}\"",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "not-a-valid-1-19-2-nbt-path-s": {
+          "rawString": "ليس مسار {NBT} صالحاً لـ 1.19.2 ({format_s})",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "nbt-select-key": {
+          "rawString": "حدد مفتاحاً في الشجرة أولاً.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nbt-node-not-addressable": {
+          "rawString": "لا يمكن الوصول إلى هذه العقدة عبر مسار 1.19.2.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nbt-invalid-name": {
+          "rawString": "يجب أن تطابق الأسماء النمط [A-Za-z_][A-Za-z0-9_]*.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nbt-name-used": {
+          "rawString": "الاسم \"{format_s}\" مستخدم بالفعل.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "nbt-dropped-one": {
+          "rawString": "تم إسقاط {format_s#1} اسم لم يعد يتم حله: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "nbt-dropped-other": {
+          "rawString": "تم إسقاط {format_s#1} أسماء لم يعد يتم حلها: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "nbt-template-empty": {
+          "rawString": "اكتب قالباً منطقياً، على سبيل المثال $a > 5.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

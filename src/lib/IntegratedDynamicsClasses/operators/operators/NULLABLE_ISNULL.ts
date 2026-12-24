@@ -9,39 +9,9 @@ export class OPERATOR_NULLABLE_ISNULL extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:general_isnull" as const;
   static override numericID = 47;
-  static override nicknames = [
-    "anyIsNull",
-    "generalIsnull",
-    "isnull",
-    "isNull",
-    "null",
-    "nullableIsnull",
-    "any_is_null",
-    "GENERAL_IS_NULL",
-    "general_isnull",
-    "is_null",
-    "nullable_isnull",
-  ];
   static override symbol = "o";
   static override interactName = "anyIsNull";
   static override operatorName = "isnull" as const;
-  static override displayName = "Is Null" as const;
-  static override fullDisplayName = "General Is Null" as const;
-  static override stringDisplayNames = [
-    "is null",
-    "is Null",
-    "Is null",
-    "Is Null",
-    "general is null",
-    "general is Null",
-    "general Is null",
-    "general Is Null",
-    "General is null",
-    "General is Null",
-    "General Is null",
-    "General Is Null",
-  ];
-  static override tooltipInfo = "If the given value is null" as const;
 
   static override kind = "general" as const;
   static override renderPattern = "PREFIX_1" as const;

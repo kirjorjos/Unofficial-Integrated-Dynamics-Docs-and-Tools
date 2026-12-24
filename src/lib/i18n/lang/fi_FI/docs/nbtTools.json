@@ -1,0 +1,708 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "Kyseisen valinnan polku, joka korvataan ennen validointia: $a muuttuu muotoon .{stats.health}.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "Vertaa kyseisen kohdan arvoa lukuun: 1b jos täsmää, muuten 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "Vertaa arvoa merkkijonolitteraaliin: 1b jos on sama, muuten 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "Listan tai compound-tietorakenteen alkioiden määrä kyseisessä kohdassa.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "Säilyttää vain ne lapset, joihin sisempi lauseke täsmää.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "Solmu, jota ympäröivä suodatin tarkistaa.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "Mitä tämä työkalu tekee",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Liitä {SNBT}-blob, tarkastele sitä muotoiltuna puuna, napsauta haluamaasi avainta, nimeä yksi tai useampi valinta ja lue tarkka {NBT}-polun merkkijono, jota polkuoperaattorit odottavat.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "{nbtPathMatchFirst} ottaa vastaan tarkan polun, joka on rakennettu yhdestä nimetyttä valinnasta.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "{nbtPathMatchAll} ottaa vastaan minimaalisen tarkan polun, joka on rakennettu useiden nimettyjen valintojen kautta.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "{nbtPathTest} ottaa vastaan validoidun testipolun. Kokoamisen helpottamiseksi tarjotaan logiikkamalli.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "{SNBT}-syöte",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} on {NBT}:n tekstimuoto.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Minkä tahansa pelin antaman formaatin pitäisi kelvata syötteeksi. Jos huomaat, että jokin ei toimi, avaa issue <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">{GitHubin} issue trackerissa</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHubin": "GitHubin"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Jos blobeja on useampi kuin yksi, käytä Blob-valitsinta; ensimmäinen bobi on oletusarvoisesti aktiivinen.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Blobi, jota ei voida jäsentää, ohitetaan syötteen alla näkyvällä varoituksella, jotta muut bobit voidaan silti ladata.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "Liitetty sisältö tallennetaan {URL}-osoitteeseen (?nbt=…) ja palautetaan uudelleenlatauksessa. Syötteen tyhjentäminen poistaa parametrin.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "stats-tietueen sisällä oleva name-tietue",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Paljas compound.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "esineen display name",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Komennon teksti.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "Puu ja valinta",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Puu muotoilee blobin samaan tapaan kuin {JSON.stringify}(value, null, 2) mielen sisäisen jäsentämisen helpottamiseksi. Tyhjät säiliöt kirjoitetaan muodossa {}. Tyyppipäätteet säilytetään: 1b, 5s, 1L, 1.5f, 1.0d, lainatut merkkijonot sekä [B;…], [{I};…] ja [L;…].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Puu on vain luku -tilassa: rivin napsautaminen valitsee sen ja näyttää sen polun kohdassa Valinta.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Tavu-, kokonaisluku- ja pitkäkestoiset taulukot näytetään yhtenä litteraalina; niiden alkioihin ei voi viitata yksitellen.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Valitse lisättävä arvo tai avain, anna sille nimi ja paina Lisää lisätäksesi sen valintaluetteloon. Nimien on oltava yksilöllisiä.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Nimettyjä tietueita voidaan nimetä uudelleen rivillä tai poistaa.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "compound-tietueen lapsi",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "listan alkio",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "avain, joka tarvitsee lainausmerkit",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "Polun syntaksi",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Polku on segmenttien ketju. $ on juuri ja sen voi jättää pois, kun polku alkaa sieltä.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Segmentit yhdistyvät vasemmalta oikealle: .{stats.health}, .Inventory[0].Count, .stats[health,name] ja .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "&amp;&amp;, ||, ! ja ryhmittelysulkeet eivät ole tuettuja.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Taulukoihin viitataan kokonaisuutena; niiden alkioihin ei voi viitata erikseen.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Syntaksi",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Osumat",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "blobin juuri",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "compound-lapsi, jolla on tavallinen nimi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "compound-lapsi millä tahansa nimellä (lainausmerkit ja kenoviivat suojattu)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "listan elementti indeksissä n",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "listaviipale; [{start_end_step}] lisää askelluksen",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "useita sisarusten nimiä tai indeksejä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "merkintöjen määrä listassa tai compoundissa",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* tai .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "jokainen lapsi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "vanhempi",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "nykyinen solmu suodattimen sisällä",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "lapset, joille sisempi lauseke on voimassa",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "numeerinen vertailu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "merkkijonojen yhtäsuuruus",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "Kolme operaattoria",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Sivu luo vain osittaisen sovelluksen: operaattorin ja sen polkumerkkijonon. Varmista, että valitset operaattorin ennen kopiointia.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Jokainen alla oleva esimerkki asettaa oman operaattorinsa sitä napsautettaessa.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Kutsu",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Allekirjoitus",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Palauttaa",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "{K}äytä silloin, kun",
+              "tokens": {
+                "K": "K"
+              },
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "tosi, kun polku vastaa jotain, epätosi muussa tapauksessa",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "tarvitset ehdon",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "ensimmäinen vastaava solmu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "tarvitset yhden arvon",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "kaikki vastaavat solmut",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "tarvitset useita arvoja, mukaan lukien typistetyn sisarusvalinnan",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: valitsee ja nimeää myös solmun selection1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: staattinen viittaus, joka on koottu kahdesta nimetystä valinnasta",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "Logiikkamallit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Logiikkamallit koskevat vain {nbtPathTest}-toimintoa. $name korvataan nimetyn valinnan polulla, ja malli ilman $name-määritystä on vain polku. Virheellinen malli näyttää rivinsisäisen virheen, pitää viimeisen kelpaavan esikatselun näytöllä ja poistaa Kopioi logiikka -toiminnon käytöstä.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;, ||, ! ja ryhmittelysulkeet eivät kuulu kielioppiin.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Muodot $name näkyvät alla olevassa taulukossa.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "Tulosteet ja jakaminen",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Kopioi polku kopioi merkkijonon pelin sisäiseen käyttöön.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Kopioi logiikka kopioi esityksen siitä, kuinka polku/testi-merkkijono sovelletaan operaattoriin.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Avaa muuntimessa avaa Muuntimet-sivun, jossa on täydellinen ketju valittuun sovellettuun {NBT}-operaattoriin.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "Mallit hyväksyvät polkulitteraalin tai <code>$name</code>-paikkamerkit;",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "katso Logiikkamallit",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "yllä olevasta oppaasta.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

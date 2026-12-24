@@ -1,3 +1,8 @@
+import {
+  localizeRegistryModName,
+  localizeRegistryName,
+  localizeRegistryTooltip,
+} from "lib/i18n/registry";
 import { UniquelyNamed } from "lib/IntegratedDynamicsClasses/UniquelyNamed";
 import { Named } from "lib/IntegratedDynamicsClasses/Named";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
@@ -139,8 +144,31 @@ export class Entity implements UniquelyNamed, Named {
     return this.props.get("inventory");
   }
 
+  getTooltip(): iArray<iString> {
+    const fallback = this.props.get("tooltip") as iArray<iString> | undefined;
+    const lines =
+      fallback === undefined
+        ? []
+        : fallback.valueOf().map((line) => line.valueOf());
+
+    return new iArrayEager(
+      localizeRegistryTooltip(
+        "entity",
+        this.getUniqueName().valueOf(),
+        lines
+      ).map((line) => new iString(line))
+    );
+  }
+
   getModName(): iString {
-    return this.props.get("modName");
+    const fallback = this.props.get("modName") as iString;
+    return new iString(
+      localizeRegistryModName(
+        "entity",
+        this.getUniqueName().valueOf(),
+        fallback.valueOf()
+      )
+    );
   }
 
   getTargetBlock(): Block {
@@ -251,7 +279,14 @@ export class Entity implements UniquelyNamed, Named {
   }
 
   getName(): iString {
-    return this.props.get("displayName");
+    const fallback = this.props.get("displayName") as iString;
+    return new iString(
+      localizeRegistryName(
+        "entity",
+        this.getUniqueName().valueOf(),
+        fallback.valueOf()
+      )
+    );
   }
 
   getSignatureNode(): ParsedSignature {
@@ -269,7 +304,10 @@ export class Entity implements UniquelyNamed, Named {
       const keys = Object.getOwnPropertyNames(
         Object.getPrototypeOf(this)
       ).filter(
-        (k) => !["constructor", "equals", "getSignatureNode"].includes(k)
+        (k) =>
+          !["constructor", "equals", "getSignatureNode", "getTooltip"].includes(
+            k
+          )
       );
       for (const key of keys as Array<keyof Entity>) {
         if (this[key] instanceof Function && this[key].length === 0) {

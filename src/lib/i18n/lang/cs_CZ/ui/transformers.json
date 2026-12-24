@@ -1,0 +1,573 @@
+{
+  "ui": {
+    "transformers": {
+      "title": {
+        "rawString": "Transformátory",
+        "tokens": {},
+        "method": "machine"
+      },
+      "subtitle": {
+        "rawString": "Transformovat z automaticky detekovaného vstupního formátu na vybraný výstupní formát.",
+        "tokens": {},
+        "method": "machine"
+      },
+      "input": {
+        "rawString": "Vstup",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "inputAria": {
+        "rawString": "Vstup transformátoru",
+        "tokens": {},
+        "method": "machine"
+      },
+      "outputFormat": {
+        "rawString": "Výstupní formát",
+        "tokens": {},
+        "method": "machine"
+      },
+      "transform": {
+        "rawString": "Transformovat",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputReference": {
+        "rawString": "Odkaz na vstup",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputSyntaxAria": {
+        "rawString": "Odkaz na syntaxi vstupu",
+        "tokens": {},
+        "method": "machine"
+      },
+      "formats": {
+        "condensed": {
+          "rawString": "Zhuštěné",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded": {
+          "rawString": "Rozbalené",
+          "tokens": {},
+          "method": "machine"
+        },
+        "codeline": {
+          "rawString": "Řádek kódu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "compressed": {
+          "rawString": "Komprimované",
+          "tokens": {},
+          "method": "machine"
+        },
+        "snbt": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "visual": {
+          "rawString": "Vizuální",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "label": {
+            "rawString": "Počáteční {ID} proměnné",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Počáteční {ID} proměnné",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "label": {
+            "rawString": "Materializovat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Materializovat",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "label": {
+            "rawString": "Štítkovač",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Štítkovač",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "label": {
+            "rawString": "Cílový tick",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Cílový tick",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "label": {
+            "rawString": "Výstupní tvar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Výstupní tvar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "cards": {
+            "rawString": "Karty proměnných",
+            "tokens": {},
+            "method": "machine"
+          },
+          "varstore": {
+            "rawString": "Úložiště proměnných",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "label": {
+            "rawString": "Rozvržení",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Rozvržení",
+            "tokens": {},
+            "method": "machine"
+          },
+          "minimize": {
+            "rawString": "Jedno řádek",
+            "tokens": {},
+            "method": "machine"
+          },
+          "readable": {
+            "rawString": "Čitelné",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "label": {
+            "rawString": "Odsazení",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Odsazení",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "label": {
+            "rawString": "Seed {UUID} entity",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Seed {UUID} entity",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "label": {
+            "rawString": "{ID} proměnných",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "{ID} proměnných",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "remap": {
+            "rawString": "Přečíslovat od počátečního {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "preserve": {
+            "rawString": "Zachovat vložená {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "label": {
+            "rawString": "Chybějící části",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Chybějící části",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "label": {
+            "rawString": "Konflikty duplicit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Konflikty duplicit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warn": {
+            "rawString": "Zachovat první a varovat",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "label": {
+            "rawString": "Hloubka signatury (-1 = neomezeno)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Hloubka signatury",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "label": {
+            "rawString": "Popisky hloubky operátoru",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Popisky hloubky operátoru",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "label": {
+            "rawString": "Glyf šipky",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Glyf šipky",
+            "tokens": {},
+            "method": "machine"
+          },
+          "unicode": {
+            "rawString": "→ (unicode)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ascii": {
+            "rawString": "-> (ascii)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "label": {
+            "rawString": "Řádky podpisu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Řádky podpisu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ownLine": {
+            "rawString": "Vlastní řádek",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inline": {
+            "rawString": "V řádku",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "label": {
+            "rawString": "Umístění podpisu v řádku",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Umístění podpisu v řádku",
+            "tokens": {},
+            "method": "machine"
+          },
+          "after": {
+            "rawString": "Za definicí",
+            "tokens": {},
+            "method": "machine"
+          },
+          "before": {
+            "rawString": "Před definicí",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "label": {
+            "rawString": "Rozvržení příkazu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Rozvržení příkazu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "sameLine": {
+            "rawString": "Stejný řádek",
+            "tokens": {},
+            "method": "machine"
+          },
+          "newline": {
+            "rawString": "Jeden na řádek",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "label": {
+            "rawString": "Styl odkazu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Styl odkazu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "refs": {
+            "rawString": "@refs",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "label": {
+            "rawString": "Rozšířený tvar odkazu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Rozšířený tvar odkazu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "name": {
+            "rawString": "@name",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "label": {
+            "rawString": "Zalomení vs. posun",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Zalomení vs. posun",
+            "tokens": {},
+            "method": "machine"
+          },
+          "scroll": {
+            "rawString": "Posun",
+            "tokens": {},
+            "method": "machine"
+          },
+          "wrap": {
+            "rawString": "Zalomení",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "label": {
+            "rawString": "Zachovat komentáře",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Zachovat komentáře",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "label": {
+            "rawString": "Obal Variable(\"name\")",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Obal proměnné",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "label": {
+            "rawString": "Syntaktický cukr lambda parametrů",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Syntaktický cukr lambda parametrů",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "label": {
+            "rawString": "Kroky expanze lambdy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Kroky expanze lambdy",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "label": {
+            "rawString": "Duplicitní názvy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Duplicitní názvy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "allow": {
+            "rawString": "Povolit + varování",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "label": {
+            "rawString": "Stínování operátoru",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Stínování operátoru",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warnRename": {
+            "rawString": "Varovat + přejmenovat",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "label": {
+            "rawString": "Zabezpečení logiky",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Zabezpečení logiky",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inGame": {
+            "rawString": "Ve hře (vlevo)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "full": {
+            "rawString": "Plné (vpravo)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "label": {
+            "rawString": "Skrýt obaly operátorů",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Skrýt obaly operátorů",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "label": {
+            "rawString": "Vyřešit (strana zobrazení)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Vyřešit stranu zobrazení",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "label": {
+            "rawString": "Upřednostnění názvu zdroje",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Upřednostnění názvu zdroje",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

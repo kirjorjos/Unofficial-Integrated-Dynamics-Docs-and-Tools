@@ -10,33 +10,9 @@ export class OPERATOR_LIST_NOT_EMPTY extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:list_notempty" as const;
   static override numericID = 106;
-  static override nicknames = [
-    "listIsNotEmpty",
-    "listNotEmpty",
-    "notEmpty",
-    "list_is_not_empty",
-    "list_not_empty",
-  ];
   static override symbol = "o";
   static override interactName = "listIsNotEmpty";
   static override operatorName = "notempty" as const;
-  static override displayName = "Not Empty" as const;
-  static override fullDisplayName = "List Not Empty" as const;
-  static override stringDisplayNames = [
-    "not empty",
-    "not Empty",
-    "Not empty",
-    "Not Empty",
-    "list not empty",
-    "list not Empty",
-    "list Not empty",
-    "list Not Empty",
-    "List not empty",
-    "List not Empty",
-    "List Not empty",
-    "List Not Empty",
-  ];
-  static override tooltipInfo = "If the list is not empty" as const;
 
   static override kind = "list" as const;
   static override renderPattern = "PREFIX_1" as const;

@@ -10,6 +10,7 @@ import { NbtParseException } from "lib/IntegratedDynamicsClasses/NBTFunctions/Nb
 import { NbtPathExpressionMatches } from "lib/IntegratedDynamicsClasses/NBTFunctions/NbtPathExpressionMatches";
 import { ByteTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/ByteTag";
 import { INbtPathNavigation } from "lib/IntegratedDynamicsClasses/NBTFunctions/navigate/INbtPathNavigation";
+import { localize } from "lib/i18n/messages";
 
 /**
  * A parsed NBT path expression.
@@ -57,7 +58,9 @@ export class INbtPathExpression {
     _executionContexts: Array<NbtPathExpressionExecutionContext>
   ): NbtPathExpressionMatches {
     throw new Error(
-      "matchContexts from INbtPathExpression.ts should not have been called!"
+      localize(
+        "message.error.values.matchcontexts-from-inbtpathexpression-ts-should-not-"
+      )
     );
   }
 
@@ -71,7 +74,9 @@ export class INbtPathExpression {
   asNavigation(_child?: INbtPathNavigation): INbtPathNavigation | undefined {
     if (arguments.length === 0) return this.asNavigation();
     throw new NbtParseException(
-      "This NBT Path expression has no navigation keys."
+      localize(
+        "message.error.values.this-nbt-path-expression-has-no-navigation-keys"
+      )
     );
   }
 }

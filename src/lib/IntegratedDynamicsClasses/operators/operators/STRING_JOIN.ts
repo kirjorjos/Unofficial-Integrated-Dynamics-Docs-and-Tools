@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { iString } from "lib/IntegratedDynamicsClasses/typeWrappers/iString";
@@ -11,26 +12,10 @@ export class OPERATOR_STRING_JOIN extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:string_join" as const;
   static override numericID = 198;
-  static override nicknames = [
-    "generalJoin",
-    "join",
-    "stringJoin",
-    "general_join",
-    "string_join",
-  ];
   static override symbol = "join";
   static override interactName = "stringJoin";
   static override operatorName = "join" as const;
-  static override displayName = "Join" as const;
-  static override fullDisplayName = "General Join" as const;
-  static override stringDisplayNames = [
-    "join",
-    "Join",
-    "general join",
-    "general Join",
-    "General join",
-    "General Join",
-  ];
+
   static override kind = "general" as const;
   static override renderPattern = "PREFIX_2" as const;
   constructor(normalizeSignature = true) {
@@ -58,7 +43,11 @@ export class OPERATOR_STRING_JOIN extends BaseOperator<
               .valueOf()
               .some((item) => typeof item.valueOf() !== "string")
           ) {
-            throw new iError("stringJoin expects a list of strings");
+            throw new iError(
+              localize(
+                "message.error.values.stringjoin-expects-a-list-of-strings"
+              )
+            );
           }
           return new iString(
             stringList

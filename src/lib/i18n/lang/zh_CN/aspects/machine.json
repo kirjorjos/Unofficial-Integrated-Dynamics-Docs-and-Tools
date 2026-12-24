@@ -1,0 +1,649 @@
+{
+  "aspect": {
+    "machine": {
+      "BOOLEAN_CANEXTRACTENERGY": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "canExtractEnergy",
+            "can_extract_energy",
+            "canExtractFE",
+            "can_extract_fe",
+            "extractable",
+            "extractable_energy"
+          ],
+          "entries": {
+            "canExtractEnergy": null,
+            "can_extract_energy": null,
+            "canExtractFE": null,
+            "can_extract_fe": null,
+            "extractable": null,
+            "extractable_energy": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_CANINSERTENERGY": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "canInsertEnergy",
+            "can_insert_energy",
+            "canInsertFE",
+            "can_insert_fe",
+            "insertable",
+            "insertable_energy"
+          ],
+          "entries": {
+            "canInsertEnergy": null,
+            "can_insert_energy": null,
+            "canInsertFE": null,
+            "can_insert_fe": null,
+            "insertable": null,
+            "insertable_energy": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_CANWORK": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "能否工作",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "目标当前状态能否开始工作",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["canWork", "can_work", "workable"],
+          "entries": {
+            "canWork": null,
+            "can_work": null,
+            "workable": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_HASWORK": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "是否有工作",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "目标是否有工作",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["hasWork", "has_work", "workAvailable", "work_available"],
+          "entries": {
+            "hasWork": null,
+            "has_work": null,
+            "workAvailable": null,
+            "work_available": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGY": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "isEnergyHandler",
+            "is_energy_handler",
+            "isFEHandler",
+            "is_fe_handler",
+            "energyHandler",
+            "energy_handler"
+          ],
+          "entries": {
+            "isEnergyHandler": null,
+            "is_energy_handler": null,
+            "isFEHandler": null,
+            "is_fe_handler": null,
+            "energyHandler": null,
+            "energy_handler": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGYEMPTY": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "isEnergyBufferEmpty",
+            "is_energy_buffer_empty",
+            "isEnergyEmpty",
+            "is_energy_empty",
+            "energyEmpty",
+            "energy_empty",
+            "isFEEmpty",
+            "is_fe_empty"
+          ],
+          "entries": {
+            "isEnergyBufferEmpty": null,
+            "is_energy_buffer_empty": null,
+            "isEnergyEmpty": null,
+            "is_energy_empty": null,
+            "energyEmpty": null,
+            "energy_empty": null,
+            "isFEEmpty": null,
+            "is_fe_empty": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGYFULL": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "isEnergyBufferFull",
+            "is_energy_buffer_full",
+            "isEnergyFull",
+            "is_energy_full",
+            "energyFull",
+            "energy_full",
+            "isFEFull",
+            "is_fe_full"
+          ],
+          "entries": {
+            "isEnergyBufferFull": null,
+            "is_energy_buffer_full": null,
+            "isEnergyFull": null,
+            "is_energy_full": null,
+            "energyFull": null,
+            "energy_full": null,
+            "isFEFull": null,
+            "is_fe_full": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGYNONEMPTY": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "isEnergyBufferNotEmpty",
+            "is_energy_buffer_not_empty",
+            "energyNotEmpty",
+            "energy_not_empty",
+            "hasEnergy",
+            "has_energy",
+            "isFENonEmpty",
+            "is_fe_nonempty"
+          ],
+          "entries": {
+            "isEnergyBufferNotEmpty": null,
+            "is_energy_buffer_not_empty": null,
+            "energyNotEmpty": null,
+            "energy_not_empty": null,
+            "hasEnergy": null,
+            "has_energy": null,
+            "isFENonEmpty": null,
+            "is_fe_nonempty": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGYPROVIDER": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "isEnergyProvider",
+            "is_energy_provider",
+            "isFEProvider",
+            "is_fe_provider",
+            "energyProvider",
+            "energy_provider"
+          ],
+          "entries": {
+            "isEnergyProvider": null,
+            "is_energy_provider": null,
+            "isFEProvider": null,
+            "is_fe_provider": null,
+            "energyProvider": null,
+            "energy_provider": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISENERGYRECEIVER": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "isEnergyReceiver",
+            "is_energy_receiver",
+            "isFEReceiver",
+            "is_fe_receiver",
+            "energyReceiver",
+            "energy_receiver"
+          ],
+          "entries": {
+            "isEnergyReceiver": null,
+            "is_energy_receiver": null,
+            "isFEReceiver": null,
+            "is_fe_receiver": null,
+            "energyReceiver": null,
+            "energy_receiver": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISRECIPEHANDLER": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "isRecipeHandler",
+            "is_recipe_handler",
+            "recipeHandler",
+            "recipe_handler"
+          ],
+          "entries": {
+            "isRecipeHandler": null,
+            "is_recipe_handler": null,
+            "recipeHandler": null,
+            "recipe_handler": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISTEMPERATURE": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "有无温度",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "目标是否有指定的温度",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "hasTemperature",
+            "has_temperature",
+            "isTemperature",
+            "is_temperature"
+          ],
+          "entries": {
+            "hasTemperature": null,
+            "has_temperature": null,
+            "isTemperature": null,
+            "is_temperature": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISWORKER": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "是否机器",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "目标是否为可工作的机器",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["isWorker", "is_worker", "worker"],
+          "entries": {
+            "isWorker": null,
+            "is_worker": null,
+            "worker": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_ISWORKING": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "是否在工作",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "目标是否在工作",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["isWorking", "is_working", "working", "active"],
+          "entries": {
+            "isWorking": null,
+            "is_working": null,
+            "working": null,
+            "active": null
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_DEFAULTTEMPERATURE": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "默认温度",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": ["defaultTemperature", "default_temperature"],
+          "entries": {
+            "defaultTemperature": null,
+            "default_temperature": null
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_ENERGYFILLRATIO": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "energyFillRatio",
+            "energy_fill_ratio",
+            "feFillRatio",
+            "fe_fill_ratio",
+            "fillRatio",
+            "fill_ratio"
+          ],
+          "entries": {
+            "energyFillRatio": null,
+            "energy_fill_ratio": null,
+            "feFillRatio": null,
+            "fe_fill_ratio": null,
+            "fillRatio": null,
+            "fill_ratio": null
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_MAXTEMPERATURE": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "最大温度",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "maxTemperature",
+            "max_temperature",
+            "maximumTemperature",
+            "maximum_temperature"
+          ],
+          "entries": {
+            "maxTemperature": null,
+            "max_temperature": null,
+            "maximumTemperature": null,
+            "maximum_temperature": null
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_MINTEMPERATURE": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "最小温度",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "minTemperature",
+            "min_temperature",
+            "minimumTemperature",
+            "minimum_temperature"
+          ],
+          "entries": {
+            "minTemperature": null,
+            "min_temperature": null,
+            "minimumTemperature": null,
+            "minimum_temperature": null
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_TEMPERATURE": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "温度",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": ["temperature", "machineTemperature", "machine_temperature"],
+          "entries": {
+            "temperature": null,
+            "machineTemperature": null,
+            "machine_temperature": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_ENERGYCAPACITY": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "energyCapacity",
+            "energy_capacity",
+            "feCapacity",
+            "fe_capacity",
+            "capacity"
+          ],
+          "entries": {
+            "energyCapacity": null,
+            "energy_capacity": null,
+            "feCapacity": null,
+            "fe_capacity": null,
+            "capacity": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_ENERGYSTORED": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "energyStored",
+            "energy_stored",
+            "storedFE",
+            "stored_fe",
+            "storedEnergy",
+            "stored_energy",
+            "stored"
+          ],
+          "entries": {
+            "energyStored": null,
+            "energy_stored": null,
+            "storedFE": null,
+            "stored_fe": null,
+            "storedEnergy": null,
+            "stored_energy": null,
+            "stored": null
+          }
+        },
+        "settings": {}
+      },
+      "LIST_GETRECIPES": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "配方",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipes",
+            "getRecipes",
+            "get_recipes",
+            "recipeList",
+            "recipe_list"
+          ],
+          "entries": {
+            "recipes": null,
+            "getRecipes": null,
+            "get_recipes": null,
+            "recipeList": null,
+            "recipe_list": null
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPEBYINPUT": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipeByInput",
+            "recipe_by_input",
+            "getRecipeByInput",
+            "get_recipe_by_input"
+          ],
+          "entries": {
+            "recipeByInput": null,
+            "recipe_by_input": null,
+            "getRecipeByInput": null,
+            "get_recipe_by_input": null
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPEBYOUTPUT": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipeByOutput",
+            "recipe_by_output",
+            "getRecipeByOutput",
+            "get_recipe_by_output"
+          ],
+          "entries": {
+            "recipeByOutput": null,
+            "recipe_by_output": null,
+            "getRecipeByOutput": null,
+            "get_recipe_by_output": null
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPEINPUTS": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipeInputsByOutput",
+            "recipe_inputs_by_output",
+            "getRecipeInputs",
+            "get_recipe_inputs"
+          ],
+          "entries": {
+            "recipeInputsByOutput": null,
+            "recipe_inputs_by_output": null,
+            "getRecipeInputs": null,
+            "get_recipe_inputs": null
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPEOUTPUT": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipeOutputByInput",
+            "recipe_output_by_input",
+            "getRecipeOutput",
+            "get_recipe_output"
+          ],
+          "entries": {
+            "recipeOutputByInput": null,
+            "recipe_output_by_input": null,
+            "getRecipeOutput": null,
+            "get_recipe_output": null
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPESBYINPUT": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipesByInput",
+            "recipes_by_input",
+            "getRecipesByInput",
+            "get_recipes_by_input"
+          ],
+          "entries": {
+            "recipesByInput": null,
+            "recipes_by_input": null,
+            "getRecipesByInput": null,
+            "get_recipes_by_input": null
+          }
+        },
+        "settings": {}
+      },
+      "OPERATOR_GETRECIPESBYOUTPUT": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "recipesByOutput",
+            "recipes_by_output",
+            "getRecipesByOutput",
+            "get_recipes_by_output"
+          ],
+          "entries": {
+            "recipesByOutput": null,
+            "recipes_by_output": null,
+            "getRecipesByOutput": null,
+            "get_recipes_by_output": null
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}

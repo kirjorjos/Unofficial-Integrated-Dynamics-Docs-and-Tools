@@ -1,0 +1,569 @@
+{
+  "ui": {
+    "transformers": {
+      "title": {
+        "rawString": "Transformatoren",
+        "tokens": {},
+        "method": "machine"
+      },
+      "subtitle": {
+        "rawString": "Transformiert von der automatisch erkkannten Eingabeform zur ausgewählten Ausgabeform.",
+        "tokens": {},
+        "method": "machine"
+      },
+      "input": {
+        "rawString": "Eingabe",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "inputAria": {
+        "rawString": "Transformatoreingabe",
+        "tokens": {},
+        "method": "machine"
+      },
+      "outputFormat": {
+        "rawString": "Ausgabeformat",
+        "tokens": {},
+        "method": "machine"
+      },
+      "transform": {
+        "rawString": "Transformieren",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputReference": {
+        "rawString": "Eingabereferenz",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputSyntaxAria": {
+        "rawString": "Eingabesyntax-Referenz",
+        "tokens": {},
+        "method": "machine"
+      },
+      "formats": {
+        "condensed": {
+          "rawString": "Kompakt",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded": {
+          "rawString": "Erweitert",
+          "tokens": {},
+          "method": "machine"
+        },
+        "codeline": {
+          "rawString": "Codezeile",
+          "tokens": {},
+          "method": "machine"
+        },
+        "compressed": {
+          "rawString": "Komprimiert",
+          "tokens": {},
+          "method": "machine"
+        },
+        "snbt": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "visual": {
+          "rawString": "Visuell",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "label": {
+            "rawString": "Anfängliche Variablen-{ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Anfängliche Variablen-{ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "label": {
+            "rawString": "Materialisieren",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Materialisieren",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "label": {
+            "rawString": "Etikettierer",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "aria": {
+            "rawString": "Etikettierer",
+            "tokens": {},
+            "method": "upstream"
+          }
+        },
+        "targetTick": {
+          "label": {
+            "rawString": "Ziel-Tick",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Ziel-Tick",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "label": {
+            "rawString": "Ausgabeform",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Ausgabeform",
+            "tokens": {},
+            "method": "machine"
+          },
+          "cards": {
+            "rawString": "Variablenkarten",
+            "tokens": {},
+            "method": "machine"
+          },
+          "varstore": {
+            "rawString": "Variablenspeicher",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "label": {
+            "rawString": "Layout",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Layout",
+            "tokens": {},
+            "method": "machine"
+          },
+          "minimize": {
+            "rawString": "Eine Zeile",
+            "tokens": {},
+            "method": "machine"
+          },
+          "readable": {
+            "rawString": "Lesbar",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "label": {
+            "rawString": "Einrückung",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Einrückung",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "label": {
+            "rawString": "Entity-{UUID}-Seed",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Entity-{UUID}-Seed",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "label": {
+            "rawString": "Variablen-IDs",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Variablen-IDs",
+            "tokens": {},
+            "method": "machine"
+          },
+          "remap": {
+            "rawString": "Ab der anfänglichen {ID} neu nummerieren",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "preserve": {
+            "rawString": "Eingefügte IDs behalten",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "label": {
+            "rawString": "Fehlende Teile",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Fehlende Teile",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "label": {
+            "rawString": "Doppelte Konflikte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Doppelte Konflikte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warn": {
+            "rawString": "Ersten behalten und warnen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "label": {
+            "rawString": "Signatur-Tiefe (-1 = unbegrenzt)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Signatur-Tiefe",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "label": {
+            "rawString": "Operator-Tiefenbeschriftungen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operator-Tiefenbeschriftungen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "label": {
+            "rawString": "Pfeilsymbol",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Pfeilsymbol",
+            "tokens": {},
+            "method": "machine"
+          },
+          "unicode": {
+            "rawString": "→ (Unicode)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ascii": {
+            "rawString": "-> ({ASCII})",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "label": {
+            "rawString": "Signaturzeilen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Signaturzeilen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ownLine": {
+            "rawString": "Eigene Zeile",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inline": {
+            "rawString": "Inline",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "label": {
+            "rawString": "Inline-Signaturplatzierung",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Inline-Signaturplatzierung",
+            "tokens": {},
+            "method": "machine"
+          },
+          "after": {
+            "rawString": "Nach Definition",
+            "tokens": {},
+            "method": "machine"
+          },
+          "before": {
+            "rawString": "Vor Definition",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "label": {
+            "rawString": "Anweisungslayout",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Anweisungslayout",
+            "tokens": {},
+            "method": "machine"
+          },
+          "sameLine": {
+            "rawString": "Gleiche Zeile",
+            "tokens": {},
+            "method": "machine"
+          },
+          "newline": {
+            "rawString": "Einer pro Zeile",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "label": {
+            "rawString": "Referenzstil",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Referenzstil",
+            "tokens": {},
+            "method": "machine"
+          },
+          "refs": {
+            "rawString": "@refs",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "label": {
+            "rawString": "Erweiterte Referenzform",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Erweiterte Referenzform",
+            "tokens": {},
+            "method": "machine"
+          },
+          "name": {
+            "rawString": "@name",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "label": {
+            "rawString": "Zeilenumbruch vs. Scrollen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Zeilenumbruch vs. Scrollen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "scroll": {
+            "rawString": "Scrollen",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "wrap": {
+            "rawString": "Umbruch",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "label": {
+            "rawString": "Kommentare beibehalten",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Kommentare beibehalten",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "label": {
+            "rawString": "Variable(\"name\")-Wrapper",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Variablen-Wrapper",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "label": {
+            "rawString": "Lambda-Param-Syntaxzucker",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lambda-Param-Syntaxzucker",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "label": {
+            "rawString": "Lambda-Erweiterungsschritte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lambda-Erweiterungsschritte",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "label": {
+            "rawString": "Doppelte Namen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Doppelte Namen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "allow": {
+            "rawString": "Erlauben + Warnung",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "label": {
+            "rawString": "Operator-Shadowing",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operator-Shadowing",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warnRename": {
+            "rawString": "Warnen + Umbenennen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "label": {
+            "rawString": "Logik härten",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Logik härten",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inGame": {
+            "rawString": "Im Spiel (lhs)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "full": {
+            "rawString": "Vollständig (rhs)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "label": {
+            "rawString": "Operator-Wrapper ausblenden",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operator-Wrapper ausblenden",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "label": {
+            "rawString": "Auflösen (Anzeigefläche)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Anzeigefläche auflösen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "label": {
+            "rawString": "Quellnamen-Präferenz",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Quellnamen-Präferenz",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

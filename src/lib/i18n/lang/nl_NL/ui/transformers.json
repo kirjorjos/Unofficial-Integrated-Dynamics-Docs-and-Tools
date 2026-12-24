@@ -1,0 +1,573 @@
+{
+  "ui": {
+    "transformers": {
+      "title": {
+        "rawString": "Transformators",
+        "tokens": {},
+        "method": "machine"
+      },
+      "subtitle": {
+        "rawString": "Transformeer van automatisch gedetecteerde invoervorm naar geselecteerde uitvoervorm.",
+        "tokens": {},
+        "method": "machine"
+      },
+      "input": {
+        "rawString": "Invoer",
+        "tokens": {},
+        "method": "upstream"
+      },
+      "inputAria": {
+        "rawString": "Transformatorinvoer",
+        "tokens": {},
+        "method": "machine"
+      },
+      "outputFormat": {
+        "rawString": "Uitvoerformaat",
+        "tokens": {},
+        "method": "machine"
+      },
+      "transform": {
+        "rawString": "Transformeren",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputReference": {
+        "rawString": "Invoerreferentie",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputSyntaxAria": {
+        "rawString": "Invoersyntaxishandleiding",
+        "tokens": {},
+        "method": "machine"
+      },
+      "formats": {
+        "condensed": {
+          "rawString": "Gecomprimeerd",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded": {
+          "rawString": "Uitgebreid",
+          "tokens": {},
+          "method": "machine"
+        },
+        "codeline": {
+          "rawString": "Codelijn",
+          "tokens": {},
+          "method": "machine"
+        },
+        "compressed": {
+          "rawString": "Gecomprimeerd",
+          "tokens": {},
+          "method": "machine"
+        },
+        "snbt": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "visual": {
+          "rawString": "Visueel",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "label": {
+            "rawString": "Initiële variabele-{ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Initiële variabele-{ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "label": {
+            "rawString": "Materialiseren",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Materialiseren",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "label": {
+            "rawString": "Labeler",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "aria": {
+            "rawString": "Labeler",
+            "tokens": {},
+            "method": "upstream"
+          }
+        },
+        "targetTick": {
+          "label": {
+            "rawString": "Doeltick",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Doeltick",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "label": {
+            "rawString": "Uitvoervorm",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Uitvoervorm",
+            "tokens": {},
+            "method": "machine"
+          },
+          "cards": {
+            "rawString": "Variabelekaarten",
+            "tokens": {},
+            "method": "machine"
+          },
+          "varstore": {
+            "rawString": "Variabele-opslag",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "label": {
+            "rawString": "Indeling",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Indeling",
+            "tokens": {},
+            "method": "machine"
+          },
+          "minimize": {
+            "rawString": "Eén regel",
+            "tokens": {},
+            "method": "machine"
+          },
+          "readable": {
+            "rawString": "Leesbaar",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "label": {
+            "rawString": "Inspringing",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Inspringing",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "label": {
+            "rawString": "Entiteit-{UUID}-seed",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Entiteit-{UUID}-seed",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "label": {
+            "rawString": "Variabele-{ID}'s",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Variabele-{ID}'s",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "remap": {
+            "rawString": "Hernummer vanaf de initiële {ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "preserve": {
+            "rawString": "Behoud de geplakte {ID}'s",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "label": {
+            "rawString": "Ontbrekende onderdelen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Ontbrekende onderdelen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "label": {
+            "rawString": "Duplicaatconflicten",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Duplicaatconflicten",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warn": {
+            "rawString": "Behoud de eerste en waarschuw",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "label": {
+            "rawString": "Handtekeningdiepte (-1 = onbeperkt)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Handtekeningdiepte",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "label": {
+            "rawString": "Operator-dieptelabels",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operator-dieptelabels",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "label": {
+            "rawString": "Pijlsymbool",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Pijlsymbool",
+            "tokens": {},
+            "method": "machine"
+          },
+          "unicode": {
+            "rawString": "→ (unicode)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ascii": {
+            "rawString": "-> (ascii)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "label": {
+            "rawString": "Handtekeningregels",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Handtekeningregels",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ownLine": {
+            "rawString": "Eigen regel",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inline": {
+            "rawString": "Inline",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "label": {
+            "rawString": "Inline handtekeningplaatsing",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Inline handtekeningplaatsing",
+            "tokens": {},
+            "method": "machine"
+          },
+          "after": {
+            "rawString": "Na definitie",
+            "tokens": {},
+            "method": "machine"
+          },
+          "before": {
+            "rawString": "Voor definitie",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "label": {
+            "rawString": "Instructie-indeling",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Instructie-indeling",
+            "tokens": {},
+            "method": "machine"
+          },
+          "sameLine": {
+            "rawString": "Dezelfde regel",
+            "tokens": {},
+            "method": "machine"
+          },
+          "newline": {
+            "rawString": "Één per regel",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "label": {
+            "rawString": "Referentiestijl",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Referentiestijl",
+            "tokens": {},
+            "method": "machine"
+          },
+          "refs": {
+            "rawString": "@refs",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "label": {
+            "rawString": "Uitgebreide referentievorm",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Uitgebreide referentievorm",
+            "tokens": {},
+            "method": "machine"
+          },
+          "name": {
+            "rawString": "@name",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "label": {
+            "rawString": "Tekstterugloop vs scrollen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Tekstterugloop vs scrollen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "scroll": {
+            "rawString": "Schuiven",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "wrap": {
+            "rawString": "Tekstterugloop",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "label": {
+            "rawString": "Opmerkingen behouden",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Opmerkingen behouden",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "label": {
+            "rawString": "Variable(\"name\")-wrapper",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Variabele-wrapper",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "label": {
+            "rawString": "Lambda-param-syntactische suiker",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lambda-param-syntactische suiker",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "label": {
+            "rawString": "Lambda-expansiestappen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lambda-expansiestappen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "label": {
+            "rawString": "Dubbele namen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Dubbele namen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "allow": {
+            "rawString": "Toestaan + waarschuwing",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "label": {
+            "rawString": "Operator-schaduw",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operator-schaduw",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warnRename": {
+            "rawString": "Waarschuwen + hernoemen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "label": {
+            "rawString": "Logica versterken",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Logica versterken",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inGame": {
+            "rawString": "In-game (links)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "full": {
+            "rawString": "Volledig (rechts)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "label": {
+            "rawString": "Operator-wrappers verbergen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operator-wrappers verbergen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "label": {
+            "rawString": "Oplossen (weergavezijde)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Weergavezijde oplossen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "label": {
+            "rawString": "Voorkeur voor bronnaam",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Voorkeur voor bronnaam",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

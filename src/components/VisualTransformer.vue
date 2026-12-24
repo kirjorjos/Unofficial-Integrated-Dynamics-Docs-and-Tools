@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { localize } from "lib/i18n";
 import VisualTransformerStep from "./VisualTransformerStep.vue";
 import DelayGuiView from "./DelayGuiView.vue";
 import LabellerGuiView from "./LabellerGuiView.vue";
@@ -107,7 +108,7 @@ const hasLabellerAfter = (index: number): boolean =>
       />
       <MaterializerGuiView
         v-else-if="step.sourceType === 'Proxy'"
-        title="Proxy"
+        :title="localize('ui.common.visual.proxy')"
         :top-card="step.inputs[0]"
         :result-card="
           getProxyResultCard(step, {

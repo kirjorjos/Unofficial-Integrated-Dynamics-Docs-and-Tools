@@ -1,0 +1,561 @@
+{
+  "ui": {
+    "transformers": {
+      "title": {
+        "rawString": "Muuntimet",
+        "tokens": {},
+        "method": "machine"
+      },
+      "subtitle": {
+        "rawString": "Muunna automaattisesti havaitusta syöttömuodosta valittuun tulostusmuotoon.",
+        "tokens": {},
+        "method": "machine"
+      },
+      "input": {
+        "rawString": "Syöte",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputAria": {
+        "rawString": "Muuntimen syöte",
+        "tokens": {},
+        "method": "machine"
+      },
+      "outputFormat": {
+        "rawString": "Tulostusmuoto",
+        "tokens": {},
+        "method": "machine"
+      },
+      "transform": {
+        "rawString": "Muunna",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputReference": {
+        "rawString": "Syötteen viite",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputSyntaxAria": {
+        "rawString": "Syötteen syntaksin viite",
+        "tokens": {},
+        "method": "machine"
+      },
+      "formats": {
+        "condensed": {
+          "rawString": "Tiivistetty",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded": {
+          "rawString": "Laajennettu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "codeline": {
+          "rawString": "Koodirivi",
+          "tokens": {},
+          "method": "machine"
+        },
+        "compressed": {
+          "rawString": "Pakattu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "snbt": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "visual": {
+          "rawString": "Visuaalinen",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "label": {
+            "rawString": "Alustava muuttujan tunnus",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Alustava muuttujan tunnus",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "label": {
+            "rawString": "Materialisoi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Materialisoi",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "label": {
+            "rawString": "Etiketoija",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Etiketoija",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "label": {
+            "rawString": "Kohdepäivitys",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Kohdepäivitys",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "label": {
+            "rawString": "Tulostusmuoto",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Tulostusmuoto",
+            "tokens": {},
+            "method": "machine"
+          },
+          "cards": {
+            "rawString": "Muuttujakortit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "varstore": {
+            "rawString": "Muuttujavarastot",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "label": {
+            "rawString": "Asettelu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Asettelu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "minimize": {
+            "rawString": "Yksi rivi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "readable": {
+            "rawString": "Luettava",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "label": {
+            "rawString": "Sisennys",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Sisennys",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "label": {
+            "rawString": "Entiteetin {UUID}-siemen",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Entiteetin {UUID}-siemen",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "label": {
+            "rawString": "Muuttujatunnukset",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Muuttujatunnukset",
+            "tokens": {},
+            "method": "machine"
+          },
+          "remap": {
+            "rawString": "Numeroi uudelleen alkutunnuksesta",
+            "tokens": {},
+            "method": "machine"
+          },
+          "preserve": {
+            "rawString": "Säilytä liitetyt tunnukset",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "label": {
+            "rawString": "Puuttuvat osat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Puuttuvat osat",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "label": {
+            "rawString": "Kaksoiskappaleristiriidat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Kaksoiskappaleristiriidat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warn": {
+            "rawString": "Säilytä ensimmäinen ja varoita",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "label": {
+            "rawString": "Allekirjoitussyvyys (-1 = rajoittamaton)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Allekirjoitussyvyys",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "label": {
+            "rawString": "Operaattorin syvyysmerkinnät",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operaattorin syvyysmerkinnät",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "label": {
+            "rawString": "Nuolisymboli",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Nuolisymboli",
+            "tokens": {},
+            "method": "machine"
+          },
+          "unicode": {
+            "rawString": "→ (unicode)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ascii": {
+            "rawString": "-> (ascii)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "label": {
+            "rawString": "Allekirjoitusrivit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Allekirjoitusrivit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ownLine": {
+            "rawString": "Oma rivi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inline": {
+            "rawString": "Rivinsisäinen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "label": {
+            "rawString": "Rivinsisäinen allekirjoituksen sijoittelu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Rivinsisäinen allekirjoituksen sijoittelu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "after": {
+            "rawString": "Määrityksen jälkeen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "before": {
+            "rawString": "Määrityksen ennen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "label": {
+            "rawString": "Lausekkeen asettelu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lausekkeen asettelu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "sameLine": {
+            "rawString": "Sama rivi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "newline": {
+            "rawString": "Yksi per rivi",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "label": {
+            "rawString": "Viittaustyyli",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Viittaustyyli",
+            "tokens": {},
+            "method": "machine"
+          },
+          "refs": {
+            "rawString": "@refs",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "label": {
+            "rawString": "Laajennettu viitemuoto",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Laajennettu viitemuoto",
+            "tokens": {},
+            "method": "machine"
+          },
+          "name": {
+            "rawString": "@name",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "label": {
+            "rawString": "Rivitä vai vieritä",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Rivitä vai vieritä",
+            "tokens": {},
+            "method": "machine"
+          },
+          "scroll": {
+            "rawString": "Vieritä",
+            "tokens": {},
+            "method": "machine"
+          },
+          "wrap": {
+            "rawString": "Rivitä",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "label": {
+            "rawString": "Säilytä kommentit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Säilytä kommentit",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "label": {
+            "rawString": "Variable(\"name\") -kääre",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Muuttujakääre",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "label": {
+            "rawString": "Lambda-parametri sokeri",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lambda-parametri sokeri",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "label": {
+            "rawString": "Lambda-laajennuksen vaiheet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lambda-laajennuksen vaiheet",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "label": {
+            "rawString": "Kaksoiskappaleiden nimet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Kaksoiskappaleiden nimet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "allow": {
+            "rawString": "Salli + varoitus",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "label": {
+            "rawString": "Operaattorin varjostus",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operaattorin varjostus",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warnRename": {
+            "rawString": "Varoita + nimeä uudelleen",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "label": {
+            "rawString": "Logiikan kovettaminen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Logiikan kovettaminen",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inGame": {
+            "rawString": "Pelin sisäinen (vasen puoli)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "full": {
+            "rawString": "Koko (oikea puoli)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "label": {
+            "rawString": "Piilota operaattorikääreet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Piilota operaattorikääreet",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "label": {
+            "rawString": "Ratkaise (näyttöpinta)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Ratkaise näyttöpinta",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "label": {
+            "rawString": "Lähdenimen ensisijaisuus",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lähdenimen ensisijaisuus",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

@@ -10,40 +10,9 @@ export class OPERATOR_RELATIONAL_NOTEQUALS extends BaseOperator<
   static override internalName =
     "integrateddynamics:relational_notequals" as const;
   static override numericID = 77;
-  static override nicknames = [
-    "anyNotEquals",
-    "notEquals",
-    "notequals",
-    "relationalNotEquals",
-    "relationalNotequals",
-    "notEqual",
-    "any_not_equals",
-    "relational_notequals",
-    "relational_not_equals",
-    "not_equal",
-    "not_equals",
-    "!=",
-  ];
   static override symbol = "!=";
   static override interactName = "anyNotEquals";
   static override operatorName = "notequals" as const;
-  static override displayName = "Not Equals" as const;
-  static override fullDisplayName = "Relational Not Equals" as const;
-  static override stringDisplayNames = [
-    "not equals",
-    "not Equals",
-    "Not equals",
-    "Not Equals",
-    "relational not equals",
-    "relational not Equals",
-    "relational Not equals",
-    "relational Not Equals",
-    "Relational not equals",
-    "Relational not Equals",
-    "Relational Not equals",
-    "Relational Not Equals",
-  ];
-  static override tooltipInfo = "Type one and two must be equal." as const;
 
   static override kind = "relational" as const;
   static override renderPattern = "INFIX" as const;

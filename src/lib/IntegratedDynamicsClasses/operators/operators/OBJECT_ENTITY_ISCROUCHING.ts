@@ -10,36 +10,9 @@ export class OPERATOR_OBJECT_ENTITY_ISCROUCHING extends BaseOperator<
   static override internalName =
     "integrateddynamics:entity_iscrouching" as const;
   static override numericID = 203;
-  static override nicknames = [
-    "entityIscrouching",
-    "entityIsCrouching",
-    "EntityIscrouching",
-    "iscrouching",
-    "isCrouching",
-    "entity_is_crouching",
-    "entity_iscrouching",
-    "is_crouching",
-  ];
   static override symbol = "is_crouching";
   static override interactName = "entityIsCrouching";
   static override operatorName = "iscrouching" as const;
-  static override displayName = "Is Crouching" as const;
-  static override fullDisplayName = "Entity Is Crouching" as const;
-  static override stringDisplayNames = [
-    "is crouching",
-    "is Crouching",
-    "Is crouching",
-    "Is Crouching",
-    "entity is crouching",
-    "entity is Crouching",
-    "entity Is crouching",
-    "entity Is Crouching",
-    "Entity is crouching",
-    "Entity is Crouching",
-    "Entity Is crouching",
-    "Entity Is Crouching",
-  ];
-  static override tooltipInfo = "If the entity is crouching" as const;
 
   static override kind = "entity" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

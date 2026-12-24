@@ -9,38 +9,9 @@ export class OPERATOR_OBJECT_FLUIDSTACK_MODNAME extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:fluidstack_mod" as const;
   static override numericID = 41;
-  static override nicknames = [
-    "fluidModName",
-    "fluidstackMod",
-    "fluidstackModname",
-    "fluidStackModname",
-    "FluidstackModname",
-    "fluid_mod_name",
-    "fluid_stack_modname",
-    "fluidstack_mod",
-    "fluidstack_modname",
-  ];
   static override symbol = "mod";
   static override interactName = "fluidstackMod";
   static override operatorName = "mod" as const;
-  static override displayName = "Mod" as const;
-  static override fullDisplayName = "Fluid Mod" as const;
-  static override stringDisplayNames = [
-    "fluid mod",
-    "fluid Mod",
-    "Fluid mod",
-    "Fluid Mod",
-    "fluidstack mod",
-    "fluidstack Mod",
-    "Fluidstack mod",
-    "Fluidstack Mod",
-    "fluidStack mod",
-    "fluidStack Mod",
-    "FluidStack mod",
-    "FluidStack Mod",
-  ];
-  static override tooltipInfo =
-    "The name of the mod owning the given fluid" as const;
 
   static override kind = "fluidstack" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

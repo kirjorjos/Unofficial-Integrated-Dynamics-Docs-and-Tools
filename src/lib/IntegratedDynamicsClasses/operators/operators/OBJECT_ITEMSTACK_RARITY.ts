@@ -9,31 +9,9 @@ export class OPERATOR_OBJECT_ITEMSTACK_RARITY extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:itemstack_rarity" as const;
   static override numericID = 61;
-  static override nicknames = [
-    "itemstackRarity",
-    "ItemstackRarity",
-    "itemstack_rarity",
-  ];
   static override symbol = "rarity";
   static override interactName = "itemstackRarity";
   static override operatorName = "rarity" as const;
-  static override displayName = "Rarity" as const;
-  static override fullDisplayName = "Item Rarity" as const;
-  static override stringDisplayNames = [
-    "item rarity",
-    "item Rarity",
-    "Item rarity",
-    "Item Rarity",
-    "itemstack rarity",
-    "itemstack Rarity",
-    "Itemstack rarity",
-    "Itemstack Rarity",
-    "itemStack rarity",
-    "itemStack Rarity",
-    "ItemStack rarity",
-    "ItemStack Rarity",
-  ];
-  static override tooltipInfo = "The rarity of the item" as const;
 
   static override kind = "itemstack" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

@@ -4,11 +4,16 @@ import {
   operatorRegistry,
 } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
 import {
+  getOperatorStringsForClass,
+  operatorFallbackLabel,
+} from "lib/i18n/operators";
+import {
   clearOperatorSourceName,
   getNicknameRegex,
   getOperatorSourceName,
 } from "lib/transformers/helpers";
 import { getSourceCards } from "lib/transformers/sourceNodes";
+import { localize } from "lib/i18n/messages";
 
 export type OperatorShadowMode = "error" | "warn";
 
@@ -41,7 +46,7 @@ export const isReservedName = (name: string): boolean =>
   RESERVED_NAMES.has(name.toLowerCase());
 
 export const reservedNameMessage = (name: string): string =>
-  `"${name}" is a reserved name and cannot be defined.`;
+  localize("message.error.parser.reserved-name", name);
 
 export const shadowedOperatorKey = (
   name: string
@@ -51,11 +56,10 @@ export const shadowedOperatorKey = (
 export const operatorLabel = (key: TypeOperatorKey): string => {
   const opClass = operatorRegistry[key];
   if (typeof opClass !== "function") return key;
-  const named = opClass as unknown as {
-    displayName?: string;
-    interactName?: string;
-  };
-  return named.displayName || named.interactName || key;
+  const strings = getOperatorStringsForClass(
+    opClass as unknown as typeof BaseOperator
+  );
+  return strings.displayName || operatorFallbackLabel(opClass);
 };
 
 export const validAliasesFor = (key: TypeOperatorKey): string[] => {
@@ -95,14 +99,22 @@ export const decideOperatorShadow = ({
   if (mode === "error") {
     return {
       allowed: false,
-      message: `Variable name "${name}" overshadows an operator nickname (${label}). Rename it, or set "Operator shadow" to Warn.`,
+      message: localize(
+        "message.error.parser.shadow-operator-error",
+        name,
+        label
+      ),
     };
   }
   const remaining = aliasesAfterShadowing(key, new Set([...shadowed, name]));
   if (remaining.length === 0) {
     return {
       allowed: false,
-      message: `Variable name "${name}" would shadow the last remaining name of operator ${label}. Rename the variable.`,
+      message: localize(
+        "message.error.parser.shadow-operator-last",
+        name,
+        label
+      ),
     };
   }
   return { allowed: true, fallbackAlias: remaining[0] };

@@ -1,3 +1,16 @@
+import { localize } from "lib/i18n/messages";
+import {
+  BitReader,
+  BitWriter,
+  readVarUint,
+  writeVarUint,
+} from "lib/transformers/bitStream";
+import {
+  EN_US_STRING_CODEC,
+  getLegacyStringCodec,
+  type LegacyStringCodec,
+  type StringCodec,
+} from "lib/transformers/stringCodec";
 import {
   getArity,
   getOpName,
@@ -5,6 +18,7 @@ import {
   setOperatorSourceName,
 } from "lib/transformers/helpers";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
+import { getOperatorStringsForClass } from "lib/i18n/operators";
 import { assertValidParamReferences } from "lib/transformers/lambdaLowering";
 import { assertVariableShape } from "lib/transformers/variableRef";
 import { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
@@ -22,8 +36,12 @@ import type {
   ExpandedOverlay,
 } from "lib/transformers/inputState";
 
-const textEncoder = new TextEncoder();
-const textDecoder = new TextDecoder();
+export {
+  BitReader,
+  BitWriter,
+  readVarUint,
+  writeVarUint,
+} from "lib/transformers/bitStream";
 
 const enum NodeKind {
   Call = 0b00,
@@ -34,26 +52,49 @@ const enum NodeKind {
 
 const COMPRESSED_MAGIC = 0x1d2a;
 const COMPRESSED_VERSION = 1;
+const COMPRESSED_VERSION_WITH_CODEC = 2;
+const COMPRESSED_VERSION_LOCALE_CODEC = 3;
+const SUPPORTED_COMPRESSED_VERSIONS = "1, 2 or 3";
 
-export const OLD_COMPRESSED_CODE_MESSAGE =
-  "This compressed code was made by an older version and cannot be read.";
+export const oldCompressedCodeMessage = (): string =>
+  localize("message.error.compressed.old-code");
 
-const writeCompressedHeader = (writer: BitWriter) => {
-  writer.writeBits(COMPRESSED_MAGIC, 16);
-  writer.writeBits(COMPRESSED_VERSION, 4);
+type CompressedHeader = {
+  version: 1 | 2 | 3;
+  legacyCodec?: LegacyStringCodec;
 };
 
-const readCompressedHeader = (reader: BitReader) => {
+const writeCompressedHeader = (writer: BitWriter, legacyV1 = false) => {
+  writer.writeBits(COMPRESSED_MAGIC, 16);
+  writer.writeBits(
+    legacyV1 ? COMPRESSED_VERSION : COMPRESSED_VERSION_LOCALE_CODEC,
+    4
+  );
+};
+
+const readCompressedHeader = (reader: BitReader): CompressedHeader => {
   const magic = reader.readNumber(16);
   if (magic !== COMPRESSED_MAGIC) {
-    throw new Error(OLD_COMPRESSED_CODE_MESSAGE);
+    throw new Error(oldCompressedCodeMessage());
   }
   const version = reader.readNumber(4);
-  if (version !== COMPRESSED_VERSION) {
-    throw new Error(
-      `Unsupported compressed code version ${version}; expected ${COMPRESSED_VERSION}`
-    );
+  if (version === COMPRESSED_VERSION) {
+    return { version: 1, legacyCodec: getLegacyStringCodec(0) };
   }
+  if (version === COMPRESSED_VERSION_WITH_CODEC) {
+    return {
+      version: 2,
+      legacyCodec: getLegacyStringCodec(reader.readNumber(8)),
+    };
+  }
+  if (version === COMPRESSED_VERSION_LOCALE_CODEC) return { version: 3 };
+  throw new Error(
+    localize(
+      "message.error.compressed.unsupported-compressed-code-version-s-expected-s",
+      version,
+      SUPPORTED_COMPRESSED_VERSIONS
+    )
+  );
 };
 
 const enum LiteralKind {
@@ -125,105 +166,6 @@ const enum JSONKind {
 
 type ASTNode = TypeAST.AST;
 
-export class BitWriter {
-  private bits: number[] = [];
-
-  writeBit(bit: boolean) {
-    this.bits.push(bit ? 1 : 0);
-  }
-
-  writeBits(value: bigint | number, width: number) {
-    const bigValue = typeof value === "bigint" ? value : BigInt(value);
-    if (width < 0) throw new Error(`Invalid bit width ${width}`);
-    for (let i = width - 1; i >= 0; i--) {
-      this.bits.push(Number((bigValue >> BigInt(i)) & 1n));
-    }
-  }
-
-  writeBytes(bytes: Uint8Array) {
-    for (const byte of bytes) {
-      this.writeBits(byte, 8);
-    }
-  }
-
-  toBase64URL(): string {
-    const byteLength = Math.ceil(this.bits.length / 8);
-    const bytes = new Uint8Array(byteLength);
-    for (let i = 0; i < this.bits.length; i++) {
-      if (this.bits[i]) {
-        bytes[Math.floor(i / 8)]! |= 1 << (7 - (i % 8));
-      }
-    }
-    let binary = "";
-    for (const byte of bytes) {
-      binary += String.fromCharCode(byte);
-    }
-    return btoa(binary)
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_")
-      .replace(/=+$/g, "");
-  }
-}
-
-export class BitReader {
-  private readonly bits: number[];
-  private pos = 0;
-
-  constructor(base64URL: string) {
-    const padded =
-      base64URL + "=".repeat((4 - (base64URL.length % 4 || 4)) % 4);
-    const binary = atob(padded.replace(/-/g, "+").replace(/_/g, "/"));
-    this.bits = [];
-    for (let i = 0; i < binary.length; i++) {
-      const byte = binary.charCodeAt(i);
-      for (let j = 7; j >= 0; j--) {
-        this.bits.push((byte >> j) & 1);
-      }
-    }
-  }
-
-  readBit(): boolean {
-    if (this.pos >= this.bits.length) {
-      throw new Error("Unexpected end of compressed input");
-    }
-    return this.bits[this.pos++] === 1;
-  }
-
-  readBits(width: number): bigint {
-    if (width < 0) throw new Error(`Invalid bit width ${width}`);
-    let value = 0n;
-    for (let i = 0; i < width; i++) {
-      value = (value << 1n) | (this.readBit() ? 1n : 0n);
-    }
-    return value;
-  }
-
-  readNumber(width: number): number {
-    const value = this.readBits(width);
-    if (value > BigInt(Number.MAX_SAFE_INTEGER)) {
-      throw new Error(
-        `Decoded number exceeds safe integer width (${width} bits)`
-      );
-    }
-    return Number(value);
-  }
-
-  readBytes(length: number): Uint8Array {
-    const bytes = new Uint8Array(length);
-    for (let i = 0; i < length; i++) {
-      bytes[i] = this.readNumber(8);
-    }
-    return bytes;
-  }
-
-  isExhausted() {
-    for (let i = this.pos; i < this.bits.length; i++) {
-      if (this.bits[i] !== 0) return false;
-    }
-    return true;
-  }
-}
-
 const toSigned32 = (value: number): number => {
   return value >= 0x80000000 ? value - 0x100000000 : value;
 };
@@ -251,190 +193,106 @@ const bucketBitWidth = (n: number): number => {
   return bits;
 };
 
-export const writeVarUint = (writer: BitWriter, value: bigint | number) => {
-  let current = typeof value === "bigint" ? value : BigInt(value);
-  if (current < 0n) throw new Error("Varuint can not encode negative values");
-  const groups: bigint[] = [];
-  do {
-    groups.push(current & 0x7fn);
-    current >>= 7n;
-  } while (current > 0n);
-  groups.reverse();
-  for (let i = 0; i < groups.length; i++) {
-    writer.writeBit(i < groups.length - 1);
-    writer.writeBits(groups[i]!, 7);
+let activeStringCodec: StringCodec = EN_US_STRING_CODEC;
+let activeLegacyCodec: LegacyStringCodec | null = null;
+
+const withStringCodec = <T>(codec: StringCodec, body: () => T): T => {
+  const previousCodec = activeStringCodec;
+  const previousLegacy = activeLegacyCodec;
+  activeStringCodec = codec;
+  activeLegacyCodec = null;
+  try {
+    return body();
+  } finally {
+    activeStringCodec = previousCodec;
+    activeLegacyCodec = previousLegacy;
   }
 };
 
-export const readVarUint = (reader: BitReader): number => {
-  let value = 0n;
-  while (true) {
-    const hasMore = reader.readBit();
-    value = (value << 7n) | reader.readBits(7);
-    if (!hasMore) break;
-  }
-  if (value > BigInt(Number.MAX_SAFE_INTEGER)) {
-    throw new Error("Decoded varuint exceeds safe integer range");
-  }
-  return Number(value);
-};
-
-const writeString = (writer: BitWriter, value: string) => {
-  const sink = (globalThis as Record<string, unknown>)["__STRING_SINK__"] as
-    | string[]
-    | undefined;
-  if (sink) sink.push(value);
-  const asciiOnly = [...value].every((c) => c.charCodeAt(0) <= 127);
-  writer.writeBit(asciiOnly);
-  if (asciiOnly) {
-    writeVarUint(writer, value.length);
-    for (let i = 0; i < value.length; i++) {
-      writer.writeBits(value.charCodeAt(i), 7);
-    }
-  } else {
-    const bytes = textEncoder.encode(value);
-    writeVarUint(writer, bytes.length);
-    writer.writeBytes(bytes);
+const withLegacyStringCodec = <T>(
+  codec: LegacyStringCodec,
+  body: () => T
+): T => {
+  const previousCodec = activeStringCodec;
+  const previousLegacy = activeLegacyCodec;
+  activeLegacyCodec = codec;
+  try {
+    return body();
+  } finally {
+    activeStringCodec = previousCodec;
+    activeLegacyCodec = previousLegacy;
   }
 };
 
-const CLUSTERED_SYMBOLS = [
-  " ",
-  "(",
-  ")",
-  "[",
-  "]",
-  "{",
-  "}",
-  ",",
-  ".",
-  ":",
-  ";",
-  "-",
-  "_",
-  "<",
-  ">",
-  "=",
-] as const;
-
-const writeClusteredString = (writer: BitWriter, value: string) => {
-  const asciiOnly = [...value].every((c) => c.charCodeAt(0) <= 127);
-  if (!asciiOnly) {
-    writer.writeBit(false); // legacy format
-    writeString(writer, value);
+const writeString = (writer: BitWriter, value: string): void => {
+  if (activeLegacyCodec) {
+    activeLegacyCodec.writeString(writer, value);
     return;
   }
-  writer.writeBit(true); // clustered format
-  writeClusteredChars(writer, value);
-};
-
-const writeClusteredChars = (writer: BitWriter, value: string) => {
-  writeVarUint(writer, value.length);
-  for (const c of value) {
-    const code = c.charCodeAt(0);
-    if (code >= 97 && code <= 122) {
-      writer.writeBit(false);
-      writer.writeBits(code - 97, 5);
-    } else if (code >= 65 && code <= 90) {
-      writer.writeBits(0b10, 2);
-      writer.writeBits(code - 65, 5);
-    } else if (code >= 48 && code <= 57) {
-      writer.writeBits(0b110, 3);
-      writer.writeBits(code - 48, 4);
-    } else {
-      const idx = CLUSTERED_SYMBOLS.indexOf(
-        c as (typeof CLUSTERED_SYMBOLS)[number]
-      );
-      if (idx !== -1) {
-        writer.writeBits(0b1110, 4);
-        writer.writeBits(idx, 4);
-      } else {
-        writer.writeBits(0b1111, 4);
-        writer.writeBits(code, 7);
-      }
-    }
-  }
-};
-
-const readClusteredString = (reader: BitReader): string => {
-  if (!reader.readBit()) return readString(reader); // legacy format
-  return readClusteredChars(reader);
-};
-
-const readClusteredChar = (reader: BitReader): string => {
-  if (!reader.readBit()) return String.fromCharCode(97 + reader.readNumber(5));
-  if (!reader.readBit()) return String.fromCharCode(65 + reader.readNumber(5));
-  if (!reader.readBit()) return String.fromCharCode(48 + reader.readNumber(4));
-  if (!reader.readBit()) return CLUSTERED_SYMBOLS[reader.readNumber(4)]!;
-  return String.fromCharCode(reader.readNumber(7));
-};
-
-const readClusteredChars = (reader: BitReader): string => {
-  const length = readVarUint(reader);
-  let result = "";
-  for (let i = 0; i < length; i++) result += readClusteredChar(reader);
-  return result;
-};
-
-const writeDefName = (writer: BitWriter, name: string) => {
-  const chars = [...name];
-  const asciiOnly = chars.every((c) => c.charCodeAt(0) <= 127);
-  if (asciiOnly && name.length < 128) {
-    let clusteredBits = 0;
-    for (const c of chars) {
-      const code = c.charCodeAt(0);
-      if (code >= 97 && code <= 122) clusteredBits += 6;
-      else if (code >= 65 && code <= 90) clusteredBits += 7;
-      else if (code >= 48 && code <= 57) clusteredBits += 7;
-      else if (
-        CLUSTERED_SYMBOLS.includes(c as (typeof CLUSTERED_SYMBOLS)[number])
-      )
-        clusteredBits += 8;
-      else clusteredBits += 11;
-    }
-    if (clusteredBits < 7 * chars.length - 1) {
-      writer.writeBit(true); // 11: clustered
-      writer.writeBit(true);
-      writeClusteredChars(writer, name);
-      return;
-    }
-    writer.writeBit(true); // 10: legacy ASCII (identical to old writeString)
-    writeVarUint(writer, name.length);
-    for (let i = 0; i < name.length; i++) {
-      writer.writeBits(name.charCodeAt(i), 7);
-    }
-    return;
-  }
-  writer.writeBit(false);
-  const bytes = textEncoder.encode(name);
-  writeVarUint(writer, bytes.length);
-  writer.writeBytes(bytes);
-};
-
-const readDefName = (reader: BitReader): string => {
-  if (!reader.readBit()) {
-    return textDecoder.decode(reader.readBytes(readVarUint(reader)));
-  }
-  if (reader.readBit()) return readClusteredChars(reader);
-  const length = reader.readNumber(7);
-  let result = "";
-  for (let i = 0; i < length; i++) {
-    result += String.fromCharCode(reader.readNumber(7));
-  }
-  return result;
+  const bits = activeStringCodec.encode(value);
+  writeVarUint(writer, bits.length);
+  for (const bit of bits) writer.writeBit(bit !== 0);
 };
 
 const readString = (reader: BitReader): string => {
-  const isAscii = reader.readBit();
+  if (activeLegacyCodec) return activeLegacyCodec.readString(reader);
   const length = readVarUint(reader);
-  if (isAscii) {
-    let result = "";
-    for (let i = 0; i < length; i++) {
-      result += String.fromCharCode(reader.readNumber(7));
-    }
-    return result;
+  const bits = new Array<number>(length);
+  for (let i = 0; i < length; i++) bits[i] = reader.readBit() ? 1 : 0;
+  return activeStringCodec.decode(bits);
+};
+
+const writeClusteredString = (writer: BitWriter, value: string): void => {
+  if (activeLegacyCodec) {
+    activeLegacyCodec.writeClusteredString(writer, value);
+    return;
   }
-  return textDecoder.decode(reader.readBytes(length));
+  writeString(writer, value);
+};
+
+const readClusteredString = (reader: BitReader): string => {
+  if (activeLegacyCodec) return activeLegacyCodec.readClusteredString(reader);
+  return readString(reader);
+};
+
+const writeDefName = (writer: BitWriter, value: string): void => {
+  if (activeLegacyCodec) {
+    activeLegacyCodec.writeDefName(writer, value);
+    return;
+  }
+  writeString(writer, value);
+};
+
+const readDefName = (reader: BitReader): string => {
+  if (activeLegacyCodec) return activeLegacyCodec.readDefName(reader);
+  return readString(reader);
+};
+
+const withPayloadCodec = <T>(
+  header: CompressedHeader,
+  codec: StringCodec,
+  body: () => T
+): T =>
+  header.legacyCodec
+    ? withLegacyStringCodec(header.legacyCodec, body)
+    : withStringCodec(codec, body);
+
+const encodeCompressed = <T>(
+  codec: StringCodec,
+  body: (writer: BitWriter) => T
+): T => {
+  if (codec === EN_US_STRING_CODEC) {
+    return withLegacyStringCodec(getLegacyStringCodec(0), () => {
+      const writer = new BitWriter();
+      writeCompressedHeader(writer, true);
+      return body(writer);
+    });
+  }
+  return withStringCodec(codec, () => {
+    const writer = new BitWriter();
+    writeCompressedHeader(writer, false);
+    return body(writer);
+  });
 };
 
 export type InputFormatKey = "condensed" | "expanded" | "codeline" | "snbt";
@@ -567,11 +425,23 @@ const writeExpandedOverlay = (writer: BitWriter, overlay: ExpandedOverlay) => {
   if (modeCount > 0 || suffixCount > 0) {
     writeVarUint(writer, modeCount);
     for (const m of overlay.modes ?? []) {
-      if (m.nameRef !== undefined) {
-        writer.writeBits(0b11, 2);
-        writeVarUint(writer, m.nameRef);
+      if (activeLegacyCodec) {
+        if (m.nameRef !== undefined) {
+          writer.writeBits(0b11, 2);
+          writeVarUint(writer, m.nameRef);
+        } else if (activeLegacyCodec.id === 0) {
+          writeClusteredString(writer, m.name);
+        } else {
+          writer.writeBits(0b10, 2);
+          writeString(writer, m.name);
+        }
       } else {
-        writeClusteredString(writer, m.name);
+        writer.writeBit(m.nameRef !== undefined);
+        if (m.nameRef !== undefined) {
+          writeVarUint(writer, m.nameRef);
+        } else {
+          writeString(writer, m.name);
+        }
       }
       writeExpandedSignatureOptions(writer, m.opts);
       writer.writeBit(Boolean(m.opts.forceUnwrapOperators));
@@ -611,12 +481,21 @@ const readExpandedItemName = (
 };
 
 const readModeName = (reader: BitReader): { name?: string; ref?: number } => {
-  if (!reader.readBit()) return { name: readString(reader) }; // 0: legacy
-  if (reader.readBit()) return { ref: readVarUint(reader) }; // 11: nameRef
-  const length = reader.readNumber(7);
-  let name = "";
-  for (let i = 0; i < length; i++) name += readClusteredChar(reader);
-  return { name };
+  if (activeLegacyCodec) {
+    if (!reader.readBit()) return { name: readString(reader) }; // 0: legacy
+    if (reader.readBit()) return { ref: readVarUint(reader) }; // 11: nameRef
+    if (activeLegacyCodec.id !== 0) {
+      return { name: readString(reader) }; // 10: codec string
+    }
+    const length = reader.readNumber(7);
+    let name = "";
+    for (let i = 0; i < length; i++) {
+      name += activeLegacyCodec.readClusteredChar(reader);
+    }
+    return { name };
+  }
+  if (reader.readBit()) return { ref: readVarUint(reader) };
+  return { name: readString(reader) };
 };
 
 const readExpandedOverlay = (reader: BitReader): ExpandedOverlay => {
@@ -678,7 +557,9 @@ const readExpandedOverlay = (reader: BitReader): ExpandedOverlay => {
       else if (kind === 2) items.push({ kind: 2, text });
       else items.push({ kind: 4, text });
     } else {
-      throw new Error(`Unknown expanded item kind ${kind}`);
+      throw new Error(
+        localize("message.error.compressed.unknown-expanded-item-kind-s", kind)
+      );
     }
   }
   const modes: {
@@ -744,7 +625,11 @@ const writeInputStateSection = (
       writeExpandedOverlay(writer, inputState.overlay);
     } else {
       if (inputState.overlay.mode !== 0) {
-        throw new Error("Non-sparse overlay cannot be encoded as mode 0");
+        throw new Error(
+          localize(
+            "message.error.compressed.non-sparse-overlay-cannot-be-encoded-as-mode-0"
+          )
+        );
       }
       writeCondensedOverlay(writer, inputState.overlay);
     }
@@ -757,53 +642,66 @@ const writeInputStateSection = (
 export const compressWithInputState = (
   ast: TypeAST.AST,
   outputFormat: InputFormatKey | "visual",
-  inputState: InputStateSection
-): string => {
-  const writer = new BitWriter();
-  writeCompressedHeader(writer);
-  writeNode(writer, ast, new Map());
-  writeInputStateSection(writer, outputFormat, inputState);
-  return writer.toBase64URL();
-};
+  inputState: InputStateSection,
+  codec: StringCodec = EN_US_STRING_CODEC
+): string =>
+  encodeCompressed(codec, (writer) => {
+    writeNode(writer, ast, new Map());
+    writeInputStateSection(writer, outputFormat, inputState);
+    return writer.toBase64URL();
+  });
 
 export const decodeInputStateFromCompressed = (
   compressed: string,
-  outputFormat: InputFormatKey | "visual"
+  outputFormat: InputFormatKey | "visual",
+  codec: StringCodec = EN_US_STRING_CODEC
 ): InputStateSection | null => {
   const reader = new BitReader(compressed);
-  readCompressedHeader(reader);
-  readNode(reader, []);
-  if (reader.isExhausted()) return null;
+  const header = readCompressedHeader(reader);
 
-  const presence = reader.readBit();
-  if (!presence) {
-    throw new Error("Invalid input-state section: missing presence bit");
-  }
+  return withPayloadCodec(header, codec, () => {
+    readNode(reader, []);
+    if (reader.isExhausted()) return null;
 
-  const formatStored = reader.readBit();
-  let format: InputFormatKey;
-  if (formatStored) {
-    const id = reader.readNumber(2);
-    const key = FORMATS_BY_ID[id];
-    if (key === undefined) throw new Error(`Unknown input format id ${id}`);
-    format = key;
-  } else {
-    if (outputFormat === "visual") {
+    const presence = reader.readBit();
+    if (!presence) {
       throw new Error(
-        "Input-state section elided its format but output format is visual"
+        localize(
+          "message.error.compressed.invalid-input-state-section-missing-presence-bit"
+        )
       );
     }
-    format = outputFormat;
-  }
 
-  const isRaw = reader.readBit();
-  if (isRaw) {
-    return { format, mode: "raw", rawText: readClusteredString(reader) };
-  }
-  if (format === "expanded") {
-    return { format, mode: "overlay", overlay: readExpandedOverlay(reader) };
-  }
-  return { format, mode: "overlay", overlay: readCondensedOverlay(reader) };
+    const formatStored = reader.readBit();
+    let format: InputFormatKey;
+    if (formatStored) {
+      const id = reader.readNumber(2);
+      const key = FORMATS_BY_ID[id];
+      if (key === undefined)
+        throw new Error(
+          localize("message.error.compressed.unknown-input-format-id-s", id)
+        );
+      format = key;
+    } else {
+      if (outputFormat === "visual") {
+        throw new Error(
+          localize(
+            "message.error.compressed.input-state-section-elided-its-format-but-output-for"
+          )
+        );
+      }
+      format = outputFormat;
+    }
+
+    const isRaw = reader.readBit();
+    if (isRaw) {
+      return { format, mode: "raw", rawText: readClusteredString(reader) };
+    }
+    if (format === "expanded") {
+      return { format, mode: "overlay", overlay: readExpandedOverlay(reader) };
+    }
+    return { format, mode: "overlay", overlay: readCondensedOverlay(reader) };
+  });
 };
 
 const writeNumericPayload = (
@@ -841,7 +739,10 @@ const writeNumericPayload = (
     }
 
     throw new Error(
-      `Numeric encoding v1 does not support ${value} outside signed int32`
+      localize(
+        "message.error.compressed.numeric-encoding-v1-does-not-support-s-outside-signe",
+        value
+      )
     );
   }
 
@@ -863,11 +764,17 @@ const readNumericPayload = (
     switch (strategy) {
       case 0b00: {
         const n = reader.readNumber(4);
-        if (n < 1 || n > 9) throw new Error(`Invalid bucket exponent ${n}`);
+        if (n < 1 || n > 9)
+          throw new Error(
+            localize("message.error.compressed.invalid-bucket-exponent-s", n)
+          );
         const deltaBits = bucketBitWidth(n);
         const delta = reader.readBits(deltaBits);
         const maxDelta = pow10(n - 1);
-        if (delta > maxDelta) throw new Error(`Invalid bucket delta ${delta}`);
+        if (delta > maxDelta)
+          throw new Error(
+            localize("message.error.compressed.invalid-bucket-delta-s", delta)
+          );
         return {
           type: "Integer",
           value: (pow10(n) + delta).toString() as TypeNumericString,
@@ -886,7 +793,9 @@ const readNumericPayload = (
           ).toString() as TypeNumericString,
         };
       default:
-        throw new Error("Reserved integer numeric strategy");
+        throw new Error(
+          localize("message.error.compressed.reserved-integer-numeric-strategy")
+        );
     }
   }
 
@@ -901,7 +810,7 @@ const readNumericPayload = (
     };
   }
 
-  throw new Error("Reserved numeric kind");
+  throw new Error(localize("message.error.compressed.reserved-numeric-kind"));
 };
 
 const writeJSONValue = (writer: BitWriter, value: jsonData) => {
@@ -966,14 +875,22 @@ const readJSONValue = (reader: BitReader): jsonData => {
     case JSONKind.Integer: {
       const numeric = readNumericPayload(reader);
       if (numeric.type !== "Integer") {
-        throw new Error("Expected integer JSON numeric payload");
+        throw new Error(
+          localize(
+            "message.error.compressed.expected-integer-json-numeric-payload"
+          )
+        );
       }
       return Number(numeric.value);
     }
     case JSONKind.Double: {
       const numeric = readNumericPayload(reader);
       if (numeric.type !== "Double") {
-        throw new Error("Expected double JSON numeric payload");
+        throw new Error(
+          localize(
+            "message.error.compressed.expected-double-json-numeric-payload"
+          )
+        );
       }
       return Number(numeric.value);
     }
@@ -996,7 +913,9 @@ const readJSONValue = (reader: BitReader): jsonData => {
       return out;
     }
     default:
-      throw new Error(`Unknown JSON kind ${kind}`);
+      throw new Error(
+        localize("message.error.compressed.unknown-json-kind-s", kind)
+      );
   }
 };
 
@@ -1048,18 +967,29 @@ const getOperatorMaps = () => {
 
     const numericID = (opClass as typeof BaseOperator).numericID;
     if (!Number.isInteger(numericID) || numericID < 0) {
-      throw new Error(`Operator ${key} is missing a valid numericID`);
+      throw new Error(
+        localize(
+          "message.error.compressed.operator-s-is-missing-a-valid-numericid",
+          key
+        )
+      );
     }
     if (numericID > 511) {
       throw new Error(
-        `Operator ${key} exceeds the 9-bit compressed opcode limit`
+        localize(
+          "message.error.compressed.operator-s-exceeds-the-9-bit-compressed-opcode-limit",
+          key
+        )
       );
     }
     if (byID.has(numericID)) {
       throw new Error(
-        `Duplicate compressed operator id ${numericID} for ${key} and ${byID.get(
-          numericID
-        )}`
+        localize(
+          "message.error.compressed.duplicate-compressed-operator-id-s-for-s-and-s",
+          numericID,
+          key,
+          byID.get(numericID)
+        )
       );
     }
 
@@ -1102,7 +1032,7 @@ const getNicknamesForNode = (node: ASTNode): string[] | undefined => {
   // in writeNodeMetadata/readNodeMetadata instead of nickname lookup
   if (opName) {
     const opClass = getOperatorClassByOpName(opName);
-    if (opClass) return opClass.nicknames;
+    if (opClass) return getOperatorStringsForClass(opClass).nicknames;
   }
   return undefined;
 };
@@ -1176,7 +1106,11 @@ const readNodeMetadata = (reader: BitReader, node: ASTNode) => {
       const index = reader.readNumber(5);
       if (!nicknames || index >= nicknames.length) {
         throw new Error(
-          `Invalid nickname index ${index} for node type ${node.type}`
+          localize(
+            "message.error.compressed.invalid-nickname-index-s-for-node-type-s",
+            index,
+            node.type
+          )
         );
       }
       name = nicknames[index]!;
@@ -1198,7 +1132,12 @@ const readNodeMetadata = (reader: BitReader, node: ASTNode) => {
 const writeOperatorID = (writer: BitWriter, opName: TypeOperatorKey) => {
   const numericID = operatorMaps.byName.get(opName);
   if (numericID === undefined) {
-    throw new Error(`Unknown operator for compressed encoding: ${opName}`);
+    throw new Error(
+      localize(
+        "message.error.compressed.unknown-operator-for-compressed-encoding-s",
+        opName
+      )
+    );
   }
   writer.writeBits(numericID, 9);
 };
@@ -1206,7 +1145,13 @@ const writeOperatorID = (writer: BitWriter, opName: TypeOperatorKey) => {
 const readOperatorID = (reader: BitReader): TypeOperatorKey => {
   const numericID = reader.readNumber(9);
   const opName = operatorMaps.byID.get(numericID);
-  if (!opName) throw new Error(`Unknown compressed operator id ${numericID}`);
+  if (!opName)
+    throw new Error(
+      localize(
+        "message.error.compressed.unknown-compressed-operator-id-s",
+        numericID
+      )
+    );
   return opName;
 };
 
@@ -1281,7 +1226,10 @@ const writeReusableIndexes = (writer: BitWriter, values: number[]) => {
   for (const value of values) {
     if (!Number.isInteger(value) || value < 0) {
       throw new Error(
-        `Recipe reusable index must be a non-negative integer, got ${value}`
+        localize(
+          "message.error.compressed.recipe-reusable-index-must-be-a-non-negative-integer",
+          value
+        )
       );
     }
     writeVarUint(writer, value);
@@ -1469,11 +1417,19 @@ const writeNode = (
       writer.writeBits(NodeKind.Literal, 2);
       const readerClass = getReaderClassByTypeName(node.value.reader);
       if (!readerClass) {
-        throw new Error(`Unknown reader type: ${node.value.reader}`);
+        throw new Error(
+          localize(
+            "message.error.compressed.unknown-reader-type-s",
+            node.value.reader
+          )
+        );
       }
       if (readerClass.numericID > 31) {
         throw new Error(
-          `Reader ${readerClass.typeName} exceeds the 5-bit LiteralKind range`
+          localize(
+            "message.error.compressed.reader-s-exceeds-the-5-bit-literalkind-range",
+            readerClass.typeName
+          )
         );
       }
       writeLiteralKind(writer, readerClass.numericID as LiteralKind);
@@ -1482,7 +1438,11 @@ const writeNode = (
       const aspectIndex = aspectKeys.indexOf(node.value.aspect);
       if (aspectIndex === -1) {
         throw new Error(
-          `Unknown aspect ${node.value.aspect} for ${readerClass.typeName}`
+          localize(
+            "message.error.compressed.unknown-aspect-s-for-s",
+            node.value.aspect,
+            readerClass.typeName
+          )
         );
       }
       writer.writeBits(aspectIndex, readerClass.getAspectBitWidth());
@@ -1695,7 +1655,13 @@ const readNode = (
     case NodeKind.Reference: {
       const nodeID = readVarUint(reader);
       const node = decoded[nodeID];
-      if (!node) throw new Error(`Invalid compressed node reference ${nodeID}`);
+      if (!node)
+        throw new Error(
+          localize(
+            "message.error.compressed.invalid-compressed-node-reference-s",
+            nodeID
+          )
+        );
       return node;
     }
 
@@ -1765,7 +1731,9 @@ const readNode = (
           const numeric = readNumericPayload(reader);
           if (numeric.type !== "Integer") {
             throw new Error(
-              "Integer literal decoded as non-integer numeric payload"
+              localize(
+                "message.error.compressed.integer-literal-decoded-as-non-integer-numeric-paylo"
+              )
             );
           }
           node = { type: "Integer", value: numeric.value };
@@ -1775,7 +1743,9 @@ const readNode = (
           const numeric = readNumericPayload(reader);
           if (numeric.type !== "Integer") {
             throw new Error(
-              "Long literal decoded as non-integer numeric payload"
+              localize(
+                "message.error.compressed.long-literal-decoded-as-non-integer-numeric-payload"
+              )
             );
           }
           node = { type: "Long", value: numeric.value };
@@ -1785,7 +1755,9 @@ const readNode = (
           const numeric = readNumericPayload(reader);
           if (numeric.type !== "Double") {
             throw new Error(
-              "Double literal decoded as non-double numeric payload"
+              localize(
+                "message.error.compressed.double-literal-decoded-as-non-double-numeric-payload"
+              )
             );
           }
           node = { type: "Double", value: numeric.value };
@@ -1958,7 +1930,12 @@ const readNode = (
               value: { partType, id, settings, inventory },
             };
           } else {
-            throw new Error(`Unknown compressed wrapper kind ${extendedKind}`);
+            throw new Error(
+              localize(
+                "message.error.compressed.unknown-compressed-wrapper-kind-s",
+                extendedKind
+              )
+            );
           }
           break;
         }
@@ -2020,7 +1997,9 @@ const readNode = (
           const base = readNode(reader, decoded);
           if (!isOperatorNode(base)) {
             throw new Error(
-              "Compressed curry base must decode to an operator node"
+              localize(
+                "message.error.compressed.compressed-curry-base-must-decode-to-an-operator-nod"
+              )
             );
           }
           const argLength = readVarUint(reader);
@@ -2043,7 +2022,12 @@ const readNode = (
         case LiteralKind.AudioReader: {
           const readerClass = getReaderClassByNumericID(literalKind);
           if (!readerClass) {
-            throw new Error(`Unknown reader literal kind ${literalKind}`);
+            throw new Error(
+              localize(
+                "message.error.compressed.unknown-reader-literal-kind-s",
+                literalKind
+              )
+            );
           }
           const aspectKeys = Object.keys(readerClass.aspects);
           const aspectIndex = reader.readNumber(
@@ -2051,7 +2035,11 @@ const readNode = (
           );
           if (aspectIndex >= aspectKeys.length) {
             throw new Error(
-              `Invalid aspect index ${aspectIndex} for ${readerClass.typeName}`
+              localize(
+                "message.error.compressed.invalid-aspect-index-s-for-s",
+                aspectIndex,
+                readerClass.typeName
+              )
             );
           }
           const aspect = aspectKeys[aspectIndex]!;
@@ -2080,7 +2068,12 @@ const readNode = (
           break;
         }
         default:
-          throw new Error(`Unknown compressed literal kind ${literalKind}`);
+          throw new Error(
+            localize(
+              "message.error.compressed.unknown-compressed-literal-kind-s",
+              literalKind
+            )
+          );
       }
 
       readNodeMetadata(reader, node);
@@ -2089,21 +2082,33 @@ const readNode = (
     }
 
     default:
-      throw new Error(`Unknown compressed node kind ${kind}`);
+      throw new Error(
+        localize(
+          "message.error.compressed.unknown-compressed-node-kind-s",
+          kind
+        )
+      );
   }
 };
 
-export const ASTToCompressed = (ast: TypeAST.AST): string => {
-  const writer = new BitWriter();
-  writeCompressedHeader(writer);
-  writeNode(writer, ast, new Map());
-  return writer.toBase64URL();
-};
+export const ASTToCompressed = (
+  ast: TypeAST.AST,
+  codec: StringCodec = EN_US_STRING_CODEC
+): string =>
+  encodeCompressed(codec, (writer) => {
+    writeNode(writer, ast, new Map());
+    return writer.toBase64URL();
+  });
 
-export const CompressedToAST = (compressed: string): TypeAST.AST => {
+export const CompressedToAST = (
+  compressed: string,
+  codec: StringCodec = EN_US_STRING_CODEC
+): TypeAST.AST => {
   const reader = new BitReader(compressed);
-  readCompressedHeader(reader);
-  const ast = readNode(reader, []);
-  assertValidParamReferences(ast);
-  return ast;
+  const header = readCompressedHeader(reader);
+  return withPayloadCodec(header, codec, () => {
+    const ast = readNode(reader, []);
+    assertValidParamReferences(ast);
+    return ast;
+  });
 };

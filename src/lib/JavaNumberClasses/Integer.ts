@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { iBoolean } from "lib/IntegratedDynamicsClasses/typeWrappers/iBoolean";
 import { Long } from "lib/JavaNumberClasses/Long";
 import { Double } from "lib/JavaNumberClasses/Double";
@@ -73,14 +74,14 @@ export class Integer implements NumberBase<Integer>, Named {
 
   divide(num: TypeNumber): Integer {
     if (num.toJSNumber() === 0) {
-      throw new Error("Division by zero");
+      throw new Error(localize("message.error.values.division-by-zero"));
     }
     return new Integer(this.toJSNumber() / num.toJSNumber());
   }
 
   mod(num: TypeNumber): Integer {
     if (num.toJSNumber() === 0) {
-      throw new Error("Division by zero");
+      throw new Error(localize("message.error.values.division-by-zero"));
     }
     return new Integer(this.toJSNumber() % num.toJSNumber());
   }
@@ -187,7 +188,7 @@ export class Integer implements NumberBase<Integer>, Named {
   private static parseInteger(s: string): number {
     s = s.trim();
     if (s.length === 0) {
-      throw new Error("Zero length string");
+      throw new Error(localize("message.error.values.zero-length-string"));
     }
     let i = 0;
     let radix = 10;
@@ -216,13 +217,18 @@ export class Integer implements NumberBase<Integer>, Named {
     const result = parseInt(numStr, radix);
 
     if (isNaN(result)) {
-      throw new Error("Invalid number format");
+      throw new Error(localize("message.error.values.invalid-number-format"));
     }
 
     const finalResult = negative ? -result : result;
 
     if ((finalResult | 0) !== finalResult) {
-      throw new Error(`Value "${s}" is out of range for a 32-bit integer`);
+      throw new Error(
+        localize(
+          "message.error.values.value-s-is-out-of-range-for-a-32-bit-integer",
+          s
+        )
+      );
     }
 
     return finalResult;

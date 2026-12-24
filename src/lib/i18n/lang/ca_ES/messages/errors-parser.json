@@ -1,0 +1,503 @@
+{
+  "message": {
+    "error": {
+      "parser": {
+        "malformed-function-node-in-remap": {
+          "rawString": "Node de funció mal format en el mapatge",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-get-input-of-a-non-function-signature-got-s": {
+          "rawString": "No es pot obtenir l'entrada d'una signatura que no és una funció. S'ha rebut {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "no-input-at-index-s-in-signature-s": {
+          "rawString": "Cap entrada a l'índex {format_s#1} de la signatura: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "cannot-get-output-of-a-non-function-signature-got-s": {
+          "rawString": "No es pot obtenir la sortida d'una signatura que no és una funció. S'ha rebut {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "expected-index-less-than-arity-got-index-s-and-arity": {
+          "rawString": "S'esperava un índex menor que l'aritat, s'ha rebut l'índex {format_s#1} i l'aritat {format_s#2} a la signatura: {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "flip-needs-at-least-2-inputs": {
+          "rawString": "Flip necessita com a mínim 2 \"entrades\".",
+          "tokens": {},
+          "method": "machine"
+        },
+        "can-t-get-the-type-id-of-a-non-any-node": {
+          "rawString": "No es pot obtenir l'{ID} de tipus d'un node que no sigui Any",
+          "tokens": {
+            "ID": "ID"
+          },
+          "method": "machine"
+        },
+        "type-error-during-rewrite-s": {
+          "rawString": "Error de tipus durant la reescriptura: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "a-variable-node-requires-an-id-or-a-label": {
+          "rawString": "Un node Variable requereix un id o una etiqueta",
+          "tokens": {},
+          "method": "machine"
+        },
+        "invalid-variable-id-s-expected-a-decimal-id": {
+          "rawString": "{ID#1} de variable no vàlid \"{format_s}\": s'esperava un {ID#2} decimal",
+          "tokens": {
+            "ID#1": "ID",
+            "ID#2": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "networkcards-must-contain-at-least-one-definition": {
+          "rawString": "{NetworkCards} ha de contenir com a mínim una definició",
+          "tokens": {
+            "NetworkCards": "NetworkCards"
+          },
+          "method": "machine"
+        },
+        "calculation-with-index-s-does-not-exist": {
+          "rawString": "El càlcul amb l'índex {format_s} no existeix",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-reference-calculation-points-at-the-definition-": {
+          "rawString": "La referència de targeta @calculation apunta a la definició on s'utilitza, per la qual cosa no té cap targeta a la qual referir-se (definició {format_s})",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unknown-card-reference-s": {
+          "rawString": "Referència de targeta desconeguda: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-reference-s-points-to-a-card-that-is-not-create": {
+          "rawString": "La referència de targeta {format_s#1} apunta a una targeta que encara no s'ha creat (referenciada des de la definició {format_s#2})",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "references-are-only-valid-inside-a-multi-statement-n": {
+          "rawString": "Les referències amb @ només són vàlides dins d'una entrada multisentència (xarxa)",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unknown-operator-s": {
+          "rawString": "Operador desconegut: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unsupported-ast-type-s": {
+          "rawString": "Tipus d'{AST} no compatible: {format_s}",
+          "tokens": {
+            "AST": "AST",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "could-not-find-registry-key-for-operator-s": {
+          "rawString": "No s'ha pogut trobar la clau de registre per a l'operador: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "cannot-transform-unknown-integratedvalue-type-s": {
+          "rawString": "No es pot transformar el tipus {IntegratedValue} desconegut: {format_s}",
+          "tokens": {
+            "IntegratedValue": "IntegratedValue",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "the-card-refers-to-s-which-is-not-part-of-this-input": {
+          "rawString": "La targeta fa referència a @{format_s}, que no forma part d'aquesta entrada",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "entity-needs-a-quoted-entity-id-or-a-uuid": {
+          "rawString": "Entity(...) necessita un {ID} d'entitat entre cometes o un {UUID}",
+          "tokens": {
+            "ID": "ID",
+            "UUID": "UUID"
+          },
+          "method": "machine"
+        },
+        "the-aspect-s-of-s-is-not-one-this-tool-knows": {
+          "rawString": "L'aspecte \"{format_s#1}\" de {format_s#2} no és un dels que aquesta eina coneix",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "card-cannot-be-used-inside-a-call-give-it-a-name-of-": {
+          "rawString": "Card(...) no es pot utilitzar dins d'una crida; doneu-li un nom propi",
+          "tokens": {},
+          "method": "machine"
+        },
+        "s-is-not-an-item-this-tool-knows": {
+          "rawString": "{format_s} no és un ítem que aquesta eina conegui",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-holds-no-cards": {
+          "rawString": "Card(...) no conté cap targeta",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unhandled-ast-node-type-s": {
+          "rawString": "Tipus de node d'{AST} no gestionat: {format_s}",
+          "tokens": {
+            "AST": "AST",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-needs-a-pasted-card-or-source": {
+          "rawString": "Card(...) necessita una targeta o font enganxada",
+          "tokens": {},
+          "method": "machine"
+        },
+        "card-could-not-read-its-operand-s": {
+          "rawString": "Card(...) no ha pogut llegir el seu operand: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "card-holds-a-card-it-cannot-decode-s": {
+          "rawString": "Card(...) conté una targeta que no pot decodificar{format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-expects-a-quoted-id-as-its-first-argument": {
+          "rawString": "{format_s}(...) espera un {ID} entre cometes com a primer argument",
+          "tokens": {
+            "ID": "ID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-expects-at-most-s-arguments": {
+          "rawString": "{format_s#1}(...) espera com a màxim {format_s#2} arguments",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "entity-accepts-only-a-quoted-id-and-an-optional-nbt-": {
+          "rawString": "Entity(...) només accepta un {ID} entre cometes i una etiqueta {NBT} opcional",
+          "tokens": {
+            "ID": "ID",
+            "NBT": "NBT"
+          },
+          "method": "machine"
+        },
+        "s-expects-an-nbt-object-as-its-third-argument": {
+          "rawString": "{format_s}(...) espera un objecte {NBT} com a tercer argument",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-accepts-at-most-an-id-a-size-and-an-nbt-object": {
+          "rawString": "{format_s}(...) accepta com a màxim un {ID}, una mida i un objecte {NBT}",
+          "tokens": {
+            "ID": "ID",
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "s-expects-its-second-argument-to-be-an-integer-size-": {
+          "rawString": "{format_s}(...) espera que el seu segon argument sigui una mida entera o un objecte {NBT}",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "ingredients-expects-a-list-of-item-as-its-first-argu": {
+          "rawString": "Ingredients(...) espera una llista de Item(...) com a primer argument",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ingredients-expects-at-most-three-arguments-items-fl": {
+          "rawString": "Ingredients(...) espera com a màxim tres arguments: items, fluids i energies",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ingredients-expects-a-list-of-fluid-as-its-second-ar": {
+          "rawString": "Ingredients(...) espera una llista de Fluid(...) com a segon argument",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ingredients-expects-a-list-of-long-values-as-its-thi": {
+          "rawString": "Ingredients(...) espera una llista de valors Long com a tercer argument",
+          "tokens": {},
+          "method": "machine"
+        },
+        "recipe-expects-exactly-two-arguments-an-input-and-an": {
+          "rawString": "Recipe(...) espera exactament dos arguments: un Ingredients(...) d'entrada i un de sortida",
+          "tokens": {},
+          "method": "machine"
+        },
+        "recipe-expects-an-ingredients-as-its-first-argument": {
+          "rawString": "Recipe(...) espera un Ingredients(...) com a primer argument",
+          "tokens": {},
+          "method": "machine"
+        },
+        "recipe-expects-an-ingredients-as-its-second-argument": {
+          "rawString": "Recipe(...) espera un Ingredients(...) com a segon argument",
+          "tokens": {},
+          "method": "machine"
+        },
+        "not-a-uuid-s": {
+          "rawString": "No és un {UUID}: {format_s}",
+          "tokens": {
+            "UUID": "UUID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "numeric-literal-s-is-too-large-to-be-represented-as-": {
+          "rawString": "El literal numèric {format_s} és massa gran per ser representat com a Double",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "variable-with-id-s-is-not-in-the-network": {
+          "rawString": "La variable amb l'id {format_s} no és a la xarxa",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "a-lambda-could-not-be-lowered-and-has-no-card-repres": {
+          "rawString": "No s'ha pogut baixar una lambda i no té cap representació de targeta",
+          "tokens": {},
+          "method": "machine"
+        },
+        "a-lambda-parameter-was-used-outside-of-its-lambda": {
+          "rawString": "S'ha utilitzat un paràmetre lambda fora de la seva lambda",
+          "tokens": {},
+          "method": "machine"
+        },
+        "could-not-lower-the-lambda-s": {
+          "rawString": "No s'ha pogut baixar la lambda:\n- {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unexpected-character-s-in-parameter-type-s": {
+          "rawString": "Caràcter inesperat \"{format_s#1}\" al tipus de paràmetre \"{format_s#2}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "missing-type-for-parameter-s-s": {
+          "rawString": "Falta el tipus per al paràmetre {format_s#1} (\"{format_s#2}\")",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-type-s-for-parameter-s-s-s": {
+          "rawString": "Tipus invàlid \"{format_s#1}\" per al paràmetre {format_s#2} (\"{format_s#3}\"): {format_s#4}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          },
+          "method": "machine"
+        },
+        "missing-parameter-name-at-position-s": {
+          "rawString": "Falta el nom del paràmetre a la posició {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "trailing-non-zero-bits-in-opts-param": {
+          "rawString": "Bits finals diferents de zero en el paràmetre opts",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reserved-name": {
+          "rawString": "\"{format_s}\" és un nom reservat i no es pot definir.",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "shadow-operator-error": {
+          "rawString": "El nom de variable \"{format_s#1}\" eclipsa un sobrenom d'operador ({format_s#2}). Canvieu-li el nom o configureu \"Operator shadow\" a Warn.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "shadow-operator-last": {
+          "rawString": "El nom de variable \"{format_s#1}\" eclipsaria l'últim nom restant de l'operador {format_s#2}. Canvieu el nom de la variable.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "duplicate-variable": {
+          "rawString": "La variable _id:{format_s} està definida dues vegades amb valors diferents; es rebutja endevinar quin s'ha d'utilitzar",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "duplicate-part": {
+          "rawString": "La peça {format_s} és present dues vegades amb continguts diferents; es rebutja endevinar quina s'ha d'utilitzar",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "broken-promise": {
+          "rawString": "\"{format_s}\" està promès, però l'entrada no el defineix mai",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "direct-self-reference": {
+          "rawString": "El retard \"{format_s#1}\" no pot prendre el seu propi valor directament; llegiu-lo a través d'una targeta, com ara {getOrDefault}({format_s#2}, ...)",
+          "tokens": {
+            "getOrDefault": "getOrDefault",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "internal-bug": {
+          "rawString": "Això és un error intern, informeu-ne al {GitHub}",
+          "tokens": {
+            "GitHub": "GitHub"
+          },
+          "method": "machine"
+        },
+        "no-variable-cards": {
+          "rawString": "No s'ha trobat cap targeta de variable a l'entrada",
+          "tokens": {},
+          "method": "machine"
+        },
+        "cannot-lower-lambda-param": {
+          "rawString": "no es pot baixar un paràmetre lambda a través d'un node {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "node-cannot-appear-in-lambda": {
+          "rawString": "un node {format_s} no pot aparèixer dins d'una lambda",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "param-no-enclosing-lambda": {
+          "rawString": "El paràmetre #{format_s#1} no té cap lambda circumdant per a la profunditat de lligant {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "param-index-out-of-range": {
+          "rawString": "L'índex de paràmetre {format_s} està fora de rang per a la lambda circumdant",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "param-name-mismatch": {
+          "rawString": "El paràmetre #{format_s#1} s'anomena \"{format_s#2}\", però el seu lligant l'anomena \"{format_s#3}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "param-no-enclosing-lambda-lower": {
+          "rawString": "el paràmetre #{format_s#1} no té cap lambda circumdant per a la profunditat de lligant {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "param-index-out-of-range-lower": {
+          "rawString": "l'índex de paràmetre {format_s} està fora de rang per a la lambda circumdant",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "param-name-mismatch-lower": {
+          "rawString": "el paràmetre #{format_s#1} s'anomena \"{format_s#2}\", però el seu lligant l'anomena \"{format_s#3}\"",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
 import { flattenAnonymousBaseOperatorApplication } from "lib/transformers/helpers";
 import type { NormalizedSegment } from "lib/transformers/MixedLists";
@@ -16,15 +17,24 @@ export const isVarRefNode = (node: TypeAST.AST): node is TypeAST.Variable =>
 export const varRefName = (node: TypeAST.Variable): `@${string}` => {
   if (node.label !== undefined) return `@${node.label}`;
   if (node.id !== undefined) return `@${node.id}`;
-  throw new Error("A Variable node requires an id or a label");
+  throw new Error(
+    localize("message.error.parser.a-variable-node-requires-an-id-or-a-label")
+  );
 };
 
 export const assertValidVariable = (node: TypeAST.Variable): void => {
   if (node.id === undefined && node.label === undefined) {
-    throw new Error("A Variable node requires an id or a label");
+    throw new Error(
+      localize("message.error.parser.a-variable-node-requires-an-id-or-a-label")
+    );
   }
   if (node.id !== undefined && !/^\d+$/.test(node.id)) {
-    throw new Error(`Invalid variable id "${node.id}": expected a decimal id`);
+    throw new Error(
+      localize(
+        "message.error.parser.invalid-variable-id-s-expected-a-decimal-id",
+        node.id
+      )
+    );
   }
 };
 
@@ -347,7 +357,11 @@ export const buildNetworkCards = (
   names?: string[]
 ): TypeAST.NetworkCards => {
   if (segments.length === 0) {
-    throw new Error("NetworkCards must contain at least one definition");
+    throw new Error(
+      localize(
+        "message.error.parser.networkcards-must-contain-at-least-one-definition"
+      )
+    );
   }
 
   const statementCount = segments.length;
@@ -357,7 +371,10 @@ export const buildNetworkCards = (
       for (const index of collectCalculationValueRefs(node)) {
         if (index >= statementCount) {
           throw new StructuralParseError(
-            `Calculation with index ${index} does not exist`
+            localize(
+              "message.error.parser.calculation-with-index-s-does-not-exist",
+              index
+            )
           );
         }
       }
@@ -402,7 +419,10 @@ export const buildNetworkCards = (
     if (ref.label === "calculation" || refName === "@calculation") {
       if (finalSegmentDefIndex === currentIndex) {
         throw new Error(
-          `Card reference @calculation points at the definition it is used in, so it has no card to refer to (definition ${currentIndex})`
+          localize(
+            "message.error.parser.card-reference-calculation-points-at-the-definition-",
+            currentIndex
+          )
         );
       }
       return finalSegmentDefIndex;
@@ -415,11 +435,17 @@ export const buildNetworkCards = (
       index = segmentFlatIndex[segmentIndex];
     }
     if (index === undefined) {
-      throw new Error(`Unknown card reference: ${refName}`);
+      throw new Error(
+        localize("message.error.parser.unknown-card-reference-s", refName)
+      );
     }
     if (index >= currentIndex) {
       throw new Error(
-        `Card reference ${refName} points to a card that is not created yet (referenced from definition ${currentIndex})`
+        localize(
+          "message.error.parser.card-reference-s-points-to-a-card-that-is-not-create",
+          refName,
+          currentIndex
+        )
       );
     }
     return index;
@@ -454,7 +480,9 @@ export const buildNetworkCards = (
 export const assertNoVarRefs = (ast: TypeAST.AST): void => {
   resolveVarRefs(ast, () => {
     throw new Error(
-      "@-references are only valid inside a multi-statement (network) input"
+      localize(
+        "message.error.parser.references-are-only-valid-inside-a-multi-statement-n"
+      )
     );
   });
 };
@@ -464,7 +492,9 @@ export const assertNoTopLevelVarRefs = (ast: TypeAST.AST): void => {
     if (isVarRefNode(node)) {
       if (insideLambda) return;
       throw new Error(
-        "@-references are only valid inside a multi-statement (network) input"
+        localize(
+          "message.error.parser.references-are-only-valid-inside-a-multi-statement-n"
+        )
       );
     }
     if (node.type === "Lambda") {

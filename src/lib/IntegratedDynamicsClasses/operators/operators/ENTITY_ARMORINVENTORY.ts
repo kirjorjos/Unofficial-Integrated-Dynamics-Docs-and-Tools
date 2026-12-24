@@ -9,39 +9,9 @@ export class OPERATOR_ENTITY_ARMORINVENTORY extends BaseOperator<
   static override internalName =
     "integrateddynamics:entity_armorinventory" as const;
   static override numericID = 90;
-  static override nicknames = [
-    "armorinventory",
-    "armorInventory",
-    "entityArmor",
-    "entityArmorinventory",
-    "entityArmorInventory",
-    "EntityArmorinventory",
-    "armor_inventory",
-    "entity_armor",
-    "entity_armor_inventory",
-    "entity_armorinventory",
-  ];
   static override symbol = "armor_inventory";
   static override interactName = "entityArmorInventory";
   static override operatorName = "armorinventory" as const;
-  static override displayName = "Armor Inventory" as const;
-  static override fullDisplayName = "Entity Armor Inventory" as const;
-  static override stringDisplayNames = [
-    "armor inventory",
-    "armor Inventory",
-    "Armor inventory",
-    "Armor Inventory",
-    "entity armor inventory",
-    "entity armor Inventory",
-    "entity Armor inventory",
-    "entity Armor Inventory",
-    "Entity armor inventory",
-    "Entity armor Inventory",
-    "Entity Armor inventory",
-    "Entity Armor Inventory",
-  ];
-  static override tooltipInfo =
-    "The list of items the entity is carrying as armor." as const;
 
   static override kind = "entity" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

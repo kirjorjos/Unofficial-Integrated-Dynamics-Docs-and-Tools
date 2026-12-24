@@ -1,0 +1,372 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "general": {
+          "name": {
+            "rawString": "기본",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "기본 {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "general": {
+        "choice": {
+          "displayName": {
+            "rawString": "선택",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "첫번째 값이 참이면 두번째 값을 가져오고 아니라면 세번째 값을 가져옵니다.\\n두번째와 세번째의 자료형은 같아야만합니다.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "booleanChoice",
+              "choice",
+              "generalChoice",
+              "if",
+              "ifElse",
+              "boolean_choice",
+              "general_choice",
+              "if_else",
+              "?",
+              "ternary"
+            ],
+            "entries": {
+              "booleanChoice": null,
+              "choice": null,
+              "generalChoice": null,
+              "if": null,
+              "ifElse": null,
+              "boolean_choice": null,
+              "general_choice": null,
+              "if_else": null,
+              "?": null,
+              "ternary": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["choice", "선택", "general choice"],
+            "entries": {
+              "choice": null,
+              "선택": {
+                "rawString": "선택",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general choice": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Condition", "True", "False", "Chosen"],
+            "entries": {
+              "Condition": null,
+              "True": {
+                "rawString": "참",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "False": {
+                "rawString": "거짓",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Chosen": null
+            }
+          }
+        },
+        "constant": {
+          "displayName": {
+            "rawString": "상수식",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "첫번째 입력값의 복사본.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "anyConstant",
+              "const",
+              "constant",
+              "generalConstant",
+              "K",
+              "any_constant",
+              "general_constant"
+            ],
+            "entries": {
+              "anyConstant": null,
+              "const": null,
+              "constant": null,
+              "generalConstant": null,
+              "K": null,
+              "any_constant": null,
+              "general_constant": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["constant", "상수식", "general constant"],
+            "entries": {
+              "constant": null,
+              "상수식": {
+                "rawString": "상수식",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general constant": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Constant", "Dummy", "Result"],
+            "entries": {
+              "Constant": {
+                "rawString": "상수식",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Dummy": null,
+              "Result": null
+            }
+          }
+        },
+        "identity": {
+          "displayName": {
+            "rawString": "항등식",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "입력값의 복사본.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "anyIdentity",
+              "generalIdentity",
+              "id",
+              "identity",
+              "any_identity",
+              "general_identity"
+            ],
+            "entries": {
+              "anyIdentity": null,
+              "generalIdentity": null,
+              "id": null,
+              "identity": null,
+              "any_identity": null,
+              "general_identity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["identity", "항등식", "general identity"],
+            "entries": {
+              "identity": null,
+              "항등식": {
+                "rawString": "항등식",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general identity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Input", "Copy"],
+            "entries": {
+              "Input": {
+                "rawString": "입력",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Copy": {
+                "rawString": "복사",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "isnotnull": {
+          "displayName": {
+            "rawString": "null 아님",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 값이 null이 아닌가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "anyIsNotNull",
+              "generalIsNotNull",
+              "isNotNull",
+              "nullableIsNotNull",
+              "notNull",
+              "any_is_not_null",
+              "general_is_not_null",
+              "is_not_null",
+              "nullable_is_not_null",
+              "not_null"
+            ],
+            "entries": {
+              "anyIsNotNull": null,
+              "generalIsNotNull": null,
+              "isNotNull": null,
+              "nullableIsNotNull": null,
+              "notNull": null,
+              "any_is_not_null": null,
+              "general_is_not_null": null,
+              "is_not_null": null,
+              "nullable_is_not_null": null,
+              "not_null": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is not null", "null 아님", "general is not null"],
+            "entries": {
+              "is not null": null,
+              "null 아님": {
+                "rawString": "null 아님",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general is not null": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Nullable", "Not Null"],
+            "entries": {
+              "Nullable": null,
+              "Not Null": null
+            }
+          }
+        },
+        "isnull": {
+          "displayName": {
+            "rawString": "null 맞음",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "주어진 값이 null 인가",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "anyIsNull",
+              "generalIsnull",
+              "isnull",
+              "isNull",
+              "null",
+              "nullableIsnull",
+              "any_is_null",
+              "GENERAL_IS_NULL",
+              "general_isnull",
+              "is_null",
+              "nullable_isnull"
+            ],
+            "entries": {
+              "anyIsNull": null,
+              "generalIsnull": null,
+              "isnull": null,
+              "isNull": null,
+              "null": null,
+              "nullableIsnull": null,
+              "any_is_null": null,
+              "GENERAL_IS_NULL": null,
+              "general_isnull": null,
+              "is_null": null,
+              "nullable_isnull": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is null", "null 맞음", "general is null"],
+            "entries": {
+              "is null": null,
+              "null 맞음": {
+                "rawString": "null 맞음",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general is null": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Nullable", "Is Null"],
+            "entries": {
+              "Nullable": null,
+              "Is Null": {
+                "rawString": "null 맞음",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "join": {
+          "displayName": {
+            "rawString": "접합",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "generalJoin",
+              "join",
+              "stringJoin",
+              "general_join",
+              "string_join"
+            ],
+            "entries": {
+              "generalJoin": null,
+              "join": null,
+              "stringJoin": null,
+              "general_join": null,
+              "string_join": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["join", "접합", "general join"],
+            "entries": {
+              "join": null,
+              "접합": {
+                "rawString": "접합",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general join": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Delimiter", "Elements", "Joined"],
+            "entries": {
+              "Delimiter": null,
+              "Elements": {
+                "rawString": "요소 수",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Joined": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

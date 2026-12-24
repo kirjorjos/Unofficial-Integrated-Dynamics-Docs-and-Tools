@@ -1,0 +1,164 @@
+name: i18n branch sync
+
+on:
+  push:
+    branches: ["*/development"]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Development branch to sync (defaults to 1.19.2/development)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: i18n-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message || '', 'chore(i18n):')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Generate GitHub App installation token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.19.5"
+
+      - name: Add new English keys to every locale skeleton
+        env:
+          PUSH_TOKEN: ${{ steps.app-token.outputs.token }}
+          SOURCE: ${{ inputs.branch || github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          case "${SOURCE}" in
+            */development) TARGET="${SOURCE%/development}/translations" ;;
+            *)
+              echo "not a development branch: ${SOURCE}" >&2
+              exit 1
+              ;;
+          esac
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin "${SOURCE}" "${TARGET}"
+          git checkout -B "${SOURCE}" "origin/${SOURCE}"
+          node scripts/i18n-skeleton.mjs --all
+
+          if git diff --quiet -- src/lib/i18n/lang; then
+            echo "locale skeletons already include every English key"
+            exit 0
+          fi
+
+          git add src/lib/i18n/lang
+          git commit -m "chore(i18n): sync locale skeletons with new English strings"
+          git remote set-url origin \
+            "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin "HEAD:${SOURCE}" || {
+            echo "push to ${SOURCE} rejected — is the App on the ruleset bypass list?" >&2
+            exit 1
+          }
+
+      - name: Merge development into translations
+        env:
+          PUSH_TOKEN: ${{ steps.app-token.outputs.token }}
+          SOURCE: ${{ inputs.branch || github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          case "${SOURCE}" in
+            */development) TARGET="${SOURCE%/development}/translations" ;;
+            *)
+              echo "not a development branch: ${SOURCE}" >&2
+              exit 1
+              ;;
+          esac
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin "${SOURCE}" "${TARGET}"
+          git checkout -B "${TARGET}" "origin/${TARGET}"
+
+          if git merge-base --is-ancestor "${SOURCE}" HEAD; then
+            echo "${SOURCE} is already merged into ${TARGET}"
+            exit 0
+          fi
+
+          MERGE_STATUS=0
+          git merge --no-ff --no-commit "${SOURCE}" || MERGE_STATUS=$?
+
+          if [ "${MERGE_STATUS}" -ne 0 ]; then
+            UNMERGED="$(git diff --name-only --diff-filter=U)"
+            if [ -z "${UNMERGED}" ]; then
+              echo "merge failed without conflicts" >&2
+              git merge --abort || true
+              exit 1
+            fi
+
+            while IFS= read -r file; do
+              [ -n "${file}" ] || continue
+
+              case "${file}" in
+                src/lib/i18n/lang/en_US/*)
+                  if ! git checkout --theirs -- "${file}" 2>/dev/null; then
+                    git rm -q --force -- "${file}"
+                  fi
+                  ;;
+                src/lib/i18n/lang/*)
+                  if ! git checkout --ours -- "${file}" 2>/dev/null; then
+                    git rm -q --force -- "${file}"
+                  fi
+                  ;;
+                *)
+                  if ! git checkout --theirs -- "${file}" 2>/dev/null; then
+                    git rm -q --force -- "${file}"
+                  fi
+                  ;;
+              esac
+
+              git add -A -- "${file}"
+            done <<< "${UNMERGED}"
+
+            if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+              echo "unresolved conflict remains after per-path resolution" >&2
+              git merge --abort || true
+              exit 1
+            fi
+          fi
+
+          git commit --no-edit -m "chore(i18n): merge development into translations"
+
+          # Conflicting non-English locale files came from the translations
+          # branch, so they may be missing keys development just added to the
+          # en_US reference; add those back as null while keeping translations.
+          node scripts/i18n-skeleton.mjs --all
+
+          if ! git diff --quiet -- src/lib/i18n/lang; then
+            git add src/lib/i18n/lang
+            git commit -m "chore(i18n): sync locale skeletons with new English strings"
+          fi
+
+          git remote set-url origin \
+            "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin "HEAD:${TARGET}" || {
+            echo "push to ${TARGET} rejected — is the App on the ruleset bypass list?" >&2
+            exit 1
+          }

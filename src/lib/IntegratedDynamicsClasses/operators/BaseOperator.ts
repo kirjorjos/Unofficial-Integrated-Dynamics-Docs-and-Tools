@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import {
   Operator,
@@ -8,6 +9,7 @@ import { StringTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftC
 import { Tag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/Tag";
 import { RegistryHub } from "lib/IntegratedDynamicsClasses/registries/registryHub";
 import { iString } from "lib/IntegratedDynamicsClasses/typeWrappers/iString";
+import { getOperatorStrings, type OperatorStrings } from "lib/i18n/operators";
 import {
   capitalize,
   humanizeIdentifier,
@@ -41,14 +43,10 @@ export class BaseOperator<
   I extends IntegratedValue,
   O extends IntegratedValue,
 > extends Operator<I, O> {
-  static nicknames: string[] = [];
   static symbol: string = "";
   static operatorName: string = "";
+  static stringsKey: string = "";
   static interactName: string = "";
-  static displayName: string = "";
-  static fullDisplayName: string = "";
-  static stringDisplayNames: string[] = [];
-  static tooltipInfo?: string;
   static kind: string = "";
   static numericID: number = -1;
   static renderPattern: LogicProgrammerRenderPatternKey = "NONE";
@@ -86,8 +84,18 @@ export class BaseOperator<
     this.flipTarget = flipTarget;
   }
 
+  private get operatorStrings(): OperatorStrings {
+    return getOperatorStrings(this.kind, this.stringsKey);
+  }
+
+  get stringsKey(): string {
+    return (
+      (this.constructor as typeof BaseOperator).stringsKey || this.operatorName
+    );
+  }
+
   get nicknames(): string[] {
-    return (this.constructor as typeof BaseOperator).nicknames;
+    return this.operatorStrings.nicknames;
   }
 
   get symbol(): string {
@@ -99,19 +107,23 @@ export class BaseOperator<
   }
 
   get displayName(): string {
-    return (this.constructor as typeof BaseOperator).displayName;
+    return this.operatorStrings.displayName;
   }
 
   get fullDisplayName(): string {
-    return (this.constructor as typeof BaseOperator).fullDisplayName;
+    return this.operatorStrings.fullDisplayName;
   }
 
   get stringDisplayNames(): string[] {
-    return (this.constructor as typeof BaseOperator).stringDisplayNames;
+    return this.operatorStrings.stringDisplayNames;
+  }
+
+  get signatureNames(): string[] {
+    return this.operatorStrings.signatureNames;
   }
 
   get tooltipInfo(): string | undefined {
-    return (this.constructor as typeof BaseOperator).tooltipInfo;
+    return this.operatorStrings.tooltipInfo;
   }
 
   get kind(): string {
@@ -131,7 +143,7 @@ export class BaseOperator<
   }
 
   getCategoryName(): string {
-    return humanizeIdentifier(this.kind);
+    return this.operatorStrings.categoryName;
   }
 
   getDisplayOperatorName(): string {
@@ -140,7 +152,7 @@ export class BaseOperator<
 
   getFullDisplayName(): string {
     return (
-      this.fullDisplayName ||
+      this.operatorStrings.fullDisplayName ||
       `${this.getCategoryName()} ${this.getDisplayOperatorName()}`.trim()
     );
   }
@@ -168,15 +180,24 @@ export class BaseOperator<
     tag: Tag<IntegratedValue>
   ): BaseOperator<IntegratedValue, IntegratedValue> {
     if (!(tag instanceof CompoundTag)) {
-      throw new Error("Could not deserialize operator: not a CompoundTag");
+      throw new Error(
+        localize(
+          "message.error.values.could-not-deserialize-operator-not-a-compoundtag"
+        )
+      );
     }
     const compound = tag as CompoundTag;
     const nameNode = compound.get(new iString("operatorName"));
     if (!(nameNode instanceof StringTag))
-      throw new Error("operatorName missing or not a string");
+      throw new Error(
+        localize("message.error.values.operatorname-missing-or-not-a-string")
+      );
     const name = nameNode.valueOf().valueOf();
     const op = RegistryHub.operatorRegistry.find(name);
-    if (!op) throw new Error(`Operator ${name} not found`);
+    if (!op)
+      throw new Error(
+        localize("message.error.values.operator-s-not-found", name)
+      );
     return op;
   }
 
@@ -186,13 +207,20 @@ export class BaseOperator<
         return op.serializeNBT();
       }
       throw new Error(
-        `Operator ${op.constructor.name} does not implement serializeNBT`
+        localize(
+          "message.error.values.operator-s-does-not-implement-serializenbt",
+          op.constructor.name
+        )
       );
     };
 
     OperatorSerializationRegistry.deserialize = (tag) => {
       if (!(tag instanceof CompoundTag)) {
-        throw new Error("Could not deserialize operator: not a CompoundTag");
+        throw new Error(
+          localize(
+            "message.error.values.could-not-deserialize-operator-not-a-compoundtag"
+          )
+        );
       }
       const compound = tag as CompoundTag;
 
@@ -224,7 +252,11 @@ export class BaseOperator<
         if (deserializer) return deserializer(tag);
       }
 
-      throw new Error("Could not determine operator type from NBT");
+      throw new Error(
+        localize(
+          "message.error.values.could-not-determine-operator-type-from-nbt"
+        )
+      );
     };
   }
 }

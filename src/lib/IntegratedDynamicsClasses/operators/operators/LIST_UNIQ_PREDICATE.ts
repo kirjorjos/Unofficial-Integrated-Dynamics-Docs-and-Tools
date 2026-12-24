@@ -14,38 +14,9 @@ export class OPERATOR_LIST_UNIQ_PREDICATE extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:list_uniq_p" as const;
   static override numericID = 137;
-  static override nicknames = [
-    "listUniqP",
-    "listUniqPredicate",
-    "listUniquePredicate",
-    "uniqP",
-    "list_uniq_p",
-    "list_uniq_predicate",
-    "list_unique_predicate",
-    "listUniq_p",
-    "uniq_p",
-  ];
   static override symbol = "uniq_p";
   static override interactName = "listUniquePredicate";
   static override operatorName = "uniq_p" as const;
-  static override displayName = "Unique Predicate" as const;
-  static override fullDisplayName = "List Unique Predicate" as const;
-  static override stringDisplayNames = [
-    "unique predicate",
-    "unique Predicate",
-    "Unique predicate",
-    "Unique Predicate",
-    "list unique predicate",
-    "list unique Predicate",
-    "list Unique predicate",
-    "list Unique Predicate",
-    "List unique predicate",
-    "List unique Predicate",
-    "List Unique predicate",
-    "List Unique Predicate",
-  ];
-  static override tooltipInfo =
-    "Deduplicate all elements in the list based on the given comparator predicate." as const;
 
   static override kind = "list" as const;
   static override renderPattern = "INFIX" as const;

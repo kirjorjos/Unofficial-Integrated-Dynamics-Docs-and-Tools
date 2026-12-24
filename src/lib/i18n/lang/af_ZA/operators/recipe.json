@@ -1,0 +1,542 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "recipe": {
+          "name": {
+            "rawString": "Resep",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Resep {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "recipe": {
+        "input": {
+          "displayName": {
+            "rawString": "Resep se Invoerbestanddele",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die invoerbestanddele van die gegewe resep",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["input", "recipeInput", "recipe_input"],
+            "entries": {
+              "input": {
+                "rawString": "invoer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipeInput": {
+                "rawString": "{recipeInput}",
+                "tokens": {
+                  "recipeInput": "recipeInput"
+                },
+                "method": "machine"
+              },
+              "recipe_input": {
+                "rawString": "{recipe_input}",
+                "tokens": {
+                  "recipe_input": "recipe_input"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe input ingredients",
+              "recipe recipe input ingredients"
+            ],
+            "entries": {
+              "recipe input ingredients": {
+                "rawString": "resep se invoerbestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe recipe input ingredients": {
+                "rawString": "resep resep se invoerbestanddele",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Inputs"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Resep",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Inputs": {
+                "rawString": "Invoere",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output": {
+          "displayName": {
+            "rawString": "Resep se Uitvoerbestanddele",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Die uitvoerbestanddele van die gegewe resep",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["output", "recipeOutput", "recipe_output"],
+            "entries": {
+              "output": {
+                "rawString": "uitvoer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipeOutput": {
+                "rawString": "{recipeOutput}",
+                "tokens": {
+                  "recipeOutput": "recipeOutput"
+                },
+                "method": "machine"
+              },
+              "recipe_output": {
+                "rawString": "{recipe_output}",
+                "tokens": {
+                  "recipe_output": "recipe_output"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe output ingredients",
+              "recipe recipe output ingredients",
+              "resep resep uitset bestanddele"
+            ],
+            "entries": {
+              "recipe output ingredients": {
+                "rawString": "resep se uitvoerbestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe recipe output ingredients": {
+                "rawString": "resep resep se uitvoerbestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "resep resep uitset bestanddele": {
+                "rawString": "resep resep uitset bestanddele",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Outputs"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Resep",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Outputs": {
+                "rawString": "Uitsette",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "with_input": {
+          "displayName": {
+            "rawString": "Resep Met Invoerbestanddele",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Kry 'n kopie van die gegewe resep met die gegewe bestanddele as invoer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "Recipe~1withIn",
+              "recipeWithInput",
+              "withInput",
+              "recipe_with_input",
+              "Recipe~1with_in",
+              "recipeWith_input",
+              "with_input"
+            ],
+            "entries": {
+              "Recipe~1withIn": {
+                "rawString": "{Recipe.withIn}",
+                "tokens": {
+                  "Recipe.withIn": "Recipe.withIn"
+                },
+                "method": "machine"
+              },
+              "recipeWithInput": {
+                "rawString": "{recipeWithInput}",
+                "tokens": {
+                  "recipeWithInput": "recipeWithInput"
+                },
+                "method": "machine"
+              },
+              "withInput": {
+                "rawString": "{withInput}",
+                "tokens": {
+                  "withInput": "withInput"
+                },
+                "method": "machine"
+              },
+              "recipe_with_input": {
+                "rawString": "{recipe_with_input}",
+                "tokens": {
+                  "recipe_with_input": "recipe_with_input"
+                },
+                "method": "machine"
+              },
+              "Recipe~1with_in": {
+                "rawString": "{Recipe.with_in}",
+                "tokens": {
+                  "Recipe.with_in": "Recipe.with_in"
+                },
+                "method": "machine"
+              },
+              "recipeWith_input": {
+                "rawString": "{recipeWith_input}",
+                "tokens": {
+                  "recipeWith_input": "recipeWith_input"
+                },
+                "method": "machine"
+              },
+              "with_input": {
+                "rawString": "{with_input}",
+                "tokens": {
+                  "with_input": "with_input"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with input ingredients",
+              "resep met invoer bestanddele",
+              "recipe recipe with input ingredients",
+              "resep resep met invoer-bestanddele"
+            ],
+            "entries": {
+              "recipe with input ingredients": {
+                "rawString": "resep met invoerbestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "resep met invoer bestanddele": {
+                "rawString": "resep met invoer bestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe recipe with input ingredients": {
+                "rawString": "resep resep met invoer bestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "resep resep met invoer-bestanddele": {
+                "rawString": "resep resep met invoer-bestanddele",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Inputs", "Result"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Resep",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Inputs": {
+                "rawString": "Invoer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "with_input_output": {
+          "displayName": {
+            "rawString": "Resep Met Invoer- en Uitvoer-bestanddele",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Skep 'n resep met die eerste bestanddele as invoer, en die tweede bestanddele as uitvoer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "ingredientsWithInputOutput",
+              "recipeWithInputOutput",
+              "withInputOutput",
+              "ingredients_with_input_output",
+              "recipe_with_input_output",
+              "recipeWith_input_output",
+              "with_input_output"
+            ],
+            "entries": {
+              "ingredientsWithInputOutput": {
+                "rawString": "{ingredientsWithInputOutput}",
+                "tokens": {
+                  "ingredientsWithInputOutput": "ingredientsWithInputOutput"
+                },
+                "method": "machine"
+              },
+              "recipeWithInputOutput": {
+                "rawString": "{recipeWithInputOutput}",
+                "tokens": {
+                  "recipeWithInputOutput": "recipeWithInputOutput"
+                },
+                "method": "machine"
+              },
+              "withInputOutput": {
+                "rawString": "{withInputOutput}",
+                "tokens": {
+                  "withInputOutput": "withInputOutput"
+                },
+                "method": "machine"
+              },
+              "ingredients_with_input_output": {
+                "rawString": "{ingredients_with_input_output}",
+                "tokens": {
+                  "ingredients_with_input_output": "ingredients_with_input_output"
+                },
+                "method": "machine"
+              },
+              "recipe_with_input_output": {
+                "rawString": "{recipe_with_input_output}",
+                "tokens": {
+                  "recipe_with_input_output": "recipe_with_input_output"
+                },
+                "method": "machine"
+              },
+              "recipeWith_input_output": {
+                "rawString": "{recipeWith_input_output}",
+                "tokens": {
+                  "recipeWith_input_output": "recipeWith_input_output"
+                },
+                "method": "machine"
+              },
+              "with_input_output": {
+                "rawString": "{with_input_output}",
+                "tokens": {
+                  "with_input_output": "with_input_output"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with input and output ingredients",
+              "resep met invoer en uitvoer-bestanddele",
+              "resiep met invoer en uitvoer bestanddele",
+              "recipe recipe with input and output ingredients",
+              "ressep ressep met invoer en afvoer bestanddele",
+              "resiep resiep met insetel en uitset bestanddele",
+              "resep resep met invoer en afvoer bestanddele"
+            ],
+            "entries": {
+              "recipe with input and output ingredients": {
+                "rawString": "resep met invoer- en uitvoer-bestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "resep met invoer en uitvoer-bestanddele": {
+                "rawString": "resep met invoer en uitvoer-bestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "resiep met invoer en uitvoer bestanddele": {
+                "rawString": "resiep met invoer en uitvoer bestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe recipe with input and output ingredients": {
+                "rawString": "resiep resiep met invoer en uitvoer bestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "ressep ressep met invoer en afvoer bestanddele": {
+                "rawString": "ressep ressep met invoer en afvoer bestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "resiep resiep met insetel en uitset bestanddele": {
+                "rawString": "resiep resiep met insetel en uitset bestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "resep resep met invoer en afvoer bestanddele": {
+                "rawString": "resep resep met invoer en afvoer bestanddele",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Inputs", "Outputs", "Result"],
+            "entries": {
+              "Inputs": {
+                "rawString": "Invoere",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Outputs": {
+                "rawString": "Afvoere",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "with_output": {
+          "displayName": {
+            "rawString": "Resep met afvoer bestanddele",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Kry 'n kopie van die gegewe resep met die gegewe bestanddele as invoer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "recipeWithOutput",
+              "withOutput",
+              "recipe_with_output",
+              "recipeWith_output",
+              "with_output"
+            ],
+            "entries": {
+              "recipeWithOutput": {
+                "rawString": "{recipeWithOutput}",
+                "tokens": {
+                  "recipeWithOutput": "recipeWithOutput"
+                },
+                "method": "machine"
+              },
+              "withOutput": {
+                "rawString": "{withOutput}",
+                "tokens": {
+                  "withOutput": "withOutput"
+                },
+                "method": "machine"
+              },
+              "recipe_with_output": {
+                "rawString": "{recipe_with_output}",
+                "tokens": {
+                  "recipe_with_output": "recipe_with_output"
+                },
+                "method": "machine"
+              },
+              "recipeWith_output": {
+                "rawString": "{recipeWith_output}",
+                "tokens": {
+                  "recipeWith_output": "recipeWith_output"
+                },
+                "method": "machine"
+              },
+              "with_output": {
+                "rawString": "{with_output}",
+                "tokens": {
+                  "with_output": "with_output"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with output ingredients",
+              "resep met uitsetbestanddele",
+              "recipe recipe with output ingredients",
+              "resep resep met uitset bestanddele"
+            ],
+            "entries": {
+              "recipe with output ingredients": {
+                "rawString": "resep met afvoer bestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "resep met uitsetbestanddele": {
+                "rawString": "resep met uitsetbestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe recipe with output ingredients": {
+                "rawString": "resep resep met uitsetbestanddele",
+                "tokens": {},
+                "method": "machine"
+              },
+              "resep resep met uitset bestanddele": {
+                "rawString": "resep resep met uitset bestanddele",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Outputs", "Result"],
+            "entries": {
+              "Recipe": {
+                "rawString": "Resep",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Outputs": {
+                "rawString": "Uitsette",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultaat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

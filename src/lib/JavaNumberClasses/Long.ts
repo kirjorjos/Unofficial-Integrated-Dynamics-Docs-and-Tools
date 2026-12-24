@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { iBoolean } from "lib/IntegratedDynamicsClasses/typeWrappers/iBoolean";
 import { Double } from "lib/JavaNumberClasses/Double";
 import { Integer } from "lib/JavaNumberClasses/Integer";
@@ -158,7 +159,7 @@ export class Long implements NumberBase<Long>, Named {
   private static parseLong(s: string): bigint {
     s = s.trim();
     if (s.length === 0) {
-      throw new Error("Zero length string");
+      throw new Error(localize("message.error.values.zero-length-string"));
     }
     let i = 0;
     let negative = false;
@@ -196,7 +197,9 @@ export class Long implements NumberBase<Long>, Named {
     try {
       result = BigInt(numStr);
     } catch (e) {
-      throw new Error(`Invalid number format for string "${s}"`);
+      throw new Error(
+        localize("message.error.values.invalid-number-format-for-string-s", s)
+      );
     }
 
     if (negative) {
@@ -207,7 +210,12 @@ export class Long implements NumberBase<Long>, Named {
       const minLong = -9223372036854775808n;
       const maxLong = 9223372036854775807n;
       if (result < minLong || result > maxLong) {
-        throw new Error(`Value "${s}" is out of range for a 64-bit long`);
+        throw new Error(
+          localize(
+            "message.error.values.value-s-is-out-of-range-for-a-64-bit-long",
+            s
+          )
+        );
       }
     }
     return result;
