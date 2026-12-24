@@ -10,39 +10,9 @@ export class OPERATOR_OBJECT_PLAYER_TARGETBLOCK extends BaseOperator<
   static override internalName =
     "integrateddynamics:entity_targetblock" as const;
   static override numericID = 35;
-  static override nicknames = [
-    "entityTargetblock",
-    "entityTargetBlock",
-    "playerTargetBlock",
-    "PlayerTargetblock",
-    "targetblock",
-    "entity_target_block",
-    "entity_targetblock",
-    "player_target_block",
-    "player_targetblock",
-  ];
   static override symbol = "target_block";
   static override interactName = "entityTargetBlock";
   static override operatorName = "targetblock" as const;
-  static override displayName = "Target Block" as const;
-  static override fullDisplayName = "Entity Target Block" as const;
-  static override stringDisplayNames = [
-    "target block",
-    "target Block",
-    "Target block",
-    "Target Block",
-    "entity target block",
-    "entity target Block",
-    "entity Target block",
-    "entity Target Block",
-    "Entity target block",
-    "Entity target Block",
-    "Entity Target block",
-    "Entity Target Block",
-  ];
-  static override signatureNames = ["Entity", "Target"];
-  static override tooltipInfo =
-    "The block the given entity is currently looking at." as const;
 
   static override kind = "entity" as const;
   static override renderPattern = "SUFFIX_1_LONG" as const;

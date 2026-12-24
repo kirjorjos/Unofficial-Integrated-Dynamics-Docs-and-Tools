@@ -1,0 +1,404 @@
+{
+  "aspect": {
+    "fluid": {
+      "BLOCK": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "ブロックの流体",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "対象ブロック内の流体",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["blockFluid", "block_fluid", "fluidBlock", "fluid_block"],
+          "entries": {
+            "blockFluid": null,
+            "block_fluid": null,
+            "fluidBlock": null,
+            "fluid_block": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_APPLICABLE": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "タンクか",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "対象が流体タンクである場合",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["isTank", "is_tank", "tankApplicable", "tank_applicable"],
+          "entries": {
+            "isTank": null,
+            "is_tank": null,
+            "tankApplicable": null,
+            "tank_applicable": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_EMPTY": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "タンクが空",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "対象の流体タンクが空の場合",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "tankEmpty",
+            "tank_empty",
+            "isEmpty",
+            "fluidEmpty",
+            "fluid_empty"
+          ],
+          "entries": {
+            "tankEmpty": null,
+            "tank_empty": null,
+            "isEmpty": null,
+            "fluidEmpty": null,
+            "fluid_empty": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_FULL": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "タンクが満杯",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "対象の流体タンクが満杯の場合",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "tankFull",
+            "tank_full",
+            "isFull",
+            "fluidFull",
+            "fluid_full"
+          ],
+          "entries": {
+            "tankFull": null,
+            "tank_full": null,
+            "isFull": null,
+            "fluidFull": null,
+            "fluid_full": null
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONEMPTY": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "タンクが空ではない",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "対象の流体タンクに何かが入っている場合",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "tankNotEmpty",
+            "tank_not_empty",
+            "hasFluid",
+            "has_fluid",
+            "fluidNotEmpty",
+            "fluid_not_empty"
+          ],
+          "entries": {
+            "tankNotEmpty": null,
+            "tank_not_empty": null,
+            "hasFluid": null,
+            "has_fluid": null,
+            "fluidNotEmpty": null,
+            "fluid_not_empty": null
+          }
+        },
+        "settings": {}
+      },
+      "DOUBLE_FILLRATIO": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "流体充填率",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "アクティブタンク内の流体の量をその容量で割った値",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "fluidFillRatio",
+            "fluid_fill_ratio",
+            "fillRatio",
+            "fill_ratio"
+          ],
+          "entries": {
+            "fluidFillRatio": null,
+            "fluid_fill_ratio": null,
+            "fillRatio": null,
+            "fill_ratio": null
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "タンク{ID}",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "upstream"
+            }
+          }
+        }
+      },
+      "FLUIDSTACK": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "タンクの流体",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "対象タンク内の流体",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "tankFluid",
+            "tank_fluid",
+            "fluidStack",
+            "fluid_stack",
+            "fluid"
+          ],
+          "entries": {
+            "tankFluid": null,
+            "tank_fluid": null,
+            "fluidStack": null,
+            "fluid_stack": null,
+            "fluid": null
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "タンク{ID}",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "upstream"
+            }
+          }
+        }
+      },
+      "INTEGER_AMOUNT": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "fluidAmount",
+            "fluid_amount",
+            "amount",
+            "fluidLevel",
+            "fluid_level"
+          ],
+          "entries": {
+            "fluidAmount": null,
+            "fluid_amount": null,
+            "amount": null,
+            "fluidLevel": null,
+            "fluid_level": null
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "タンク{ID}",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "upstream"
+            }
+          }
+        }
+      },
+      "INTEGER_AMOUNTTOTAL": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "totalFluidAmount",
+            "total_fluid_amount",
+            "totalAmount",
+            "total_amount"
+          ],
+          "entries": {
+            "totalFluidAmount": null,
+            "total_fluid_amount": null,
+            "totalAmount": null,
+            "total_amount": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_CAPACITY": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "流体容量",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "fluidCapacity",
+            "fluid_capacity",
+            "capacity",
+            "tankCapacity",
+            "tank_capacity"
+          ],
+          "entries": {
+            "fluidCapacity": null,
+            "fluid_capacity": null,
+            "capacity": null,
+            "tankCapacity": null,
+            "tank_capacity": null
+          }
+        },
+        "settings": {
+          "tankid": {
+            "displayName": {
+              "rawString": "タンク{ID}",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "upstream"
+            }
+          }
+        }
+      },
+      "INTEGER_CAPACITYTOTAL": {
+        "displayName": null,
+        "fullDisplayName": null,
+        "tooltipInfo": null,
+        "nicknames": {
+          "order": [
+            "totalFluidCapacity",
+            "total_fluid_capacity",
+            "totalCapacity",
+            "total_capacity"
+          ],
+          "entries": {
+            "totalFluidCapacity": null,
+            "total_fluid_capacity": null,
+            "totalCapacity": null,
+            "total_capacity": null
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_TANKS": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "タンク",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "対象で発見したタンクの数",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["tanks", "tankCount", "tank_count"],
+          "entries": {
+            "tanks": null,
+            "tankCount": null,
+            "tank_count": null
+          }
+        },
+        "settings": {}
+      },
+      "LIST_TANKCAPACITIES": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "タンクの容量",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "全タンクの容量のリスト",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": ["tankCapacities", "tank_capacities", "capacities"],
+          "entries": {
+            "tankCapacities": null,
+            "tank_capacities": null,
+            "capacities": null
+          }
+        },
+        "settings": {}
+      },
+      "LIST_TANKFLUIDS": {
+        "displayName": null,
+        "fullDisplayName": {
+          "rawString": "タンクの流体",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "tooltipInfo": {
+          "rawString": "全タンク内の流体のリスト",
+          "tokens": {},
+          "method": "upstream"
+        },
+        "nicknames": {
+          "order": [
+            "tankFluids",
+            "tank_fluids",
+            "fluids",
+            "fluidList",
+            "fluid_list"
+          ],
+          "entries": {
+            "tankFluids": null,
+            "tank_fluids": null,
+            "fluids": null,
+            "fluidList": null,
+            "fluid_list": null
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "検証前に代入されるその選択のパス: $a は .{stats.health} になります。",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "その時点の値を数値と比較します: 一致する場合は 1b、そうでない場合は 0b。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "値を文字列リテラルと比較します: 一致する場合は 1b、そうでない場合は 0b。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "その時点でのリストまたはコンパウンドのエントリ数。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "内側の式に一致する子のみを残します。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "周囲のフィルターがチェックしているノード。",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "このツールの機能",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} の文字列を貼り付け、フォーマットされたツリーとして検査し、気になるキーをクリックして 1 つ以上の選択に名前を付け、パス演算子が想定する正確な {NBT} パス文字列を読み取ります。",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "{nbtPathMatchFirst} は、1 つの名前付き選択から構築された正確なパスを受け取ります。",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "{nbtPathMatchAll} は、複数の名前付き選択にわたって構築された最小限の正確なパスを受け取ります。",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "{nbtPathTest} は、検証済みのテストパスを受け取ります。組み立てを支援するロジックテンプレートが提供されます。",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "{SNBT} 入力",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} は {NBT} のテキスト形式です。",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "ゲームが提供するすべての形式が有効な入力となるはずです。機能しないものを見つけた場合は、<link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">{GitHub} issue tracker</link> で Issue を作成してください。",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "複数のブロブがある場合はブロブレジスターを使用します。デフォルトでは最初のブロブがアクティブになります。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "解析できないブロブは入力の下に警告が表示されてスキップされるため、他のブロブは引き続き読み込まれます。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "貼り付けられた内容は {URL}（?nbt=…）に保存され、再読み込み時に復元されます。入力をクリアするとパラメータが削除されます。",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "stats 内の name エントリ",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "プレーンなコンパウンド。",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "アイテムの表示名",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "コマンドテキスト。",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "ツリーと選択",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "ツリーは、メンタルパースを容易にするために {JSON.stringify}(value, null, 2) に似た形式でブロブをフォーマットします。空のコンテナは {} と記述されます。型サフィックス（1b、5s、1L、1.5f、1.0d、引用符付き文字列、[B;…]、[{I};…]、[L;…]）は保持されます。",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "ツリーは読み取り専用です。行をクリックするとそれが選択され、［選択］の下にそのパスが表示されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "バイト、整数、および長整数配列は 1 つのリテラルとして表示され、その要素を指定することはできません。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "追加する値またはキーを選択し、名前を付けて［追加］を押すと、選択リストに追加されます。名前は一意である必要があります。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "名前付きエントリは、インラインで名前を変更したり削除したりできます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "コンパウンドの子",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "リスト要素",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "引用符が必要なキー",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "パス構文",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "パスはセグメントのチェインです。$ はルートであり、パスがそこから始まる場合は省略できます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "セグメントは左から右へ構成されます: .{stats.health}、.Inventory[0].Count、.stats[health,name]、.Inventory[0:2]。",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "&amp;&amp;、||、!、およびグループ化の括弧はサポートされていません。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "配列全体がアドレス指定され、その要素を個別に指定することはできません。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "構文",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "一致",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "ブロブのルート",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "通常の名前を持つCompoundの子",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "任意の名前を持つCompoundの子（クォートとバックスラッシュはエスケープされます）",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "インデックスnのリスト要素",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "リストのスライス。[{start_end_step}]でステップを追加できます",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "複数の兄弟の名前またはインデックス",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "リストまたはCompoundのエントリ数",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* または .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "すべての子",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "親",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "フィルター内の現在のノード",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "内部式が成り立つ子",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "数値比較",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "文字列の等価性",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "3つの演算子",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "このページでは部分適用（演算子とそのパス文字列）のみが生成されます。コピーする前に演算子を選択してください。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "以下の各例は、クリックされると自身の演算子を設定します。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "呼び出し",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "シグネチャ",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "戻り値",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "使用するケース",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "パスが何らかのものに一致する場合はtrue、そうでない場合はfalse",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "条件が必要な場合",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "最初に一致したノード",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "1つの値が必要な場合",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "一致するすべてのノード",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "最小限に抑えられた兄弟の選択を含め、複数の値が必要な場合",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: also selects and names the node selection1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: a static reference, built from two named selections",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "ロジックテンプレート",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "ロジックテンプレートは {nbtPathTest} のみに適用されます。$name は名前付き選択のパスに置き換えられ、$name のないテンプレートは単なるパスになります。無効なテンプレートはインラインエラーを表示し、画面上に最後に有効だったプレビューを保持し、「ロジックをコピー」を無効にします。",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;、||、! およびグループ化の括弧は文法の一部ではありません。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "$name の形式を以下の表に示します。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "出力と共有",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "「パスをコピー」は、ゲーム内で使用する文字列をコピーします。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "「ロジックをコピー」は、パス/テスト文字列をオペレーターに適用した表現をコピーします。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "「トランスフォーマーで開く」は、選択した適用済み {NBT} オペレーターへの完全なチェーンを含む Transformers ページを開きます。",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "テンプレートは、パスリテラルまたは <code>$name</code> プレースホルダーを受け入れます。",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "ロジックテンプレートを参照",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "上記のガイドをご覧ください。",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

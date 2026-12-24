@@ -8,6 +8,7 @@ import { INbtPathExpression } from "lib/IntegratedDynamicsClasses/NBTFunctions/I
 import { INbtPathNavigation } from "lib/IntegratedDynamicsClasses/NBTFunctions/navigate/INbtPathNavigation";
 import { CompoundTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/CompoundTag";
 import { Tag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/Tag";
+import { localize } from "lib/i18n/messages";
 import { NbtPathExpressionMatches } from "lib/IntegratedDynamicsClasses/NBTFunctions/NbtPathExpressionMatches";
 import {
   HandleResult,
@@ -141,7 +142,9 @@ class Expression extends INbtPathExpression {
       return new NbtPathNavigationAdapter(this.getChildNames(), child);
     } else {
       throw new Error(
-        "NbtPathExpressionParseHandlerUnion.Expression#asNavigation is not implemented for lists"
+        localize(
+          "message.error.values.nbtpathexpressionparsehandlerunion-expression-asnavi"
+        )
       );
     }
   }

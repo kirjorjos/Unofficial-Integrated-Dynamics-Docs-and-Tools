@@ -1,0 +1,94 @@
+name: i18n stale translations
+
+on:
+  push:
+    branches: ["*/development"]
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Earlier commit or ref to compare English strings from
+        required: true
+        type: string
+      head:
+        description: Newer commit or ref to compare English strings to
+        required: false
+        type: string
+      branch:
+        description: Branch to check out for manual runs
+        required: false
+        default: "1.19.2/development"
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: i18n-stale
+  cancel-in-progress: false
+
+jobs:
+  stale:
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message || '', 'chore(i18n):')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.branch || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.19.5"
+
+      - name: Find stale contributor translations
+        id: stale
+        env:
+          BASE: ${{ inputs.base || github.event.before }}
+          HEAD: ${{ inputs.head || github.sha }}
+        run: |
+          set -euo pipefail
+          node scripts/i18n-stale.mjs \
+            --base="${BASE}" \
+            --head="${HEAD}" \
+            --report="${RUNNER_TEMP}/i18n-stale.json" \
+            --markdown="${RUNNER_TEMP}/i18n-stale.md"
+          COUNT="$(node -e 'const fs=require("node:fs"); console.log(JSON.parse(fs.readFileSync(process.argv[1], "utf8")).count)' "${RUNNER_TEMP}/i18n-stale.json")"
+          echo "count=${COUNT}" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the stale-translation issue
+        if: steps.stale.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ inputs.base || github.event.before }}
+          HEAD: ${{ inputs.head || github.sha }}
+          COUNT: ${{ steps.stale.outputs.count }}
+        run: |
+          set -euo pipefail
+          BODY="${RUNNER_TEMP}/i18n-stale-issue.md"
+          {
+            printf 'English source changes were pushed to `%s` (%s case(s)).\n\n' "${GITHUB_REF_NAME}" "${COUNT}"
+            printf 'Compare: https://github.com/%s/compare/%s...%s\n\n' "${GITHUB_REPOSITORY}" "${BASE}" "${HEAD}"
+            cat "${RUNNER_TEMP}/i18n-stale.md"
+          } > "${BODY}"
+
+          TITLE="[i18n] Review contributor translations after English changes"
+          EXISTING="$(gh issue list \
+            --repo "${GITHUB_REPOSITORY}" \
+            --state open \
+            --limit 100 \
+            --search 'in:title "Review contributor translations after English changes"' \
+            --json number \
+            --jq '.[0].number // empty')"
+
+          if [ -n "${EXISTING}" ]; then
+            gh issue comment "${EXISTING}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --body-file "${BODY}"
+          else
+            gh issue create \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "${TITLE}" \
+              --body-file "${BODY}"
+          fi

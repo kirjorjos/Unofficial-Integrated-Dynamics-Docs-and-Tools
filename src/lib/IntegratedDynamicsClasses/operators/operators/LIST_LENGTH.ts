@@ -8,20 +8,9 @@ export class OPERATOR_LIST_LENGTH extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:list_length" as const;
   static override numericID = 67;
-  static override nicknames = ["listLength", "list_length"];
   static override symbol = "| |";
   static override interactName = "listLength";
   static override operatorName = "length" as const;
-  static override displayName = "Length" as const;
-  static override fullDisplayName = "List Length" as const;
-  static override stringDisplayNames = [
-    "list length",
-    "list Length",
-    "List length",
-    "List Length",
-  ];
-  static override signatureNames = ["List", "Length"];
-  static override tooltipInfo = "The length of the given list" as const;
 
   static override kind = "list" as const;
   static override renderPattern = "PREFIX_1" as const;

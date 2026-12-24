@@ -1,0 +1,687 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "general": {
+          "name": {
+            "rawString": "عام",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "عام {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "general": {
+        "choice": {
+          "displayName": {
+            "rawString": "خيار",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إذا كانت القيمة الأولى صحيحة، فسيتم أخذ القيمة الثانية، وإلا فسيتم أخذ القيمة الثالثة.\\nيجب أن يكون النوع الثاني والثالث متساويين.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "booleanChoice",
+              "choice",
+              "generalChoice",
+              "if",
+              "ifElse",
+              "boolean_choice",
+              "general_choice",
+              "if_else",
+              "?",
+              "ternary"
+            ],
+            "entries": {
+              "booleanChoice": {
+                "rawString": "{booleanChoice}",
+                "tokens": {
+                  "booleanChoice": "booleanChoice"
+                },
+                "method": "machine"
+              },
+              "choice": {
+                "rawString": "choice",
+                "tokens": {},
+                "method": "machine"
+              },
+              "generalChoice": {
+                "rawString": "{generalChoice}",
+                "tokens": {
+                  "generalChoice": "generalChoice"
+                },
+                "method": "machine"
+              },
+              "if": {
+                "rawString": "إذا",
+                "tokens": {},
+                "method": "machine"
+              },
+              "ifElse": {
+                "rawString": "{ifElse}",
+                "tokens": {
+                  "ifElse": "ifElse"
+                },
+                "method": "machine"
+              },
+              "boolean_choice": {
+                "rawString": "{boolean_choice}",
+                "tokens": {
+                  "boolean_choice": "boolean_choice"
+                },
+                "method": "machine"
+              },
+              "general_choice": {
+                "rawString": "{general_choice}",
+                "tokens": {
+                  "general_choice": "general_choice"
+                },
+                "method": "machine"
+              },
+              "if_else": {
+                "rawString": "{if_else}",
+                "tokens": {
+                  "if_else": "if_else"
+                },
+                "method": "machine"
+              },
+              "?": null,
+              "ternary": {
+                "rawString": "ternary",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["choice", "خيار", "general choice"],
+            "entries": {
+              "choice": {
+                "rawString": "choice",
+                "tokens": {},
+                "method": "machine"
+              },
+              "خيار": {
+                "rawString": "خيار",
+                "tokens": {},
+                "method": "machine"
+              },
+              "general choice": {
+                "rawString": "خيار عام",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Condition", "True", "False", "Chosen"],
+            "entries": {
+              "Condition": {
+                "rawString": "شرط",
+                "tokens": {},
+                "method": "machine"
+              },
+              "True": {
+                "rawString": "صحيح",
+                "tokens": {},
+                "method": "machine"
+              },
+              "False": {
+                "rawString": "خطأ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Chosen": {
+                "rawString": "المختار",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "constant": {
+          "displayName": {
+            "rawString": "ثابت",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "نسخة من قيمة الإدخال الأولى.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "anyConstant",
+              "const",
+              "constant",
+              "generalConstant",
+              "K",
+              "any_constant",
+              "general_constant"
+            ],
+            "entries": {
+              "anyConstant": {
+                "rawString": "{anyConstant}",
+                "tokens": {
+                  "anyConstant": "anyConstant"
+                },
+                "method": "machine"
+              },
+              "const": {
+                "rawString": "const",
+                "tokens": {},
+                "method": "machine"
+              },
+              "constant": {
+                "rawString": "constant",
+                "tokens": {},
+                "method": "machine"
+              },
+              "generalConstant": {
+                "rawString": "{generalConstant}",
+                "tokens": {
+                  "generalConstant": "generalConstant"
+                },
+                "method": "machine"
+              },
+              "K": {
+                "rawString": "{K}",
+                "tokens": {
+                  "K": "K"
+                },
+                "method": "machine"
+              },
+              "any_constant": {
+                "rawString": "{any_constant}",
+                "tokens": {
+                  "any_constant": "any_constant"
+                },
+                "method": "machine"
+              },
+              "general_constant": {
+                "rawString": "{general_constant}",
+                "tokens": {
+                  "general_constant": "general_constant"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["constant", "ثابت", "general constant"],
+            "entries": {
+              "constant": {
+                "rawString": "constant",
+                "tokens": {},
+                "method": "machine"
+              },
+              "ثابت": {
+                "rawString": "ثابت",
+                "tokens": {},
+                "method": "machine"
+              },
+              "general constant": {
+                "rawString": "ثابت عام",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Constant", "Dummy", "Result"],
+            "entries": {
+              "Constant": {
+                "rawString": "ثابت",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Dummy": {
+                "rawString": "وهمي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "identity": {
+          "displayName": {
+            "rawString": "هوية",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "نسخة من قيمة الإدخال.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "anyIdentity",
+              "generalIdentity",
+              "id",
+              "identity",
+              "any_identity",
+              "general_identity"
+            ],
+            "entries": {
+              "anyIdentity": {
+                "rawString": "{anyIdentity}",
+                "tokens": {
+                  "anyIdentity": "anyIdentity"
+                },
+                "method": "machine"
+              },
+              "generalIdentity": {
+                "rawString": "{generalIdentity}",
+                "tokens": {
+                  "generalIdentity": "generalIdentity"
+                },
+                "method": "machine"
+              },
+              "id": {
+                "rawString": "id",
+                "tokens": {},
+                "method": "machine"
+              },
+              "identity": {
+                "rawString": "identity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "any_identity": {
+                "rawString": "{any_identity}",
+                "tokens": {
+                  "any_identity": "any_identity"
+                },
+                "method": "machine"
+              },
+              "general_identity": {
+                "rawString": "{general_identity}",
+                "tokens": {
+                  "general_identity": "general_identity"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["identity", "الهوية", "general identity"],
+            "entries": {
+              "identity": {
+                "rawString": "identity",
+                "tokens": {},
+                "method": "machine"
+              },
+              "الهوية": {
+                "rawString": "الهوية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "general identity": {
+                "rawString": "هوية عامة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Input", "Copy"],
+            "entries": {
+              "Input": {
+                "rawString": "إدخال",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Copy": {
+                "rawString": "نسخ",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "isnotnull": {
+          "displayName": {
+            "rawString": "ليس فارغاً",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إذا لم تكن القيمة المحددة فارغة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "anyIsNotNull",
+              "generalIsNotNull",
+              "isNotNull",
+              "nullableIsNotNull",
+              "notNull",
+              "any_is_not_null",
+              "general_is_not_null",
+              "is_not_null",
+              "nullable_is_not_null",
+              "not_null"
+            ],
+            "entries": {
+              "anyIsNotNull": {
+                "rawString": "{anyIsNotNull}",
+                "tokens": {
+                  "anyIsNotNull": "anyIsNotNull"
+                },
+                "method": "machine"
+              },
+              "generalIsNotNull": {
+                "rawString": "{generalIsNotNull}",
+                "tokens": {
+                  "generalIsNotNull": "generalIsNotNull"
+                },
+                "method": "machine"
+              },
+              "isNotNull": {
+                "rawString": "{isNotNull}",
+                "tokens": {
+                  "isNotNull": "isNotNull"
+                },
+                "method": "machine"
+              },
+              "nullableIsNotNull": {
+                "rawString": "{nullableIsNotNull}",
+                "tokens": {
+                  "nullableIsNotNull": "nullableIsNotNull"
+                },
+                "method": "machine"
+              },
+              "notNull": {
+                "rawString": "{notNull}",
+                "tokens": {
+                  "notNull": "notNull"
+                },
+                "method": "machine"
+              },
+              "any_is_not_null": {
+                "rawString": "{any_is_not_null}",
+                "tokens": {
+                  "any_is_not_null": "any_is_not_null"
+                },
+                "method": "machine"
+              },
+              "general_is_not_null": {
+                "rawString": "{general_is_not_null}",
+                "tokens": {
+                  "general_is_not_null": "general_is_not_null"
+                },
+                "method": "machine"
+              },
+              "is_not_null": {
+                "rawString": "{is_not_null}",
+                "tokens": {
+                  "is_not_null": "is_not_null"
+                },
+                "method": "machine"
+              },
+              "nullable_is_not_null": {
+                "rawString": "{nullable_is_not_null}",
+                "tokens": {
+                  "nullable_is_not_null": "nullable_is_not_null"
+                },
+                "method": "machine"
+              },
+              "not_null": {
+                "rawString": "{not_null}",
+                "tokens": {
+                  "not_null": "not_null"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is not null", "general is not null"],
+            "entries": {
+              "is not null": {
+                "rawString": "ليس فارغاً",
+                "tokens": {},
+                "method": "machine"
+              },
+              "general is not null": {
+                "rawString": "ليس فارغاً عام",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Nullable", "Not Null"],
+            "entries": {
+              "Nullable": {
+                "rawString": "قابل للاستثناء من الفراغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Not Null": {
+                "rawString": "ليس فارغاً",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "isnull": {
+          "displayName": {
+            "rawString": "فارغ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إذا كانت القيمة المحددة فارغة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "anyIsNull",
+              "generalIsnull",
+              "isnull",
+              "isNull",
+              "null",
+              "nullableIsnull",
+              "any_is_null",
+              "GENERAL_IS_NULL",
+              "general_isnull",
+              "is_null",
+              "nullable_isnull"
+            ],
+            "entries": {
+              "anyIsNull": {
+                "rawString": "{anyIsNull}",
+                "tokens": {
+                  "anyIsNull": "anyIsNull"
+                },
+                "method": "machine"
+              },
+              "generalIsnull": {
+                "rawString": "{generalIsnull}",
+                "tokens": {
+                  "generalIsnull": "generalIsnull"
+                },
+                "method": "machine"
+              },
+              "isnull": {
+                "rawString": "isnull",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isNull": {
+                "rawString": "فارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "null": {
+                "rawString": "فارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "nullableIsnull": {
+                "rawString": "قابل للغفل الفارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "any_is_null": {
+                "rawString": "أي منها فارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "GENERAL_IS_NULL": {
+                "rawString": "العام فارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "general_isnull": {
+                "rawString": "العام فارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "is_null": {
+                "rawString": "فارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "nullable_isnull": {
+                "rawString": "قابل للغفل الفارغ",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is null", "general is null"],
+            "entries": {
+              "is null": {
+                "rawString": "فارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "general is null": {
+                "rawString": "العام فارغ",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Nullable", "Is Null"],
+            "entries": {
+              "Nullable": {
+                "rawString": "قابل للغفل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Is Null": {
+                "rawString": "فارغ",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "join": {
+          "displayName": {
+            "rawString": "دمج",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "generalJoin",
+              "join",
+              "stringJoin",
+              "general_join",
+              "string_join"
+            ],
+            "entries": {
+              "generalJoin": {
+                "rawString": "دمج عام",
+                "tokens": {},
+                "method": "machine"
+              },
+              "join": {
+                "rawString": "دمج",
+                "tokens": {},
+                "method": "machine"
+              },
+              "stringJoin": {
+                "rawString": "دمج نصوص",
+                "tokens": {},
+                "method": "machine"
+              },
+              "general_join": {
+                "rawString": "دمج عام",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string_join": {
+                "rawString": "دمج نصوص",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["join", "general join"],
+            "entries": {
+              "join": {
+                "rawString": "دمج",
+                "tokens": {},
+                "method": "machine"
+              },
+              "general join": {
+                "rawString": "دمج عام",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Delimiter", "Elements", "Joined"],
+            "entries": {
+              "Delimiter": {
+                "rawString": "الفاصل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Elements": {
+                "rawString": "العناصر",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Joined": {
+                "rawString": "المدمج",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

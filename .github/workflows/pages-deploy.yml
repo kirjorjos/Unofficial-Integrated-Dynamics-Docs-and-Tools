@@ -43,6 +43,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check translations
+        run: npm run i18n:check
+
       - name: Plan, build and push the build store
         env:
           PAGES_PUSH_TOKEN: ${{ github.token }}

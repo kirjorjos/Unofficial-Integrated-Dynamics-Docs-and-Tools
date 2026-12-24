@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { CompoundTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/CompoundTag";
 import { Integer } from "lib/JavaNumberClasses/Integer";
 import { Double } from "lib/JavaNumberClasses/Double";
@@ -64,7 +65,11 @@ export class Properties implements IntegratedValue {
     }
 
     throw new Error(
-      `Unsupported value type in Properties: ${typeof val} (value: ${JSON.stringify(val)})`
+      localize(
+        "message.error.values.unsupported-value-type-in-properties-s-value-s",
+        typeof val,
+        JSON.stringify(val)
+      )
     );
   }
 

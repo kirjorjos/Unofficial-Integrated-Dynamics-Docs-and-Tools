@@ -10,23 +10,9 @@ export class OPERATOR_LIST_CONTAINS extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:list_contains" as const;
   static override numericID = 102;
-  static override nicknames = ["lcontains", "listContains", "list_contains"];
   static override symbol = "contains";
   static override interactName = "listContains";
   static override operatorName = "contains" as const;
-  static override displayName = "Contains" as const;
-  static override fullDisplayName = "List Contains" as const;
-  static override stringDisplayNames = [
-    "contains",
-    "Contains",
-    "list contains",
-    "list Contains",
-    "List contains",
-    "List Contains",
-  ];
-  static override signatureNames = ["List", "Element", "Contains"];
-  static override tooltipInfo =
-    "If the list contains the given element." as const;
 
   static override kind = "list" as const;
   static override renderPattern = "PREFIX_2_LONG" as const;

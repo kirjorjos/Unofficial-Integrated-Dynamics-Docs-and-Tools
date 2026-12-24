@@ -6,23 +6,9 @@ import { iArray } from "lib/IntegratedDynamicsClasses/typeWrappers/iArray";
 export class OPERATOR_OPERATOR_REDUCE extends BaseOperator<any, any> {
   static override internalName = "integrateddynamics:operator_reduce" as const;
   static override numericID = 104;
-  static override nicknames = ["operatorReduce", "reduce", "operator_reduce"];
   static override symbol = "reduce";
   static override interactName = "operatorReduce";
   static override operatorName = "reduce" as const;
-  static override displayName = "Reduce" as const;
-  static override fullDisplayName = "Operator Reduce" as const;
-  static override stringDisplayNames = [
-    "reduce",
-    "Reduce",
-    "operator reduce",
-    "operator Reduce",
-    "Operator reduce",
-    "Operator Reduce",
-  ];
-  static override signatureNames = ["Operator", "List", "Initial", "Reduced"];
-  static override tooltipInfo =
-    "Apply the given operator on all elements of a list to reduce the list to one value." as const;
 
   static override kind = "operator" as const;
   static override renderPattern = "PREFIX_3_LONG" as const;

@@ -305,6 +305,7 @@ import { OPERATOR_BINARY_RZSHIFT } from "lib/IntegratedDynamicsClasses/operators
 import { OPERATOR_LIST_LAZYBUILT } from "lib/IntegratedDynamicsClasses/operators/operators/LIST_LAZYBUILT";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { RegistryHub } from "lib/IntegratedDynamicsClasses/registries/registryHub";
+import { getOperatorStringsForClass } from "lib/i18n/operators";
 
 const nonEmpty = (names: (string | undefined)[]): string[] =>
   names.filter(
@@ -314,19 +315,27 @@ const nonEmpty = (names: (string | undefined)[]): string[] =>
 export const operatorAliasForms = (
   key: string,
   opClass: typeof BaseOperator
-): string[] =>
-  nonEmpty([
+): string[] => {
+  const strings = getOperatorStringsForClass(opClass);
+
+  return nonEmpty([
     key,
     opClass.internalName,
     opClass.symbol,
     opClass.interactName,
     opClass.operatorName,
-    ...opClass.nicknames,
-    ...opClass.stringDisplayNames,
+    ...strings.nicknames,
+    ...strings.stringDisplayNames,
   ]);
+};
 
-export const operatorDisplayForms = (opClass: typeof BaseOperator): string[] =>
-  nonEmpty([opClass.displayName, opClass.fullDisplayName]);
+export const operatorDisplayForms = (
+  opClass: typeof BaseOperator
+): string[] => {
+  const strings = getOperatorStringsForClass(opClass);
+
+  return nonEmpty([strings.displayName, strings.fullDisplayName]);
+};
 
 interface OperatorNameClaims {
   aliases: TypeOperatorKey[];
@@ -336,6 +345,8 @@ interface OperatorNameClaims {
 interface OperatorNameForms {
   owners: Map<string, OperatorNameClaims>;
   unique: Map<string, TypeOperatorKey>;
+  lowerOwners: Map<string, OperatorNameClaims>;
+  lowerUnique: Map<string, TypeOperatorKey>;
 }
 
 let cachedNameForms: OperatorNameForms | undefined;
@@ -355,48 +366,71 @@ const operatorRegistryClass = class operatorRegistryClass {
     if (cachedNameForms) return cachedNameForms;
 
     const owners = new Map<string, OperatorNameClaims>();
+    const lowerOwners = new Map<string, OperatorNameClaims>();
     const claim = (
+      map: Map<string, OperatorNameClaims>,
       name: string,
       tier: keyof OperatorNameClaims,
       key: TypeOperatorKey
     ) => {
-      let claims = owners.get(name);
+      let claims = map.get(name);
       if (claims === undefined) {
         claims = { aliases: [], displayNames: [] };
-        owners.set(name, claims);
+        map.set(name, claims);
       }
       const keys = claims[tier];
       if (!keys.includes(key)) keys.push(key);
+    };
+    const claimBoth = (
+      name: string,
+      tier: keyof OperatorNameClaims,
+      key: TypeOperatorKey
+    ) => {
+      claim(owners, name, tier, key);
+      claim(lowerOwners, name.toLowerCase(), tier, key);
     };
 
     for (const [key, value] of Object.entries(this)) {
       if (typeof value !== "function") continue;
       const opClass = value as typeof BaseOperator;
       for (const name of operatorAliasForms(key, opClass)) {
-        claim(name, "aliases", key as TypeOperatorKey);
+        claimBoth(name, "aliases", key as TypeOperatorKey);
       }
       for (const name of operatorDisplayForms(opClass)) {
-        claim(name, "displayNames", key as TypeOperatorKey);
+        claimBoth(name, "displayNames", key as TypeOperatorKey);
       }
     }
 
-    const unique = new Map<string, TypeOperatorKey>();
-    for (const [name, claims] of owners) {
-      const keys = [...new Set([...claims.aliases, ...claims.displayNames])];
-      if (keys.length === 1) unique.set(name, keys[0]!);
-    }
-    cachedNameForms = { owners, unique };
+    const uniqueFor = (map: Map<string, OperatorNameClaims>) => {
+      const unique = new Map<string, TypeOperatorKey>();
+      for (const [name, claims] of map) {
+        const keys = [...new Set([...claims.aliases, ...claims.displayNames])];
+        if (keys.length === 1) unique.set(name, keys[0]!);
+      }
+      return unique;
+    };
+    cachedNameForms = {
+      owners,
+      unique: uniqueFor(owners),
+      lowerOwners,
+      lowerUnique: uniqueFor(lowerOwners),
+    };
     return cachedNameForms;
   }
 
   operatorNameOwners(name: string): TypeOperatorKey[] {
-    const claims = this.nameForms().owners.get(name);
+    const forms = this.nameForms();
+    const claims =
+      forms.owners.get(name) ?? forms.lowerOwners.get(name.toLowerCase());
     if (!claims) return [];
     return [...new Set([...claims.aliases, ...claims.displayNames])];
   }
 
   operatorByNickname(nickname: string): TypeOperatorKey | void {
-    return this.nameForms().unique.get(nickname);
+    const forms = this.nameForms();
+    const exact = forms.unique.get(nickname);
+    if (exact !== undefined) return exact;
+    return forms.lowerUnique.get(nickname.toLowerCase());
   }
 
   LOGICAL_AND = OPERATOR_LOGICAL_AND;

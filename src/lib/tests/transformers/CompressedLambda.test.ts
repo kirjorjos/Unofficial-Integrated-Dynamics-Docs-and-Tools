@@ -1,7 +1,7 @@
 import {
   ASTToCompressed,
   CompressedToAST,
-  OLD_COMPRESSED_CODE_MESSAGE,
+  oldCompressedCodeMessage,
 } from "lib/transformers/Compressed";
 import { astContentKey } from "lib/transformers/NetworkCards";
 import { visitAst } from "lib/transformers/astTraversal";
@@ -103,6 +103,6 @@ describe("TestCompressedLambda", () => {
   });
 
   it("rejects old codes with a clear message", () => {
-    expect(() => CompressedToAST("AAAA")).toThrow(OLD_COMPRESSED_CODE_MESSAGE);
+    expect(() => CompressedToAST("AAAA")).toThrow(oldCompressedCodeMessage());
   });
 });

@@ -49,6 +49,7 @@ import { ASTToSnbt, snbtInputToAST } from "lib/transformers/snbtFormat";
 import { astToGiveCommands } from "lib/transformers/astGiveCommands";
 import { inputToGiveCommands } from "lib/transformers/giveCommands";
 import { compressWithInputState } from "lib/transformers/Compressed";
+import { getStringCodecForLocale } from "lib/transformers/stringCodec";
 import { decodeTransformerUrlCode } from "lib/transformers/decodeUrlState";
 import {
   buildInternalBugIssueUrl,
@@ -57,6 +58,7 @@ import {
   setLastInternalBugDetail,
 } from "lib/issueReporter";
 import { InternalParseError } from "lib/transformers/parseErrors";
+import { getActiveLocale, localize } from "lib/i18n";
 
 type FormatKey = TransformerFormatKey;
 type OutputFormatKey = Exclude<FormatKey, "compressed"> | "visual";
@@ -86,6 +88,7 @@ const settings = ref<TransformerSettings>({
 });
 
 const initialVariableId = computed(() => settings.value.initialVariableId);
+const currentStringCodec = () => getStringCodecForLocale(getActiveLocale());
 
 type FormatFormatter = {
   label: string;
@@ -95,7 +98,7 @@ type FormatFormatter = {
 
 const canonicalFormatters: Record<FormatKey, FormatFormatter> = {
   condensed: {
-    label: "Condensed",
+    label: localize("ui.transformers.formats.condensed"),
     toAST: (value, opts) =>
       CondensedToAST(value, undefined, initialVariableId.value, false, true, {
         operatorShadow: opts?.operatorShadow,
@@ -104,12 +107,12 @@ const canonicalFormatters: Record<FormatKey, FormatFormatter> = {
     fromAST: (ast) => ASTToCondensed(ast, true, initialVariableId.value),
   },
   expanded: {
-    label: "Expanded",
+    label: localize("ui.transformers.formats.expanded"),
     toAST: (value, opts) => ExpandedToAST(value, initialVariableId.value, opts),
     fromAST: (ast) => ASTToExpanded(ast),
   },
   codeline: {
-    label: "Code Line",
+    label: localize("ui.transformers.formats.codeline"),
     toAST: (value, opts) =>
       CodeLineToAST(value, undefined, initialVariableId.value, false, true, {
         operatorShadow: opts?.operatorShadow,
@@ -118,12 +121,12 @@ const canonicalFormatters: Record<FormatKey, FormatFormatter> = {
     fromAST: (ast) => ASTToCodeLine(ast, true, initialVariableId.value),
   },
   compressed: {
-    label: "Compressed",
-    toAST: (value) => CompressedToAST(value),
-    fromAST: (ast) => ASTToCompressed(ast),
+    label: localize("ui.transformers.formats.compressed"),
+    toAST: (value) => CompressedToAST(value, currentStringCodec()),
+    fromAST: (ast) => ASTToCompressed(ast, currentStringCodec()),
   },
   snbt: {
-    label: "SNBT",
+    label: localize("ui.transformers.formats.snbt"),
     toAST: (value) =>
       snbtInputToAST(value, {
         missingParts: settings.value.missingParts,
@@ -135,7 +138,7 @@ const canonicalFormatters: Record<FormatKey, FormatFormatter> = {
 
 const formatters: Record<FormatKey, FormatFormatter> = {
   condensed: {
-    label: "Condensed",
+    label: localize("ui.transformers.formats.condensed"),
     toAST: canonicalFormatters.condensed.toAST,
     fromAST: (ast) =>
       ASTToCondensed(ast, true, initialVariableId.value, false, {
@@ -146,7 +149,7 @@ const formatters: Record<FormatKey, FormatFormatter> = {
       }),
   },
   expanded: {
-    label: "Expanded",
+    label: localize("ui.transformers.formats.expanded"),
     toAST: canonicalFormatters.expanded.toAST,
     fromAST: (ast) =>
       ASTToExpandedWithSignatureOptions(
@@ -159,7 +162,7 @@ const formatters: Record<FormatKey, FormatFormatter> = {
       ),
   },
   codeline: {
-    label: "Code Line",
+    label: localize("ui.transformers.formats.codeline"),
     toAST: canonicalFormatters.codeline.toAST,
     fromAST: (ast) =>
       ASTToCodeLine(ast, true, initialVariableId.value, {
@@ -170,7 +173,7 @@ const formatters: Record<FormatKey, FormatFormatter> = {
   },
   compressed: canonicalFormatters.compressed,
   snbt: {
-    label: "SNBT",
+    label: localize("ui.transformers.formats.snbt"),
     toAST: canonicalFormatters.snbt.toAST,
     fromAST: (ast) =>
       detectInputFormat(inputText.value) === "snbt"
@@ -229,7 +232,7 @@ const outputFormatters: Record<
   codeline: formatters.codeline,
   snbt: formatters.snbt,
   visual: {
-    label: "Visual",
+    label: localize("ui.transformers.formats.visual"),
     fromAST: (ast) =>
       ast.type === "NetworkCards"
         ? ASTToExpanded(ast)
@@ -378,11 +381,16 @@ const pickExpandedSignatureRender = (
       sigOpts ?? undefined
     );
     if (result.mode !== 0) continue;
-    const len = compressWithInputState(ast, "expanded", {
-      format: "expanded",
-      mode: "overlay",
-      overlay: result.overlay,
-    }).length;
+    const len = compressWithInputState(
+      ast,
+      "expanded",
+      {
+        format: "expanded",
+        mode: "overlay",
+        overlay: result.overlay,
+      },
+      currentStringCodec()
+    ).length;
     if (len < bestLen) {
       bestLen = len;
       bestCanonical = canonicalInput;
@@ -410,11 +418,16 @@ const pickExpandedSignatureRender = (
     const result = computeExpandedOverlay(rawInput, canonicalInput, winOpts);
     if (result.mode === 0) {
       const overlay = { ...result.overlay, modes };
-      const len = compressWithInputState(ast, "expanded", {
-        format: "expanded",
-        mode: "overlay",
-        overlay,
-      }).length;
+      const len = compressWithInputState(
+        ast,
+        "expanded",
+        {
+          format: "expanded",
+          mode: "overlay",
+          overlay,
+        },
+        currentStringCodec()
+      ).length;
       if (len < bestLen) {
         bestLen = len;
         bestCanonical = canonicalInput;
@@ -507,9 +520,10 @@ const buildUrlCode = (): string | null => {
     ? compressWithInputState(
         currentAst.value as TypeAST.AST,
         outputFormat.value,
-        inputState
+        inputState,
+        currentStringCodec()
       )
-    : ASTToCompressed(currentAst.value as TypeAST.AST);
+    : ASTToCompressed(currentAst.value as TypeAST.AST, currentStringCodec());
 };
 
 const outputErrorMessage = (error: unknown): string => {
@@ -637,7 +651,12 @@ const transform = (skipUrlUpdate: boolean = false): void => {
     inputDirty.value = false;
     displayedOutputFormat.value = outputFormat.value;
     const dupNote = dupWarnings.length > 0 ? ` ${dupWarnings.join(" ")}` : "";
-    status.value = `Detected ${formatters[sourceFormat].label}. Output as ${outputFormatters[outputFormat.value].label}.${dupNote}`;
+    status.value =
+      localize(
+        "ui.common.status.detected",
+        formatters[sourceFormat].label,
+        outputFormatters[outputFormat.value].label
+      ) + dupNote;
     if (skipUrlUpdate) return;
     const inputState = buildInputStateSection(
       rawInput,
@@ -646,8 +665,13 @@ const transform = (skipUrlUpdate: boolean = false): void => {
       outputFormat.value
     );
     const code = inputState
-      ? compressWithInputState(ast, outputFormat.value, inputState)
-      : ASTToCompressed(ast);
+      ? compressWithInputState(
+          ast,
+          outputFormat.value,
+          inputState,
+          currentStringCodec()
+        )
+      : ASTToCompressed(ast, currentStringCodec());
     updateUrlState(code);
   } catch (error) {
     outputText.value = "";
@@ -672,7 +696,7 @@ const copyOutput = async (): Promise<void> => {
         : outputText.value;
 
   await navigator.clipboard.writeText(textToCopy);
-  status.value = "Copied output.";
+  status.value = localize("ui.common.status.copiedOutput");
 };
 
 const settingEnabled = (setting: string): boolean => {
@@ -718,7 +742,7 @@ const settingEnabled = (setting: string): boolean => {
 const loadExample = (example: InputDocExample): void => {
   if (!safeToOverwriteInput.value) {
     const confirmed = window.confirm(
-      "Replace the current input with this example?"
+      localize("ui.common.confirm.replaceInput")
     );
     if (!confirmed) return;
   }
@@ -759,6 +783,7 @@ onMounted(async () => {
 
   const { ast, input } = decodeTransformerUrlCode(code, outputFormat.value, {
     initialVariableId: initialVariableId.value,
+    codec: currentStringCodec(),
   });
   currentAst.value = ast;
 
@@ -768,14 +793,14 @@ onMounted(async () => {
     await nextTick(); // let the (guarded) inputText watcher flush while restoring
     restoringState = false;
     transform(true);
-    status.value = "Loaded state from URL.";
+    status.value = localize("ui.common.status.loadedState");
     return;
   }
 
   if (updateOutputFromAst(ast, outputFormat.value)) {
     inputDirty.value = false;
     displayedOutputFormat.value = outputFormat.value;
-    status.value = "Loaded output from URL.";
+    status.value = localize("ui.common.status.loadedOutput");
   }
 });
 </script>
@@ -797,14 +822,14 @@ onMounted(async () => {
       <Tile id="title" :span="FULL_TILE_SPAN">
         <div class="tile-title-block">
           <div class="tile-title-text">
-            <h2>Transformers</h2>
+            <h2>{{ localize("ui.transformers.title") }}</h2>
             <p>
-              Transform from auto-detected input form to selected output form.
+              {{ localize("ui.transformers.subtitle") }}
             </p>
           </div>
           <div class="tile-actions">
             <button type="button" class="tile-reset" @click="resetLayout">
-              Reset layout
+              {{ localize("ui.common.resetLayout") }}
             </button>
           </div>
         </div>
@@ -816,9 +841,14 @@ onMounted(async () => {
 
       <Tile id="input" :span="2">
         <label class="field">
-          <span>Input</span>
+          <span>{{ localize("ui.transformers.input") }}</span>
           <span v-if="detectedInputFormat" class="format-hint">
-            Detected: {{ formatters[detectedInputFormat].label }}
+            {{
+              localize(
+                "ui.common.detected",
+                formatters[detectedInputFormat].label
+              )
+            }}
           </span>
           <div class="editor-shell input-editor-shell">
             <div class="line-number-column" aria-hidden="true">
@@ -834,7 +864,7 @@ onMounted(async () => {
               class="editor input-editor"
               :wrap="settings.wrap ? 'soft' : 'off'"
               spellcheck="false"
-              aria-label="Transformer input"
+              :aria-label="localize('ui.transformers.inputAria')"
               @scroll="syncLineNumberScroll"
             />
           </div>
@@ -847,7 +877,7 @@ onMounted(async () => {
             class="settings-summary"
             @click.prevent="settingsPanelOpen = !settingsPanelOpen"
           >
-            Settings
+            {{ localize("ui.common.settings") }}
           </summary>
           <div class="settings-body">
             <div class="settings-row">
@@ -856,11 +886,8 @@ onMounted(async () => {
                 for="setting-varid"
                 :data-help="settingHelpText('initialVariableId')"
               >
-                Initial variable ID<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.initialVariableId.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-varid"
@@ -869,7 +896,9 @@ onMounted(async () => {
                 type="number"
                 min="0"
                 step="1"
-                aria-label="Initial variable ID"
+                :aria-label="
+                  localize('ui.transformers.settings.initialVariableId.aria')
+                "
               />
             </div>
 
@@ -882,16 +911,17 @@ onMounted(async () => {
                 for="setting-materialize"
                 :data-help="settingHelpText('materialize')"
               >
-                Materialize<sup class="settings-help-mark" aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.materialize.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-materialize"
                 v-model="settings.materialize"
                 type="checkbox"
                 :disabled="!settingEnabled('materialize')"
-                aria-label="Materialize"
+                :aria-label="
+                  localize('ui.transformers.settings.materialize.aria')
+                "
               />
             </div>
 
@@ -904,16 +934,15 @@ onMounted(async () => {
                 for="setting-labeller"
                 :data-help="settingHelpText('labeller')"
               >
-                Labeller<sup class="settings-help-mark" aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.labeller.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-labeller"
                 v-model="settings.labeller"
                 type="checkbox"
                 :disabled="!settingEnabled('labeller')"
-                aria-label="Labeller"
+                :aria-label="localize('ui.transformers.settings.labeller.aria')"
               />
             </div>
 
@@ -926,9 +955,8 @@ onMounted(async () => {
                 for="setting-target-tick"
                 :data-help="settingHelpText('targetTick')"
               >
-                Target tick<sup class="settings-help-mark" aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.targetTick.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-target-tick"
@@ -938,7 +966,9 @@ onMounted(async () => {
                 min="0"
                 step="1"
                 :disabled="!settingEnabled('targetTick')"
-                aria-label="Target tick"
+                :aria-label="
+                  localize('ui.transformers.settings.targetTick.aria')
+                "
               />
             </div>
 
@@ -951,19 +981,26 @@ onMounted(async () => {
                 for="setting-output-shape"
                 :data-help="settingHelpText('outputShape')"
               >
-                Output shape<sup class="settings-help-mark" aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.outputShape.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-output-shape"
                 v-model="settings.outputShape"
                 class="select"
                 :disabled="!settingEnabled('outputShape')"
-                aria-label="Output shape"
+                :aria-label="
+                  localize('ui.transformers.settings.outputShape.aria')
+                "
               >
-                <option value="cards">Variable cards</option>
-                <option value="varstore">Variable stores</option>
+                <option value="cards">
+                  {{ localize("ui.transformers.settings.outputShape.cards") }}
+                </option>
+                <option value="varstore">
+                  {{
+                    localize("ui.transformers.settings.outputShape.varstore")
+                  }}
+                </option>
               </select>
             </div>
 
@@ -976,17 +1013,22 @@ onMounted(async () => {
                 for="setting-layout"
                 :data-help="settingHelpText('layout')"
               >
-                Layout<sup class="settings-help-mark" aria-hidden="true">?</sup>
+                {{ localize("ui.transformers.settings.layout.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-layout"
                 v-model="settings.layout"
                 class="select"
                 :disabled="!settingEnabled('layout')"
-                aria-label="Layout"
+                :aria-label="localize('ui.transformers.settings.layout.aria')"
               >
-                <option value="minimize">One line</option>
-                <option value="readable">Readable</option>
+                <option value="minimize">
+                  {{ localize("ui.transformers.settings.layout.minimize") }}
+                </option>
+                <option value="readable">
+                  {{ localize("ui.transformers.settings.layout.readable") }}
+                </option>
               </select>
             </div>
 
@@ -1003,9 +1045,8 @@ onMounted(async () => {
                 for="setting-indentation"
                 :data-help="settingHelpText('indentation')"
               >
-                Indentation<sup class="settings-help-mark" aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.indentation.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-indentation"
@@ -1019,7 +1060,9 @@ onMounted(async () => {
                   !settingEnabled('indentation') ||
                   settings.layout !== 'readable'
                 "
-                aria-label="Indentation"
+                :aria-label="
+                  localize('ui.transformers.settings.indentation.aria')
+                "
               />
             </div>
 
@@ -1032,11 +1075,8 @@ onMounted(async () => {
                 for="setting-entity-uuid-seed"
                 :data-help="settingHelpText('entityUuidSeed')"
               >
-                Entity UUID seed<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.entityUuidSeed.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-entity-uuid-seed"
@@ -1046,7 +1086,9 @@ onMounted(async () => {
                 min="0"
                 step="1"
                 :disabled="!settingEnabled('entityUuidSeed')"
-                aria-label="Entity UUID seed"
+                :aria-label="
+                  localize('ui.transformers.settings.entityUuidSeed.aria')
+                "
               />
             </div>
 
@@ -1059,19 +1101,22 @@ onMounted(async () => {
                 for="setting-card-ids"
                 :data-help="settingHelpText('cardIds')"
               >
-                Variable IDs<sup class="settings-help-mark" aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.cardIds.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-card-ids"
                 v-model="settings.cardIds"
                 class="select"
                 :disabled="!settingEnabled('cardIds')"
-                aria-label="Variable IDs"
+                :aria-label="localize('ui.transformers.settings.cardIds.aria')"
               >
-                <option value="remap">Renumber from the initial ID</option>
-                <option value="preserve">Keep the pasted IDs</option>
+                <option value="remap">
+                  {{ localize("ui.transformers.settings.cardIds.remap") }}
+                </option>
+                <option value="preserve">
+                  {{ localize("ui.transformers.settings.cardIds.preserve") }}
+                </option>
               </select>
             </div>
 
@@ -1084,19 +1129,24 @@ onMounted(async () => {
                 for="setting-missing-parts"
                 :data-help="settingHelpText('missingParts')"
               >
-                Missing parts<sup class="settings-help-mark" aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.missingParts.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-missing-parts"
                 v-model="settings.missingParts"
                 class="select"
                 :disabled="!settingEnabled('missingParts')"
-                aria-label="Missing parts"
+                :aria-label="
+                  localize('ui.transformers.settings.missingParts.aria')
+                "
               >
-                <option value="error">Error</option>
-                <option value="warn">Warn</option>
+                <option value="error">
+                  {{ localize("ui.common.options.error") }}
+                </option>
+                <option value="warn">
+                  {{ localize("ui.common.options.warn") }}
+                </option>
               </select>
             </div>
 
@@ -1109,21 +1159,24 @@ onMounted(async () => {
                 for="setting-conflicts"
                 :data-help="settingHelpText('conflicts')"
               >
-                Duplicate conflicts<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.conflicts.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-conflicts"
                 v-model="settings.conflicts"
                 class="select"
                 :disabled="!settingEnabled('conflicts')"
-                aria-label="Duplicate conflicts"
+                :aria-label="
+                  localize('ui.transformers.settings.conflicts.aria')
+                "
               >
-                <option value="error">Error</option>
-                <option value="warn">Keep the first and warn</option>
+                <option value="error">
+                  {{ localize("ui.common.options.error") }}
+                </option>
+                <option value="warn">
+                  {{ localize("ui.transformers.settings.conflicts.warn") }}
+                </option>
               </select>
             </div>
 
@@ -1136,11 +1189,8 @@ onMounted(async () => {
                 for="setting-depth"
                 :data-help="settingHelpText('signatureDepth')"
               >
-                Signature depth (-1 = unlimited)<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.signatureDepth.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-depth"
@@ -1150,7 +1200,9 @@ onMounted(async () => {
                 min="-1"
                 step="1"
                 :disabled="!settingEnabled('signatureDepth')"
-                aria-label="Signature depth"
+                :aria-label="
+                  localize('ui.transformers.settings.signatureDepth.aria')
+                "
               />
             </div>
 
@@ -1163,18 +1215,17 @@ onMounted(async () => {
                 for="setting-labels"
                 :data-help="settingHelpText('depthLabels')"
               >
-                Operator depth labels<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.depthLabels.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-labels"
                 v-model="settings.depthLabels"
                 type="checkbox"
                 :disabled="!settingEnabled('depthLabels')"
-                aria-label="Operator depth labels"
+                :aria-label="
+                  localize('ui.transformers.settings.depthLabels.aria')
+                "
               />
             </div>
 
@@ -1187,19 +1238,24 @@ onMounted(async () => {
                 for="setting-arrow"
                 :data-help="settingHelpText('arrowGlyph')"
               >
-                Arrow glyph<sup class="settings-help-mark" aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.arrowGlyph.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-arrow"
                 v-model="settings.arrowGlyph"
                 class="select"
                 :disabled="!settingEnabled('arrowGlyph')"
-                aria-label="Arrow glyph"
+                :aria-label="
+                  localize('ui.transformers.settings.arrowGlyph.aria')
+                "
               >
-                <option value="→">→ (unicode)</option>
-                <option value="->">-&gt; (ascii)</option>
+                <option value="→">
+                  {{ localize("ui.transformers.settings.arrowGlyph.unicode") }}
+                </option>
+                <option value="->">
+                  {{ localize("ui.transformers.settings.arrowGlyph.ascii") }}
+                </option>
               </select>
             </div>
 
@@ -1212,21 +1268,28 @@ onMounted(async () => {
                 for="setting-siglayout"
                 :data-help="settingHelpText('signatureLayout')"
               >
-                Signature lines<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.signatureLayout.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-siglayout"
                 v-model="settings.signatureLayout"
                 class="select"
                 :disabled="!settingEnabled('signatureLayout')"
-                aria-label="Signature lines"
+                :aria-label="
+                  localize('ui.transformers.settings.signatureLayout.aria')
+                "
               >
-                <option value="own-line">Own line</option>
-                <option value="inline">Inline</option>
+                <option value="own-line">
+                  {{
+                    localize("ui.transformers.settings.signatureLayout.ownLine")
+                  }}
+                </option>
+                <option value="inline">
+                  {{
+                    localize("ui.transformers.settings.signatureLayout.inline")
+                  }}
+                </option>
               </select>
             </div>
 
@@ -1243,11 +1306,8 @@ onMounted(async () => {
                 for="setting-inline-placement"
                 :data-help="settingHelpText('inlinePlacement')"
               >
-                Inline signature placement<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.inlinePlacement.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-inline-placement"
@@ -1257,10 +1317,20 @@ onMounted(async () => {
                   !settingEnabled('inlinePlacement') ||
                   settings.signatureLayout !== 'inline'
                 "
-                aria-label="Inline signature placement"
+                :aria-label="
+                  localize('ui.transformers.settings.inlinePlacement.aria')
+                "
               >
-                <option value="after">After definition</option>
-                <option value="before">Before definition</option>
+                <option value="after">
+                  {{
+                    localize("ui.transformers.settings.inlinePlacement.after")
+                  }}
+                </option>
+                <option value="before">
+                  {{
+                    localize("ui.transformers.settings.inlinePlacement.before")
+                  }}
+                </option>
               </select>
             </div>
 
@@ -1273,21 +1343,30 @@ onMounted(async () => {
                 for="setting-statement-layout"
                 :data-help="settingHelpText('statementLayout')"
               >
-                Statement layout<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.statementLayout.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-statement-layout"
                 v-model="settings.statementLayout"
                 class="select"
                 :disabled="!settingEnabled('statementLayout')"
-                aria-label="Statement layout"
+                :aria-label="
+                  localize('ui.transformers.settings.statementLayout.aria')
+                "
               >
-                <option value="same-line">Same line</option>
-                <option value="newline">One per line</option>
+                <option value="same-line">
+                  {{
+                    localize(
+                      "ui.transformers.settings.statementLayout.sameLine"
+                    )
+                  }}
+                </option>
+                <option value="newline">
+                  {{
+                    localize("ui.transformers.settings.statementLayout.newline")
+                  }}
+                </option>
               </select>
             </div>
 
@@ -1300,21 +1379,24 @@ onMounted(async () => {
                 for="setting-ref-style"
                 :data-help="settingHelpText('referenceStyle')"
               >
-                Reference style<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.referenceStyle.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-ref-style"
                 v-model="settings.referenceStyle"
                 class="select"
                 :disabled="!settingEnabled('referenceStyle')"
-                aria-label="Reference style"
+                :aria-label="
+                  localize('ui.transformers.settings.referenceStyle.aria')
+                "
               >
-                <option value="varId">Var ID</option>
-                <option value="refs">@refs</option>
+                <option value="varId">
+                  {{ localize("ui.common.options.varId") }}
+                </option>
+                <option value="refs">
+                  {{ localize("ui.transformers.settings.referenceStyle.refs") }}
+                </option>
               </select>
             </div>
 
@@ -1327,21 +1409,26 @@ onMounted(async () => {
                 for="setting-expanded-ref-form"
                 :data-help="settingHelpText('expandedRefForm')"
               >
-                Expanded ref form<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.expandedRefForm.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-expanded-ref-form"
                 v-model="settings.expandedRefForm"
                 class="select"
                 :disabled="!settingEnabled('expandedRefForm')"
-                aria-label="Expanded ref form"
+                :aria-label="
+                  localize('ui.transformers.settings.expandedRefForm.aria')
+                "
               >
-                <option value="varId">Var ID</option>
-                <option value="name">@name</option>
+                <option value="varId">
+                  {{ localize("ui.common.options.varId") }}
+                </option>
+                <option value="name">
+                  {{
+                    localize("ui.transformers.settings.expandedRefForm.name")
+                  }}
+                </option>
               </select>
             </div>
 
@@ -1354,18 +1441,21 @@ onMounted(async () => {
                 for="setting-wrap"
                 :data-help="settingHelpText('wrap')"
               >
-                Wrap vs scroll<sup class="settings-help-mark" aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.wrap.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-wrap"
                 v-model="settings.wrap"
                 class="select"
-                aria-label="Wrap vs scroll"
+                :aria-label="localize('ui.transformers.settings.wrap.aria')"
               >
-                <option :value="false">Scroll</option>
-                <option :value="true">Wrap</option>
+                <option :value="false">
+                  {{ localize("ui.transformers.settings.wrap.scroll") }}
+                </option>
+                <option :value="true">
+                  {{ localize("ui.transformers.settings.wrap.wrap") }}
+                </option>
               </select>
             </div>
 
@@ -1378,18 +1468,15 @@ onMounted(async () => {
                 for="setting-comments"
                 :data-help="settingHelpText('comments')"
               >
-                Preserve comments<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.comments.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-comments"
                 v-model="settings.comments"
                 type="checkbox"
                 :disabled="!settingEnabled('comments')"
-                aria-label="Preserve comments"
+                :aria-label="localize('ui.transformers.settings.comments.aria')"
               />
             </div>
 
@@ -1402,18 +1489,17 @@ onMounted(async () => {
                 for="setting-variable-wrapper"
                 :data-help="settingHelpText('variableWrapper')"
               >
-                Variable("name") wrapper<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.variableWrapper.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-variable-wrapper"
                 v-model="settings.variableWrapper"
                 type="checkbox"
                 :disabled="!settingEnabled('variableWrapper')"
-                aria-label="Variable wrapper"
+                :aria-label="
+                  localize('ui.transformers.settings.variableWrapper.aria')
+                "
               />
             </div>
 
@@ -1426,18 +1512,17 @@ onMounted(async () => {
                 for="setting-lambda-sugar"
                 :data-help="settingHelpText('lambdaParamSugar')"
               >
-                Lambda-param sugar<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.lambdaParamSugar.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-lambda-sugar"
                 v-model="settings.lambdaParamSugar"
                 type="checkbox"
                 :disabled="!settingEnabled('lambdaParamSugar')"
-                aria-label="Lambda-param sugar"
+                :aria-label="
+                  localize('ui.transformers.settings.lambdaParamSugar.aria')
+                "
               />
             </div>
 
@@ -1450,18 +1535,20 @@ onMounted(async () => {
                 for="setting-lambda-steps"
                 :data-help="settingHelpText('lambdaExpansionSteps')"
               >
-                Lambda expansion steps<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{
+                  localize(
+                    "ui.transformers.settings.lambdaExpansionSteps.label"
+                  )
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-lambda-steps"
                 v-model="settings.lambdaExpansionSteps"
                 type="checkbox"
                 :disabled="!settingEnabled('lambdaExpansionSteps')"
-                aria-label="Lambda expansion steps"
+                :aria-label="
+                  localize('ui.transformers.settings.lambdaExpansionSteps.aria')
+                "
               />
             </div>
 
@@ -1474,20 +1561,25 @@ onMounted(async () => {
                 for="setting-dup-names"
                 :data-help="settingHelpText('duplicateNames')"
               >
-                Duplicate names<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.duplicateNames.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-dup-names"
                 v-model="settings.duplicateNames"
                 class="select"
-                aria-label="Duplicate names"
+                :aria-label="
+                  localize('ui.transformers.settings.duplicateNames.aria')
+                "
               >
-                <option value="error">Hard error</option>
-                <option value="allow">Allow + warning</option>
+                <option value="error">
+                  {{ localize("ui.common.options.hardError") }}
+                </option>
+                <option value="allow">
+                  {{
+                    localize("ui.transformers.settings.duplicateNames.allow")
+                  }}
+                </option>
               </select>
             </div>
 
@@ -1500,21 +1592,28 @@ onMounted(async () => {
                 for="setting-operator-shadow"
                 :data-help="settingHelpText('operatorShadow')"
               >
-                Operator shadow<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.operatorShadow.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-operator-shadow"
                 v-model="settings.operatorShadow"
                 class="select"
                 :disabled="!settingEnabled('operatorShadow')"
-                aria-label="Operator shadow"
+                :aria-label="
+                  localize('ui.transformers.settings.operatorShadow.aria')
+                "
               >
-                <option value="error">Hard error</option>
-                <option value="warn">Warn + rename</option>
+                <option value="error">
+                  {{ localize("ui.common.options.hardError") }}
+                </option>
+                <option value="warn">
+                  {{
+                    localize(
+                      "ui.transformers.settings.operatorShadow.warnRename"
+                    )
+                  }}
+                </option>
               </select>
             </div>
 
@@ -1527,21 +1626,24 @@ onMounted(async () => {
                 for="setting-hardening"
                 :data-help="settingHelpText('hardening')"
               >
-                Hardening logic<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.hardening.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <select
                 id="setting-hardening"
                 v-model="settings.hardening"
                 class="select"
                 :disabled="!settingEnabled('hardening')"
-                aria-label="Hardening logic"
+                :aria-label="
+                  localize('ui.transformers.settings.hardening.aria')
+                "
               >
-                <option value="inGame">In-game (lhs)</option>
-                <option value="full">Full (rhs)</option>
+                <option value="inGame">
+                  {{ localize("ui.transformers.settings.hardening.inGame") }}
+                </option>
+                <option value="full">
+                  {{ localize("ui.transformers.settings.hardening.full") }}
+                </option>
               </select>
             </div>
 
@@ -1554,18 +1656,20 @@ onMounted(async () => {
                 for="setting-hide-op-wrappers"
                 :data-help="settingHelpText('hideOperatorWrappers')"
               >
-                Hide operator wrappers<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{
+                  localize(
+                    "ui.transformers.settings.hideOperatorWrappers.label"
+                  )
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-hide-op-wrappers"
                 v-model="settings.hideOperatorWrappers"
                 type="checkbox"
                 :disabled="!settingEnabled('hideOperatorWrappers')"
-                aria-label="Hide operator wrappers"
+                :aria-label="
+                  localize('ui.transformers.settings.hideOperatorWrappers.aria')
+                "
               />
             </div>
 
@@ -1578,18 +1682,15 @@ onMounted(async () => {
                 for="setting-resolve"
                 :data-help="settingHelpText('resolve')"
               >
-                Resolve (display face)<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.resolve.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-resolve"
                 v-model="settings.resolve"
                 type="checkbox"
                 :disabled="!settingEnabled('resolve')"
-                aria-label="Resolve display face"
+                :aria-label="localize('ui.transformers.settings.resolve.aria')"
               />
             </div>
 
@@ -1602,18 +1703,17 @@ onMounted(async () => {
                 for="setting-source-names"
                 :data-help="settingHelpText('preferSourceNames')"
               >
-                Source-name preference<sup
-                  class="settings-help-mark"
-                  aria-hidden="true"
-                  >?</sup
-                >
+                {{ localize("ui.transformers.settings.preferSourceNames.label")
+                }}<sup class="settings-help-mark" aria-hidden="true">?</sup>
               </label>
               <input
                 id="setting-source-names"
                 v-model="settings.preferSourceNames"
                 type="checkbox"
                 :disabled="!settingEnabled('preferSourceNames')"
-                aria-label="Source-name preference"
+                :aria-label="
+                  localize('ui.transformers.settings.preferSourceNames.aria')
+                "
               />
             </div>
           </div>
@@ -1623,11 +1723,11 @@ onMounted(async () => {
       <Tile id="format" :span="1">
         <div class="transformer-actions">
           <label class="field">
-            <span>Output format</span>
+            <span>{{ localize("ui.transformers.outputFormat") }}</span>
             <select
               v-model="outputFormat"
               class="select"
-              aria-label="Output format"
+              :aria-label="localize('ui.transformers.outputFormat')"
             >
               <option
                 v-for="option in formatOptions"
@@ -1640,7 +1740,7 @@ onMounted(async () => {
           </label>
 
           <button :disabled="!canTransform" type="button" @click="transform()">
-            Transform
+            {{ localize("ui.transformers.transform") }}
           </button>
         </div>
       </Tile>
@@ -1678,7 +1778,7 @@ onMounted(async () => {
 
         <div class="tile-actions">
           <button :disabled="!canCopyOutput" type="button" @click="copyOutput">
-            Copy output
+            {{ localize("ui.common.copyOutput") }}
           </button>
         </div>
 

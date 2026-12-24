@@ -1,0 +1,3941 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "Επισκόπηση",
+          "tokens": {},
+          "method": "machine"
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "Τι καλύπτουν αυτά τα έγγραφα",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Αυτές οι καρτέλες περιγράφουν κάθε είσοδο που δέχεται ο κάθε μετασχηματιστής. Η μορφή ανιχνεύεται αυτόματα από αυτό που πληκτρολογείτε, οπότε επιλέξτε μια μορφή εξόδου και κάντε κλικ στο μετασχηματισμός όταν είστε έτοιμοι. Το <code>{SNBT}</code> είναι διαφορετικό: δέχεται έξοδο εντός του παιχνιδιού αντί για μια έκφραση.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "Κοινή έναντι μοναδικής σύνταξης",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Τα περισσότερα πράγματα είναι κοινά, αλλά όχι όλα. Οι κύριες διαφορές είναι οι ορισμοί και η ομαδοποίηση ορισμάτων.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "Ονόματα και αναφορές",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Η καρτέλα κάθε μορφής δείχνει πώς γράφονται οι ορισμοί και οι αναφορές σε αυτήν.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Το <code>Expanded</code> δηλώνει ονόματα μεταβλητών με {varName} = {someValue}, και το @name αντιστοιχεί στο {ID} μεταβλητής για έναν προηγούμενο ορισμό.",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue",
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Το <code>Code Line</code> δεν έχει ορισμούς: στο ανώτατο επίπεδο είναι δηλώσεις χωρισμένες με ελληνικά ερωτηματικά, και το @&lt;statement number&gt; αντιστοιχεί στο {ID} μεταβλητής της τελικής κάρτας από μια προηγούμενη δήλωση.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Το <code>Condensed</code> δεν έχει ορισμούς, αλλά το @&lt;statement number&gt; αναφέρεται στην τελευταία κάρτα μιας προηγούμενης δήλωσης, το ίδιο όπως στο Code Line.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Στο <code>Expanded</code> ένα όνομα που χρειάζεται εισαγωγικά περικλείεται ως Variable(\"name\") τόσο εκεί που ορίζεται όσο και εκεί που χρησιμοποιείται, και το Operator(\"name\") αναζητά μια τιμή τελεστή ανά όνομα σε κάθε μορφή.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Το Materialize(expression) τυλίγει μια έκφραση σε έναν υλοποιητή. Τα πάντα στο εσωτερικό είναι στατικά από προεπιλογή, συμπεριλαμβανομένων των αναγνωστών. Τυλίξτε μια έκφραση σε Dynamic(...) για να την κάνετε παράμετρο του υλοποιημένου τελεστή αντί αυτού, ή σε Static(...) για να ακυρώσετε ένα Dynamic γύρω του.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "Καθυστέρηση",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Το Delay(expression, {tickInterval#1}, capacity, {freezeAt#1}) κατασκευάζει μια καθυστερημένη τιμή από έναν καθυστερητή με καθορισμένο {tickInterval#2} (πράξεις ανά tick), capacity, και βήμα παγώματος στο {freezeAt#2} να είναι όλα προαιρετικά, υπό την προϋπόθεση ότι δεν χρησιμοποιείται καμία τιμή σε μεταγενέστερο όρισμα.",
+            "tokens": {
+              "tickInterval#1": "tickInterval",
+              "freezeAt#1": "freezeAt",
+              "tickInterval#2": "tickInterval",
+              "freezeAt#2": "freezeAt"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Η ρύθμιση Target tick αποφασίζει πόσα ticks προσομοιώνονται από το tick 0. Ένας επικολλημένος καθυστερητής τροφοδοτεί τη λίστα με τα δείγματα που έχει ήδη αποθηκεύσει, οπότε μια καθυστέρηση που επικολλάται με πλήρες ιστορικό δείχνει αυτό το ιστορικό αντί να παίρνει δείγματα από την αρχή.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Το {freezeAt#1} καθορίζει το tick στο οποίο μια κλήση Materalize τίθεται σε ισχύ: Delay(5, 1, 5, 3) διατηρεί το ιστορικό που είχε στο tick 3 για κάθε μεταγενέστερο tick στόχου. Το όρισμα {freezeAt#2} είναι έγκυρο μόνο όταν το Materalized χρησιμοποιείται συνδυαστικά.",
+              "tokens": {
+                "freezeAt#1": "freezeAt",
+                "freezeAt#2": "freezeAt"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "προεπιλογές: interval 1 και capacity 5; το όνομα δεν διακρίνει πεζά-κεφαλαία, όπως το Materialize",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "Ονόματα περιστροφής",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Μια περιστροφή είναι ένα όνομα που αναδιατάσσει τα ορίσματα του τελεστή που του δίνεται, και είναι διαθέσιμο χωρίς να χρειάζεται να οριστεί οπουδήποτε. Τα ψηφία μετά την περιστροφή δίνουν θέσεις ορισμάτων, και κάθε θέση από το 1 έως το n πρέπει να εμφανίζεται ακριβώς μία φορά. Ο ορισμός παράγεται από τα ψηφία, επομένως δεν υπάρχει σταθερή λίστα για έλεγχο: τα <code>{rotate_1_2_4_3}</code>, <code>{rotate_1_2_4_3_6_5}</code> και <code>{rotate_2_3_4_5_6_1}</code> λειτουργούν όλα όπως είναι γραμμένα.",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_2_3_4_5_6_1": "rotate_2_3_4_5_6_1"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Κάθε ψηφίο λέει ποιο από τα ορίσματα της περιστροφής καταλήγει σε αυτήν την υποδοχή του τελεστή που τυλίγει: το {rotate_3_1_2}(t) είναι ο τελετής που καλεί το t(z, x, y), οπότε το {rotate_2_1}(t) είναι μια αναστροφή.",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Μόνο τα ψηφία έχουν σημασία. Το {rotate_1_3_2} και το {rotate_132} είναι δύο τρόποι γραφής του ίδιου παραγόμενου ορισμού, και οι κάτω παύλες ή τα συμπτυγμένα ψηφία δεν μπορούν να αναμειχθούν μέσα σε ένα όνομα.",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Ένα όνομα μπορεί να φτάσει σε οποιονδήποτε αριθμό ορισμάτων. Η ξεχωριστή γραφή παίρνει έναν αριθμό ανά θέση, οπότε το {rotate_10_1_2_3_4_5_6_7_8_9} φέρνει το δέκατο όρισμα μπροστά, ενώ η συμπτυγμένη γραφή σταματά στο εννέα επειδή κάθε θέση εκεί είναι ένα ενιαίο ψηφίο. Τα {rotate_1_2_10} και {rotate_12_3} απορρίπτονται ακόμα: το 10 και το 12 δεν είναι θέσεις περιστροφής τριών ή δύο ορισμάτων.",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Και οι τρεις μορφές κειμένου αποδέχονται μια περιστροφή όπου αναμένεται τελετής, και ένας δικός σας ορισμός με το ίδιο όνομα υπερισχύει του παραγόμενου.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Το {pipe_N#1} είναι το άλλο όνομα που μπορεί να χρησιμοποιηθεί χωρίς ορισμό, το οποίο παράγεται για οποιοδήποτε N από το 2 και πάνω. Το {pipe_2}(f, g) μεταβιβάζει στο g το αναπτυγμένο αποτέλεσμα του f αντί για τον τελετή που επιστρέφει το f, και κάθε μεταγενέστερο {pipe_N#2} κάνει το ίδιο για έναν τελετή που δέχεται N ορίσματα: το {pipe_5}(f, g) είναι ο τελετής που καλεί το g(f(x, y, z, w, v)).",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_2": "pipe_2",
+                "pipe_N#2": "pipe_N",
+                "pipe_5": "pipe_5"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "μία θέση ανά όρισμα, γραμμένο {rotate_3_1_2} ή {rotate_312}",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "η σύντομη γραφή: {r_3_1_2} ή r312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "Ο πίνακας ρυθμίσεων",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ο πίνακας ρυθμίσεων σάς επιτρέπει να ελέγχετε πώς φαίνεται η έξοδος εντός της μορφής που επιλέγετε, και έχει επίσης ορισμένες επιλογές για την είσοδο. Κάθε ρύθμιση διαθέτει μια αναδυόμενη συμβουλή εργαλείου για περιγραφή.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "Απαιτούμενα έναντι προαιρετικών",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Κάθε δομικός σκελετός φέρει χρωματική κωδικοποίηση:",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "required",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Απαιτούμενα δεδομένα για τη δυνατότητα μετασχηματισμού",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "optional",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Πρόσθετα δεδομένα που μπορείτε προαιρετικά να προσθέσετε",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "plain",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Κανονική σύνταξη",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "Ανάγνωση των παραδειγμάτων",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Κάθε καρτέλα πληροφοριών δείχνει συντακτικούς σκελετούς και εκτελέσιμα παραδείγματα. Κάνοντας κλικ σε ένα εκτελέσιμο παράδειγμα, αυτό εκτελείται μέσω του μετασχηματιστή και δείχνει τι παράγει· μια μακροσκελής εντολή εμφανίζεται συντομευμένη και κάνοντας κλικ σε αυτήν φορτώνεται το πλήρες κείμενο.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "shortened",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "ένα μακροσκελές παράδειγμα, που εμφανίζεται με αφαιρεμένο το μεσαίο τμήμα του",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Σχόλια",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "-- ξεκινά ένα σχόλιο που εκτείνεται μέχρι το τέλος της γραμμής. Και οι τρεις μορφές κειμένου τα αποδέχονται, και ένα τελικό σχόλιο ανήκει στην έκφραση που ακολουθεί. Ενεργοποιήστε το <code>Preserve comments</code> για να τα διατηρήσετε στην έξοδο <code>Expanded</code>· οι έξοδοι <code>Code Line</code> και <code>Condensed</code> δεν τα επανεκπέμπουν προς το παρόν.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {},
+          "method": "machine"
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "Ορισμοί",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ένας ορισμός ανά γραμμή. Ένα όνομα δίνεται σε μια έκφραση με =, και μπορεί να φέρει μια υπογραφή τύπου γραμμένη με ::. Στην έξοδο, κάθε ορισμός αποκτά επίσης μια γραμμή συμπερασμένης υπογραφής: Το Signature depth 0 καταρρέει τον τύπο στο γυμνό όνομα αλλά δεν αφαιρεί ποτέ τη γραμμή, και το Signature lines τοποθετεί αυτή τη γραμμή στη δική της γραμμή ή εντός γραμμής, όπου η επιλογή Signature placement επιλέγει πριν ή μετά.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Δώστε ένα όνομα σε μια έκφραση",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Ορισμός με τύπο",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "αναφορά σε προηγούμενο ορισμό βάσει ονόματος",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "Έξοδος και παραγόμενα ονόματα",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Μια ανώνυμη έκφραση λαμβάνει ένα παραγόμενο όνομα στην έξοδο: το όνομα κατασκευάζεται από τα τμήματα της έκφρασης και το {ID} μεταβλητής, οπότε η προσθήκη add(3, 4) γίνεται {addBy3}by4. Οι αγκύλες αποτελούν μέρος του ονόματος, επομένως η έξοδος γίνεται εκ νέου ανάλυση. Τα wrappers προσθέτουν το δικό τους πρόθεμα, επομένως το Materialize γίνεται Materialized{expression}, το Dynamic γίνεται Dynamic{expression} και το Static γίνεται Static{expression}, και οι αγκύλες μπορούν να διπλασιαστούν. Ένα σκέτο literal δεν είναι όνομα: γράφεται inline χωρίς ορισμό, οπότε το 5 παραμένει 5, αν και ένα literal μπορεί να εμφανιστεί μέσα σε ένα παραγόμενο όνομα ({addBy3#1}). Ένα Block, Item, Fluid ή Entity χρησιμοποιεί το εμφανιζόμενο όνομα μητρώου του σε {camelCase} (το Oak Log γίνεται {oakLog}); όταν το μητρώο δεν έχει εμφανιζόμενο όνομα, γίνεται fallback σε item0, block0, fluid0 ή entity0, μετρώντας ανά είδος.",
+              "tokens": {
+                "ID": "ID",
+                "addBy3#1": "addBy3",
+                "camelCase": "camelCase",
+                "oakLog": "oakLog"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Μια εξαγόμενη υπογραφή είναι πάντα ο υπολογισμένος τύπος, ακόμη και όταν ένας ορισμός με τύπο δηλώνει έναν ευρύτερο τύπο όπως το Number.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Η αναπτυγμένη έξοδος μπορεί να προσθέσει βοηθητικούς ορισμούς που η είσοδος δεν έγραψε: ένα ένθετο Materialize ανεβάζει πρώτα τον τελεστέο του ({addBy1}by2 = {numberAdd}(1, 2)), και μια λάμντα της οποίας η παράμετρος αφαιρεί μια εναλλαγή εκπέμπει το {flipNumberSubtract} = {operatorFlip}({numberSubtract}). Οι επόμενες γραμμές αναφέρονται σε αυτούς τους βοηθούς με τα παραγόμενα ονόματά τους.",
+              "tokens": {
+                "numberAdd": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorFlip": "operatorFlip",
+                "numberSubtract": "numberSubtract"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Η είσοδος δέχεται αναφορές @name (και @variable(\"name\") ως την ίδια αναφορά) και @calculation· το @0 και άλλες αριθμητικές αναφορές απορρίπτονται. Το @calculation είναι η τελευταία κάρτα της τελικής δήλωσης, επομένως μόνο ένας προηγούμενος ορισμός μπορεί να τη χρησιμοποιήσει· στον ίδιο τον τελικό ορισμό απορρίπτεται, επειδή αυτή η κάρτα δεν υπάρχει ακόμη. Η μορφή expanded ref επιλέγει το @name (το προεπιλεγμένο) ή το επιλυμένο id κάρτας κάθε ορισμού στην έξοδος: με Var {ID}, το b = add(a, 1) γράφεται b = add(0, 1). Ένα αριθμητικό id διαβάζεται ξανά ως literal και όχι ως αναφορά.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "Εφαρμογή",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Μια κλήση είναι το όνομα του τελεστή ακολουθούμενο από τα ορίσματά του. Το τμήμα έκφρασης μιας ανάθεση μπορεί να είναι είτε σε μορφή <code>Code Line</code> είτε <code>Condensed</code>. Ένας τελεστης μπορεί να ονομαστεί με οποιοδήποτε μοναδικό όνομα ή σύμβολο, και το flip&lt;Nickname&gt; δίνει την αντεστραμμένη μορφή του· η κεφαλαιοποίηση έχει σημασία, επομένως το {flipAdd} λειτουργεί και το flipadd όχι.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "σε παρενθέσεις",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "διαχωρισμένο με κενά",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ένα όνομα περιστροφής δεν χρειάζεται ορισμό",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "Υπογραφές τύπων",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ένας ορισμός με τύπο επιβάλλεται: ο δηλωμένος τύπος πρέπει να ταιριάζει με τον εξαγόμενο τύπο της έκφρασης. Σε έναν ορισμό με τύπο, ο τύπος πρέπει να είναι συγκεκριμένος, επομένως πρέπει να είναι ένας από τους τύπους εντός του παιχνιδιού (Any, Integer, Long, Double, Number, String, Boolean, Null, {NBT}, Block, Item, Fluid, Entity, Ingredients, Recipe, Operator ή List). Το Number δέχεται τιμή Integer, Long ή Double, ενώ τα Integer, Long και Double δέχονται μόνο το δικό τους είδος. Το List&lt;type&gt; ελέγχει κάθε στοιχείο, όχι μόνο το πρώτο, και το List&lt;Integer&gt; είναι ένας έγκυρος τύπος ορισμού. Μια επώνυμη μεταβλητή τύπου όπως το A ή το Any&lt;A&gt; είναι έγκυρη μόνο μέσα σε μια υπογραφή συνάρτησης: τα f :: A -&gt; A και f :: List&lt;A&gt; -&gt; A αναλύονται, ενώ τα x :: List&lt;A&gt; = [1] και x :: Any&lt;A&gt; = 5 απορρίπτονται.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "η υπογραφή μπορεί επίσης να ακολουθεί την έκφραση",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "αυτόνομη γραμμή· το όνομα πρέπει να είναι ήδη ορισμένο, ή να είναι ένας ενσωματωμένος τελεστης που εμφανίζεται στις σελίδες αναφοράς",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ορισμός με τύπο",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "υπογραφή μετά την έκφραση",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Το A και το B είναι γενικές θέσεις",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "αυτόνομη υπογραφή ενός ενσωματωμένου τελεστή",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Τιμές",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Οι αριθμοί, οι συμβολοσειρές, οι λίστες και τα αντικείμενα {NBT} γράφονται με τον ίδιο τρόπο τόσο στο <code>Code Line</code> όσο και στο <code>Condensed</code>, πράγμα που σημαίνει ότι είναι τα ίδια για μια έκφραση <code>Expanded</code>.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ένας απλός αριθμός είναι Integer όταν χωράει από -2147483648 έως 2147483647, Long όταν χωράει στο εύρος των long, και Double πέρα από αυτό· οποιοδήποτε κλάσμα είναι Double, και τα .5, 3. και 1e3 γίνονται αποδεκτά ως Doubles (και γράφονται πίσω ως 0.5, 3.0 και 1000.0)· το 5l ή 5L επιβάλλει Long και το 3d ή 3D επιβάλλει Double· τα αρχικά μηδενικά διαβάζονται ως ο αριθμός (το 03 είναι 3)· τα 3f και 1_0 δεν είναι αριθμοί",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "κάθε στυλ εισαγωγικών αποκωδικοποιεί τα \\n \\r \\t \\b \\f \\\\ \\/ και τα δικά του εισαγωγικά, και απορρίπτει οποιοδήποτε άλλο χαρακτήρα διαφυγής, συμπεριλαμβανομένων των \\\" μέσα σε απλά εισαγωγικά και \\' μέσα σε διπλά εισαγωγικά· μέσα σε τριπλά εισαγωγικά, ένα σκέτο \" είναι κυριολεκτικό εισαγωγικό οπουδήποτε, ακόμη και ως πρώτος ή τελευταίος χαρακτήρας, και το \\\" γίνεται αποδεκτό μόνο όταν ακολουθούν άλλα δύο εισαγωγικά, το οποίο γράφει ένα κυριολεκτικό τριπλό εισαγωγικό· οποιοδήποτε άλλο εισαγωγικό με χαρακτήρα διαφυγής απορρίπτεται εκεί.",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "λίστα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Αντικείμενο {NBT}· τα κλειδιά είναι συμβολοσειρές {JSON} σε εισαγωγικά, οι τιμές φωλιάζουν (μια λίστα ή ένα άλλο αντικείμενο), και το {} είναι έγκυρο",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "long",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "συμβολοσειρά σε τριπλά εισαγωγικά",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "λίστα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "κενό αντικείμενο {NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ένθετο αντικείμενο {NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "λίστες μέσα σε ένα αντικείμενο {NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Τιμές εντός παιχνιδιού",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Τα blocks, items, fluids και entities γράφονται ως κλήση κατασκευαστή: το όνομα τύπου, ένα αναγνωριστικό σε εισαγωγικά, στη συνέχεια ένα προαιρετικό μέγεθος σε ακέραιο για items και blocks, ένα προαιρετικό ποσό σε ακέραιο για fluids, και ένα προαιρετικό αντικείμενο tag ή properties· το μέγεθος ή το ποσό μπορεί να παραληφθεί όταν δίνεται ένα αντικείμενο tag ή properties, όπως στο Block(\"{minecraft_oak_log}\", {NBT#1}). Το όνομα τύπου δεν κάνει διάκριση πεζών-κεφαλαίων, το id πρέπει να είναι σε εισαγωγικά, και δεν γίνονται αποδεκτά επιπλέον ορίσματα· το Operator αναζητά μια τιμή τελεστή με οποιοδήποτε από τα ονόματά του που είναι μοναδικό σε έναν τελεστή. Ένα σύμβολο όπως το + είναι χρησιμοποίησιμο μόνο εφόσον ακριβώς ένας τελεστης το διεκδικεί. Το Entity δέχεται μόνο το id και το tag του: δεν έχει μέγεθος. Το Ingredients(items, fluids?, energies?) δέχεται μια λίστα από items, προαιρετικές λίστες από fluids, και προαιρετικές ενέργειες γραμμένες ως longs· το Recipe(input, output) δέχεται δύο τιμές Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "π.χ. Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "minecraft_stone": "minecraft:stone"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "π.χ. Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "π.χ. Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "minecraft_water": "minecraft:water"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "π.χ. Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "minecraft_cow": "minecraft:cow"
+                },
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "item με μέγεθος",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "αντικείμενο tag χωρίς μέγεθος",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "block με μέγεθος",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null
+            },
+            "4": {
+              "kind": null,
+              "text": null
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το ψευδώνυμο, το επίσημο όνομα, το όνομα εμφάνισης και το σύμβολο λειτουργούν όλα, αρκεί το όνομα να είναι μοναδικό",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Αναγνώστες",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Μια κλήση αναγνώστη ορίζει έναν αναγνώστη, ένα προαιρετικό αναγνωριστικό τμήματος (part id), μια όψη, προαιρετικές ρυθμίσεις όψης και ένα προαιρετικό προσομοιωμένο αποτέλεσμα. Τα ονόματα των αναγνωστών είναι ανεξάρτητα από πεζά/κεφαλαία και η όψη μπορεί να γραφτεί ως το κλειδί enum της ή ως το όνομα εμφάνισής της. Ένα αναγνωριστικό τμήματος είναι ένας μη αρνητικός ακέραιος και μπορεί επίσης να γραφτεί ως συμβολοσειρά σε εισαγωγικά, όπως {InventoryReader}(\"0\").{slotItem}. Το προσομοιωμένο αποτέλεσμα είναι η προσωorinά αποθηκευμένη τιμή που το Materialize μπορεί να ενσωματώσει στην κάρτα.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "μορφή με τελεία· το () είναι το ίδιο με το να παραλείψετε το αναγνωριστικό τμήματος, και ένα αναγνωριστικό τμήματος μπορεί να είναι μια συμβολοσειρά σε εισαγωγικά",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "το σύντομο όνομα του αναγνώστη με επίθημα Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "αναγνωριστικό τμήματος 0, ρυθμίσεις όψης",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "σύντομο όνομα και όνομα εμφάνισης όψης",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "γενική μορφή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "μορφή readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Αναγνώστης αποθήκης",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Όψη στοιχείου υποδοχής",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "Ονόματα και αναφορές σε εισαγωγικά",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ένα απλό όνομα μπορεί να χρησιμοποιεί γράμματα, ψηφία, κάτω παύλες, τελείες, αγκύλες, παύλες και τα περισσότερα σημεία στίξης, αλλά όχι κενά διαστήματα, παρενθέσεις, αγκύλες, κόμματα, ανάποδες καθέτους, εισαγωγικά, @ ή ;, ούτε τις ακολουθίες --, ::, =&gt; ή -&gt;. Επίσης, δεν μπορεί να είναι ψευδώνυμο τελεστή όπως το add ή το apply, επειδή αυτό θα έκρυβε τον τελεστή· η μόνη εξαίρεση είναι ένας ορισμός που εκχωρεί τον ίδιο τελεστή, όπως στο add = Operator(\"add\"). Ένας ορισμός μπορεί να ονομαστεί όπως ένα κυριολεκτικό (123 = 5) και η γραμμή του γράφεται σκέτη· μια αναφορά σε αυτόν εξακολουθεί να γράφεται ως Variable(\"123\"), επειδή ένα σκέτο 123 είναι ο αριθμός. Οποιοδήποτε άλλο όνομα δεν είναι απλό ή περιέχει = ή ', γράφεται ως Variable(\"...\"), τόσο εκεί όπου ορίζεται όσο και εκεί όπου χρησιμοποιείται. Το @name αναφέρεται στο αναγνωριστικό μεταβλητής ενός προηγούμενου ορισμού, και το @calculation στην τελευταία κάρτα της τελικής πρότασης, την οποία μόνο ένας προηγούμενους ορισμός μπορεί να χρησιμοποιήσει· οι αριθμητικές αναφορές @0 απορρίπτονται στο Expanded, επειδή δεν υπάρχουν αριθμοί προτάσεων. Το @variable(\"name\") είναι η ίδια αναφορά με το @name.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "απλό αναγνωριστικό, π.χ. picked",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "δήλωση ενός ονόματος που χρειάζεται εισαγωγικά",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "τελευταία κάρτα ενός προηγούμενου ορισμού, π.χ. @step0",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "όνομα σε εισαγωγικά που ορίζεται και χρησιμοποιείται",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@name μέσα σε λίστα",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Λάμντα (Lambdas)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ένα λάμντα γράφεται ως param =&gt; expression, param -&gt; expression ή \\{param.expression}, ή ως ορισμός του οποίου οι παράμετροι ονομάζουν τα ορίσματά του. Επιτρέπονται πολλές παραμέτροι σε παρενθέσεις, όπως στο (x, y) =&gt; expression, και μια παράμετρος μπορεί να φέρει έναν τύπο όπως (x: integer). Ένας ορισμός με πολλές παραμέτρους χτίζει ένα λάμντα, όχι μια αλυσίδα από ένθετα λάμντα, και η έξοδος χρησιμοποιεί πάντα τη μορφή βέλους. Ένας ορισμός λάμντα διατηρεί το όνομά του από την αριστερή πλευρά. Ένα κορυφαίο λάμντα χωρίς όνομα γίνεται lambda, lambda2 και ούτω καθεξής. Τα ένθετα λάμντα παραμένουν εντός γραμμής και δεν λαμβάνουν ποτέ δικό τους ορισμό, επειδή η μετακίνηση ενός λάμντα καταγραφής προς τα έξω θα μετέτρεπε τις καταγεγραμμένες παραμέτρους του σε ελεύθερες μεταβλητές.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "μορφή ορισμού· οι παράμετροι γίνονται τα ορίσματα του λάμντα",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "μορφή βέλους",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το ίδιο, μορφή ορισμού",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "παραμέτροι σε παρένθεση",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "δύο παράμετροι, τυπωμένες ως ένα λάμντα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "τυπωμένη παράμετρος",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "χωρίς παραμέτρους",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το εμφωλευμένο λάμντα παραμένει στην ίδια γραμμή",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Υλοποίηση αναγνωστών",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Το Materialize(expression) τοποθετεί έναν υλοποιητή γύρω από την έκφραση. Τα πάντα στο εσωτερικό είναι στατικά από προεπιλογή, επομένως οι αναγνώστες διαβάζονται και ενσωματώνονται στην κάρτα. Το Dynamic(expression) καθιστά μια έκφραση παράμετρο του υλοποιημένου τελεστή, ενώ το Static(expression) διατηρεί μια έκφραση σταθερή, αναιρώνώντας ένα Dynamic γύρω από αυτήν. Οι παράμετροι παίρνουν το όνομά τους από την έκφραση μέσα στο Dynamic(...) και ακολουθούν τη σειρά με την οποία εμφανίζονται για πρώτη φορά οι εκφράσεις· μια πανομοιότυπη έκφραση που χρησιμοποιείται περισσότερες από μία φορές μοιράζεται μία παράμετρο, και μια έκφραση χωρίς χρήσιμο όνομα γίνεται arg0, arg1 και ούτω καθεξής. Ένα Materialize μέσα σε ένα άλλο Materialize καταναλώνεται από το εσωτερικό, το οποίο το αφήνει στατικό για το εξωτερικό.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "τα πάντα στο εσωτερικό είναι στατικά εκτός εάν είναι τυλιγμένα σε Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "κάνει μια έκφραση παράμετρο του υλοποιημένου τελεστή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "αναιρεί ένα Dynamic γύρω από μια έκφραση, διατηρώντας την σταθερή",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το αποτέλεσμα του υλοποιητή είναι ένα λάμντα πάνω στον αναγνώστη",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ο αναγνώστης γίνεται η παράμετρος, το 2 είναι ενσωματωμένο στην κάρτα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Το Static αναιρεί το Dynamic, διατηρώντας τον αναγνώστη μέσα στην κάρτα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Το Dynamic προσθέτει μια παράμετρο που δεν περιέχει αναγνώστη",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Αναγνώστης αποθήκευσης",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Όψη πλήθους αποθήκευσης",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Οθόνη και Κάρτα",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Δύο αναγνωριστικά που κάνουν κάτι μόνο όταν η έξοδος είναι <code>{SNBT}</code>. Το Display(expression) δηλώνει \"τοποθέτησε αυτό σε έναν πίνακα προβολής\", ενώ το Card(paste) ή το Cards(paste) \"αποσυσκευάζει\" κάτι που επικόλλησες, εξάγοντας τις κάρτες στα μέρη αντί να ερμηνεύει τα ίδια τα μέρη.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Το Card πρέπει να στέκεται μόνο του ως ολόκληρη γραμμή, ως η τιμή ενός ορισμού, ή απευθείας μέσα στο Materialize; αν είναι χωμμένο μέσα σε μια κλήση ή τοποθετημένο σε λίστα, απορρίπτεται. Τα Card, Cards και τα ονόματα περιτυλίγματος Materialize, Dynamic, Static και Display δεν κάνουν διάκριση πεζών-κεφαλαίων. Το Display γίνεται δεκτό οπουδήποτε: αν είναι χωμμένο μέσα σε μια κλήση, δεν εκπέμπει πίνακα και αντιπροσωπεύει την έκφρασή του, ακριβώς σαν να μην υπήρχε το περιτύλιγμα.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Το Display εκπέμπει πρώτα τον πίνακα, εκεί όπου βρίσκεται το αναγνωριστικό, και μετά τις κάρτες που χρειάζεται η έκφραση.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Τα Materialize και Display φωλιάζουν με οποιαδήποτε σειρά και σημαίνουν το ίδιο πράγμα: την υλοποιημένη κάρτα σε έναν πίνακα προβολής. Αυτό ισχύει μόνο για τιμές που μπορεί να ψήσει η έξοδος· ένας αναγνώστης χωρίς αποθηκευμένη τιμή παραμένει αναγνώστης, οπότε τα Materialize και Display δεν συνδυάζονται σε υλοποιητή για αυτόν.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "πρώτα ο πίνακας προβολής, και μετά τις κάρτες που χρειάζεται η έκφραση",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Το Cards γίνεται δεκτό ως ψευδώνυμο· η έξοδος είναι οι κάρτες που αποσυσκευάζει, ποτέ περιτύλιγμα Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Σχόλια",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ένα σχόλιο μπορεί να βρίσκεται στη δική του γραμμή ή να ακολουθεί έναν ορισμό.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "δική του γραμμή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "που ακολουθεί",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "Συνδυάζοντάς τα",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ένας ορισμός μπορεί να αναφέρεται ονομαστικά μόνο σε ορισμούς που έχουν γραφτεί πριν από αυτόν· ένας μεταγενέστερος ορισμός δεν βρίσκεται ακόμη στην εμβέλεια.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ένα μικρό πρόγραμμα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ορισμός με τύπο που χρησιμοποιείται από μεταγενέστερο ορισμό",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "Γραμμή Κώδικα",
+          "tokens": {},
+          "method": "machine"
+        },
+        "application": {
+          "heading": {
+            "rawString": "Εφαρμογή",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Γράψτε πρώτα τον τελεστή και μετά τα ορίσματά του χωρισμένα με κενά. Μπορούν να χρησιμοποιηθούν παρενθέσεις για τη δημιουργία υπο-κλήσεων ως ορισμάτων, όπως φαίνεται στο Grouping. Η παροχή περισσότερων ορισμάτων από όσα δέχεται ο τελεστής αποτελεί σφάλμα, εκτός εάν το αποτέλεσμα του τελεστή καλείται από μόνο του, οπότε τα επιπλέον ορίσματα εφαρμόζονται αριστερά-συζυγώς.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "Ομαδοποίηση",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Τυλίξτε μια υπο-έκφραση σε παρενθέσεις για να χρησιμοποιήσετε το αποτέλεσμά της ως όρισμα.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Τιμές",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Μια τιμή είναι το απλούστερο δυνατό όρισμα: ένας αριθμός, μια συμβολοσειρά σε εισαγωγικά, true, false ή null (οποιαδήποτε κεφαλαιοποίηση), μια λίστα [ ... ] ή ένα αντικείμενο {NBT} {NBT#1}.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ένας απλός αριθμός είναι Integer όταν χωράει από -2147483648 έως 2147483647, Long όταν χωράει στην περιοχή long, και Double πέρα από αυτό· οποιοδήποτε κλάσμα είναι Double, και τα .5, 3. και 1e3 γίνονται δεκτά ως Doubles (γράφονται πίσω ως 0.5, 3.0 και 1000.0)· τα 5l ή 5L εξαναγκάζουν σε Long και τα 3d ή 3D σε Double· τα μηδενικά στην αρχή διαβάζονται ως ο αριθμός (το 03 είναι 3)· τα 3f και 1_0 δεν είναι αριθμοί",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "κάθε στυλ εισαγωγικών αποκωδικοποιεί τα \\n \\r \\t \\b \\f \\\\ \\/ και τα δικά του εισαγωγικά, και απορρίπτει κάθε άλλη διαφυγή, συμπεριλαμβανομένων των \\\" μέσα σε απλά εισαγωγικά και \\' μέσα σε διπλά εισαγωγικά· μέσα σε τριπλά εισαγωγικά ένα σκέτο \" είναι κυριολεκτικό εισαγωγικό οπουδήποτε, ακόμη και ως πρώτος ή τελευταίος χαρακτήρας, και το \\\" γίνεται δεκτό μόνο όταν ακολουθούν άλλα δύο εισαγωγικά, το οποίο γράφει ένα κυριολεκτικό τριπλό εισαγωγικό· οποιοδήποτε άλλο διαφεύγων εισαγωγικό απορρίπτεται εκεί· το -- μέσα σε μια συμβολοσειρά δεν είναι σχόλιο",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "λίστα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "μεγάλης διάρκειας",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "διπλής ακρίβειας",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "λίστα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Αντικείμενο {NBT} ως όρισμα",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "συμβολοσειρά με μονά εισαγωγικά και χαρακτήρα διαφυγής",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "συμβολοσειρά με τριπλά εισαγωγικά",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Τιμές εντός του Minecraft",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Blocks, items, fluids and entities are written as a constructor call: the type name, a quoted id, then an optional integer size for items and blocks, an optional integer amount for fluids, and an optional tag or properties object; the size or amount may be left out when a tag or properties object is given, as in Block(\"{minecraft_oak_log}\", {NBT#1}). The type name is case-insensitive, the id must be quoted, and no extra arguments are accepted. A symbol such as + is only usable while exactly one operator claims it. Entity takes only its id and tag: it has no size. Ingredients(items, fluids?, energies?) takes a list of items, optional lists of fluids, and optional energies written as longs; Recipe(input, output) takes two Ingredients values.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "μια αναφορά της οποίας το όνομα απαιτεί εισαγωγικά",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "constructor σε θέση ορίσματος",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "με ένα αντικείμενο tag",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "fluid με ποσότητα",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Ονόματα τελεστών",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "An operator is written by any of its names: a nickname such as add, its official name, its display name, its symbol or its interaction name, as long as that name belongs to only one operator. A shared symbol such as + is therefore rejected rather than guessed. apply, pipe and flip are ordinary operators written the same way, and flipped operators have a shorthand, flip&lt;Nickname&gt;, to obtain the flipped form; the nickname must keep its capitalisation, so {flipAdd} works and flipadd does not.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "implicit flip: flip + το nickname του τελεστή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "δημιουργία περιστροφής βάσει των ψηφίων της: το {rotate_21} είναι το {rotate_2_1}",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "εφαρμογή",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "σωλήνωση",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "αντιστροφή",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Αναγνώστες",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Μια κλήση αναγνώστη προσδιορίζει έναν αναγνώστη, ένα προαιρετικό αναγνωριστικό εξαρτήματος, μια πτυχή, προαιρετικές ρυθμίσεις πτυχής και ένα προαιρετικό προσομοιωμένο αποτέλεσμα. Τα ονόματα των αναγνωστών δεν διακρίνουν πεζά-κεφαλαία και η πτυχή μπορεί να γραφτεί ως το κλειδί enum της ή ως το όνομα εμφάνισής της. Ένα αναγνωριστικό εξαρτήματος είναι ένας μη αρνητικός ακέραιος αριθμός και μπορεί επίσης να γραφτεί ως συμβολοσειρά σε εισαγωγικά, όπως {InventoryReader}(\"0\").{slotItem}. Το προσομοιωμένο αποτέλεσμα είναι η τιμή στην προσω A memory cache που το Materialize μπορεί να ενσωματώσει στην κάρτα.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "μορφή με τελεία· το () είναι το ίδιο με την παράλειψη του αναγνωριστικού εξαρτήματος, και ένα αναγνωριστικό εξαρτήματος μπορεί να είναι συμβολοσειρά σε εισαγωγικά",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "το σύντομο όνομα του αναγνώστη με το επίθημα Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "μορφή με τελεία, αναγνωριστικό εξαρτήματος 0",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "σύντομο όνομα και όνομα εμφάνισης πτυχής",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "γενική μορφή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "μορφή readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Αναγνώστης αποθέματος",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Πτυχή αντικειμένου υποδοχής",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Μια lambda γράφεται param =&gt; expression· οι παλαιότερες γραφές param -&gt; expression και \\{param.expression} γίνονται επίσης αποδεκτές, αλλά η έξοδος χρησιμοποιεί πάντα τη μορφή βέλους. Το σώμα ακολουθεί την εφαρμογή κενού διαστήματος του Code Line, και μπορούν να γραφτούν πολλές παράμετροι (x, y) =&gt; expression. Μια παράμετρος μπορεί να φέρει τύπο, όπως στο (x: integer) =&gt; expression, και το () =&gt; expression δημιουργεί μια lambda χωρίς παραμέτρους. Μια lambda παραμένει lambda: εκτυπώνεται ξανά σε μορφή βέλους αντί να ξαναγραφτεί σε κλήσεις pipe ή apply. Οι ένθετες lambdas παραμένουν εντός γραμμής και μια παράμετρος διατηρεί το όνομά της. Μια τιμή συνάρτησης καλείται με τελεστή apply, και όχι γράφοντας f x.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "μορφή βέλους",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ψευδώνυμο, εκτυπώνεται ως =&gt;",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "παράμετροι με τύπο",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "χωρίς παραμέτρους",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ένα όρισμα λάμδα περικλείεται σε παρενθέσεις",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "η ένθετη λάμδα παραμένει στην ίδια γραμμή",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Επεξεργασία αναγνωστών σε υλική μορφή",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Το Materialize(expression) τοποθετεί έναν υλοποιητή γύρω από την έκφραση. Τα πάντα στο εσωτερικό είναι στατικά από προεπιλογή, οπότε οι αναγνώστες διαβάζονται και ενσωματώνονται στην κάρτα. Το Dynamic(expression) καθιστά μια έκφραση παράμετρο του υλοποιημένου τελεστή, ενώ το Static(expression) διατηρεί μια έκφραση σταθερή, ακυρώνοντας ένα Dynamic γύρω της. Ο περιέκτης γράφεται με τον ίδιο τρόπο όπως στο <code>Condensed</code>· μια έκφραση <code>Code Line</code> εντός των αγκυλών διατηρεί τη γραμμή ως <code>Code Line</code>, ενώ μια κλήση εντός παρενθέσεων την καθιστά <code>Condensed</code>, οπότε το Materialize({numberAdd#1} 1 2) είναι <code>Code Line</code> και το Materialize({numberAdd#2}(1, 2)) είναι <code>Condensed</code>.",
+            "tokens": {
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "τα πάντα στο εσωτερικό είναι στατικά εκτός αν περικλείονται σε Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "κάνει μια έκφραση παράμετρο του υλοποιημένου τελεστή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ακυρώνει ένα Dynamic γύρω από μια έκφραση, διατηρώντας την σταθερή",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "εφαρμογή της υλοποιημένης λάμδα σε μια τιμή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "χρήση της υλοποιημένης λάμδα ως ορίσματος",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ο αναγνώστης είναι ενσωματωμένος στην κάρτα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το Static ακυρώνει το Dynamic, διατηρώντας τα πάντα μέσα στην κάρτα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το Dynamic προσθέτει μια παράμετρο που δεν περιέχει αναγνώστη",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Αναγνώστης αποθήκης",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Άποψη πλήθους αποθήκης",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "4": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Δηλώσεις",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ξεχωρίστε τις δηλώσεις με Ελληνικό ερωτηματικό ή ελληνικό άνω τελεία (;)· η τελευταία δήλωση είναι το αποτέλεσμα του προγράμματος.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Αναφορές",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Μέσα σε μια είσοδο πολλαπλών δηλώσεων, το @&lt;statement number&gt; αναφέρεται στο αναγνωριστικό μεταβλητής της τελευταίας κάρτας μιας προηγούμενης δήλωσης, όπου οι δηλώσεις αριθμούνται από το 0, και το @calculation αναφέρεται στην τελευταία κάρτα της τελικής δήλωσης, την οποία μόνο μια προηγούμενη δήλωση μπορεί να χρησιμοποιήσει· η ίδια η τελική δήλωση δεν μπορεί να αναφερθεί στην τελευταία της κάρτα. Στην έξοδο, το προεπιλεγμένο αριθμητικό στυλ αναφοράς εκτυπώνει αυτό το αναγνωριστικό κάρτας, το οποίο είναι ένα απλό κυριολεκτικό όταν το κείμενο διαβάζεται ξανά· χρησιμοποιήστε το @n όταν η έξοδος πρέπει να αναλύθει εκ νέου ως αναφορά. Το #&lt;statement number&gt; είναι η αναφορά τιμής: αντιστοιχεί στην τιμή της τελευταίας κάρτας αυτής της δήλωσης στο tick που προβάλλεται.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "τα @0 και @1 είναι οι δύο προηγούμενες δηλώσεις",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το #0 είναι η τιμή της κάρτας της πρώτης δήλωσης",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Οθόνη και Κάρτα",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Δύο αναγνωριστικά που λειτουργούν μόνο όταν η έξοδος είναι <code>{SNBT}</code>. Το Display(expression) λέει \"βάλε αυτό σε ένα πλαίσιο οθόνης\"· το Card(paste) ή Cards(paste) \"ξετυλίγει\" κάτι που επικόλλησες, εξάγωνες τις κάρτες στα μέρη αντί να ερμηνεύει τα ίδια τα μέρη.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Το Card πρέπει να στέκεται μόνο του ως ολόκληρη γραμμή, ως τιμή ενός ορισμού ή απευθείας μέσα στο Materialize; θανατωμένο μέσα σε μια κλήση ή τοποθετημένο σε λίστα απορρίπτεται. Τα Card, Cards και τα ονόματα περι bλήματος Materialize, Dynamic, Static και Display δεν κάνουν διάκριση πεζών-κεφαλαίων. Το Display γίνεται δεκτό οπουδήποτε: θαμμένο μέσα σε μια κλήση δεν εκπέμπει πλαίσιο και αντιπροσωπεύει την έκφρασή του, ακριβώς σαν να μην υπήρχε το περίβλημα.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Το Display εκπέμπει πρώτα το πλαίσιο, όπου βρίσκεται το αναγνωριστικό, και μετά τις κάρτες που χρειάζεται η έκφραση.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Το Materialize και το Display εμφuτεύονται με οποιαδήποτε σειρά και σημαίνουν το ίδιο πράγμα: την υλοποιημένη κάρτα σε ένα πλαίσιο οθόνης. Αυτό ισχύει μόνο για τιμές που μπορεί να ψήσει η έξοδος· ένας αναγνώστης χωρίς προσωρινά αποθηκευμένη τιμή παραμένει αναγνώστης, επομένως το Materialize και το Display δεν συνδυάζονται σε έναν υλοποιητή για αυτόν.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "πρώτα το πλαίσιο οθόνης, μετά τις κάρτες που χρειάζεται η έκφραση",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Το Cards γίνεται δεκτό ως ψευδώνυμο· η έξοδος είναι οι κάρτες που ξετυλίγει, ποτέ ένα περίβλημα Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Σχόλια",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ένα trailing σχόλιο ανήκει στην έκφραση που ακολουθεί, οπότε μετακίνησέ το στη δική του γραμμή για να το συνδέσεις με ένα προηγούμενο ορίσμα. Με ενεργοποιημένη τη Διατήρηση σχολίων, τα σχόλια ορισμάτων εκπέμπονται στην Αναπτυγμένη έξοδο ως -- [argument N] ακριβώς πριν από το σχόλιο.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το σχόλιο ανήκει στο 3",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το σχόλιο ανήκει στο 2",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "Συμπυκνωμένο",
+          "tokens": {},
+          "method": "machine"
+        },
+        "calls": {
+          "heading": {
+            "rawString": "Κλήσεις",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Γράψε το όνομα του τελεστή ακολουθούμενο από τα ορίσματά του σε παρενθέσεις, χωρισμένα με κόμμα.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{operatorName}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "operatorName": "operatorName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "Εμφύτευση",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Οι κλήσεις εμφυτεύονται απευθείας· δεν χρειάζονται επιπλέον χαρακτήρες ομαδοποίησης.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>outer</required>(<required>inner</required>(x), y)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Τιμές",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ισχύουν οι ίδιες τιμές με τις άλλες μορφές κειμένου στο <code>Condensed</code>: αριθμοί, κείμενα σε εισαγωγικά, true, false και null σε οποιαδήποτε κεφαλαιοποίηση, λίστες [ ... ] και αντικείμενα {NBT} {NBT#1}.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ένας απλός αριθμός είναι Integer όταν χωράει από -2147483648 έως 2147483647, Long όταν χωράει στο εύρος long, και Double πέρα από αυτό· οποιοδήποτε κλάσμα είναι Double, και τα .5, 3. και 1e3 γίνονται δεκτά ως Double (γράφονται πίσω ως 0.5, 3.0 και 1000.0)· το 5l ή 5L εξαναγκάζει σε Long και το 3d ή 3D εξαναγκάζει σε Double· τα μηδενικά στην αρχή διαβάζονται ως ο αριθμός (το 03 είναι 3)· το 3f και το 1_0 δεν είναι αριθμοί",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "κάθε στυλ εισαγωγικών αποκωδικοποιεί τα \\n \\r \\t \\b \\f \\\\ \\/ και τα δικά του εισαγωγικά, και απορρίπτει κάθε άλλη διαφυγή, συμπεριλαμβανομένων των \\\" μέσα σε μονά εισαγωγικά και \\' μέσα σε διπλά εισαγωγικά· τα τριπλά εισαγωγικά χρησιμοποιούν το \\\" ως εισαγωγικό τους",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "λίστα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "αντικείμενο {NBT}· τα κλειδιά είναι σε εισαγωγικά και οι τιμές εμφυτεύονται",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "doubles",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "booleans",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lists",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT} object",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Τιμές εντός παιχνιδιού",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Blocks, items, fluids and entities are written as a constructor call: the type name, a quoted id, then an optional integer size for items and blocks, an optional integer amount for fluids, and an optional tag or properties object; the size or amount may be left out when a tag or properties object is given, as in Block(\"{minecraft_oak_log}\", {NBT#1}). The type name is case-insensitive, the id must be quoted, and no extra arguments are accepted. Operator looks up an operator value by any name that is unique to one operator, symbol included. Entity takes only its id and tag: it has no size. Ingredients(items, fluids?, energies?) takes a list of items, optional lists of fluids, and optional energies written as longs; Recipe(input, output) takes two Ingredients values.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nickname, official name, display name and symbol all work, as long as the name is unique",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "constructor as a call argument",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Operator names",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "An operator is written by any of its names: a nickname such as add, its official name, its display name, its symbol or its interaction name, followed by its arguments in parentheses; a name shared by several operators is ambiguous and is not accepted. flip&lt;Nickname&gt; gives the flipped form, and the nickname keeps its capitalisation, so {flipAdd} works and flipadd does not.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generate a rotate by its digits: r21 is {rotate_2_1}",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "flip",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Readers",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "the reader's short name with a Reader suffix",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "αναγνωριστικό τμήματος 0, ρυθμίσεις όψης",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "σύντομο όνομα και εμφανιζόμενο όνομα όψης",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "γενική μορφή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "μορφή readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Αναγνώστης αποθήκευσης",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Όψη Slot Item",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Μια lambda γράφεται ως param =&gt; expression· οι παλαιότερες γραφές param -&gt; expression και \\{param.expression} είναι επίσης αποδεκτές, αλλά η έξοδος χρησιμοποιεί πάντα τη μορφή με βέλος. Μπορούν να γραφούν πολλές παράμετροι (x, y) =&gt; expression, μια παράμετρος μπορεί να φέρει τύπο όπως (x: integer) ή (x: List&lt;integer&gt;), και η ( ) =&gt; expression δημιουργεί μια lambda χωρίς παραμέτρους. Μια lambda πλέον μετατρέπεται αμφίδρομα ως lambda: δεν εκτυπώνεται πλέον ως κλήσεις pipe ή apply. Οι ένθετες lambdas παραμένουν εντός γραμμής, τα ονόματα παραμέτρων διατηρούνται και μια παράμετρος εκτυπώνεται από τη lambda που τη δεσμεύει. Μια τιμή συνάρτησης καλείται με τελεστή apply, όχι γράφοντας f(x).",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Με τα βήματα επέκτασης Lambda ενεργοποιημένα, ένας ορισμός που περιέχει μια lambda εκτυπώνεται ως επαναλαμβανόμενοι ορισμοί του ίδιου ονόματος, από τη δεδομένη lambda έως την ελεύθερη από δείκτες μορφή.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "μορφή βέλους ως όρισμα κλήσης",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "τυποποιημένη παράμετρος",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "χωρίς παραμέτρους",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "η ένθετη lambda παραμένει εντός γραμμής",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Υλοποίηση αναγνωστών",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Το Materialize(expression) τοποθετεί έναν υλοποιητή γύρω από την έκφραση. Τα πάντα στο εσωτερικό είναι στατικά από προεπιλογή, οπότε οι αναγνώστες διαβάζονται και ενσωματώνονται στην κάρτα. Το Dynamic(expression) καθιστά μια έκφραση παράμετρο του υλοποιημένου τελεστή αντί αυτού, και το Static(expression) διατηρεί μια έκφραση σταθερή, ακυρώνοντας ένα Dynamic γύρω της. Οι παράμετροι ονομάζονται σύμφωνα με την έκφραση μέσα στο Dynamic(...) και ακολουθούν τη σειρά με την οποία εμφανίζονται για πρώτη φορά αυτές οι εκφράσεις· μια πανομοιότυπη έκφραση που χρησιμοποιείται περισσότερες από μία φορές μοιράζεται μία παράμετρο, και μια έκφραση χωρίς χρήσιμο όνομα γίνεται arg0, arg1, και ούτω καθεξής. Ένα Materialize μέσα σε άλλο Materialize καταναλώνεται από το εσωτερικό, το οποίο το αφήνει στατικό για το εξωτερικό.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "τα πάντα στο εσωτερικό είναι στατικά εκτός αν είναι τυλιγμένα σε Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "κάνει μια έκφραση παράμετρο του υλοποιημένου τελεστή",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ακυρώνει ένα Dynamic γύρω από μια έκφραση, διατηρώντας την σταθερή",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ο αναγνώστης γίνεται η παράμετρος, το 2 ενσωματώνεται στην κάρτα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το Static ακυρώνει το Dynamic, διατηρώντας τον αναγνώστη μέσα στην κάρτα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "το Dynamic προσθέτει μια παράμετρο που δεν έχει αναγνώστη μέσα της",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Αναγνώστης αποθέματος",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Όψη πλήθους αποθέματος",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "πρόσθεση / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Δηλώσεις",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Χωρίστε τις δηλώσεις με ερωτηματικό.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Αναφορές",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Μέσα σε μια είσοδο πολλαπλών δηλώσεων, το @&lt;statement number&gt; αναφέρεται στο {ID} μεταβλητής της τελευταίας κάρτας μιας προηγούμενης δήλωσης, όπου οι δηλώσεις ξεκινούν από το 0, και το @calculation αναφέρεται στην τελευταία κάρτα της τελικής δήλωσης, την οποία μόνο μια προηγούμενη δήλωση μπορεί να χρησιμοποιήσει· η ίδια η τελική δήλωση δεν μπορεί να αναφερθεί στην τελευταία της κάρτα. Στην έξοδο, το προεπιλεγμένο στυλ αριθμητικής αναφοράς εκτυπώνει αυτό το id κάρτας, το οποίο είναι ένα απλό literal όταν το κείμενο διαβάζεται ξανά· χρησιμοποιήστε το @n όταν η έξοδος πρέπει να ξαναγίνει parse ως αναφορά. Το #&lt;statement number&gt; είναι η αναφορά τιμής: αντιπροσωπεύει την τιμή της τελευταίας κάρτας αυτής της δήλωσης στο tick που προβάλλεται.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Το @0 είναι η κάρτα της πρώτης δήλωσης",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Το #0 είναι η τιμή της κάρτας της πρώτης δήλωσης",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Οθόνη και Κάρτα",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Δύο αναγνωριστικά που κάνουν κάτι μόνο όταν η έξοδος είναι <code>{SNBT}</code>. Η Display(expression) λέει \"βάλε αυτό σε ένα πάνελ οθόνης\"· η Card(paste) ή Cards(paste) \"ξετυλίγει\" κάτι που επικόλλησατε, εξάγοντας τις κάρτες στα μέρη αντί να ερμηνεύει τα ίδια τα μέρη.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Η κάρτα πρέπει να στέκεται μόνη της ως ολόκληρη γραμμή, ως η τιμή ενός ορισμού, ή απευθείας μέσα στο Materialize· κρυμμένη μέσα σε μια κλήση ή τοποθετημένη σε μια λίστα απορρίπτεται. Τα Card, Cards και τα ονόματα περιτυλίγματος Materialize, Dynamic, Static και Display δεν διακρίνουν πεζά-κεφαλαία. Το Display γίνεται δεκτό οπουδήποτε: κρυμμένο μέσα σε μια κλήση δεν εκπέμπει κανένα πάνελ και αντιπροσωπεύει την έκφρασή του, ακριβώς σαν να μην υπήρχε το περιτύλιγμα.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Το Display εκπέμπει πρώτα το πάνελ, όπου βρίσκεται το αναγνωριστικό, και μετά τις κάρτες που χρειάζεται η έκφραση.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Τα Materialize και Display φωλιάζουν με οποιαδήποτε σειρά και σημαίνουν το ίδιο πράγμα: την υλοποιημένη κάρτα σε ένα πάνελ οθόνης. Αυτό ισχύει μόνο για τιμές που μπορεί να ψήσει η έξοδος· ένας αναγνώστης χωρίς αποθηκευμένη τιμή παραμένει αναγνώστης, οπότε τα Materialize και Display δεν συνδυάζονται σε υλοποιητή για αυτόν.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "πρώτα το πάνελ οθόνης, μετά τις κάρτες που χρειάζεται η έκφραση",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Το Cards γίνεται δεκτό ως ψευδώνυμο· η έξοδος είναι οι κάρτες που ξετυλίγει, ποτέ ένα περιτύλιγμα Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Σχόλια",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ένα trailing σχόλιο εκτείνεται μέχρι το τέλος της γραμμής.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "Αυτό που επικολλάτε",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Επικολλήστε αυτό που σας δίνει το παιχνίδι: {keybind_F3_I}, την έξοδο συνομιλίας του <code>data get</code>, ή μια γραμμή <code>/give</code> που σας έδωσε αυτό το εργαλείο. Η έξοδος είναι η λίστα <code>/give</code> που το αναδημιουργεί, και κάνοντας κλικ σε ένα παράδειγμα το εκτελεί και αλλάζει την έξοδο σε <code>{SNBT}</code>.",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Το {keybind_F3_I} σε ένα μπλοκ δίνει μια γραμμή <code>/setblock</code>· σε μια οντότητα δίνει μια ένωση (compound) με <code>Pos</code>, <code>{UUID}</code> και <code>Item</code>.",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Το <code>data get</code> δίνει το εσωτερικό όνομα του μπλοκ, έπειτα τα δεδομένα του: id, συντεταγμένες και κενές θέσεις (slot holes). Οι μορφοποιημένες γραμμές δεδομένων μπλοκ και οντότητας γίνονται δεκτές, όπως και μια γραμμή περιεχομένων της οποίας το ωφέλιμο φορτίο είναι μια ένωση (Το στήθος έχει τα ακόλουθα περιεχόμενα: {NBT#1})· ένα ωφέλιμο φορτίο λίστας σε αγκύλες και η ακατέργαστη εντολή /data get … δεν γίνονται δεκτά.",
+              "tokens": {
+                "NBT#1": "{…}"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Ένα ανεξάρτητο αντικείμενο {NBT#1} εντοπίζεται πάντα ως {SNBT}, επομένως μια σκέτη τιμή {NBT#2} δεν μπορεί να εισαχθεί ως έκφραση Expanded, Code Line ή Condensed.",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "Φάκελοι",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Το περιτύλιγμα γύρω από το {NBT} λέει τι είναι, και το id αντικειμένου λέει τι είναι το ωφέλιμο φορτίο.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[state]</optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{keybind_F3_I} σε ένα μπλοκ",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> targets <required>item-id</required><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Αυτό που εκπέμπει αυτό το εργαλείο, και τι δίνει το {keybind_F3_I} σε ένα αντικείμενο",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Μια σκέτη ένωση, ταυτοποιημένη από το δικό της <code>Pos</code> / <code>{UUID}</code> / <code>Item</code>· μια σκέτη ένωση κάρτας σαρώται για κάρτες, οπότε δεν χρειάζεται γραμμή /give, αλλά κάθε κάρτα χρειάζεται ακόμα το <code>_id</code> της και ένα αναγνωρισμένο <code>_type</code>.",
+                "tokens": {
+                  "UUID": "UUID"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server has the following block data: </optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Παράδειγμα εξόδου <code>data get</code>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "Η έξοδος του <code>/give</code>",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Κάθε κάρτα, καθώς και τα εξartήματα που χρειάζονται οι αναγνώστες της, εξάγονται ως εντολές <code>/give</code>. Τα id των καρτών ξεκινούν από το <code>Initial variable {ID}</code>· το <code>Output shape</code> μπορεί εναλλακτικά να πακέταρε τις κάρτες σε αποθήκες.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Το <code>Duplicate conflicts</code> καθορίζει τι συμβαίνει όταν δύο επικολθήσεις ορίζουν την ίδια μεταβλητή διαφορετικά: σφάλμα, ή διατήρηση της πρώτης με προειδοποίηση.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Το <code>Missing parts</code> καθορίζει τι συμβαίνει όταν μια κάρτα διαβάζει ένα εξάρτημα που δεν περιέχεται στην επικόλληση.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Τα εξαρτήματα διεπαφής δεν εκπέμπονται ποτέ· οι κάρτες που περιέχουν εξάγονται μόνες τους. Ένα εξάρτημα που επικολλάται δύο φορές μετριέται μία.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Μια αναφορά (@name ή @&lt;statement&gt;) εξάγεται ως μια συνηθισμένη κάρτα που περιέχει το id της αναφερόμενης κάρτας ως τιμή της. Το id είναι αριθμός και όχι ζωντανός σύνδεσμος, οπότε η αντιγραφή υπολογίζει με αυτόν τον αριθμό και όχι με την άλλη κάρτα.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Τα id καρτών και εξαρτημάτων αναριθμούνται από το <code>Initial variable {ID}</code> εκτός εάν το <code>Variable IDs</code> είναι ρυθμισμένο να διατηρεί τα επικολλημένα id, οπότε η επικολλημένη κάρτα και το εξάρτημα κρατούν τα id από την επικόλληση. Ένας αναγνώστης που γράφετε λαμβάνει πάντα id εξαρτήματος.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "Ένα εξάρτημα που διατηρεί το απόθεμά του όταν τοποθετείται εξάγεται ως μία γραμμή μαζί με τις κάρτες στο εσωτερικό· ένα επικολλημένο πάνελ, αναγνώστης, εγγραφέας, εξαγωγέας ή εισαγωγέας είναι πάντα μία γραμμή, ποτέ σκέτο εξάρτημα ακολουθούμενο από ασύνδετες κάρτες. Κάρτες που δεν κρατάει κανένα εκπεμπόμενο εξάρτημα, όπως οι κάρτες μέσα σε ένα εξάρτημα διεπαφής, εξάγονται μόνες τους, επειδή μια έκφραση χρειάζεται μία κάρτα ανά βήμα και η κατάσταση <code>inventory</code> ενός πάνελ έχει μία θέση. Με το <code>Output shape = Variable stores</code>, αυτές οι ασύνδετες κάρτες συσκευάζονται σε αποθήκες.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "μία εντολή ανά κάρτα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "μια αποθήκη χωράει έως 45 κάρτες (9x5)· η τελευταία αποθήκη κρατάει τα υπόλοιπα",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ένα πάνελ, με τα πεδία κατάστασης που διαβάζει το παιχνίδι και τις κάρτες που περιείχε",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "το εξάρτημα που διαβάζει η κάρτα όψης του, με τις ρυθμίσεις της όψης",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ένας εγγραφέας, εξαγωγέας ή εισαγωγέας, με τις κάρτες που περιείχε",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> και υλοποίηση (materialize)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Επιλέξτε μία γραμμή για αντιγραφή-επικόλληση ή μορφοποιήστε το {NBT} για ανάγνωση με μια ματιά· το <code>Indentation</code> ορίζει το μέγεθος της εσοχής. Η υλοποίηση (materialize) ενσωματώνει τιμές αναγνωστών στις κάρτες, οπότε η κάρτα ενός αναγνώστη φέρει την αποθηκευμένη τιμή της αντί για την όψη που διάβασε. Μια έκφραση που μπορεί να υπολογιστεί συμπτύσσεται στο αποτέλεσμά της και οι κάρτες που υπήρχαν μόνο για τη δημιουργία της απορρίπτονται.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Μια υλοποιημένη κάρτα χρειάζεται την αποθηκευμένη τιμή της: δώστε στον αναγνώστη ένα προσομοιωμένο αποτέλεσμα στην έκφραση. Μια κάρτα που δεν έχει διατηρεί την εφαρμογή της και το δηλώνει, και το Display(Materialize(reader)) με ενεργοποιημένο το Materialize εξακολουθεί να εκπέμπει τις κάρτες αναγνώστη και όψης αντί για έναν υλοποιητή. Χωρίς μια παράμετρο Dynamic, ο υλοποιητής συμπτύσσεται στην ίδια την τιμή: το Materialize(add(1, 2)) εκπέμπεται ως η κάρτα ακεραίου 3. Με μια παράμετρο Dynamic διατηρείται ολόκληρη η αλυσίδα, επειδή το αποτέλεσμα εξαρτάται από μια τιμή που παρέχει ο αναγνώστης.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Ένα κείμενο Block γίνεται ετικέτα blockstate ({NBT#1})· το Properties εμφανίζεται μόνο όταν παρέχονται καταστάσεις blocks και το μέγεθος δεν έχει νόημα εντός του παιχνιδιού. Ένα κείμενο Entity γίνεται μια συμβολοσειρά {UUID#1} στην κάρτα του και η έξοδος ξεκινά με μια γραμμή /summon εκτός εάν η είσοδος διέθετε ήδη {UUID#2} ή {NBT} {UUID#3}. Η ρύθμιση σπόρου {UUID#4} Entity κάνει τα παραγόμενα {UUID#5} επαναλαμβανόμενα.",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "NBT": "NBT",
+                "UUID#3": "UUID",
+                "UUID#4": "UUID",
+                "UUID#5": "UUID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Η παράλειψη των αναγνωστών είναι ο σκοπός του Materialize· ένας εγγραφέας ή εξαγωγέας έχει παρενέργειες και διατηρείται ανεξάρτητα.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Το {SNBT} δεν διαθέτει κάρτα lambda, οπότε ένα lambda μετατρέπεται στην αλυσίδα τελεστών που το υπολογίζει πριν γραφτεί οποιαδήποτε κάρτα. Μια παράμετρος γίνεται το όρισμα που τροφοδοτείται σε αυτή την αλυσίδα, και ένα εμφωλευμένο lambda μετατρέπεται μέσα στο περιβάλλον του. Η έξοδος είναι οι συνηθισμένες κάρτες, ποτέ μια μονή κάρτα lambda ή παραμέτρου. Μια επώνυμη αναφορά (@name) επιλύεται στην κάρτα του ορισμού που κατονομάζει· μια αναφορά σε όνομα που δεν αποτελεί μέρος της εισόδου σταματά την έξοδο με σφάλμα αντί να μαντέψει μια κάρτα. Οι αριθμητικές αναφορές (@5) διατηρούν τη σημασία του id κάρτας 5.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lambda, Param και μια μη επιλυμένη Variable δεν μπορούν να εμφανιστούν σε {SNBT}. Η μετατροπή αναφέρει κάθε εμπόδιο που βρίσκει και δεν γράφει τίποτα μέχρι να διορθωθούν.",
+              "tokens": {
+                "SNBT": "SNBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display και Card",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Αυτά γράφονται σε μορφή έκφρασης (<code>Expanded</code>, <code>Code Line</code> ή <code>Condensed</code>) και λειτουργούν μόνο όταν η έξοδος είναι <code>{SNBT#1}</code>. Έτσι δηλώνετε \"τοποθέτησε αυτό το πρόγραμμα σε ένα πάνελ προβολής\" ή \"ξετύλιξε αυτή την επικόλληση σε κάρτες\"· είναι το μόνο μέρος της εξόδου <code>{SNBT#2}</code> που δεν προέρχεται από επικόλληση.",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Το Display δίνει πρώτα το πάνελ και μετά τις κάρτες που χρειάζεται η έκφραση· οι κάρτες δεν μπορούν να μπουν μέσα σε αυτό, επειδή το <code>inventory</code> ενός πάνελ έχει μία θέση και το παιχνίδι απορρίπτει ό,τι δεν χωράει.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Το Card ξετυλίγει μια επικόλληση στις κάρτες που περιέχει και τίποτε άλλο· δέχεται ένα πάνελ, εγγραφέα, εξαγωγέα, εισαγωγέα ή αποθήκη, ή μια σκέτη κάρτα /give … {integrateddynamics_variable}{NBT#1} από την επικόλληση, αλλά όχι έναν αναγνώστη, ο οποίος δεν περιέχει κάρτα.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Το Card πρέπει να στέκεται μόνο του: ολόκληρη γραμμή, τιμή ορισμού, ή απευθείας μέσα στο Materialize· αν βρίσκεται βαθιά μέσα σε μια κλήση ή τοποθετηθεί σε λίστα απορρίπτεται, επειδή δεν υπάρχει ενιαίο πάνελ για να τοποθετηθεί το υπόλοιπο. Τα Card, Cards και τα ονόματα περιτυλίγματος Materialize, Dynamic, Static και Display δεν διακρίνονται πεζών-κεφαλαίων. Το Display γίνεται δεκτό οπουδήποτε: αν είναι βαθιά μέσα σε μια κλήση, δεν εκπέμπει πάνελ και αντιπροσωπεύει την έκφρασή του, οπότε εξέρχονται μόνο οι κάρτες αυτής της έκφρασης.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "πρώτα το πάνελ προβολής και μετά τις κάρτες που χρειάζεται η έκφραση",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Το Cards γίνεται δεκτό ως ψευδώνυμο· η έξοδος είναι οι κάρτες που ξετυλίγει, ποτέ περιτύλιγμα Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "Το όριο των 256 χαρακτήρων",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Το 256 είναι το όριο του παραθύρου συνομιλίας του πελάτη, επομένως μια μεγαλύτερη εντολή δεν μπορεί να πληκτρολογηθεί εκεί παρόλο που είναι έγκυρη. Οποιαδήποτε εντολή το υπερβαίνει επισημαίνεται εντός γραμμής με το μήκος της και μια υπενθύμιση χρήσης μπλοκ εντολών, το οποίο δέχεται έως 32.767 χαρακτήρες· ο δείκτης αφαιρείται ξανά όταν η επικόλληση διαβαστεί πίσω.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "Οπτικά",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "Ανάγνωση της οπτικής εξόδου",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Κάθε βήμα είναι μια κάρτα εντός του παιχνιδιού που τοποθετείτε.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Κάθε κάρτα διαθέτει μια αναδυόμενη συμβουλή που δείχνει τον τύπο και την υπογραφή της.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Η ονομασία των καρτών στο παιχνίδι απαιτεί μια ετικετέζα· σκεφτείτε τις ως ονόματα μεταβλητών σε μια άλλη γλώσσα.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Μια κόκκινη επικάλυψη X σε έναν πίνακα εμφάνισης δείχνει την εσφαλμένη είσοδο. Μπορείτε να τοποθετήσετε τον δείκτη πάνω από το κόκκινο X για να δείτε ποιο είναι το σφάλμα.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Ο αριστερός πίνακας εμφάνισης είναι αυτός που εμφανίζεται στο παιχνίδι, ο δεξιός πίνακας εμφάνισης χρησιμοποιεί πρόσθετη λογική σε αυτό το έργο για να κλίνει περισσότερο προς την εμφάνιση αυτού που αναμένεται πραγματικά.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "Μια αναφορά (@name ή @&lt;statement&gt;) εμφανίζεται ως συνήθης κάρτα τιμής που περιέχει το αναφερόμενο αναγνωριστικό κάρτας, και όχι ως σύνδεσμος προς την άλλη κάρτα.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "6": {
+              "rawString": "Ένα βήμα υλοποίησης δείχνει τη λάμδα που κατασκευάζεται: η κάρτα που υλοποιείτε κάθεται από πάνω, η υποδοχή μεταβλητής που γεμίζει η παράμετρος της λάμδα είναι στα αριστερά, και η προκύπτουσα κάρτα λάμδα είναι στα δεξιά. Κάθε δυνατή οπή που αφηρημενοποίησε παίρνει στη συνέχεια τη δική της κάρτα και ένα βήμα εφαρμογής που την τροφοδοτεί σε αυτή τη λάμδα.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "7": {
+              "rawString": "Ένα βήμα καθυστέρησης δείχνει την κάρτα εισόδου στην κορυφή, την κάρτα λίστας ιστορικού στη δεξιά υποδοχή, και την ίδια τη λίστα στον πίνακα εμφάνισης, με τον τρέχοντα παλμό δίπλα στον τίτλο και το διάστημα και τη χωρητικότητα κάτω από τις υποδοχές.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "Δοκιμάστε το",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Κάνοντας κλικ στο παράδειγμα, φορτώνεται και αλλάζει την έξοδο σε Οπτικά από μόνος του, οπότε οι κάρτες που παράγει εμφανίζονται αμέσως.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ένα μικρό πρόγραμμα <code>Code Line</code>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "Το αναγνωριστικό που δίνεται στην πρώτη κάρτα στην έξοδο",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "Βάζει όριο στο πόσα ένθετα γενικά επίπεδα &lt;...&gt; δείχνει μια υπογραφή πριν καταρρεύσει σε ένα γυμνό όνομα τύπου. Το -1 διατηρεί την πλήρη, απεριόριστη ανάλυση.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "Αποδίδει τις ετικέτες {typeID}# στις μεταβλητές τύπου (τη μορφή με ετικέτα a&lt;List&lt;b&gt;&gt;) αντί για απλό Any.",
+            "tokens": {
+              "typeID": "typeID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "Επιλέγει το γλυφικό βέλους-συνάρτησης: unicode ή {ASCII} -&gt;.",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "Εμφανίζει την υπογραφή κάθε ορισμού στη δική της γραμμή, ή ενσωματωμένη με τον ορισμό.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "Όταν οι υπογραφές είναι ενσωματωμένες, τοποθετεί την υπογραφή μετά τον ορισμό ή πριν από αυτόν.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο, και μόνο όταν οι γραμμές υπογραφής είναι Ενσωματωμένες.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "Ενώνει τις δηλώσεις που χωρίζονται με ;- σε μία γραμμή, ή τοποθετεί κάθε δήλωση στη δική της γραμμή χωρίς ερωτηματικά.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την έξοδο Code Line και Συνοπτική.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "Αποδίδει τις αναφορές καρτών ως αριθμητικά αναγνωριστικά μεταβλητών ή ως @refs.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την έξοδο Code Line και Συνοπτική.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "Για την Αναπτυγμένη έξοδο, αποδίδει τις αναφορές καρτών ως @name ή ως το επιλυμένο αριθμητικό αναγνωριστικό κάρτας του ορισμού. Η αναπτυγμένη είσοδος δέχεται αναφορές @name και @calculation, όχι αριθμητικές αναφορές @0.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "Κάνει κάθε πλαίσιο κειμένου είτε να αναδιπλώνεται απαλά είτε να κάνει κύλιση οριζόντια.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "Διατηρεί τα σχόλια εισόδου.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "Παρωχημένο: μια αυτόνομη δήλωση τελεστή δημιουργεί πάντα την κάρτα της τώρα, όπου κι αν βρίσκεται. Η παλιά ρύθμιση εξακολουθεί να αποκωδικοποιείται από παλιούς συνδέσμους αλλά δεν έχει καμία επίδραση.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "Αποδίδει τα ονόματα ορισμών σε μορφή Variable(\"name\") αντί για γυμνά ονόματα.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "Γράφει έναν μερικώς εφαρμοσμένο τελεστή ως ζάχαρη παραμέτρων inc x = ... αντί για τη μορφή χωρίς σημεία.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο, και μόνο στην αλυσίδα τελεστών χωρίς σημεία. Μια λάμδα που γράφτηκε ως λάμδα διατηρεί τη μορφή βέλους της ακόμα και όταν αυτό είναι ενεργοποιημένο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "Εκτυπώνει κάθε ορισμό που περιέχει μια λάμδα ως αλυσίδα επαναλαμβανόμενων ορισμών, από τη δεδομένη λάμδα μέχρι την τελική μορφή χωρίς σημεία.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "Πώς αντιμετωπίζεται ένα όνομα που επαναορίζεται με διαφορετικό ορισμό: ένα σοβαρό σφάλμα, ή ο πρώτος ορισμός διατηρείται και οι επόμενοι απορρίπτονται με μια προειδοποίηση.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "Τι κάνει ένα όνομα μεταβλητής που ταιριάζει με ένα ενσωματωμένο όνομα τελεστή: ένα σοβαρό σφάλμα, ή μια προειδοποίηση μετά την οποία η έξοδος χρησιμοποιεί άλλο όνομα για αυτόν τον τελεστή. Το τελευταίο χρησιμοποιήσιμο όνομα ενός τελεστή δεν μπορεί ποτέ να επισκιαστεί.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "Ποια λογική σκλήρυνσης χρησιμοποιεί η απόδοση υπογραφής: Η λογική εντός του παιχνιδιού ή η Πλήρης λογική σκλήρυνσης.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "Κρύβει τα περιτυλίγματα Operator&lt;...&gt; όπου η διάκριση τελεστή-συνάρτησης δεν είναι κρίσιμη για τη φόρτωση.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "Επίλυση τύπου ενός Any όπου είναι δυνατόν.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "Απεικονίζει τις τιμές του τελεστή με το ψευδώνυμο που έδωσε ο χρήστης αντί για το κανονικό όνομα.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για την Αναπτυγμένη έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "Περικάπτει ολόκληρο το πρόγραμμα σε Materialize(...) πριν την εκπομπή, ώστε οι τιμές ανάγνωσης να ενσωματωθούν και οι αναγνώστες από τους οποίους προήλθαν να απορριφθούν. Μια τιμή που μπορεί να αξιολογηθεί καταλήγει στο αποτέλεσμα της και οι κάρτες που την κατασκεύασαν μόνο απορρίπτονται· οι Δυναμικές παράμετροι διατηρούν την αλυσίδα.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για έξοδο {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "Εμφανίζει την ονομασία ως ξεχωριστό βήμα ετικέτας μετά τα βήματα ανάγνωσης και υλοποίησης.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για οπτική έξοδο.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "Εκπέμπει ένα /give ανά κάρτα μεταβλητής, ή γεμίζει αποθηκευτικούς χώρους μεταβλητών 45 θέσεων (9×5) με τον τελευταίο αποθηκευτικό χώρο να περιέχει το υπόλοιπο.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για έξοδο {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "Γράφει κάθε εντολή σε μία γραμμή, ή αναλύει το {NBT} σε γραμμές με εσοχή.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για έξοδο {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "Πόσα κενά έχει η εσοχή σε κάθε επίπεδο εμφάνισης στη διάταξη Αναγνώσιμου.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για έξοδο {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "Διατηρεί τα αναγνωριστικά μεταβλητών και εξαρτημάτων που χρησιμοποίησε η επικόλληση, ή τα αριθμεί ξανά από το Αρχικό αναγνωριστικό μεταβλητής.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για έξοδο {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "Τι κάνει μια κάρτα που διαβάζει ένα εξάρτημα που δεν περιέχει η επικόλληση: αποτυγχάνει, ή συνεχίζει με μια προειδοποίηση.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για έξοδο {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "Αποτυχία ή προειδοποίηση όταν η είσοδος έχει 2 κάρτες με το ίδιο {ID} και διαφορετικές τιμές.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για έξοδο {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "Σπόρος για τα {UUID#1} που παράγονται για τιμές κειμένου Οντότητας. Ο ίδιος σπόρος και αναγνωριστικό οντότητας παράγουν πάντα το ίδιο {UUID#2}, ώστε η εντολή summon και η κάρτα να παραμένουν συγχρονισμένες.",
+            "tokens": {
+              "UUID#1": "UUID",
+              "UUID#2": "UUID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Ισχύει μόνο για έξοδο {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "Πόσα ticks θα προσομοιωθούν από το tick 0. Οι καθυστερήσεις λαμβάνουν δείγμα κάθε Ν ticks και κρατούν τα τελευταία C δείγματα.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Επηρεάζει μόνο τις καθυστερήσεις στην οπτική έξοδο και την έξοδο {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

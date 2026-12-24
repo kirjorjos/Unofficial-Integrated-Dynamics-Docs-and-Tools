@@ -21,11 +21,7 @@ const allExamples = NBT_GUIDE_SECTIONS.flatMap((section) => [
 ]);
 
 const bulletText = (bullet: NbtGuideBullet): string =>
-  typeof bullet === "string"
-    ? bullet
-    : bullet
-        .map((part) => (typeof part === "string" ? part : part.label))
-        .join("");
+  bullet.map((span) => span.text).join("");
 
 const sectionText = (section: (typeof NBT_GUIDE_SECTIONS)[number]): string =>
   [

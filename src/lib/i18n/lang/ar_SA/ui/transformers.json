@@ -1,0 +1,561 @@
+{
+  "ui": {
+    "transformers": {
+      "title": {
+        "rawString": "المحولات",
+        "tokens": {},
+        "method": "machine"
+      },
+      "subtitle": {
+        "rawString": "التحويل من شكل الإدخال المكتشف تلقائيًا إلى شكل الإخراج المحدد.",
+        "tokens": {},
+        "method": "machine"
+      },
+      "input": {
+        "rawString": "إدخال",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputAria": {
+        "rawString": "إدخال المحول",
+        "tokens": {},
+        "method": "machine"
+      },
+      "outputFormat": {
+        "rawString": "تنسيق الإخراج",
+        "tokens": {},
+        "method": "machine"
+      },
+      "transform": {
+        "rawString": "تحويل",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputReference": {
+        "rawString": "مرجع الإدخال",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputSyntaxAria": {
+        "rawString": "مرجع بناء جملة الإدخال",
+        "tokens": {},
+        "method": "machine"
+      },
+      "formats": {
+        "condensed": {
+          "rawString": "مختصر",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded": {
+          "rawString": "موسّع",
+          "tokens": {},
+          "method": "machine"
+        },
+        "codeline": {
+          "rawString": "سطر الشفرة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "compressed": {
+          "rawString": "مضغوط",
+          "tokens": {},
+          "method": "machine"
+        },
+        "snbt": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "visual": {
+          "rawString": "مرئي",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "label": {
+            "rawString": "معرف المتغير الأولي",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "معرف المتغير الأولي",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "label": {
+            "rawString": "تجْسيد",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "تجْسيد",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "label": {
+            "rawString": "الملصق",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "الملصق",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "label": {
+            "rawString": "النبضة المستهدفة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "النبضة المستهدفة",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "label": {
+            "rawString": "شكل الإخراج",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "شكل الإخراج",
+            "tokens": {},
+            "method": "machine"
+          },
+          "cards": {
+            "rawString": "بطاقات المتغيرات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "varstore": {
+            "rawString": "مخازن المتغيرات",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "label": {
+            "rawString": "التخطيط",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "التخطيط",
+            "tokens": {},
+            "method": "machine"
+          },
+          "minimize": {
+            "rawString": "سطر واحد",
+            "tokens": {},
+            "method": "machine"
+          },
+          "readable": {
+            "rawString": "مقروء",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "label": {
+            "rawString": "المسافة البادئة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "المسافة البادئة",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "label": {
+            "rawString": "بذرة {UUID} للكيان",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "بذرة {UUID} للكيان",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "label": {
+            "rawString": "معرفات المتغيرات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "معرفات المتغيرات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "remap": {
+            "rawString": "إعادة الترقيم من المعرف الأولي",
+            "tokens": {},
+            "method": "machine"
+          },
+          "preserve": {
+            "rawString": "الاحتفاظ بالمعرفات الملصقة",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "label": {
+            "rawString": "الأجزاء المفقودة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "الأجزاء المفقودة",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "label": {
+            "rawString": "تعارضات التكرار",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "تعارضات التكرار",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warn": {
+            "rawString": "الاحتفاظ بالأول والتحذير",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "label": {
+            "rawString": "عمق التوقيع (-1 = غير محدود)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "عمق التوقيع",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "label": {
+            "rawString": "تسميات عمق المشغل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "تسميات عمق المشغل",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "label": {
+            "rawString": "رمز السهم",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "رمز السهم",
+            "tokens": {},
+            "method": "machine"
+          },
+          "unicode": {
+            "rawString": "→ (unicode)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ascii": {
+            "rawString": "-> (ascii)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "label": {
+            "rawString": "أسطر التوقيع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "أسطر التوقيع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ownLine": {
+            "rawString": "سطر خاص",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inline": {
+            "rawString": "ضمن السطر",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "label": {
+            "rawString": "موضع التوقيع ضمن السطر",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "موضع التوقيع ضمن السطر",
+            "tokens": {},
+            "method": "machine"
+          },
+          "after": {
+            "rawString": "بعد التعريف",
+            "tokens": {},
+            "method": "machine"
+          },
+          "before": {
+            "rawString": "قبل التعريف",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "label": {
+            "rawString": "تخطيط العبارة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "تخطيط العبارة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "sameLine": {
+            "rawString": "نفس السطر",
+            "tokens": {},
+            "method": "machine"
+          },
+          "newline": {
+            "rawString": "واحد لكل سطر",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "label": {
+            "rawString": "نمط المرجع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "نمط المرجع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "refs": {
+            "rawString": "@refs",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "label": {
+            "rawString": "شكل المرجع الموسع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "شكل المرجع الموسع",
+            "tokens": {},
+            "method": "machine"
+          },
+          "name": {
+            "rawString": "@name",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "label": {
+            "rawString": "التفاف مقابل تمرير",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "التفاف مقابل تمرير",
+            "tokens": {},
+            "method": "machine"
+          },
+          "scroll": {
+            "rawString": "تمرير",
+            "tokens": {},
+            "method": "machine"
+          },
+          "wrap": {
+            "rawString": "التفاف",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "label": {
+            "rawString": "الاحتفاظ بالتعليقات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "الاحتفاظ بالتعليقات",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "label": {
+            "rawString": "غلاف Variable(\"name\")",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "غلاف المتغير",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "label": {
+            "rawString": "صيغة معامل لامدا",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "صيغة معامل لامدا",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "label": {
+            "rawString": "خطوات توسيع لامدا",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "خطوات توسيع لامدا",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "label": {
+            "rawString": "الأسماء المكررة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "الأسماء المكررة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "allow": {
+            "rawString": "السماح + تحذير",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "label": {
+            "rawString": "تظليل العامل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "تظليل العامل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warnRename": {
+            "rawString": "تحذير + إعادة تسمية",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "label": {
+            "rawString": "منطق تقوية",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "منطق تقوية",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inGame": {
+            "rawString": "داخل اللعبة (الطرف الأيسر)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "full": {
+            "rawString": "كامل (الطرف الأيمن)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "label": {
+            "rawString": "إخفاء أغلفة العوامل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "إخفاء أغلفة العوامل",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "label": {
+            "rawString": "حل (وجه العرض)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "حل وجه العرض",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "label": {
+            "rawString": "تفضيل اسم المصدر",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "تفضيل اسم المصدر",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

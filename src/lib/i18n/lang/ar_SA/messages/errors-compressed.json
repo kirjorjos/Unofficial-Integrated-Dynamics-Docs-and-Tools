@@ -1,0 +1,283 @@
+{
+  "message": {
+    "error": {
+      "compressed": {
+        "unsupported-compressed-code-version-s-expected-s": {
+          "rawString": "إصدار الشفرة المضغوطة {format_s#1} غير مدعوم؛ المتوقع {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-bit-width-s": {
+          "rawString": "عرض البتات {format_s} غير صالح",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unexpected-end-of-compressed-input": {
+          "rawString": "نهاية غير متوقعة للإدخال المضغوط",
+          "tokens": {},
+          "method": "machine"
+        },
+        "decoded-number-exceeds-safe-integer-width-s-bits": {
+          "rawString": "الرقم المُفكَّك يتجاوز عرض الصحيح الآمن ({format_s} بت)",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "varuint-can-not-encode-negative-values": {
+          "rawString": "متغير القيمة (Varuint) لا يمكنه ترميز القيم السالبة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "decoded-varuint-exceeds-safe-integer-range": {
+          "rawString": "متغير القيمة (Varuint) المُفكَّk يتجاوز نطاق الصحيح الآمن",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unknown-expanded-item-kind-s": {
+          "rawString": "نوع العنصر المُوسَّع {format_s} غير معروف",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "non-sparse-overlay-cannot-be-encoded-as-mode-0": {
+          "rawString": "لا يمكن ترميز التراكب غير المتناثر كوضع 0",
+          "tokens": {},
+          "method": "machine"
+        },
+        "invalid-input-state-section-missing-presence-bit": {
+          "rawString": "قسم حالة الإدخال غير صالح: بت الوجود مفقود",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unknown-input-format-id-s": {
+          "rawString": "معرّف تنسيق الإدخال {format_s} غير معروف",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "input-state-section-elided-its-format-but-output-for": {
+          "rawString": "قسم حالة الإدخال حذف تنسيقه بينما تنسيق الإخراج مرئي",
+          "tokens": {},
+          "method": "machine"
+        },
+        "numeric-encoding-v1-does-not-support-s-outside-signe": {
+          "rawString": "الترميز الرقمي v1 لا يدعم {format_s} خارج النطاق signed int32",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-bucket-exponent-s": {
+          "rawString": "أس الدلو {format_s} غير صالح",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-bucket-delta-s": {
+          "rawString": "دلتا الدلو {format_s} غير صالح",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "reserved-integer-numeric-strategy": {
+          "rawString": "استراتيجية الأرقام الصحيحة المحجوزة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reserved-numeric-kind": {
+          "rawString": "نوع رقمي محجوز",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expected-integer-json-numeric-payload": {
+          "rawString": "المحمولة الرقمية {JSON} الصحيحة المتوقعة",
+          "tokens": {
+            "JSON": "JSON"
+          },
+          "method": "machine"
+        },
+        "expected-double-json-numeric-payload": {
+          "rawString": "المحمولة الرقمية {JSON} المزدوجة المتوقعة",
+          "tokens": {
+            "JSON": "JSON"
+          },
+          "method": "machine"
+        },
+        "unknown-json-kind-s": {
+          "rawString": "نوع {JSON} {format_s} غير معروف",
+          "tokens": {
+            "JSON": "JSON",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-s-is-missing-a-valid-numericid": {
+          "rawString": "المعامل {format_s} يفقد {numericID} صالحاً",
+          "tokens": {
+            "numericID": "numericID",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "operator-s-exceeds-the-9-bit-compressed-opcode-limit": {
+          "rawString": "المعامل {format_s} يتجاوز حد شفرة التشغيل المضغوطة ذات 9 بت",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "duplicate-compressed-operator-id-s-for-s-and-s": {
+          "rawString": "معرّف معامل مضغوط مكرر {format_s#1} لكل من {format_s#2} و {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-nickname-index-s-for-node-type-s": {
+          "rawString": "فهرس اللقب {format_s#1} غير صالح لنوع العقدة {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "unknown-operator-for-compressed-encoding-s": {
+          "rawString": "معامل غير معروف للترميز المضغوط: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unknown-compressed-operator-id-s": {
+          "rawString": "معرّف المعامل المضغوط {format_s} غير معروف",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "recipe-reusable-index-must-be-a-non-negative-integer": {
+          "rawString": "يجب أن يكون فهرس الوصفة القابلة لإعادة الاستخدام عدداً صحيحاً غير سالب، وتم الحصول على {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unknown-reader-type-s": {
+          "rawString": "نوع القارئ {format_s} غير معروف",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "reader-s-exceeds-the-5-bit-literalkind-range": {
+          "rawString": "القارئ {format_s} يتجاوز نطاق {LiteralKind} ذي 5 بت",
+          "tokens": {
+            "LiteralKind": "LiteralKind",
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unknown-aspect-s-for-s": {
+          "rawString": "الجانب {format_s#1} غير معروف لـ {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-compressed-node-reference-s": {
+          "rawString": "مرجع العقدة المضغوطة {format_s} غير صالح",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "integer-literal-decoded-as-non-integer-numeric-paylo": {
+          "rawString": "تم فك شفرة حرفي صحيح كمحمولة رقمية غير صحيحة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "long-literal-decoded-as-non-integer-numeric-payload": {
+          "rawString": "تم فك شفرة حرفي طويل كمحمولة رقمية غير صحيحة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "double-literal-decoded-as-non-double-numeric-payload": {
+          "rawString": "تم فك شفرة حرفي مزدوج كمحمولة رقمية غير مزدوجة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unknown-compressed-wrapper-kind-s": {
+          "rawString": "نوع الغلاف المضغوط {format_s} غير معروف",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "compressed-curry-base-must-decode-to-an-operator-nod": {
+          "rawString": "يجب أن يتم فك شفرة أساس الكاري المضغوط إلى عقدة معامل",
+          "tokens": {},
+          "method": "machine"
+        },
+        "unknown-reader-literal-kind-s": {
+          "rawString": "نوع حرفي القارئ {format_s} غير معروف",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-aspect-index-s-for-s": {
+          "rawString": "فهرس الجانب {format_s#1} غير صالح لـ {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          },
+          "method": "machine"
+        },
+        "unknown-compressed-literal-kind-s": {
+          "rawString": "نوع الحرفي المضغوط {format_s} غير معروف",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unknown-compressed-node-kind-s": {
+          "rawString": "نوع العقدة المضغوطة {format_s} غير معروف",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "unknown-compressed-string-codec-id-s": {
+          "rawString": "معرّف ترميز السلسلة المضغوطة {format_s} غير معروف",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        },
+        "invalid-clustered-string-marker": {
+          "rawString": "علامة السلسلة المتجمعة غير صالحة",
+          "tokens": {},
+          "method": "machine"
+        },
+        "old-code": {
+          "rawString": "تم إنشاء هذه الشفرة المضغوطة بواسطة إصدار أقدم ولا يمكن قراءتها.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

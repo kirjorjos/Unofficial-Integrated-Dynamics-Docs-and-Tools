@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onMounted, reactive, ref } from "vue";
+import { localize } from "lib/i18n";
 import {
   NBT_GUIDE_SECTIONS,
   NBT_GUIDE_TOKEN_ROWS,
@@ -97,7 +98,7 @@ defineExpose({ openSection });
 <template>
   <details class="input-docs nbt-guide" :open="guideOpen">
     <summary class="input-docs-summary" @click="toggleGuide">
-      Using NBT tools
+      {{ localize("ui.nbtTools.guideSummary") }}
     </summary>
     <div v-if="guideOpen" class="input-docs-body" data-testid="nbt-guide-body">
       <details
@@ -122,24 +123,17 @@ defineExpose({ openSection });
           >
             {{ paragraph }}
           </p>
-
           <ul v-if="section.bullets" class="input-docs-bullets">
             <li v-for="(bullet, index) in section.bullets" :key="index">
-              <template v-if="typeof bullet === 'string'">
-                {{ bullet }}
-              </template>
-              <template v-else>
-                <template v-for="(part, partIndex) in bullet" :key="partIndex">
-                  <a
-                    v-if="typeof part !== 'string'"
-                    :href="part.href"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >{{ part.label }}</a
-                  >
-                  <template v-else>{{ part }}</template>
-                </template>
-              </template>
+              <template v-for="(span, spanIndex) in bullet" :key="spanIndex"
+                ><a
+                  v-if="span.href"
+                  :href="span.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >{{ span.text }}</a
+                ><template v-else>{{ span.text }}</template></template
+              >
             </li>
           </ul>
 
@@ -176,8 +170,10 @@ defineExpose({ openSection });
             <table class="nbt-token-table">
               <thead>
                 <tr>
-                  <th scope="col">Token</th>
-                  <th scope="col">Meaning</th>
+                  <th scope="col">{{ localize("ui.nbtTools.tokenHeader") }}</th>
+                  <th scope="col">
+                    {{ localize("ui.nbtTools.meaningHeader") }}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -209,7 +205,9 @@ defineExpose({ openSection });
                 type="button"
                 class="input-docs-example input-docs-example-concrete"
                 :data-operator="example.operator"
-                :aria-label="`Load example ${example.code}`"
+                :aria-label="
+                  localize('ui.nbtTools.loadExampleAria', example.code)
+                "
                 @click="loadExample(example, sample.code)"
               >
                 <code class="input-docs-example-text">{{ example.code }}</code>
@@ -230,7 +228,9 @@ defineExpose({ openSection });
                 type="button"
                 class="input-docs-example input-docs-example-concrete"
                 :data-operator="example.operator"
-                :aria-label="`Load example ${example.code}`"
+                :aria-label="
+                  localize('ui.nbtTools.loadExampleAria', example.code)
+                "
                 @click="loadExample(example, section.nbt ?? '')"
               >
                 <code class="input-docs-example-text">{{ example.code }}</code>

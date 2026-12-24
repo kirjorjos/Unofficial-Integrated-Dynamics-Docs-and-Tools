@@ -1,0 +1,512 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "recipe": {
+          "name": {
+            "rawString": "وصفة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "وصفة {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "recipe": {
+        "input": {
+          "displayName": {
+            "rawString": "مكونات إدخال الوصفة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "مكونات الإدخال للوصفة المحددة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["input", "recipeInput", "recipe_input"],
+            "entries": {
+              "input": {
+                "rawString": "إدخال",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipeInput": {
+                "rawString": "{recipeInput}",
+                "tokens": {
+                  "recipeInput": "recipeInput"
+                },
+                "method": "machine"
+              },
+              "recipe_input": {
+                "rawString": "{recipe_input}",
+                "tokens": {
+                  "recipe_input": "recipe_input"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe input ingredients",
+              "recipe recipe input ingredients"
+            ],
+            "entries": {
+              "recipe input ingredients": {
+                "rawString": "مكونات إدخال الوصفة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe recipe input ingredients": {
+                "rawString": "مكونات إدخال الوصفة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Inputs"],
+            "entries": {
+              "Recipe": {
+                "rawString": "وصفة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Inputs": {
+                "rawString": "المداخل",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output": {
+          "displayName": {
+            "rawString": "مكونات إخراج الوصفة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "مكونات الإخراج للوصفة المحددة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["output", "recipeOutput", "recipe_output"],
+            "entries": {
+              "output": {
+                "rawString": "إخراج",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipeOutput": {
+                "rawString": "{recipeOutput}",
+                "tokens": {
+                  "recipeOutput": "recipeOutput"
+                },
+                "method": "machine"
+              },
+              "recipe_output": {
+                "rawString": "{recipe_output}",
+                "tokens": {
+                  "recipe_output": "recipe_output"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe output ingredients",
+              "recipe recipe output ingredients",
+              "الوصفة: مخرجات الوصفة والمكونات"
+            ],
+            "entries": {
+              "recipe output ingredients": {
+                "rawString": "مكونات إخراج الوصفة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe recipe output ingredients": {
+                "rawString": "مكونات إخراج الوصفة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "الوصفة: مخرجات الوصفة والمكونات": {
+                "rawString": "الوصفة: مخرجات الوصفة والمكونات",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Outputs"],
+            "entries": {
+              "Recipe": {
+                "rawString": "الوصفة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Outputs": {
+                "rawString": "المخرجات",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "with_input": {
+          "displayName": {
+            "rawString": "وصفة بمكونات إدخال",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "الحصول على نسخة من الوصفة المحددة مع المكونات المحددة كمدخلات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "Recipe~1withIn",
+              "recipeWithInput",
+              "withInput",
+              "recipe_with_input",
+              "Recipe~1with_in",
+              "recipeWith_input",
+              "with_input"
+            ],
+            "entries": {
+              "Recipe~1withIn": {
+                "rawString": "{Recipe.withIn}",
+                "tokens": {
+                  "Recipe.withIn": "Recipe.withIn"
+                },
+                "method": "machine"
+              },
+              "recipeWithInput": {
+                "rawString": "{recipeWithInput}",
+                "tokens": {
+                  "recipeWithInput": "recipeWithInput"
+                },
+                "method": "machine"
+              },
+              "withInput": {
+                "rawString": "{withInput}",
+                "tokens": {
+                  "withInput": "withInput"
+                },
+                "method": "machine"
+              },
+              "recipe_with_input": {
+                "rawString": "{recipe_with_input}",
+                "tokens": {
+                  "recipe_with_input": "recipe_with_input"
+                },
+                "method": "machine"
+              },
+              "Recipe~1with_in": {
+                "rawString": "{Recipe.with_in}",
+                "tokens": {
+                  "Recipe.with_in": "Recipe.with_in"
+                },
+                "method": "machine"
+              },
+              "recipeWith_input": {
+                "rawString": "{recipeWith_input}",
+                "tokens": {
+                  "recipeWith_input": "recipeWith_input"
+                },
+                "method": "machine"
+              },
+              "with_input": {
+                "rawString": "{with_input}",
+                "tokens": {
+                  "with_input": "with_input"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with input ingredients",
+              "recipe recipe with input ingredients",
+              "وصفة مع مكونات الإدخال"
+            ],
+            "entries": {
+              "recipe with input ingredients": {
+                "rawString": "وصفة بمكونات إدخال",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe recipe with input ingredients": {
+                "rawString": "وصفة بمكونات إدخال",
+                "tokens": {},
+                "method": "machine"
+              },
+              "وصفة مع مكونات الإدخال": {
+                "rawString": "وصفة مع مكونات الإدخال",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Inputs", "Result"],
+            "entries": {
+              "Recipe": {
+                "rawString": "وصفة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Inputs": {
+                "rawString": "المدخلات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "with_input_output": {
+          "displayName": {
+            "rawString": "وصفة مع مكونات الإدخال والإخراج",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إنشاء وصفة بحيث تكون المكونات الأولى هي المدخلات، والمكونات الثانية هي الإخراج",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "ingredientsWithInputOutput",
+              "recipeWithInputOutput",
+              "withInputOutput",
+              "ingredients_with_input_output",
+              "recipe_with_input_output",
+              "recipeWith_input_output",
+              "with_input_output"
+            ],
+            "entries": {
+              "ingredientsWithInputOutput": {
+                "rawString": "{ingredientsWithInputOutput}",
+                "tokens": {
+                  "ingredientsWithInputOutput": "ingredientsWithInputOutput"
+                },
+                "method": "machine"
+              },
+              "recipeWithInputOutput": {
+                "rawString": "{recipeWithInputOutput}",
+                "tokens": {
+                  "recipeWithInputOutput": "recipeWithInputOutput"
+                },
+                "method": "machine"
+              },
+              "withInputOutput": {
+                "rawString": "{withInputOutput}",
+                "tokens": {
+                  "withInputOutput": "withInputOutput"
+                },
+                "method": "machine"
+              },
+              "ingredients_with_input_output": {
+                "rawString": "{ingredients_with_input_output}",
+                "tokens": {
+                  "ingredients_with_input_output": "ingredients_with_input_output"
+                },
+                "method": "machine"
+              },
+              "recipe_with_input_output": {
+                "rawString": "{recipe_with_input_output}",
+                "tokens": {
+                  "recipe_with_input_output": "recipe_with_input_output"
+                },
+                "method": "machine"
+              },
+              "recipeWith_input_output": {
+                "rawString": "{recipeWith_input_output}",
+                "tokens": {
+                  "recipeWith_input_output": "recipeWith_input_output"
+                },
+                "method": "machine"
+              },
+              "with_input_output": {
+                "rawString": "{with_input_output}",
+                "tokens": {
+                  "with_input_output": "with_input_output"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with input and output ingredients",
+              "recipe recipe with input and output ingredients",
+              "وصفة وصفة بمكونات إدخال وإخراج",
+              "وصفة وصفة مع المدخلات والمخرجات من المكونات"
+            ],
+            "entries": {
+              "recipe with input and output ingredients": {
+                "rawString": "وصفة مع مكونات الإدخال والإخراج",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe recipe with input and output ingredients": {
+                "rawString": "وصفة وصفة مع مكونات الإدخال والإخراج",
+                "tokens": {},
+                "method": "machine"
+              },
+              "وصفة وصفة بمكونات إدخال وإخراج": {
+                "rawString": "وصفة وصفة بمكونات إدخال وإخراج",
+                "tokens": {},
+                "method": "machine"
+              },
+              "وصفة وصفة مع المدخلات والمخرجات من المكونات": {
+                "rawString": "وصفة وصفة مع المدخلات والمخرجات من المكونات",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Inputs", "Outputs", "Result"],
+            "entries": {
+              "Inputs": {
+                "rawString": "المدخلات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Outputs": {
+                "rawString": "المخرجات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "with_output": {
+          "displayName": {
+            "rawString": "وصفة مع مكونات المخرجات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "احصل على نسخة من الوصفة المحددة مع المكونات المحددة كمدخلات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "recipeWithOutput",
+              "withOutput",
+              "recipe_with_output",
+              "recipeWith_output",
+              "with_output"
+            ],
+            "entries": {
+              "recipeWithOutput": {
+                "rawString": "{recipeWithOutput}",
+                "tokens": {
+                  "recipeWithOutput": "recipeWithOutput"
+                },
+                "method": "machine"
+              },
+              "withOutput": {
+                "rawString": "{withOutput}",
+                "tokens": {
+                  "withOutput": "withOutput"
+                },
+                "method": "machine"
+              },
+              "recipe_with_output": {
+                "rawString": "{recipe_with_output}",
+                "tokens": {
+                  "recipe_with_output": "recipe_with_output"
+                },
+                "method": "machine"
+              },
+              "recipeWith_output": {
+                "rawString": "{recipeWith_output}",
+                "tokens": {
+                  "recipeWith_output": "recipeWith_output"
+                },
+                "method": "machine"
+              },
+              "with_output": {
+                "rawString": "{with_output}",
+                "tokens": {
+                  "with_output": "with_output"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "recipe with output ingredients",
+              "الوصفة مع مكونات الإخراج",
+              "recipe recipe with output ingredients"
+            ],
+            "entries": {
+              "recipe with output ingredients": {
+                "rawString": "وصفة مع مكونات المخرجات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "الوصفة مع مكونات الإخراج": {
+                "rawString": "الوصفة مع مكونات الإخراج",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe recipe with output ingredients": {
+                "rawString": "الوصفة وصفة مع مكونات الإخراج",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Recipe", "Outputs", "Result"],
+            "entries": {
+              "Recipe": {
+                "rawString": "وصفة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Outputs": {
+                "rawString": "المخرجات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

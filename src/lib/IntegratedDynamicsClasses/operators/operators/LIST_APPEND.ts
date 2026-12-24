@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { Operator } from "lib/IntegratedDynamicsClasses/operators/Operator";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
@@ -10,23 +11,9 @@ export class OPERATOR_LIST_APPEND extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:list_append" as const;
   static override numericID = 113;
-  static override nicknames = ["append", "listAppend", "list_append"];
   static override symbol = "append";
   static override interactName = "listAppend";
   static override operatorName = "append" as const;
-  static override displayName = "Append" as const;
-  static override fullDisplayName = "List Append" as const;
-  static override stringDisplayNames = [
-    "append",
-    "Append",
-    "list append",
-    "list Append",
-    "List append",
-    "List Append",
-  ];
-  static override signatureNames = ["List", "Element", "Result"];
-  static override tooltipInfo =
-    "Append to the given list the given item." as const;
 
   static override kind = "list" as const;
   static override renderPattern = "INFIX" as const;
@@ -51,7 +38,13 @@ export class OPERATOR_LIST_APPEND extends BaseOperator<
           const listType = list.getSignatureNode().getOutput().getRootType();
           const elementType = element.getSignatureNode().getRootType();
           if (listType !== elementType)
-            throw new iError(`Can't add ${elementType} to ${listType}[]`);
+            throw new iError(
+              localize(
+                "message.error.values.can-t-add-s-to-s",
+                elementType,
+                listType
+              )
+            );
           return list.append(element);
         };
       },

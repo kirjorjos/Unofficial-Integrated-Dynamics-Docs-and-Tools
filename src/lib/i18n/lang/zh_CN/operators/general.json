@@ -1,0 +1,363 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "general": {
+          "name": {
+            "rawString": "全局",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "全局{format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "general": {
+        "choice": {
+          "displayName": {
+            "rawString": "选择",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "如果第一个值为真,取第二个值,否则取第三个值\\n第二个和第三个的类型必须相同",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "booleanChoice",
+              "choice",
+              "generalChoice",
+              "if",
+              "ifElse",
+              "boolean_choice",
+              "general_choice",
+              "if_else",
+              "?",
+              "ternary"
+            ],
+            "entries": {
+              "booleanChoice": null,
+              "choice": null,
+              "generalChoice": null,
+              "if": null,
+              "ifElse": null,
+              "boolean_choice": null,
+              "general_choice": null,
+              "if_else": null,
+              "?": null,
+              "ternary": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["choice", "选择", "general choice"],
+            "entries": {
+              "choice": null,
+              "选择": {
+                "rawString": "选择",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general choice": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Condition", "True", "False", "Chosen"],
+            "entries": {
+              "Condition": null,
+              "True": {
+                "rawString": "True(真)",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "False": {
+                "rawString": "False(假)",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Chosen": null
+            }
+          }
+        },
+        "constant": {
+          "displayName": {
+            "rawString": "常量",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "第一次输入的值的副本.",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "anyConstant",
+              "const",
+              "constant",
+              "generalConstant",
+              "K",
+              "any_constant",
+              "general_constant"
+            ],
+            "entries": {
+              "anyConstant": null,
+              "const": null,
+              "constant": null,
+              "generalConstant": null,
+              "K": null,
+              "any_constant": null,
+              "general_constant": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["constant", "常量", "general constant"],
+            "entries": {
+              "constant": null,
+              "常量": {
+                "rawString": "常量",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general constant": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Constant", "Dummy", "Result"],
+            "entries": {
+              "Constant": {
+                "rawString": "常量",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Dummy": null,
+              "Result": null
+            }
+          }
+        },
+        "identity": {
+          "displayName": {
+            "rawString": "复制",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "复制输入值",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "anyIdentity",
+              "generalIdentity",
+              "id",
+              "identity",
+              "any_identity",
+              "general_identity"
+            ],
+            "entries": {
+              "anyIdentity": null,
+              "generalIdentity": null,
+              "id": null,
+              "identity": null,
+              "any_identity": null,
+              "general_identity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["identity", "复制", "general identity"],
+            "entries": {
+              "identity": null,
+              "复制": {
+                "rawString": "复制",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general identity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Input", "Copy"],
+            "entries": {
+              "Input": {
+                "rawString": "输入",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Copy": {
+                "rawString": "复制",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "isnotnull": {
+          "displayName": {
+            "rawString": "非空",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定的值是否非空",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "anyIsNotNull",
+              "generalIsNotNull",
+              "isNotNull",
+              "nullableIsNotNull",
+              "notNull",
+              "any_is_not_null",
+              "general_is_not_null",
+              "is_not_null",
+              "nullable_is_not_null",
+              "not_null"
+            ],
+            "entries": {
+              "anyIsNotNull": null,
+              "generalIsNotNull": null,
+              "isNotNull": null,
+              "nullableIsNotNull": null,
+              "notNull": null,
+              "any_is_not_null": null,
+              "general_is_not_null": null,
+              "is_not_null": null,
+              "nullable_is_not_null": null,
+              "not_null": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is not null", "非空", "general is not null"],
+            "entries": {
+              "is not null": null,
+              "非空": {
+                "rawString": "非空",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general is not null": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Nullable", "Not Null"],
+            "entries": {
+              "Nullable": null,
+              "Not Null": null
+            }
+          }
+        },
+        "isnull": {
+          "displayName": {
+            "rawString": "空",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定的值是否为空",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "anyIsNull",
+              "generalIsnull",
+              "isnull",
+              "isNull",
+              "null",
+              "nullableIsnull",
+              "any_is_null",
+              "GENERAL_IS_NULL",
+              "general_isnull",
+              "is_null",
+              "nullable_isnull"
+            ],
+            "entries": {
+              "anyIsNull": null,
+              "generalIsnull": null,
+              "isnull": null,
+              "isNull": null,
+              "null": null,
+              "nullableIsnull": null,
+              "any_is_null": null,
+              "GENERAL_IS_NULL": null,
+              "general_isnull": null,
+              "is_null": null,
+              "nullable_isnull": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["is null", "空", "general is null"],
+            "entries": {
+              "is null": null,
+              "空": {
+                "rawString": "空",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "general is null": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Nullable", "Is Null"],
+            "entries": {
+              "Nullable": null,
+              "Is Null": {
+                "rawString": "空",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "join": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "generalJoin",
+              "join",
+              "stringJoin",
+              "general_join",
+              "string_join"
+            ],
+            "entries": {
+              "generalJoin": null,
+              "join": null,
+              "stringJoin": null,
+              "general_join": null,
+              "string_join": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["join", "general join"],
+            "entries": {
+              "join": null,
+              "general join": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Delimiter", "Elements", "Joined"],
+            "entries": {
+              "Delimiter": null,
+              "Elements": {
+                "rawString": "元素数",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Joined": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

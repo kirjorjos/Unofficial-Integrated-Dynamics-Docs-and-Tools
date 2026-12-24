@@ -9,29 +9,9 @@ export class OPERATOR_ARITHMETIC_MULTIPLICATION extends BaseOperator<
   static override internalName =
     "integrateddynamics:arithmetic_multiplication" as const;
   static override numericID = 4;
-  static override nicknames = [
-    "arithmeticMultiplication",
-    "multiplication",
-    "multiply",
-    "numberMultiply",
-    "arithmetic_multiplication",
-    "number_multiply",
-    "*",
-  ];
   static override symbol = "*";
   static override interactName = "numberMultiply";
   static override operatorName = "multiplication" as const;
-  static override displayName = "Multiplication" as const;
-  static override fullDisplayName = "Arithmetic Multiplication" as const;
-  static override stringDisplayNames = [
-    "multiplication",
-    "Multiplication",
-    "arithmetic multiplication",
-    "arithmetic Multiplication",
-    "Arithmetic multiplication",
-    "Arithmetic Multiplication",
-  ];
-  static override signatureNames = ["Multiplicand", "Multiplier", "Product"];
 
   static override kind = "arithmetic" as const;
   static override renderPattern = "INFIX" as const;

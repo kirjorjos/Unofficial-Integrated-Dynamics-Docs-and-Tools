@@ -1,3 +1,9 @@
+import { localize } from "lib/i18n/messages";
+import {
+  localizeRegistryModName,
+  localizeRegistryName,
+  localizeRegistryTooltip,
+} from "lib/i18n/registry";
 import { UniquelyNamed } from "lib/IntegratedDynamicsClasses/UniquelyNamed";
 import { Named } from "lib/IntegratedDynamicsClasses/Named";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
@@ -79,7 +85,14 @@ export class Block implements UniquelyNamed, Named, IntegratedValue {
   }
 
   getModName(): iString {
-    return this.props.get("modName");
+    const fallback = this.props.get("modName") as iString;
+    return new iString(
+      localizeRegistryModName(
+        "block",
+        this.getUniqueName().valueOf(),
+        fallback.valueOf()
+      )
+    );
   }
 
   getBreakSound(): iString {
@@ -143,7 +156,30 @@ export class Block implements UniquelyNamed, Named, IntegratedValue {
   }
 
   getName(): iString {
-    return this.props.get("displayName");
+    const fallback = this.props.get("displayName") as iString;
+    return new iString(
+      localizeRegistryName(
+        "block",
+        this.getUniqueName().valueOf(),
+        fallback.valueOf()
+      )
+    );
+  }
+
+  getTooltip(): iArray<iString> {
+    const fallback = this.props.get("tooltip") as iArray<iString> | undefined;
+    const lines =
+      fallback === undefined
+        ? []
+        : fallback.valueOf().map((line) => line.valueOf());
+
+    return new iArrayEager(
+      localizeRegistryTooltip(
+        "block",
+        this.getUniqueName().valueOf(),
+        lines
+      ).map((line) => new iString(line))
+    );
   }
 
   getFluid(): Fluid {
@@ -189,11 +225,15 @@ export class Block implements UniquelyNamed, Named, IntegratedValue {
   }
 
   getStrengthVsBlock() {
-    throw new Error("getStrengthVsBlock method not implemented");
+    throw new Error(
+      localize("message.error.values.getstrengthvsblock-method-not-implemented")
+    );
   }
 
   canHarvestBlock() {
-    throw new Error("canHarvestBlock method not implemented");
+    throw new Error(
+      localize("message.error.values.canharvestblock-method-not-implemented")
+    );
   }
 
   equals(other: IntegratedValue) {
@@ -217,6 +257,7 @@ export class Block implements UniquelyNamed, Named, IntegratedValue {
           "getItem",
           "getFluid",
           "getUniqueName",
+          "getTooltip",
         ].includes(k)
     );
     for (const key of keys as Array<keyof Block>) {

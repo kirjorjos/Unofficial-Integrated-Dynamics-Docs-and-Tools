@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { CompoundTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/CompoundTag";
 import { IntArrayTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/IntArrayTag";
 import { IntTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses/IntTag";
@@ -45,7 +46,9 @@ export const snbtInputToAST = (
 
   if (definitions.length === 0) {
     throw new StructuralParseError(
-      "No decodable variable cards were found in the input"
+      localize(
+        "message.error.snbt.no-decodable-variable-cards-were-found-in-the-input"
+      )
     );
   }
   if (definitions.length === 1 && parsed.cards.length === 1) {

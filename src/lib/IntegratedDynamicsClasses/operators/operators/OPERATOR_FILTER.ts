@@ -10,23 +10,9 @@ export class OPERATOR_OPERATOR_FILTER extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:operator_filter" as const;
   static override numericID = 99;
-  static override nicknames = ["filter", "operatorFilter", "operator_filter"];
   static override symbol = "filter";
   static override interactName = "operatorFilter";
   static override operatorName = "filter" as const;
-  static override displayName = "Filter" as const;
-  static override fullDisplayName = "Operator Filter" as const;
-  static override stringDisplayNames = [
-    "filter",
-    "Filter",
-    "operator filter",
-    "operator Filter",
-    "Operator filter",
-    "Operator Filter",
-  ];
-  static override signatureNames = ["Predicate", "List", "Filtered"];
-  static override tooltipInfo =
-    "Filter a list of elements by matching them all with the given predicate." as const;
 
   static override kind = "operator" as const;
   static override renderPattern = "INFIX" as const;

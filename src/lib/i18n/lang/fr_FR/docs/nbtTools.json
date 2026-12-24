@@ -1,0 +1,708 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "Le chemin de cette sélection, substitué avant validation : $a devient .{stats.health}.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "Compare la valeur à cet endroit à un nombre : 1b si c'est le cas, sinon 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "Compare la valeur à une chaîne littérale : 1b si égal, sinon 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "Nombre d'éléments de la liste ou du compound à cet endroit.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "Ne garde que les enfants qui correspondent à l'expression interne.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "Le nœud que le filtre environnant est en train de vérifier.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "Ce que fait cet outil",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Collez un bloc {SNBT}, inspectez-le sous forme d'arbre formaté, cliquez sur la clé qui vous intéresse, nommez une ou plusieurs sélections, et lisez la chaîne de chemin {NBT} exacte attendue par les opérateurs de chemin.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "{nbtPathMatchFirst} prend un chemin exact construit à partir d'une sélection nommée.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "{nbtPathMatchAll} prend un chemin exact minimal construit à partir de plusieurs sélections nommées.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "{nbtPathTest} prend un chemin de test validé. Un modèle logique est fourni pour faciliter l'assemblage.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "Entrée {SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Le {SNBT} est la forme textuelle du {NBT}.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Tout format fourni par le jeu devrait constituer une entrée valide. Si vous constatez qu'un format ne fonctionne pas, veuillez ouvrir un ticket sur le <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">suivi des tickets {GitHub}</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Avec plus d'un bloc, utilisez le sélecteur de blocs ; le premier bloc est actif par défaut.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Un bloc qui ne peut pas être analysé est ignoré avec un avertissement sous l'entrée, permettant aux autres blocs de se charger quand même.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "Le contenu collé est stocké dans l'{URL} (?nbt=…) et restauré au rechargement. Effacer l'entrée supprime le paramètre.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "l'entrée name à l'intérieur de stats",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Un compound brut.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "le nom d'affichage de l'{ItemStack}",
+                  "tokens": {
+                    "ItemStack": "ItemStack"
+                  },
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Texte de commande.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "L'arbre et la sélection",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "L'arbre formate le bloc de manière similaire à {JSON.stringify}(value, null, 2) pour faciliter l'analyse mentale. Les conteneurs vides sont écrits {}. Les suffixes de type sont préservés : 1b, 5s, 1L, 1.5f, 1.0d, les chaînes entre guillemets et [B;…], [{I};…] ainsi que [L;…].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "L'arbre est en lecture seule : cliquer sur une ligne la sélectionne et affiche son chemin sous Sélection.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Les tableaux d'octets, d'entiers et de nombres longs sont affichés comme un seul littéral ; leurs éléments ne sont pas adressables.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Sélectionnez une valeur ou une clé à ajouter, donnez-lui un nom, et appuyez sur Ajouter pour l'inclure dans la liste des sélections. Les noms doivent être uniques.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Les entrées nommées peuvent être renommées directement ou supprimées.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "un enfant compound",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "un élément de liste",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "une clé qui nécessite des guillemets",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "Syntaxe des chemins",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Un chemin est une chaîne de segments. $ représente la racine et peut être omis lorsque le chemin commence à cet endroit.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Les segments se composent de gauche à droite : .{stats.health}, .Inventory[0].Count, .stats[health,name] et .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "&amp;&amp;, ||, ! et les parenthèses de groupe ne sont pas pris en charge.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Les tableaux sont traités comme un tout ; leurs éléments ne sont pas adressables individuellement.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Syntaxe",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Correspondances",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "la racine du bloc",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "un enfant composé avec un nom simple",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "un enfant composé avec n'importe quel nom (guillemets et barres obliques inverses échappés)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "l'élément de liste à l'indice n",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "une tranche de liste ; [{start_end_step}] ajoute un pas",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "plusieurs noms ou indices frères",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "le nombre d'entrées dans une liste ou un composé",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* ou .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "chaque enfant",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "le parent",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "le nœud actuel dans un filtre",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "les enfants pour lesquels l'expression interne est vérifiée",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "comparaison numérique",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "égalité de chaînes",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "Les trois opérateurs",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "La page génère uniquement l'application partielle : l'opérateur et sa chaîne de chemin. Assurez-vous de choisir l'opérateur avant de copier.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Chaque exemple ci-dessous définit son propre opérateur lorsqu'il est cliqué.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Appel",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Signature",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Renvoie",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Utilisez-le lorsque",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "vrai lorsque le chemin correspond à quelque chose, faux sinon",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "vous avez besoin d'une condition",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "le premier nœud correspondant",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "vous avez besoin d'une valeur",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "tous les nœuds correspondants",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "vous avez besoin de plusieurs valeurs, y compris une sélection de frères minimisée",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: sélectionne et nomme également la sélection de nœud selection1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: une référence statique, construite à partir de deux sélections nommées",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "Modèles de logique",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Les modèles de logique s'appliquent uniquement à {nbtPathTest}. $name est remplacé par le chemin d'une sélection nommée, et un modèle sans $name est simplement un chemin. Un modèle invalide affiche une erreur en ligne, conserve le dernier aperçu valide à l'écran et désactive Copier la logique.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;, ||, ! et les parenthèses de groupe ne font pas partie de la grammaire.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Les formes $name sont présentées dans le tableau ci-dessous.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "Sorties et partage",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Copier le chemin copie la chaîne à utiliser en jeu.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Copier la logique copie une représentation de l'application de la chaîne de chemin/test à l'opérateur.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Ouvrir dans le transformateur ouvre la page des transformateurs avec une chaîne complète vers l'opérateur {NBT} appliqué choisi.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "Les modèles acceptent un littéral de chemin ou des espaces réservés <code>$name</code> ;",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "voir Modèles de logique",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "dans le guide ci-dessus.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

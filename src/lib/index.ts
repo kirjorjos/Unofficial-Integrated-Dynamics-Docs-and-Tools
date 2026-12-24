@@ -5,6 +5,14 @@ export { itemRegistry } from "lib/IntegratedDynamicsClasses/registries/itemRegis
 export { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
 export { ASTToCodeLine, CodeLineToAST } from "lib/transformers/CodeLine";
 export { ASTToCompressed, CompressedToAST } from "lib/transformers/Compressed";
+export {
+  DEFAULT_STRING_CODEC,
+  EN_US_STRING_CODEC,
+  LATIN_STRING_CODEC,
+  getStringCodecForLocale,
+  registerLocaleStringCodec,
+  type StringCodec,
+} from "lib/transformers/stringCodec";
 export { ASTToCondensed, CondensedToAST } from "lib/transformers/Condensed";
 export {
   ASTToExpanded,

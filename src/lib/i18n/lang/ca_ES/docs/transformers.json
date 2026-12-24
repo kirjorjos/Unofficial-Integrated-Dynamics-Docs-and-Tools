@@ -1,0 +1,3963 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "Visió general",
+          "tokens": {},
+          "method": "machine"
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "Què cobreix aquesta documentació",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Aquestes pestanyes descriuen cada entrada que accepta cadascun dels transformadors. El format es detecta automàticament a partir del que escriviu, així que trieu un format de sortida i feu clic a transformar quan estigueu a punt. <code>{SNBT}</code> és diferent: accepta la sortida del joc en lloc d'una expressió.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "Sintaxi compartida enfront d'única",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "La majoria de coses es comparteixen, però no totes. Les diferències principals són les definicions i l'agrupació d'arguments.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "Noms i referències",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "La pestanya pròpia de cada format mostra com s'hi escriuen les definicions i les referències.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Expanded</code> declara noms de variables amb {varName} = {someValue}, i @name resol a l'{ID} de variable per a una definició anterior.",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue",
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Code Line</code> no té definicions: al nivell superior són sentències separades per punt i coma, i @&lt;statement number&gt; resol a l'{ID} de variable de la targeta final d'una sentència anterior.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "<code>Condensed</code> no té definicions, però @&lt;statement number&gt; fa referència a l'última targeta d'una sentència anterior, de la mateixa manera que a Code Line.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "A <code>Expanded</code> un nom que necessita cometes s'embolcalla com a Variable(\"name\") tant on es defineix com on s'utilitza, i Operator(\"name\") busca un valor d'operador per nom en tots els formats.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Materialize(expression) embolcalla una expressió en un materialitzador. Tot el que hi ha a dins és estàtic per defecte, lectors inclosos. Embolcalleu una expressió en Dynamic(...) per fer-la un paràmetre de l'operador materialitzat en lloc d'això, o en Static(...) per cancel·lar un Dynamic al seu voltant.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "Retard",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Delay(expression, {tickInterval#1}, capacity, {freezeAt}) construeix un valor retardat a partir d'un retardador amb {tickInterval#2} (operacions per tick), capacitat i pas per congelar establerts com a opcionals, sempre que no s'utilitzi cap valor en un argument posterior.",
+            "tokens": {
+              "tickInterval#1": "tickInterval",
+              "freezeAt": "freezeAt",
+              "tickInterval#2": "tickInterval"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "La configuració del tick objectiu decideix quants ticks es simulen des del tick 0. Un retardador enganxat sembra la llista amb les mostres que ja tenia emmagatzemades, de manera que un retard enganxat amb un historial complet mostra aquest historial en lloc de mostrejar des de zero.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "{freezeAt#1} especifica el tick en què una crida a Materialize té efecte: Delay(5, 1, 5, 3) manté l'historial que tenia al tick 3 per a cada tick objectiu posterior. L'argument {freezeAt#2} només és vàlid quan Materialized s'utilitza conjuntament.",
+              "tokens": {
+                "freezeAt#1": "freezeAt",
+                "freezeAt#2": "freezeAt"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "valors predeterminats: interval 1 i capacitat 5; el nom no distingeix majúscules de minúscules, com Materialize",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "Girar noms",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un gir (rotate) és un nom que reordena els arguments de l'operador que se li dóna, i està disponible sense definir-se allonat enlloc. Els dígits després de rotate donen les posicions dels arguments, i cada posició de l'1 a la n ha d'aparèixer exactament un cop. La definició es genera a partir dels dígits, de manera que no hi ha una llista fixa a comprovar: <code>{rotate_1_2_4_3}</code>, <code>{rotate_1_2_4_3_6_5}</code> i <code>{rotate_2_3_4_5_6_1}</code> funcionen tal com s'escriuen.",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_2_3_4_5_6_1": "rotate_2_3_4_5_6_1"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Cada dígit indica quin dels arguments de la rotació cau en aquesta ranura de l'operador que embolcalla: {rotate_3_1_2}(t) és l'operador que crida t(z, x, y), de manera que {rotate_2_1}(t) és una inversió.",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Només importen els dígits. {rotate_1_3_2} i {rotate_132} són dues grafies de la mateixa definició generada, i no es poden barrejar els guions baixos ni els dígits condensats dins d'un mateix nom.",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Un nom pot arribar a qualsevol nombre d'arguments. La grafia separada pren un nombre per posició, de manera que {rotate_10_1_2_3_4_5_6_7_8_9} porta el desè argument al davant, mentre que la grafia condensada s'atura a nou perquè cada posició allà és un sol dígit. {rotate_1_2_10} i {rotate_12_3} continuen sent rebutjats: 10 i 12 no són posicions d'una rotació de tres o dos arguments.",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Tots tres formats de text accepten un gir on s'espera un operador, i una definició pròpia amb el mateix nom té prioritat sobre la generada.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "{pipe_N#1} és l'altre nom utilitzable sense definició, generat per a qualsevol N a partir de 2. {pipe_N#2}(f, g) passa a g el resultat expandit de f en lloc de l'operador que retorna f, i cada {pipe_N#3} posterior fa el mateix per a un operador que accepta N arguments: {pipe_5}(f, g) és l'operador que crida g(f(x, y, z, w, v)).",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_N#2": "pipe_N",
+                "pipe_N#3": "pipe_N",
+                "pipe_5": "pipe_5"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "una posició per argument, escrit {rotate_3_1_2} o {rotate_312}",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "la grafia curta: {r_3_1_2} o r312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "El panell de configuració",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "El panell de configuració us permet controlar com es veu la sortida dins del format que trieu, i també té algunes opcions per a l'entrada. Cada configuració té un consell d'eines amb informació emergent per a una descripció.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "Obligatori enfront d'opcional",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Cada esquelet estructural té codis de colors:",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "obligatori",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Dades necessàries per poder transformar",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "opcional",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Dades addicionals que podeu triar afegir",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "pla",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Sintaxi normal",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "Llegir els exemples",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Cada pestanya d'informació mostra esquelets de sintaxi i exemples executables. Fer clic a un exemple executable l'executa a través del transformador i mostra el que produeix; una ordre llarga es mostra escurçada i en fer clic es carrega el text complet.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "escurçat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "un exemple llarg, mostrat amb el mig eliminat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Comentaris",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "-- comença un comentari que s'estén fins al final de la línia. Tots tres formats de text els accepten, i un comentari final pertany a l'expressió que segueix. Activeu <code>Preserve comments</code> per mantenir-los a la sortida <code>Expanded</code>; la sortida de <code>Code Line</code> i <code>Condensed</code> actualment no els torna a emetre.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {},
+          "method": "machine"
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "Definicions",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Una definició per línia. Es dóna un nom a una expressió amb =, i pot portar una signatura de tipus escrita amb ::. A la sortida, cada definició també guanya una línia de signatura deduïda: Signature depth 0 col·lapsa el tipus al seu nom nu però mai elimina la línia, i Signature lines posa aquesta línia a la seva pròpia línia o en línia, on Signature placement tria abans o després.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Donar un nom a una expressió",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Definició tipada",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "fa referència a una definició anterior pel nom",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "Noms de sortida i generats",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Una expressió sense nom rep un nom generat a la sortida: el nom es construeix a partir de les parts de l'expressió i de l'{ID} de variable, de manera que add(3, 4) passa a ser {addBy3}by4. Les claus formen part del nom, de manera que la sortida es torna a analitzar. Els empaquetadors afegeixen el seu propi prefix, de manera que Materialize esdevé Materialized{expression}, Dynamic esdevé Dynamic{expression} i Static esdevé Static{expression}, i les claus es poden duplicar. Un literal nu no és un nom: s'escriu en línia sense definició, de manera que 5 es manté com a 5, tot i que pot aparèixer un literal dins d'un nom generat ({addBy3#1}). Un bloc, {ItemStack}, fluid o entitat utilitza el seu nom de visualització de registre en format {camelCase} (Oak Log esdevé {oakLog}); quan el registre no té cap nom de visualització, recorre a item0, block0, fluid0 o entity0, comptant per tipus.",
+              "tokens": {
+                "ID": "ID",
+                "addBy3#1": "addBy3",
+                "ItemStack": "ItemStack",
+                "camelCase": "camelCase",
+                "oakLog": "oakLog"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Una signatura inferida és sempre el tipus calculat, fins i tot quan una definició tipada declara un tipus més ampli com ara Number.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "La sortida expandida pot afegir definicions auxiliars que l'entrada no ha escrit: un Materialize imbricat eleva primer el seu operand ({addBy1}by2 = {numberAdd}(1, 2)), i una funció lambda el paràmetre de la qual abstracta una inversió emet {flipNumberSubtract} = {operatorFlip}({numberSubtract}). Les línies posteriors fan referència a aquests auxiliars pels seus noms generats.",
+              "tokens": {
+                "numberAdd": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorFlip": "operatorFlip",
+                "numberSubtract": "numberSubtract"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "L'entrada accepta referències @name (i @variable(\"name\") com a la mateixa referència) i @calculation; es rebutgen @0 i altres referències numèriques. @calculation és la darrera targeta de la sentència final, de manera que només una definició anterior la pot utilitzar; a la definició final mateixa es rebutja, perquè aquesta targeta encara no existeix. La forma de referència expandida tria @name (per defecte) o l'id de targeta resolt de cada definició a la sortida: amb Var {ID}, b = add(a, 1) s'escriu b = add(0, 1). Un id numèric es llegeix com un literal en lloc d'una referència.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "Aplicació",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Una crida és el nom de l'operador seguit dels seus arguments. La part d'expressió d'una assignació pot ser en forma de <code>Code Line</code> o <code>Condensed</code>. Un operador es pot nomenar amb qualsevol nom o símbol únic, i flip&lt;Nickname&gt; dóna la seva forma invertida; majúscules i minúscules importen, de manera que {flipAdd} funciona i flipadd no.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "entre parèntesis",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "separat per espais",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "un nom de rotació no necessita definició",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "Signatures de tipus",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "S'aplica una definició tipada: el tipus declarat ha de coincidir amb el tipus inferit de l'expressió. En una definició tipada, el tipus ha de ser concret, de manera que ha de ser un dels tipus del joc (Any, Integer, Long, Double, Number, String, Boolean, Null, {NBT}, Block, {ItemStack}, Fluid, Entity, Ingredients, Recipe, Operator o List). Number accepta un valor Integer, Long o Double, mentre que Integer, Long i Double només accepten el seu propi tipus. List&lt;type&gt; comprova cada element, no només el primer, i List&lt;Integer&gt; és un tipus de definició vàlid. Una variable de tipus amb nom com ara A o Any&lt;A&gt; només és vàlida dins d'una signatura de funció: f :: A -&gt; A i f :: List&lt;A&gt; -&gt; A s'analitzen correctament, mentre que x :: List&lt;A&gt; = [1] i x :: Any&lt;A&gt; = 5 es rebutgen.",
+            "tokens": {
+              "NBT": "NBT",
+              "ItemStack": "ItemStack"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "la signatura també pot seguir l'expressió",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "línia independent; el nom ja ha d'estar definit, o ser un operador integrat vist a les pàgines de referència",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "definició tipada",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "signatura després de l'expressió",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "A i B són espais genèrics",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "signatura independent d'un operador integrat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Valors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Els nombres, cadenes, llistes i objectes {NBT} s'escriuen de la mateixa manera tant a <code>Code Line</code> com a <code>Condensed</code>, la qual cosa significa que són iguals per a una expressió <code>Expanded</code>.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "un nombre pla és un Integer si encaixa entre -2147483648 i 2147483647, un Long si encaixa en el rang long, i un Double més enllà; qualsevol fracció és un Double, i .5, 3. i 1e3 s'accepten com a Doubles (es desen com a 0.5, 3.0 i 1000.0); 5l o 5L força un Long i 3d o 3D força un Double; els zeros a l'esquerra es llegeixen com el nombre (03 és 3); 3f i 1_0 no són nombres",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "cada estil de cometes decodifica \\n \\r \\t \\b \\f \\\\ \\/ i les seves pròpies cometes, i rebutja qualsevol altre caràcter d'escapament, incloent-hi \\\" dins de cometes simples i \\' dins de cometes dobles; dins de cometes triples, una \" sola és una cometa literal a tot arreu, fins i tot com a primer o últim caràcter, i \\\" només s'accepta quan li segueixen dues cometes més, la qual cosa escriu unes cometes triples literals; qualsevol altra cometa escapada hi serà rebutjada.",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Objecte {NBT}; les claus són cadenes {JSON} entre cometes, els valors s'imbriquen (una llista o un altre objecte), i {} és vàlid",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "long",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "cadena entre cometes triples",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "objecte {NBT} buit",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "objecte {NBT} imbricat",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "llistes dins d'un objecte {NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Valors dins del joc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Els blocs, items, fluids i entitats s'escriuen com una cridada a constructor: el nom del tipus, un id entre cometes, després una mida enter opcional per a items i blocs, una quantitat enter opcional per a fluids, i un objecte de tag o propietats opcional; la mida o quantitat es pot ometre quan s'indica un objecte de tag o propietats, com a Block(\"{minecraft_oak_log}\", {NBT#1}). El nom del tipus no distingeix majúscules de minúscules, l'id ha d'anar entre cometes, i no s'accepten arguments addicionals; Operator cerca un valor d'operador per qualsevol dels seus noms que sigui únic per a un sol operador. Un símbol com + només es pot utilitzar mentre exactament un operador el reclami. Entity només accepta el seu id i tag: no té mida. Ingredients(items, fluids?, energies?) accepta una llista d'items, llistes opcionals de fluids, i energies opcionals escrites com a longs; Recipe(input, output) accepta dos valors Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "p. ex. Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "minecraft_stone": "minecraft:stone"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "p. ex. Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "p. ex. Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "minecraft_water": "minecraft:water"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "p. ex. Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "minecraft_cow": "minecraft:cow"
+                },
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "item amb una mida",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "objecte de tag sense mida",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "bloc amb una mida",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null
+            },
+            "4": {
+              "kind": null,
+              "text": null
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "el sobrenom, el nom oficial, el nom de visualització i el símbol funcionen, sempre que el nom sigui únic",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lectors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Una crida de lector només requereix un lector, un identificador de peça opcional, un aspecte, configuracions d'aspecte opcionals i un resultat simulat opcional. Els noms dels lectors no distingeixen majúscules de minúscules i l'aspecte es pot escriure com la seva clau d'enumeració o el seu nom de visualització. Un identificador de peça és un enter no negatiu i també es pot escriure com a cadena entre cometes, com ara {InventoryReader}(\"0\").{slotItem}. El resultat simulat és el valor a cau que Materialize pot incrustar a la targeta.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "forma amb punt; () és el mateix que ometre l'identificador de peça, i un identificador de peça pot ser una cadena entre cometes",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "el nom curt del lector amb el sufix Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "identificador de peça 0, configuració d'aspecte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nom curt i nom de visualització de l'aspecte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma genèrica",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lector d'inventari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspecte Slot Item",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "Noms entre cometes i referències",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un nom pla pot utilitzar lletres, dígits, guions baixos, punts, claus, guions i la majoria de signes de puntuació, però no espais en blanc, parèntesis, claudàtors, comes, barra invertida, cometes, @ o ;, ni les seqüències --, ::, =&gt; o -&gt;. Tampoc no pot ser un sobrenom d'operador com add o apply, perquè això amagaria l'operador; l'única excepció és una definició que assigna aquest mateix operador, com ara add = Operator(\"add\"). Una definició es pot nomenar com un literal (123 = 5) i la seva pròpia línia s'escriu nua; una referència a aquesta continua escrivint-se Variable(\"123\"), perquè un 123 nu és el nombre. Qualsevol altre nom que no sigui pla, o que contingui = o ', s'escriu com a Variable(\"...\"), tant on es defineix com on s'utilitza. @name fa referència a l'{ID} de variable d'una definició anterior, i @calculation a l'última targeta de la declaració final, que només pot utilitzar una definició anterior; les referències numèriques @0 es rebutgen a Expanded, perquè no hi ha números de declaració. @variable(\"name\") és la mateixa referència que @name.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "identificador pla, p. ex. picked",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "declarar un nom que necessita cometes",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "última targeta d'una definició anterior, p. ex. @step0",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nom entre cometes definit i utilitzat",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@name dins d'una llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Una lambda s'escriu param =&gt; expression, param -&gt; expression o \\{param.expression}, o com a definició els paràmetres de la qual nomenen els seus arguments. Es permeten diversos paràmetres entre parèntesis, com ara (x, y) =&gt; expression, i un paràmetre pot dur un tipus com ara (x: integer). Una definició amb diversos paràmetres construeix una sola lambda, no una cadena de lambdes imbricades, i la sortida sempre utilitza la forma de fletxa. Una definició de lambda manté el seu nom del costat esquerre. Una lambda de nivell superior sense nom es converteix en lambda, lambda2, etc. Les lambdes imbricades es queden en línia i mai se'ls assigna la seva pròpia definició, perquè moure una lambda capturadora fora convertiria els seus paràmetres capturats en variables lliures.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "forma de definició; els paràmetres es converteixen en els arguments de la lambda",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma de fletxa",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "el mateix, forma de definició",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "paràmetres entre parèntesis",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "dos paràmetres, mostrats com una sola lambda",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "paràmetre tipat",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sense paràmetres",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "la lambda anidada es manté en línia",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materialització de lectors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) col·loca un materialitzador al voltant de l'expressió. Tot el que hi ha a l'interior és estàtic per defecte, de manera que els lectors es llegeixen i s'integren a la targeta. Dynamic(expression) fa que una expressió sigui un paràmetre de l'operador materialitzat en lloc d'això, i Static(expression) manté una expressió fixa, cancel·lant un Dynamic que l'envolta. Els paràmetres reben el nom de l'expressió que hi ha a l'interior de Dynamic(...) i segueixen l'ordre en què aquestes expressions apareixen per primera vegada; una expressió idèntica utilitzada més d'una vegada comparteix un sol paràmetre, i una expressió sense nom útil es converteix en arg0, arg1, i així successivament. Un Materialize a l'interior d'un altre Materialize és consumit pel de dins, la qual cosa el deixa estàtic per al de fora.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tot el que hi ha a l'interior és estàtic tret que estigui envoltat per Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "fer que una expressió sigui un paràmetre de l'operador materialitzat",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "cancel·lar un Dynamic al voltant d'una expressió, mantenint-la fixa",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "el resultat del materialitzador és una lambda sobre el lector",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "el lector es converteix en el paràmetre, el 2 s'integra a la targeta",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static cancel·la Dynamic, mantenint el lector a l'interior de la targeta",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic afegeix un paràmetre que no conté cap lector",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lector d'inventari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspecte de recinte d'inventari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Visualització i targeta",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dos identificadors que només tenen efecte quan la sortida és <code>{SNBT}</code>. Display(expression) indica \"posa això en un panell de visualització\"; Card(paste) o Cards(paste) \"desenvolupa\" quelcom que has enganxat, extraient les targetes de les parts en lloc d'interpretar les parts directament.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card ha de ser una línia sencera per si sola, el valor d'una definició, o directament dins de Materialize; si està imbricat dins d'una cridada o col·locat en una llista, es rebutja. Card, Cards i els noms de contenidors Materialize, Dynamic, Static i Display no distingeixen majúscules de minúscules. Display s'accepta a tot arreu: si està imbricat dins d'una cridada, no emet cap panell i representa la seva expressió, exactament com si el contenidor no hi fos.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display emet primer el panell, on s'ubica l'identificador, i després les targetes que l'expressió necessita.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize i Display s'imbriquen en qualsevol ordre i significan el mateix: la targeta materialitzada en un panell de visualització. Això només s'aplica als valors que la sortida pot compilar; un lector sense valor en memòria cau continua sent un lector, per la qual cosa Materialize i Display no es combinen per formar-ne un de materialitzador.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "primer el panell de visualització, després les targetes que l'expressió necessita",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards s'accepta com a àlies; la sortida són les targetes que desenrotlla, mai un contenidor Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Comentaris",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un comentari pot ocupar la seva pròpia línia o seguir una definició.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "pròpia línia",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "final",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "Ajuntant-ho tot",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Una definició només pot fer referència pel nom a definicions escrites abans; una definició posterior encara no està a l'abast.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "un programa petit",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "definició tipada utilitzada per una definició posterior",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "Línia de codi",
+          "tokens": {},
+          "method": "machine"
+        },
+        "application": {
+          "heading": {
+            "rawString": "Aplicació",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Escrigueu primer l'operador i, a continuació, els seus arguments separats per espais. Es poden utilitzar parèntesis per fer subcridades com a arguments tal com es mostra a Agrupació. Proporcionar més arguments dels que admet l'operador és un error tret que el resultat de l'operador sigui al seu torn cridable, cas en què els arguments addicionals s'apliquen de manera associativa per l'esquerra.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "Agrupació",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Envoleu una subexpressió entre parèntesis per utilitzar el seu resultat com a argument.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Valors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un valor és l'argument més simple possible: un nombre, una cadena entre cometes, true, false o null (independentment de majúscules i minúscules), una llista [ ... ] o un objecte {NBT} {NBT#1}.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "un nombre pla és un Integer quan cau entre -2147483648 i 2147483647, un Long quan cau dins del rang long, i un Double més enllà d'això; qualsevol fracció és un Double, i .5, 3. i 1e3 s'accepten com a Doubles (es tornen a escriure com a 0.5, 3.0 i 1000.0); 5l o 5L força un Long i 3d o 3D força un Double; els zeros inicials es llegeixen com el nombre (03 és 3); 3f i 1_0 no són nombres",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "cada estil de cometes descodifica \\n \\r \\t \\b \\f \\\\ \\/ i les seves pròpies cometes, i rebutja qualsevol altre caràcter d'escapament, incloent \\\" dins de cometes simples i \\' dins de cometes dobles; dins de cometes triples, una \" nua és una cometa literal a tot arreu, fins i tot com a primer o últim caràcter, i \\\" només s'accepta quan li segueixen dues cometes més, la qual cosa escriu unes cometes triples literals; qualsevol altra cometa escapada es rebutja allà; -- dins d'una cadena no és un comentari",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "llarg",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "doble",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Objecte {NBT} com a argument",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "cadena entre cometes simples amb un caràcter d'escapament",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "cadena entre tres cometes",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Valors dins del joc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Els blocs, items, fluids i entitats s'escriuen com a una cridada a constructor: el nom del tipus, un id entre cometes, després una mida entera opcional per a items i blocs, una quantitat entera opcional per a fluids, i un objecte de tag o propietats opcional; la mida o quantitat es pot ometre quan s'indica un tag o objecte de propietats, tal com Block(\"{minecraft_oak_log}\", {NBT#1}). El nom del tipus no distingeix majúscules de minúscules, l'id ha d'anar entre cometes i no s'accepten arguments addicionals. Un símbol com ara + només es pot utilitzar si exactament un operador el reclama. Entity només pren el seu id i tag: no té mida. Ingredients(items, fluids?, energies?) pren una llista d'items, llistes opcionals de fluids i energies opcionals escrites com a longs; Recipe(input, output) pren dos valors de tipus Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "una referència el nom de la qual necessita cometes",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "constructor en una posició d'argument",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "amb un objecte tag",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "fluid amb una quantitat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Noms d'operadors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un operador s'escriu mitjançant qualsevol dels seus noms: un sobrenom com ara add, el seu nom oficial, el seu nom mostrat, el seu símbol o el seu nom d'interacció, sempre que aquest nom pertanyi a un sol operador. Un símbol compartit com ara + és, per tant, rebutjat en lloc de ser endevinat. apply, pipe i flip són operadors ordinaris escrits de la mateixa manera, i els operadors invertits tenen una drecera, flip&lt;Nickname&gt;, per obtenir la forma invertida; el sobrenom ha de mantenir les majúscules i minúscules, de manera que {flipAdd} funciona i flipadd no.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "inversió implícita: flip + el sobrenom de l'operador",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "genera una rotació a partir dels seus dígits: {rotate_21} és {rotate_2_1}",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "aplicar",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "canonada",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "girar",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lectors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Una crida a lector especifica un nom de lector, un {ID#1} de peça opcional, un aspecte, configuracions d'aspecte opcionals i un resultat simulat opcional. Els noms de lector no distingeixen majúscules de minúscules i l'aspecte es pot escriure com la seva clau d'enumeració o el seu nom de visualització. Un {ID#2} de peça és un enter no negatiu, i també es pot escriure com una cadena entre cometes, com ara {InventoryReader}(\"0\").{slotItem}. El resultat simulat és el valor emmagatzemat a la memòria cau que Materialize pot incrustar a la targeta.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID",
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "forma amb punt; () equival a ometre l'{ID#1} de peça, i l'{ID#2} de peça pot ser una cadena entre cometes",
+                "tokens": {
+                  "ID#1": "ID",
+                  "ID#2": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "el nom curt del lector amb el sufix Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma amb punt, {ID} de peça 0",
+                "tokens": {
+                  "ID": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nom curt i nom de visualització de l'aspecte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma genèrica",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lector d'inventari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspecte d'ítem de ranura",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Una lambda s'escriu param =&gt; expression; les grafies anteriors param -&gt; expression i \\{param.expression} també s'accepten, però la sortida sempre utilitza la forma de fletxa. El cos segueix l'aplicació d'espais en blanc de Code Line, i es poden escriure diversos paràmetres (x, y) =&gt; expression. Un paràmetre pot portar un tipus, com a (x: integer) =&gt; expression, i () =&gt; expression crea una lambda sense paràmetres. Una lambda continua sent una lambda: es torna a imprimir en forma de fletxa en lloc de reescriure's en crides de canonada o d'aplicació. Les lambdes imbricades es queden en línia i un paràmetre manté el seu nom. Un valor de funció es crida amb un operador d'aplicació, no escrivint f x.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma de fletxa",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "àlies, imprès com =&gt;",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "paràmetres tipats",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sense paràmetres",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "un argument lambda està entre parèntesis",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "el lambda imbricat es queda en línia",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materialitzant lectors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) col·loca un materialitzador al voltant de l'expressió. Tot el que hi ha a l'interior és estàtic per defecte, de manera que els lectors es llegeixen i s'integren a la targeta. Dynamic(expression) fa que una expressió sigui un paràmetre de l'operador materialitzat, i Static(expression) manté una expressió fixa, cancel·lant un Dynamic que l'envolta. L'envoltori s'escriu de la mateixa manera que a <code>Condensed</code>; una expressió <code>Code Line</code> dins dels claudàtors manté la línia com a <code>Code Line</code>, mentre que una crida entre parèntesis a l'interior la converteix en <code>Condensed</code>, de manera que Materialize({numberAdd#1} 1 2) és <code>Code Line</code> i Materialize({numberAdd#2}(1, 2)) és <code>Condensed</code>.",
+            "tokens": {
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tot el que hi ha a l'interior és estàtic tret que estigui envoltat per Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "fa que una expressió sigui un paràmetre de l'operador materialitzat",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "cancel·la un Dynamic al voltant d'una expressió, mantenint-la fixa",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "aplica el lambda materialitzat a un valor",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "utilitza el lambda materialitzat com a argument",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "el lector s'integra a la targeta",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static cancel·la Dynamic, mantenint tot a l'interior de la targeta",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic afegeix un paràmetre que no té cap lector",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lector d'inventari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspecte de recompte d'inventari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "4": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Sentències",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Separeu les sentències amb un punt i coma; l'última sentència és el resultat del programa.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Referències",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dins d'una entrada de múltiples sentències, @&lt;statement number&gt; fa referència a l'{ID#1} de variable de l'última targeta d'una sentència anterior, on les sentències estan indexades des de 0, i @calculation fa referència a l'última targeta de la sentència final, la qual només pot ser utilitzada per una sentència anterior; la sentència final mateixa no pot fer referència a la seva pròpia última targeta. A la sortida, l'estil de referència numèrica per defecte imprimeix aquest {ID#2} de targeta, que és un literal pla quan el text es torna a llegir; utilitzeu @n quan la sortida s'hagi de tornar a analitzar com a referència. #&lt;statement number&gt; és la referència de valor: representa el valor de l'última targeta d'aquesta sentència en el cicle que s'està visualitzant.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 i @1 són les dues sentències anteriors",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 és el valor de la targeta de la primera sentència",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Pantalla i targeta",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dos identificadors que només fan alguna cosa quan la sortida és <code>{SNBT}</code>. Display(expressió) diu \"posa això en un panell de visualització\"; Card(enganxament) o Cards(enganxament) \"desenvolta\" alguna cosa que hagis enganxat, extraient les targetes de les parts en lloc d'interpretar les parts en si mateixes.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card ha d'anar sola en una línia sencera, com a valor d'una definició, o directament dins de Materialize; si s'amaga dins d'una cridada o es col·loca en una llista, es rebutja. Card, Cards i els noms de contenidors Materialize, Dynamic, Static i Display no distingeixen majúscules de minúscules. Display s'accepta a tot arreu: amagat dins d'una cridada, no emet cap panell i representa la seva expressió, exactament com si el contenidor no hi fos.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display emet primer el panell, on s'ubica l'identificador, i després les targetes que l'expressió necessita.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize i Display s'imbriquen en qualsevol ordre i significan el mateix: la targeta materialitzada en un panell de visualització. Això només s'aplica als valors que la sortida pot coure; un lector sense un valor a la memòria cau continua sent un lector, de manera que Materialize i Display no es combinen en un materialitzador per a ell.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expressió</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "primer el panell de visualització, després les targetes que l'expressió necessita",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>enganxament</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards s'accepta com a àlies; la sortida són les targetes que desenvolta, mai un contenidor Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Comentaris",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un comentari final pertany a l'expressió que segueix, així que mou-lo a la seva pròpia línia per adjuntar-lo a un argument anterior. Amb Conserva els comentaris activat, els comentaris d'arguments s'emeten a la sortida ampliada com a -- [argument N] just abans del comentari.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "el comentari pertany al 3",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "el comentari pertany al 2",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "Condensat",
+          "tokens": {},
+          "method": "machine"
+        },
+        "calls": {
+          "heading": {
+            "rawString": "Cridades",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Escriu el nom de l'operador seguit dels seus arguments entre parèntesis, separats per comes.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{nomOperador}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "nomOperador": "nomOperador"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "Imbricació",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Les cridades s'imbriquen directament; no es necessiten caràcters d'agrupació addicionals.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>exterior</required>(<required>interior</required>(x), y)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Valors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "S'apliquen els mateixos valors que en les altres formes de text a <code>Condensed</code>: nombres, cadenes entre cometes, true, false i null en qualsevol majúscula/minúscula, llistes [ ... ] i objectes {NBT} {NBT#1}.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "un nombre pla és un enter (Integer) quan cau entre -2147483648 i 2147483647, un nombre llarg (Long) quan s'ajusta al rang llarg i un double més enllà d'això; qualsevol fracció és un Double, i .5, 3. i 1e3 s'accepten com a Double (es tornen a escriure com a 0.5, 3.0 i 1000.0); 5l o 5L força un Long i 3d o 3D força un Double; els zeros inicials es llegeixen com el nombre (03 és 3); 3f i 1_0 no són nombres",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "cada estil de cometes decodifica \\n \\r \\t \\b \\f \\\\ \\/ i les seves pròpies cometes, i rebutja qualsevol altre caràcter d'escapament, incloent-hi \\\" dins de cometes simples i \\' dins de cometes dobles; les cometes triples utilitzen \\\" com a cometes pròpies",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>valor</required>, <required>valor</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"clau\"</required>: <required>valor</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "objecte {NBT}; les claus van entre cometes i els valors s'imbriquen",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "doubles",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "booleans",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "llistes",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "objecte {NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Valors dins del joc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Els blocs, objectes, fluids i entitats s'escriuen com una crida a constructor: el nom del tipus, un id entre cometes, després una mida entera opcional per a objectes i blocs, una quantitat entera opcional per a fluids i una etiqueta opcional o objecte de propietats; la mida o la quantitat es poden ometre quan es proporciona una etiqueta o objecte de propietats, com a Block(\"{minecraft_oak_log}\", {NBT#1}). El nom del tipus no distingeix majúscules de minúscules, l'id ha d'anar entre cometes i no s'accepten arguments addicionals. Operator cerca un valor d'operador per qualsevol nom que sigui únic per a un sol operador, símbol inclòs. Entity només pren el seu id i la seva etiqueta: no té mida. Ingredients(items, fluids?, energies?) pren una llista d'objectes, llistes opcionals de fluids i energies opcionals escrites com a longs; Recipe(input, output) pren dos valors Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "el sobrenom, el nom oficial, el nom de visualització i el símbol funcionen, sempre que el nom sigui únic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "constructor com a argument de crida",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Noms d'operadors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un operador s'escriu mitjançant qualsevol dels seus noms: un sobrenom com ara add, el seu nom oficial, el seu nom de visualització, el seu símbol o el seu nom d'interacció, seguit dels seus arguments entre parèntesis; un nom compartit per diversos operadors és ambigu i no s'accepta. flip&lt;Nickname&gt; proporciona la forma invertida, i el sobrenom manté les majúscules i minúscules, de manera que {flipAdd} funciona i flipadd no.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "genera una rotació pels seus dígits: r21 és {rotate_2_1}",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "flip",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lectors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Una crida de lector només anomena un lector, un id de part opcional, un aspecte, configuracions d'aspecte opcionals i un resultat simulat opcional. Els noms de lectors no distingeixen majúscules de minúscules i l'aspecte es pot escriure com la seva clau d'enumeració o el seu nom de visualització. Un id de part és un enter no negatiu, i també es pot escriure com a cadena entre cometes, com ara {InventoryReader}(\"0\").{slotItem}. El resultat simulat és el valor de memòria cau que Materialize pot incrustar a la targeta.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "el nom curt del lector amb el sufix Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "part id 0, aspect settings",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nom curt i nom visual de l'aspecte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma genèrica",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma de readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lector d'inventari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspecte d'objecte d'inventari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Una lambda s'escriu param =&gt; expression; les formes més antigues param -&gt; expression i \\{param.expression} també s'accepten, però la sortida sempre utilitza la forma de fletxa. Es poden escriure diversos paràmetres (x, y) =&gt; expression, un paràmetre pot portar un tipus com ara (x: integer) o (x: List&lt;integer&gt;), i () =&gt; expression crea una lambda sense paràmetres. Una lambda ara es recodifica correctament com a lambda: ja no s'imprimeix com a crides de canonada (pipe) o d'aplicació. Les lambdes imbricades es queden en línia, es mantenen els noms dels paràmetres i un paràmetre s'imprimeix des de la lambda que el lliga. Un valor de funció es crida amb un operador d'aplicació, no escrivint f(x).",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Amb els passos d'expansió de lambda activats, una definició que conté una lambda s'imprimeix com a definicions repetides del mateix nom, des de la lambda donada fins a la forma lliure de punts.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forma de fletxa com a argument de crida",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "paràmetre tipat",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "sense paràmetres",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "la lambda imbricada es queda en línia",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Materialització de lectors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) posa un materialitzador al voltant de l'expressió. Tot el que hi ha a l'interior és estàtic per defecte, de manera que els lectors es llegeixen i s'incorporen a la targeta. Dynamic(expression) fa que una expressió sigui un paràmetre de l'operador materialitzat en lloc d'això, i Static(expression) manté una expressió fixa, cancel·lant un Dynamic que l'envolta. Els paràmetres reben el nom de l'expressió de l'interior de Dynamic(...) i segueixen l'ordre en què apareixen aquestes expressions per primera vegada; una expressió idèntica utilitzada més d'una vegada comparteix un paràmetre, i una expressió sense nom útil es converteix en arg0, arg1, i així successivament. Un Materialize dins d'un altre Materialize és consumit pel de dins, la qual cosa el deixa estàtic per al de fora.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tot el que hi ha a l'interior és estàtic tret que estigui envoltat per Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "fer d'una expressió un paràmetre de l'operador materialitzat",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "cancel·lar un Dynamic al voltant d'una expressió, mantenint-la fixa",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "el lector es converteix en el paràmetre, el 2 s'incorpora a la targeta",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static cancel·la Dynamic, mantenint el lector dins de la targeta",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic afegeix un paràmetre que no conté cap lector",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lector d'inventari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspecte de recompte d'inventari",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "suma / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Sentències",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Separeu les sentències amb un punt i coma.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expressió</required> ; <required>expressió</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Referències",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dins d'una entrada de múltiples sentències, @&lt;número de sentència&gt; fa referència a l'{ID#1} de variable de la darrera targeta d'una sentència anterior, on les sentències estan indexades des de 0, i @calculation fa referència a la darrera targeta de la sentència final, la qual només pot utilitzar una sentència anterior; la sentència final mateixa no pot fer referència a la seva pròpia darrera targeta. A la sortida, l'estil de referència numèrica predeterminat imprimeix aquest {ID#2} de targeta, que és un literal pla quan el text es torna a llegir; utilitzeu @n quan la sortida hagi de tornar-se a analitzar com a referència. #&lt;número de sentència&gt; és la referència de valor: representa el valor de la darrera targeta d'aquella sentència en el «tick» que s'està visualitzant.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 és la targeta de la primera sentència",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 és el valor de la targeta de la primera sentència",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Pantalla i targeta",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dos identificadors que només fan alguna cosa quan la sortida és <code>{SNBT}</code>. Display(expression) diu «posa això en un panell de visualització»; Card(paste) o Cards(paste) «desenvolta» alguna cosa que heu enganxat, extraient les targetes de les parts en lloc d'interpretar les parts en si mateixes.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "La targeta ha d'aparèixer sola com a línia sencera, el valor d'una definició o directament dins de Materialize; amagada dins d'una crida o col·locada en una llista, es rebutja. Card, Cards i els noms d'embolcall Materialize, Dynamic, Static i Display no distingeixen entre majúscules i minúscules. Display s'accepta a tot arreu: amagat dins d'una crida, no emet cap panell i representa la seva expressió, exactament com si l'embolcall no hi fos.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display emet primer el panell, on s'entaula l'identificador, i després les targetes que l'expressió necessita.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize i Display s'imbriquen en qualsevol ordre i significan el mateix: la targeta materialitzada en un panell de visualització. Això només s'aplica als valors que la sortida pot coure; un lector sense cap valor a la memòria cau continua sent un lector, de manera que Materialize i Display no es combinen en un materialitzador per a ell.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expressió</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "primer el panell de visualització, després les targetes que l'expressió necessita",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>enganxar</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards s'accepta com a àlies; la sortida són les targetes que desenvolta, mai un embolcall Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Comentaris",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un comentari final arriba fins al final de la línia.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "El que enganxeu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Enganxeu el que el joc us proporciona: {keybind_F3_I}, la sortida de xat de <code>data get</code> o una línia <code>/give</code> que aquesta eina us ha donat. La sortida és la llista <code>/give</code> que ho recrea, i fer clic en un exemple l'executa i commuta la sortida a <code>{SNBT}</code>.",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "{keybind_F3_I} en un bloc dóna una línia <code>/setblock</code>; en una entitat dóna un compost amb <code>Pos</code>, <code>{UUID}</code> i <code>Item</code>.",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>data get</code> dóna el nom intern del bloc i, a continuació, les seves dades: id, coordenades i buits de ranura. S'accepten les línies de dades de blocs i entitats formatades, així com una línia de continguts la càrrega útil de la qual sigui un compost (Chest has the following contents: {NBT#1}); no s'accepta una càrrega útil de llista entre claudàtors ni l'ordre cru /data get ….",
+              "tokens": {
+                "NBT#1": "{…}"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Un objecte {NBT#1} independent sempre es detecta com a {SNBT}, de manera que no es pot introduir un valor {NBT#2} nu com a expressió Expanded, Code Line o Condensed.",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "Embolcalls",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "L'embolcall al voltant de l'{NBT} diu què és, i l'id de l'item diu quina és la càrrega útil.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[state]</optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{keybind_F3_I} en un bloc",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> targets <required>item-id</required><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "El que aquesta eina emet i el que {keybind_F3_I} dóna en un item",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Un compost nu, identificat pel seu propi <code>Pos</code> / <code>{UUID}</code> / <code>Item</code>; un compost de targeta nu s'escaneja a la recerca de targetes, de manera que no necessita cap línia /give, però cada targeta encara necessita el seu <code>_id</code> i un <code>_type</code> reconegut.",
+                "tokens": {
+                  "UUID": "UUID"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server has the following block data: </optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Exemple de sortida de <code>data get</code>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "La sortida de <code>/give</code>",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Cada targeta, i les peces que necessiten els seus lectors, surt com a ordres <code>/give</code>. Els IDs de les targetes comencen a <code>Initial variable {ID}</code>; <code>Output shape</code> pot empaquetar les targetes en magatzems en el seu lloc.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Duplicate conflicts</code> decideix què passa quan dos enganxaments defineixen una variable de manera diferent: error, o bé mantenir el primer i avisar.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Missing parts</code> decideix què passa quan una targeta llegeix una peça que l'enganxament no conté.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Les peces d'interfície no s'emeten mai; les targetes que contenen surten per si soles. Una peça enganxada dues vegades compta un cop.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Una referència (@name o @&lt;statement&gt;) surt com a targeta ordinària que conté l'{ID#1} de la targeta referenciada com el seu valor. L'{ID#2} és un número, no un enllaç en directe, de manera que la còpia calcula amb aquest número en lloc de l'altra targeta.",
+              "tokens": {
+                "ID#1": "ID",
+                "ID#2": "ID"
+              },
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Els IDs de les targetes i peces es renumeren a partir de <code>Initial variable {ID#1}</code> tret que <code>Variable IDs</code> estigui configurat per mantenir els IDs enganxats, cas en què una targeta i peça enganxades mantenen els IDs de l'enganxament. A un lector que escriguis se li assigna sempre un {ID#2} de peça.",
+              "tokens": {
+                "ID#1": "ID",
+                "ID#2": "ID"
+              },
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "Una peça que manté el seu inventari en ser col·locada surt com una sola línia amb les targetes a l'interior; un panell, lector, escriptor, exportador o importador enganxat és sempre una sola línia, mai una peça nua seguida de targetes soltes. Les targetes que cap peça emesa no conté, com ara les targetes a l'interior d'una peça d'interfície, surten per si soles, perquè una expressió necessita una targeta per pas i l'estat <code>inventory</code> d'un panell té una ranura. Amb <code>Output shape = Variable stores</code>, aquestes targetes soltes s'empaqueten en magatzems en el seu lloc.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "una ordre per targeta",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "un magatzem conté fins a 45 targetes (9x5); l'últim magatzem conté la resta",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "un panell, amb els camps d'estat que el joc llegeix i les targetes que contenia",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "la peça que llegeix la seva targeta d'aspecte, amb la configuració de l'aspecte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "un escriptor, exportador o importador, amb les targetes que contenia",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> i materialitza",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Tria una línia per copiar i enganxar, o tabula el {NBT} per llegir-lo d'un cop d'ull; <code>Indentation</code> estableix la distància. Materialitzar converteix els valors dels lectors en les targetes, de manera que la targeta d'un lector du el seu valor catxejat en lloc de l'aspecte que ha llegit. Una expressió que es pugui avaluar es plega al seu resultat, i les targetes que existien només per construir-la s'eliminen.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Una targeta materialitzada necessita el seu valor catxejat: dóna al lector un resultat simulat a l'expressió. Una targeta que no en tingui cap manté la seva aplicació i ho indica, i Display(Materialize(reader)) amb Materialize activat continua emetent les targetes de lector i aspecte en lloc d'un materialitzador. Sense un paràmetre Dynamic, el materialitzador es plega al valor en si: Materialize(add(1, 2)) s'emet com la targeta d'enter 3. Amb un paràmetre Dynamic es manté tota la cadena, perquè el resultat depèn d'un valor que subministra el lector.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Un bloc de text esdevé una etiqueta de data de bloc ({NBT#1}); Properties només apareix quan se subministren estats de bloc, i la mida no té cap significat dins el joc. Una entitat de text esdevé una cadena {UUID#1} a la seva targeta, i la sortida comença amb una línia /summon tret que l'entrada ja portés un {UUID#2} o un {UUID#3} {NBT}. La configuració de la llavor de l'{UUID#4} de l'entitat fa que els UUIDs generats siguin repetibles.",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "UUID#3": "UUID",
+                "NBT": "NBT",
+                "UUID#4": "UUID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Ometre els lectors és per a què serveix Materialize; un escriptor o exportador té efectes secundaris i es manté independentment.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "{SNBT} no té cap targeta de lambda, de manera que una lambda es redueix a la cadena d'operadors que la calcula abans que s'escrigui cap targeta. Un paràmetre esdevé l'argument introduït en aquesta cadena, i una lambda niada es redueix dins de la que l'envolta. La sortida és de la manera habitual diverses targetes, mai una sola targeta de lambda o paràmetre. Una referència amb nom (@name) es resol a la targeta de la definició que anomena; una referència a un nom que no forma part de l'entrada atura la sortida amb un error en lloc d'endevinar una targeta. Les referències numèriques (@5) mantenen el significat d'{ID} de targeta 5.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lambda, Param i una Variable no resolta no poden aparèixer a {SNBT}. La reducció informa de cada obstacle que troba i no escriu res fins que es solucionen.",
+              "tokens": {
+                "SNBT": "SNBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display i Card",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Estan escrits en un format d'expressió (<code>Expanded</code>, <code>Code Line</code> o <code>Condensed</code>) i només fan alguna cosa quan la sortida és <code>{SNBT#1}</code>. Són la manera de dir \"posa aquest programa en un panell de visualització\" o \"desenvolupa aquest enganxament en targetes\"; són l'única part de la sortida de <code>{SNBT#2}</code> que no prové d'un enganxament.",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Display dóna primer el panell, després les targetes que l'expressió necessita; les targetes no poden anar a l'interior, perquè l'estat <code>inventory</code> d'un panell té una ranura i el joc descarta el que no hi cab.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Card desenvolupa un enganxament en les targetes que conté i res més; accepta un panell, escriptor, exportador, importador o magatzem, o una targeta nua /give … {integrateddynamics_variable}{NBT#1} de l'enganxament, però no un lector, que no conté cap targeta.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Card ha d'anar sola: una línia sencera, el valor d'una definició, o directament a l'interior de Materialize; si s'amaga dins d'una cridada o es col·loca en una llista, es rebutja, perquè no hi ha un sol panell on posar la resta. Card, Cards i els noms de contenidors Materialize, Dynamic, Static i Display no distingeixen majúscules de minúscules. Display s'accepta a tot arreu: amagat dins d'una cridada no emet cap panell i representa la seva expressió, de manera que només surten les targetes d'aquesta expressió.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "primer el panell de visualització, després les targetes que l'expressió necessita",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards s'accepta com a àlies; la sortida són les targetes que desenvolupa, mai un contenidor Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "El límit de 256 caràcters",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "256 és el límit de la finestra de xat del client, de manera que no es pot escriure una ordre més llarga allà tot i ser vàlida. Qualsevol ordre que el superi es marca en línia amb la seva longitud i un recordatori per utilitzar un bloc d'ordres, que admet com a màxim 32.767 caràcters; el marcador s'elimina de nou quan es llegeix l'enganxament.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "Visual",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "Llegint la sortida visual",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Cada pas és una targeta del joc que col·loques.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Cada targeta té un consell emergent que mostra el seu tipus i signatura.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Anomenar les targetes al joc requereix un etiquetador; pensa-hi com a noms de variable en un altre llenguatge.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Una superposició de X vermella en un panell de visualització assenyala l'entrada que és incorrecta. Pots passar el cursor per sobre de la X vermella per veure quin és l'error.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "El panell de visualització esquerre és el que es mostra al joc, el panell de visualització dret utilitza lògica addicional en aquest projecte per inclinar-se més a mostrar el que s'espera realment.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "Una referència (@name o @&lt;statement&gt;) es mostra com una targeta de valor ordinària que conté l'id de la targeta referenciada, no com un enllaç a l'altra targeta.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "6": {
+              "rawString": "Un pas de materialització mostra la lambda que s'està construint: la targeta que esteu materialitzant es troba a la part superior, la ranura de variable que omple el paràmetre de la lambda es troba a l'esquerra i la targeta lambda resultant es troba a la dreta. Cada forat Dynamic que ha abstractat rep llavors la seva pròpia targeta i un pas d'aplicació que l'alimenta a aquesta lambda.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "7": {
+              "rawString": "Un pas de retard mostra la targeta d'entrada a la part superior, la targeta de la llista d'historial a la ranura dreta i la llista en si al panell de visualització, amb el tic actual al costat del títol i l'interval i la capacitat sota les ranures.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "Prova-ho",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Fer clic a l'exemple el carrega i commuta la sortida a Visual per si sol, de manera que les targetes que produeix es mostren immediatament.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "un petit programa <code>Code Line</code>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "L'{ID} assignat a la primera targeta de la sortida",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "Limita quants nivells genèrics imbricats &lt;...&gt; mostra una signatura abans de col·lapsar a un nom de tipus pur. -1 manté la resolució completa i il·limitada.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "Renderitza les etiquetes {typeID}# a les variables de tipus (la forma etiquetada a&lt;List&lt;b&gt;&gt;) en lloc de l'Any pla.",
+            "tokens": {
+              "typeID": "typeID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "Tria el glif de fletxa de funció: unicode o {ASCII} -&gt;.",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "Mostra la signatura de cada definició a la seva pròpia línia o en línia amb la definició.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "Quan les signatures estan en línia, col·loca la signatura després de la definició o abans.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded, i només quan les línies de signatura són en línia.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "Uneix les instruccions separades per ; en una línia o posa cada instrucció a la seva pròpia línia sense punt i coma.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Code Line i Condensed.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "Renderitza les referències de targeta com a IDs de variable numèriques o com a @refs.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Code Line i Condensed.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "Per a la sortida Expanded, renderitza les referències de targeta com a @name o com a l'id de targeta numèric resolt de la definició. L'entrada Expanded accepta referències @name i @calculation, no referències numèriques @0.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "Fa que cada quadre de text ajusti el text automàticament o es desplaci horitzontalment.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "Manté els comentaris d'entrada.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "Obsolet: una declaració d'operador independent ara sempre crea la seva targeta, sigui on sigui. La configuració antiga encara es descodifica d'enllaços heretats però no té cap efecte.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "Renderitza els noms de definició en format Variable(\"name\") en lloc de noms purs.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "Escriu un operador aplicat parcialment com el sucre de paràmetre inc x = ... en lloc de la forma lliure de punts.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded, i només a la cadena d'operadors lliures de punts. Una lambda que es va escriure com a lambda manté la seva forma de fletxa fins i tot quan això està activat.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "Imprimeix cada definició que conté una lambda com una cadena de definicions repetides, des de la lambda donada fins a la forma lliure de punts final.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "Com es gestiona un nom redefinit amb una definició diferent: un error greu, o es manté la primera definició i les posteriors s'ometen amb un avís.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "Què fa un nom de variable que coincideix amb un nom d'operador integrat: un error greu, o un avís després del qual la sortida utilitza un altre nom per a aquest operador. L'últim nom usable d'operador mai es pot amagar.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "Quina lògica d'enduriment utilitza el renderitzat de la signatura: la lògica del joc o la lògica d'enduriment completa.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "Amaga els encapçalaments Operator&lt;...&gt; on la distinció entre operador i funció no és rellevant.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida Expanded.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "Resol el tipus d'un Any quan sigui possible.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida ampliada.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "Renderitza els valors de l'operador amb el sobrenom proporcionat per l'usuari en lloc del nom canònic.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida ampliada.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "Engloba tot el programa en Materialize(...) abans d'emetre'l, de manera que els valors dels lectors queden fixats i s'eliminen els lectors d'on venien. Un valor avaluable es redueix al seu resultat i les targetes que només el construïen s'eliminen; els paràmetres dinàmics mantenen la cadena.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "Mostra el nom com un pas d'etiquetatge propi després dels passos del lector i del materialitzador.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida visual.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "Emet un /give per targeta de variable, o omple magatzems de variables de 45 ranures (9×5) amb l'últim magatzem contenients el romanent.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "Escriu cada comanda en una sola línia, o divideix l'{NBT} en línies indentades.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "Quants espais s'indenta cada nivell d'imbricació en el format llegible.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "Manté els IDs de variable i de peça que utilitzava la enganxada, o els renumerar a partir de l'{ID} de variable inicial.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "Què fa una targeta que llegeix una peça que la enganxada no conté: fallar, o continuar amb un avís.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "Falla o avisa quan l'entrada té 2 targetes amb el mateix {ID} i valors diferents.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "Llavors pels UUIDs generats per a valors d'entitat de text. La mateixa llavor i {ID} d'entitat produeixen sempre el mateix {UUID}, de manera que la comanda summon i la targeta es mantenen sincronitzades.",
+            "tokens": {
+              "ID": "ID",
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només s'aplica a la sortida {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "Quants ticks simular a partir del tick 0. Els retards mostregen cada N ticks i mantenen les últimes C mostres.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Només afecta els retards en la sortida visual i {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

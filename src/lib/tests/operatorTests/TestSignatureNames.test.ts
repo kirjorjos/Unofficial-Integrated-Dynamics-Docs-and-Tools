@@ -11,9 +11,9 @@ type SignatureAstNode = {
 type OperatorConstructor = {
   new (normalizeSignature?: boolean): {
     getParsedSignature(): { getArity(): number; getAst(): SignatureAstNode };
+    signatureNames: string[];
   };
   internalName: string;
-  signatureNames: string[];
 };
 
 type OperatorUnderTest = {
@@ -59,7 +59,7 @@ const operators: OperatorUnderTest[] = Object.entries(operatorRegistry)
       return {
         key,
         arity: signature.getArity(),
-        names: [...(opClass.signatureNames ?? [])],
+        names: [...(operator.signatureNames ?? [])],
         operatorSlotLabels: collectOperatorSlotLabels(signature.getAst()),
       };
     } catch (error) {

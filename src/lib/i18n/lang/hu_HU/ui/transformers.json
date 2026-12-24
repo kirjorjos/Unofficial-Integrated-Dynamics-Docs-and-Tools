@@ -1,0 +1,563 @@
+{
+  "ui": {
+    "transformers": {
+      "title": {
+        "rawString": "Átalakítók",
+        "tokens": {},
+        "method": "machine"
+      },
+      "subtitle": {
+        "rawString": "Átalakítás az automatikusan felismert bemeneti formáról a kiválasztott kimeneti formára.",
+        "tokens": {},
+        "method": "machine"
+      },
+      "input": {
+        "rawString": "Bemenet",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputAria": {
+        "rawString": "Átalakító bemenete",
+        "tokens": {},
+        "method": "machine"
+      },
+      "outputFormat": {
+        "rawString": "Kimeneti formátum",
+        "tokens": {},
+        "method": "machine"
+      },
+      "transform": {
+        "rawString": "Átalakítás",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputReference": {
+        "rawString": "Bemeneti hivatkozás",
+        "tokens": {},
+        "method": "machine"
+      },
+      "inputSyntaxAria": {
+        "rawString": "Bemeneti szintaxis hivatkozás",
+        "tokens": {},
+        "method": "machine"
+      },
+      "formats": {
+        "condensed": {
+          "rawString": "Tömörített",
+          "tokens": {},
+          "method": "machine"
+        },
+        "expanded": {
+          "rawString": "Kibontott",
+          "tokens": {},
+          "method": "machine"
+        },
+        "codeline": {
+          "rawString": "{K}ódsor",
+          "tokens": {
+            "K": "K"
+          },
+          "method": "machine"
+        },
+        "compressed": {
+          "rawString": "Tömör",
+          "tokens": {},
+          "method": "machine"
+        },
+        "snbt": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "visual": {
+          "rawString": "Vizuális",
+          "tokens": {},
+          "method": "machine"
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "label": {
+            "rawString": "Kezdeti változóazonosító",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Kezdeti változóazonosító",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "label": {
+            "rawString": "Materializálás",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Materializálás",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "label": {
+            "rawString": "Címkéző",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Címkéző",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "label": {
+            "rawString": "Cél tick",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Cél tick",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "label": {
+            "rawString": "Kimeneti alakzat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Kimeneti alakzat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "cards": {
+            "rawString": "Változókártyák",
+            "tokens": {},
+            "method": "machine"
+          },
+          "varstore": {
+            "rawString": "Változótárolók",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "label": {
+            "rawString": "Elrendezés",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Elrendezés",
+            "tokens": {},
+            "method": "machine"
+          },
+          "minimize": {
+            "rawString": "Egy sorban",
+            "tokens": {},
+            "method": "machine"
+          },
+          "readable": {
+            "rawString": "Olvasható",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "label": {
+            "rawString": "Behúzás",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Behúzás",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "label": {
+            "rawString": "Entitás {UUID} mag",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Entitás {UUID} mag",
+            "tokens": {
+              "UUID": "UUID"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "label": {
+            "rawString": "Változóazonosítók",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Változóazonosítók",
+            "tokens": {},
+            "method": "machine"
+          },
+          "remap": {
+            "rawString": "Úraszámozás a kezdő azonosítótól",
+            "tokens": {},
+            "method": "machine"
+          },
+          "preserve": {
+            "rawString": "A beillesztett azonosítók megtartása",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "label": {
+            "rawString": "Hiányzó részek",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Hiányzó részek",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "label": {
+            "rawString": "Duplikációs ütközések",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Duplikációs ütközések",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warn": {
+            "rawString": "Az első megtartása és figyelmeztetés",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "label": {
+            "rawString": "Aláírás mélysége (-1 = korlátlan)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Aláírás mélysége",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "label": {
+            "rawString": "Operátor mélységi címkék",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operátor mélységi címkék",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "label": {
+            "rawString": "Nyíl glif",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Nyíl glif",
+            "tokens": {},
+            "method": "machine"
+          },
+          "unicode": {
+            "rawString": "→ (unicode)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ascii": {
+            "rawString": "-> (ascii)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "label": {
+            "rawString": "Aláírás sorok",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Aláírás sorok",
+            "tokens": {},
+            "method": "machine"
+          },
+          "ownLine": {
+            "rawString": "Saját sor",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inline": {
+            "rawString": "Soron belül",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "label": {
+            "rawString": "Soron belüli aláírás elhelyezés",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Soron belüli aláírás elhelyezés",
+            "tokens": {},
+            "method": "machine"
+          },
+          "after": {
+            "rawString": "Definíció után",
+            "tokens": {},
+            "method": "machine"
+          },
+          "before": {
+            "rawString": "Definíció előtt",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "label": {
+            "rawString": "Utasítás elrendezés",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Utasítás elrendezés",
+            "tokens": {},
+            "method": "machine"
+          },
+          "sameLine": {
+            "rawString": "Ugyanazon a soron",
+            "tokens": {},
+            "method": "machine"
+          },
+          "newline": {
+            "rawString": "Soronként egy",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "label": {
+            "rawString": "Hivatkozási stílus",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Hivatkozási stílus",
+            "tokens": {},
+            "method": "machine"
+          },
+          "refs": {
+            "rawString": "@refs",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "label": {
+            "rawString": "Kifejtett hivatkozási űrlap",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Kifejtett hivatkozási űrlap",
+            "tokens": {},
+            "method": "machine"
+          },
+          "name": {
+            "rawString": "@name",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "label": {
+            "rawString": "Tördelés vs görgetés",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Tördelés vs görgetés",
+            "tokens": {},
+            "method": "machine"
+          },
+          "scroll": {
+            "rawString": "Görgetés",
+            "tokens": {},
+            "method": "machine"
+          },
+          "wrap": {
+            "rawString": "Tördelés",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "label": {
+            "rawString": "Megjegyzések megőrzése",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Megjegyzések megőrzése",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "label": {
+            "rawString": "Variable(\"name\") burok",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Változó burok",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "label": {
+            "rawString": "Lambda-paraméter cukor",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lambda-paraméter cukor",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "label": {
+            "rawString": "Lambda kifejtési lépések",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Lambda kifejtési lépések",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "label": {
+            "rawString": "Duplikált nevek",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Duplikált nevek",
+            "tokens": {},
+            "method": "machine"
+          },
+          "allow": {
+            "rawString": "Engedélyezés + figyelmeztetés",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "label": {
+            "rawString": "Operátor árnyékolás",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operátor árnyékolás",
+            "tokens": {},
+            "method": "machine"
+          },
+          "warnRename": {
+            "rawString": "Figyelmeztetés + átnevezés",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "label": {
+            "rawString": "Logika keményítése",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Logika keményítése",
+            "tokens": {},
+            "method": "machine"
+          },
+          "inGame": {
+            "rawString": "Játékon belüli (bal oldal)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "full": {
+            "rawString": "Teljes (jobb oldal)",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "label": {
+            "rawString": "Operátor burkok elrejtése",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Operátor burkok elrejtése",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "label": {
+            "rawString": "Feloldás (megjelenítési oldal)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Feloldás megjelenítési oldal",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "label": {
+            "rawString": "Forrásnév preferencia",
+            "tokens": {},
+            "method": "machine"
+          },
+          "aria": {
+            "rawString": "Forrásnév preferencia",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

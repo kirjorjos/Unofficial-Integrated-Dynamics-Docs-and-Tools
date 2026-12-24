@@ -1,0 +1,813 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "arithmetic": {
+          "name": {
+            "rawString": "Aritmetika",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Aritmetika {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "arithmetic": {
+        "addition": {
+          "displayName": {
+            "rawString": "Sčítání",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "add",
+              "addition",
+              "arithmeticAddition",
+              "numberAdd",
+              "arithmetic_addition",
+              "number_add",
+              "+"
+            ],
+            "entries": {
+              "add": {
+                "rawString": "přičíst",
+                "tokens": {},
+                "method": "machine"
+              },
+              "addition": {
+                "rawString": "sčítání",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmeticAddition": {
+                "rawString": "{arithmeticAddition}",
+                "tokens": {
+                  "arithmeticAddition": "arithmeticAddition"
+                },
+                "method": "machine"
+              },
+              "numberAdd": {
+                "rawString": "{numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "arithmetic_addition": {
+                "rawString": "{arithmetic_addition}",
+                "tokens": {
+                  "arithmetic_addition": "arithmetic_addition"
+                },
+                "method": "machine"
+              },
+              "number_add": {
+                "rawString": "{number_add}",
+                "tokens": {
+                  "number_add": "number_add"
+                },
+                "method": "machine"
+              },
+              "+": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["addition", "arithmetic addition"],
+            "entries": {
+              "addition": {
+                "rawString": "sčítání",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic addition": {
+                "rawString": "aritmetické sčítání",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Augend", "Addend", "Sum"],
+            "entries": {
+              "Augend": {
+                "rawString": "První sčítanec",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Addend": {
+                "rawString": "Druhý sčítanec",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sum": {
+                "rawString": "Součet",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "decrement": {
+          "displayName": {
+            "rawString": "Dekrement",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDecrement",
+              "decrement",
+              "numberDecrement",
+              "arithmetic_decrement",
+              "number_decrement"
+            ],
+            "entries": {
+              "arithmeticDecrement": {
+                "rawString": "{arithmeticDecrement}",
+                "tokens": {
+                  "arithmeticDecrement": "arithmeticDecrement"
+                },
+                "method": "machine"
+              },
+              "decrement": {
+                "rawString": "dekrementovat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberDecrement": {
+                "rawString": "{numberDecrement}",
+                "tokens": {
+                  "numberDecrement": "numberDecrement"
+                },
+                "method": "machine"
+              },
+              "arithmetic_decrement": {
+                "rawString": "{arithmetic_decrement}",
+                "tokens": {
+                  "arithmetic_decrement": "arithmetic_decrement"
+                },
+                "method": "machine"
+              },
+              "number_decrement": {
+                "rawString": "{number_decrement}",
+                "tokens": {
+                  "number_decrement": "number_decrement"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["decrement", "arithmetic decrement"],
+            "entries": {
+              "decrement": {
+                "rawString": "dekrement",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic decrement": {
+                "rawString": "aritmetický dekrement",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Decremented"],
+            "entries": {
+              "Number": {
+                "rawString": "Číslo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Decremented": {
+                "rawString": "Dekrementováno",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "division": {
+          "displayName": {
+            "rawString": "Dělení",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticDivision",
+              "divide",
+              "division",
+              "numberDivide",
+              "arithmetic_division",
+              "number_divide",
+              "/"
+            ],
+            "entries": {
+              "arithmeticDivision": {
+                "rawString": "{arithmeticDivision}",
+                "tokens": {
+                  "arithmeticDivision": "arithmeticDivision"
+                },
+                "method": "machine"
+              },
+              "divide": {
+                "rawString": "dělit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "division": {
+                "rawString": "dělení",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberDivide": {
+                "rawString": "{numberDivide}",
+                "tokens": {
+                  "numberDivide": "numberDivide"
+                },
+                "method": "machine"
+              },
+              "arithmetic_division": {
+                "rawString": "{arithmetic_division}",
+                "tokens": {
+                  "arithmetic_division": "arithmetic_division"
+                },
+                "method": "machine"
+              },
+              "number_divide": {
+                "rawString": "{number_divide}",
+                "tokens": {
+                  "number_divide": "number_divide"
+                },
+                "method": "machine"
+              },
+              "/": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["division", "arithmetic division"],
+            "entries": {
+              "division": {
+                "rawString": "dělení",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic division": {
+                "rawString": "aritmetické dělení",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Quotient"],
+            "entries": {
+              "Dividend": {
+                "rawString": "Dělenec",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Divisor": {
+                "rawString": "Dělitel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Quotient": {
+                "rawString": "Podíl",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "increment": {
+          "displayName": {
+            "rawString": "Inkrement",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticIncrement",
+              "increment",
+              "numberIncrement",
+              "arithmetic_increment",
+              "number_increment",
+              "++"
+            ],
+            "entries": {
+              "arithmeticIncrement": {
+                "rawString": "{arithmeticIncrement}",
+                "tokens": {
+                  "arithmeticIncrement": "arithmeticIncrement"
+                },
+                "method": "machine"
+              },
+              "increment": {
+                "rawString": "zvětšit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberIncrement": {
+                "rawString": "čičelný přírůstek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_increment": {
+                "rawString": "aritmetický přírůstek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_increment": {
+                "rawString": "číselný přírůstek",
+                "tokens": {},
+                "method": "machine"
+              },
+              "++": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["increment", "arithmetic increment"],
+            "entries": {
+              "increment": {
+                "rawString": "zvětšit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic increment": {
+                "rawString": "aritmetický přírůstek",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number", "Incremented"],
+            "entries": {
+              "Number": {
+                "rawString": "Číslo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Incremented": {
+                "rawString": "Zvětšeno",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "maximum": {
+          "displayName": {
+            "rawString": "Maximum",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Vezme větší ze dvou hodnot.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMaximum",
+              "max",
+              "maximum",
+              "numberMax",
+              "arithmetic_maximum",
+              "number_max"
+            ],
+            "entries": {
+              "arithmeticMaximum": {
+                "rawString": "aritmetickéMaximum",
+                "tokens": {},
+                "method": "machine"
+              },
+              "max": {
+                "rawString": "max",
+                "tokens": {},
+                "method": "machine"
+              },
+              "maximum": {
+                "rawString": "maximum",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberMax": {
+                "rawString": "číselnéMax",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_maximum": {
+                "rawString": "aritmetické_maximum",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_max": {
+                "rawString": "číselné_max",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["maximum", "arithmetic maximum"],
+            "entries": {
+              "maximum": {
+                "rawString": "maximum",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic maximum": {
+                "rawString": "aritmetické maximum",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Max"],
+            "entries": {
+              "Number1": {
+                "rawString": "Číslo1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Number2": {
+                "rawString": "Číslo2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Max": {
+                "rawString": "Max",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "minimum": {
+          "displayName": {
+            "rawString": "Minimum",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Vezme menší ze dvou hodnot.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "arithmeticMinimum",
+              "min",
+              "minimum",
+              "numberMin",
+              "arithmetic_minimum",
+              "number_min"
+            ],
+            "entries": {
+              "arithmeticMinimum": {
+                "rawString": "aritmetickéMinimum",
+                "tokens": {},
+                "method": "machine"
+              },
+              "min": {
+                "rawString": "min",
+                "tokens": {},
+                "method": "machine"
+              },
+              "minimum": {
+                "rawString": "minimum",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberMin": {
+                "rawString": "číselnéMin",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_minimum": {
+                "rawString": "aritmetické_minimum",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_min": {
+                "rawString": "číselné_minimum",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["minimum", "arithmetic minimum"],
+            "entries": {
+              "minimum": {
+                "rawString": "minimum",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic minimum": {
+                "rawString": "aritmetické minimum",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Number1", "Number2", "Min"],
+            "entries": {
+              "Number1": {
+                "rawString": "Číslo1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Number2": {
+                "rawString": "Číslo2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Min": {
+                "rawString": "Min",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "modulus": {
+          "displayName": {
+            "rawString": "Modulo",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticModulus",
+              "modulus",
+              "numberModulus",
+              "arithmetic_modulus",
+              "number_modulus",
+              "%"
+            ],
+            "entries": {
+              "arithmeticModulus": {
+                "rawString": "aritmetickéModulo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "modulus": {
+                "rawString": "modulo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberModulus": {
+                "rawString": "číselnéModulo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_modulus": {
+                "rawString": "Aritmetické modulo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_modulus": {
+                "rawString": "Číselné modulo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "%": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["modulus", "arithmetic modulus"],
+            "entries": {
+              "modulus": {
+                "rawString": "modulo",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic modulus": {
+                "rawString": "aritmetické modulo",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Dividend", "Divisor", "Remainder"],
+            "entries": {
+              "Dividend": {
+                "rawString": "Dělenec",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Divisor": {
+                "rawString": "Dělitel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Remainder": {
+                "rawString": "Zbytek",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "multiplication": {
+          "displayName": {
+            "rawString": "Násobení",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticMultiplication",
+              "multiplication",
+              "multiply",
+              "numberMultiply",
+              "arithmetic_multiplication",
+              "number_multiply",
+              "*"
+            ],
+            "entries": {
+              "arithmeticMultiplication": {
+                "rawString": "aritmetickéNásobení",
+                "tokens": {},
+                "method": "machine"
+              },
+              "multiplication": {
+                "rawString": "násobení",
+                "tokens": {},
+                "method": "machine"
+              },
+              "multiply": {
+                "rawString": "vynásobit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberMultiply": {
+                "rawString": "číselnéNásobení",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_multiplication": {
+                "rawString": "aritmetické_násobení",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_multiply": {
+                "rawString": "číselné_násobení",
+                "tokens": {},
+                "method": "machine"
+              },
+              "*": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["multiplication", "arithmetic multiplication"],
+            "entries": {
+              "multiplication": {
+                "rawString": "násobení",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic multiplication": {
+                "rawString": "aritmetické násobení",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Multiplicand", "Multiplier", "Product"],
+            "entries": {
+              "Multiplicand": {
+                "rawString": "Měřenec",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Multiplier": {
+                "rawString": "Násobitel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Product": {
+                "rawString": "Součin",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "subtraction": {
+          "displayName": {
+            "rawString": "Odčítání",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "arithmeticSubtraction",
+              "numberSubtract",
+              "subtract",
+              "subtraction",
+              "arithmetic_subtraction",
+              "number_subtract",
+              "minus",
+              "-"
+            ],
+            "entries": {
+              "arithmeticSubtraction": {
+                "rawString": "aritmetickéOdčítání",
+                "tokens": {},
+                "method": "machine"
+              },
+              "numberSubtract": {
+                "rawString": "číselnéOdčítání",
+                "tokens": {},
+                "method": "machine"
+              },
+              "subtract": {
+                "rawString": "odečíst",
+                "tokens": {},
+                "method": "machine"
+              },
+              "subtraction": {
+                "rawString": "odčítání",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic_subtraction": {
+                "rawString": "aritmetické_odčítání",
+                "tokens": {},
+                "method": "machine"
+              },
+              "number_subtract": {
+                "rawString": "číselné_odčítání",
+                "tokens": {},
+                "method": "machine"
+              },
+              "minus": {
+                "rawString": "mínus",
+                "tokens": {},
+                "method": "machine"
+              },
+              "-": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["subtraction", "arithmetic subtraction"],
+            "entries": {
+              "subtraction": {
+                "rawString": "odčítání",
+                "tokens": {},
+                "method": "machine"
+              },
+              "arithmetic subtraction": {
+                "rawString": "aritmetické odčítání",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Minuend", "Subtrahend", "Difference"],
+            "entries": {
+              "Minuend": {
+                "rawString": "Menšenec",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Subtrahend": {
+                "rawString": "Menšitel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Difference": {
+                "rawString": "Rozdíl",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

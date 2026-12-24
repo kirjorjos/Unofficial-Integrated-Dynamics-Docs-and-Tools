@@ -1,0 +1,3997 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "概要",
+          "tokens": {},
+          "method": "machine"
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "このドキュメントの対象範囲",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "これらのタブには、各トランスフォーマーが受け付けるすべての入力が記載されています。入力内容から形式が自動的に検出されるため、出力形式を選択し、準備ができたら変換をクリックしてください。<code>{SNBT}</code>は異なり、式ではなくゲーム内の出力を受け付けます。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "共通の構文と固有の構文",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ほとんどの要素は共通ですが、すべてではありません。主な違いは、定義と引数のグループ化です。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "名前と参照",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "各形式の専用タブには、そこで定義と参照がどのように記述されるかが示されています。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Expanded</code>では、{varName} = {someValue}の形式で変数名が宣言され、@nameによって以前の定義の変数{ID}が解決されます。",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue",
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Code Line</code>には定義がありません。トップレベルではセミコロンで区切られたステートメントとなり、@&lt;statement number&gt;によって以前のステートメントからの最後のカードの変数{ID}が解決されます。",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "<code>Condensed</code>には定義がありませんが、@&lt;statement number&gt;はCode Lineと同様に、以前のステートメントの最後のカードを参照します。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "<code>Expanded</code>では、クォーテーションが必要な名前は定義時と使用時の両方でVariable(\"name\")として囲まれ、すべての形式でOperator(\"name\")によって名前から演算子値が検索されます。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Materialize(expression)は、式をマテリアライザーで包みます。内部にあるものはすべて、リーダーを含めてデフォルトで静的です。演算子のパラメータにする代わりにDynamic(...)で式を囲むか、周囲のDynamicをキャンセルするためにStatic(...)で囲んでください。",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "遅延",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Delay(expression, {tickInterval#1}, capacity, {freezeAt})は、設定された{tickInterval#2}（1tickあたりの操作回数）、容量、および停止するステップ（すべてオプション）を持つディレイラーから遅延値を構築します。ただし、後続の引数の値が使用されていないことが条件となります。",
+            "tokens": {
+              "tickInterval#1": "tickInterval",
+              "freezeAt": "freezeAt",
+              "tickInterval#2": "tickInterval"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "ターゲットtickの設定により、tick 0から何tickシミュレートするかを決定します。貼り付けられたディレイラーはすでに保存されているサンプルでリストを初期化するため、全履歴を持つ状態で貼り付けられた遅延は、最初からサンプリングする代わりにその履歴を表示します。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "{freezeAt}では、Materializeの呼び出しが有効になるtickを指定します: Delay(5, 1, 5, 3)は、後続のすべてのターゲットtickに対して、tick 3の時点で保持していた履歴を維持します。{freeAt}引数は、Materializedが組み合わせて使用される場合のみ有効です。",
+              "tokens": {
+                "freezeAt": "freezeAt",
+                "freeAt": "freeAt"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "デフォルト: 間隔1、容量5。Materializeと同様に、大文字と小文字は区別されません",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "名前のローテート",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ローテートとは、指定された演算子の引数を並べ替える名前であり、どこかで定義しなくても使用できます。rotateの後の数字は引数の位置を示し、1からnまでの各位置が正確に1回ずつ出現する必要があります。定義は数字から生成されるため、確認用の固定リストはありません。<code>{rotate_1_2_4_3}</code>、<code>{rotate_1_2_4_3_6_5}</code>、<code>{rotate_1_2_3_4_5_6_1}</code>はいずれも記述通りに動作します。",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_1_2_3_4_5_6_1": "rotate_1_2_3_4_5_6_1"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "各数字は、ラップする演算子のどのスロットにローテーションの引数が配置されるかを示します。{rotate_3_1_2}(t)はt(z, x, y)を呼び出す演算子であるため、{rotate_2_1}(t)は反転となります。",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "重要なのは数字のみです。{rotate_1_3_2}と{rotate_132}は同じ生成された定義の2つの表記法であり、1つの名前の中でアンダースコアと圧縮された数字を混在させることはできません。",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "名前は任意の数の引数を取ることができます。区切られた表記法では1つの位置につき1つの数字を取るため、{rotate_10_1_2_3_4_5_6_7_8_9}は10番目の引数を先頭に移動させます。一方、圧縮された表記法では各位置が1桁であるため、9で停止します。{rotate_1_2_10}や{rotate_12_3}は引き続き拒否されます。10と12は3つまたは2つの引数を持つローテーションの位置ではないためです。",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "3つのテキスト形式すべてにおいて、演算子が期待される場所であればどこでもローテートを受け付け、同じ名前を持つ独自の定義は生成された定義よりも優先されます。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "{pipe_N#1}は定義なしで使用できるもう1つの名前であり、2以上の任意のNに対して生成されます。{pipe_2}(f, g)は、演算子fが返す値ではなく、fの展開された結果をgに渡し、以降のすべての{pipe_N#2}もN個の引数を取る演算子に対して同様の処理を行います。{pipe_5}(f, g)はg(f(x, y, z, w, v))を呼び出す演算子です。",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_2": "pipe_2",
+                "pipe_N#2": "pipe_N",
+                "pipe_5": "pipe_5"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "引数につき1つの位置、{rotate_3_1_2}または{rotate_312}のように記述します",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "短い表記法: {r_3_1_2}またはr312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "設定パネル",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "設定パネルを使用すると、選択した形式内で出力の外観を制御でき、入力に関するいくつかのオプションも用意されています。各設定には、説明を表示するホバーツールチップがあります。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "必須とオプション",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "すべての構造的スケルトンには色分けがされています：",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "必須",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "変換を行うために必要なデータ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "オプション",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "追加してもよい追加データ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "プレーン",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "通常の構文",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "例の読み方",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "各情報タブには構文のスケルトンと実行可能な例が表示されます。実行可能な例をクリックするとトランスフォーマーを通して実行され、その出力結果が表示されます。長いコマンドは短縮されて表示され、クリックすると全文が読み込まれます。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "短縮",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "中央部分が省略されて表示される長い例",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "コメント",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "--は行末まで有効なコメントを開始します。3つのテキスト形式すべてで受け付けられ、末尾のコメントはそれが続く式に属します。<code>Expanded</code>出力でコメントを保持するには<code>Preserve comments</code>を有効にしてください。<code>Code Line</code>および<code>Condensed</code>の出力では、現在コメントは再出力されません。",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {},
+          "method": "machine"
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "定義",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "1行につき1つの定義。=を使用して式に名前を付与し、::で記述された型シグネチャを持たせることができます。出力ではすべての定義に推論されたシグネチャ行も追加されます。シグネチャの深さ0では型をその単純な名前に縮小しますが、行自体が削除されることはありません。シグネチャ行ではその行を独立した行またはインラインとして配置し、インラインのシグネチャ配置では前または後を選択します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "式に名前を付ける",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "型付き定義",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "名前で以前の定義を参照する",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "出力名と生成される名前",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "名前のない式には、出力内で生成された名前が付けられます。名前は式の構成要素と変数{ID}から構築されるため、add(3, 4)は {addBy3}by4 になります。波括弧は名前の一部であるため、出力は再パースされます。ラッパーは独自のプレフィックスを追加するため、MaterializeはMaterialized{expression}になり、DynamicはDynamic{expression}になり、StaticはStatic{expression}になり、波括弧が重複することがあります。ベアリテラルは名前ではありません。定義なしでインラインで記述されるため、5は5のままですが、リテラルが生成された名前（{addBy3#1}）のなかに現れることがあります。Block、Item、Fluid、Entityは、キャメルケースのレジストリ表示名を使用します（Oak Logは{oakLog}になります）。レジストリに表示名がない場合は、種類ごとにカウントされ、item0、block0、fluid0、entity0にフォールバックします。",
+              "tokens": {
+                "ID": "ID",
+                "addBy3#1": "addBy3",
+                "oakLog": "oakLog"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "推論されたシグネチャは、型付き定義がNumberなどのより広い型を宣言している場合でも、常に計算された型になります。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "展開された出力には、入力が記述していなかったヘルパー定義を追加できます。ネストされたMaterializeはそのオペランドを最初にホイストし（{addBy1}by2 = {numberAdd}(1, 2)）、パラメータがフリップを抽象化するラムダは {flipNumberSubtract} = {operatorFlip}({numberSubtract}) を出力します。後続の行では、生成された名前によってそれらのヘルパーを参照します。",
+              "tokens": {
+                "numberAdd": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorFlip": "operatorFlip",
+                "numberSubtract": "numberSubtract"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "入力は @name 参照（および同じ参照としての @variable(\"name\")）と @calculation を受け入れますが、@0 やその他の数値参照は拒否されます。@calculation は最終ステートメントの最後のカードであるため、以前の定義でのみ使用できます。最終定義自体ではそのカードがまだ存在しないため拒否されます。展開されたref形式は、出力内の各定義の @name（デフォルト）または解決されたカード{ID#1}を選択します。Var {ID#2}を使用すると、b = add(a, 1) は b = add(0, 1) と記述されます。数値{ID#3}は参照ではなくリテラルとして読み戻されます。",
+              "tokens": {
+                "ID#1": "ID",
+                "ID#2": "ID",
+                "ID#3": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "適用",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "呼び出しとは、オペレータ名の後にその引数が続くものです。代入の式部分は、<code>Code Line</code>形式または<code>Condensed</code>形式のいずれかになります。オペレータには、任意の一意の名前やシンボルを指定でき、flip&lt;Nickname&gt;によってその反転形式が得られます。大文字と小文字が区別されるため、{flipAdd}は機能し、flipaddは機能しません。",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "括弧付き",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "スペース区切り",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "a rotate名に定義は不要",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "型シグネチャ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "型付き定義は強制されます。宣言された型は、式の推論された型と一致する必要があります。型付き定義では、型は具体的でなければならず、ゲーム内の型（Any、Integer、Long、Double、Number、String、Boolean、Null、{NBT}、Block、Item、Fluid、Entity、Ingredients、Recipe、Operator、List）のいずれでなければなりません。NumberはInteger、Long、またはDoubleの値を受け入れますが、Integer、Long、およびDoubleはそれぞれ自身の種類のみを受け入れます。List&lt;type&gt;は最初の要素だけでなくすべての要素をチェックし、List&lt;Integer&gt;は有効な定義の型です。AやAny&lt;A&gt;などの名前付き型変数は、関数シグネチャ内でのみ有効です。f :: A -&gt; A や f :: List&lt;A&gt; -&gt; A はパースされますが、x :: List&lt;A&gt; = [1] や x :: Any&lt;A&gt; = 5 は拒否されます。",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "シグネチャは式の後に続けることもできます",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "独立した行。名前はすでに定義されているか、リファレンスページにある組み込みオペレータである必要があります",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "型付き定義",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "式の後のシグネチャ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "AとBはジェネリック・スロットです",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "組み込みオペレータの独立したシグネチャ",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "値",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "数値、文字列、リスト、{NBT}オブジェクトは、<code>Code Line</code>と<code>Condensed</code>の両方で同じように記述されます。つまり、<code>Expanded</code>式においてもそれらは同じです。",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "-2147483648から2147483647の範囲に収まる通常の数値はIntegerになり、longの範囲に収まる場合はLongになり、それを超える場合はDoubleになります。端数はすべてDoubleであり、.5、3.および1e3はDoubleとして受け付けられ（0.5、3.0、1000.0として書き戻されます）。5lまたは5Lは強制的にLongになり、3dまたは3Dは強制的にDoubleになります。先頭のゼロは数値として読み込まれます（03は3です）。3fと1_0は数値ではありません",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"テキスト\"</required> / <required>'テキスト'</required> / <required>\"\"\"テキスト\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "すべてのクォートスタイルは、\\n、\\r、\\t、\\b、\\f、\\\\、\\/、および自身のクォートをデコードし、シングルクォート内の\\\"やダブルクォート内の\\'を含む、その他のすべてのエスケープを拒否します。トリプルクォート内では、最初の文字や最後の文字であっても、単独の \" は常にリテラルのクォートであり、\\\" は後ろにさらに2つのクォートが続く場合のみ受け付けられ、これによりリテラルのトリプルクォートが書き込まれます。それ以外のエスケープされたクォートは拒否されます。",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>値</required>, <required>値</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"キー\"</required>: <required>値</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT}オブジェクト。キーはクォートされた{JSON}文字列で、値はネストされ（リストまたは別のオブジェクト）、{}は有効です",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "long",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "トリプルクォート文字列",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "空の{NBT}オブジェクト",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ネストされた{NBT}オブジェクト",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT}オブジェクト内のリスト",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "ゲーム内の値",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ブロック、{ItemStack}、流体、エンティティはコンストラクタ呼び出しとして記述されます。タイプ名、クォートされたid、アイテムとブロックの場合はオプションの整数サイズ、流体の場合はオプションの整数量、そしてオプションのtagまたはプロパティオブジェクトを指定します。tagまたはプロパティオブジェクトが指定されている場合、Block(\"{minecraft_oak_log}\", {NBT#1})のようにサイズや量を省略できます。タイプ名は大文字と小文字を区別せず、idはクォートする必要があり、余分な引数は受け付けられません。Operatorは、単一のオペレーターに一意である任意の名前によってオペレーターの値を検索します。+などのシンボルは、正確に1つのオペレーターがそれを要求している場合にのみ使用可能です。Entityはidとtagのみを受け取り、サイズを持ちません。Ingredients(items, fluids?, energies?)は、アイテムのリスト、流体のオプションのリスト、およびlongとして記述されたオプションのエネルギーを受け取ります。Recipe(input, output)は2つのIngredientsの値を受け取ります。",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "ItemStack": "ItemStack",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, サイズ</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "例: Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "minecraft_stone": "minecraft:stone"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "例: Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, 量</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "例: Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "minecraft_water": "minecraft:water"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "例: Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "minecraft_cow": "minecraft:cow"
+                },
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"名前\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "サイズ付きの{ItemStack}",
+                "tokens": {
+                  "ItemStack": "ItemStack"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "サイズのないtagオブジェクト",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "サイズ付きのブロック",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null
+            },
+            "4": {
+              "kind": null,
+              "text": null
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "名前が一意である限り、ニックネーム、公式名、表示名、シンボルのいずれも使用できます",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "リーダー",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "summary": {
+            "rawString": "リーダー呼び出しでは、リーダー名、オプションのパーツ{ID#1}、アスペクト、オプションのアスペクト設定、およびオプションのシミュレート結果を指定します。リーダー名の大文字と小文字は区別されず、アスペクトはその列挙キーまたは表示名で記述できます。パーツ{ID#2}は非負の整数であり、{InventoryReader}(\"0\").{slotItem}のようにクォーテーションで囲んだ文字列として記述することもできます。シミュレート結果は、Materializeがカードに焼き込むことができるキャッシュされた値です。",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID",
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ドット形式。()はパーツ{ID#1}を省略した場合と同じであり、パーツ{ID#2}はクォーテーションで囲んだ文字列にすることができます",
+                "tokens": {
+                  "ID#1": "ID",
+                  "ID#2": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "リーダーの短縮名とReaderサフィックス",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "パーツ{ID} 0、アスペクト設定",
+                "tokens": {
+                  "ID": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "短縮名とアスペクト表示名",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "一般形式",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt;形式",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Inventory reader",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Slot Itemアスペクト",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "クォーテーションで囲まれた名前と参照",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "プレーン名には文字、数字、アンダースコア、ドット、中括弧、ダッシュ、およびほとんどの句読点を使用できますが、空白、括弧、角括弧、カンマ、バックスラッシュ、クォーテーション、@、;、およびシーケンス --、::、=&gt;、-&gt;は使用できません。また、addやapplyなどのオペレーターのニックネームにすることはできません。これはオペレーターを隠してしまうためです。唯一の例外は、add = Operator(\"add\")のように同じオペレーターを割り当てる定義です。定義にはリテラル（123 = 5）のような名前を付けることができ、その行自体はそのまま記述されます。それへの参照は引き続きVariable(\"123\")として記述されます。なぜなら、そのままの123は数値を意味するためです。プレーンではない名前、または=や'が含まれる名前は、定義される場所と使用される場所の両方で、Variable(\"...\")として記述されます。@nameは初期の定義の変数{ID}を指し、@calculationは最終ステートメントの最後のカードを指します（これを使用できるのは初期の定義のみです）。Expandedではステートメント番号が存在しないため、数値による@0参照は拒否されます。@variable(\"name\")は@nameと同じ参照です。",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "プレーン識別子（例: picked）",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "クォーテーションが必要な名前を宣言する",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "初期の定義の最後のカード（例: @step0）",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "クォーテーションで囲まれた名前の定義と使用",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "リスト内の@name",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "ラムダ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ラムダは、param =&gt; expression、param -&gt; expression、\\{param.expression}、または引数に名前を付けるパラメータを持つ定義として記述されます。(x, y) =&gt; expressionのように、括弧で囲んだ複数のパラメータを使用できます。また、パラメータには(x: integer)などの型を持たせることができます。複数のパラメータを持つ定義は、ネストされたラムダのチェーンではなく1つのラムダを構築し、出力では常に矢印形式が使用されます。ラムダ定義は左辺から名前を引き継ぎます。名前のないトップレベルのラムダは、lambda、lambda2などの名前になります。ネストされたラムダはインラインのまま保持され、独自の定義は与えられません。キャプチャを行うラムダを外側に移動すると、キャプチャされたパラメータが自由変数に変換されてしまうためです。",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "定義形式。パラメータがラムダの引数になります",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "アロー形式",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "同じこと、定義形式",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "括弧で囲まれたパラメータ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "2つのパラメータ、1つのラムダとして表示される",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "型付きパラメータ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "パラメータなし",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ネストされたラムダはインラインのままになる",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "リーダーのマテリアライズ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) は式をマテリアライザーで囲みます。内部のものはデフォルトですべて静的になるため、リーダーが読み取られてカードに組み込まれます。Dynamic(expression) は逆に式をマテリアライズされた演算子のパラメータにし、Static(expression) は式を固定してその外側にある Dynamic を打ち消します。パラメータには Dynamic(...) の内側にある式にちなんだ名前が付けられ、それらの式が最初に登場した順序に従います。複数回使用された同一の式は1つのパラメータを共有し、使用可能な名前のない式は arg0、arg1 のようになります。Materialize の内側にある Materialize は内側のものによって消費されるため、外側のものに対しては静的になります。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Dynamicで囲まれていない限り、内部のものはすべて静的になります",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "式をマテリアライズされた演算子のパラメータにする",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "式の周囲の Dynamic を打ち消し、固定されたままにする",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "マテリアライザーの結果はリーダーに対するラムダになる",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "リーダーがパラメータになり、2はカードに組み込まれる",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static が Dynamic を打ち消し、リーダーをカード内に保持する",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic はリーダーを含まないパラメータを追加する",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "インベントリーリーダー",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "インベントリーのアイテム数アスペクト",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "ディスプレイとカード",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "出力が <code>{SNBT}</code> の場合のみ機能する2つの識別子。Display(expression) は「これをディスプレイパネルに配置する」ことを意味し、Card(paste) または Cards(paste) は貼り付けたものを「アンラップ」し、パーツ自体を解釈するのではなく、そのパーツに含まれるカードを抽出します。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card must stand alone as a whole line, the value of a definition, or directly inside Materialize; buried inside a call or placed in a list it is rejected. Card, Cards and the wrapper names Materialize, Dynamic, Static and Display are case-insensitive. Display is accepted anywhere: buried inside a call it emits no panel and stands for its expression, exactly as if the wrapper were not there.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display emits the panel first, where the identifier sits, and then the cards the expression needs.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize and Display nest in either order and mean the same thing: the materialized card in a display panel. This only holds for values the output can bake; a reader without a cached value stays a reader, so Materialize and Display do not combine into a materializer for it.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "the display panel first, then the cards the expression needs",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards is accepted as an alias; the output is the cards it unwraps, never a Card(...) wrapper",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Comments",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A comment can sit on its own line or trail a definition.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "own line",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "trailing",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "Putting it together",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A definition can refer by name only to definitions written before it; a later definition is not in scope yet.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "a small program",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "typed definition used by a later definition",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "Code Line",
+          "tokens": {},
+          "method": "machine"
+        },
+        "application": {
+          "heading": {
+            "rawString": "Application",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Write the operator first, then its arguments separated by spaces. Parentheses may be used to make sub-calls as arguments as shown in Grouping. Supplying more arguments than the operator takes is an error unless the operator's result is itself callable, in which case the extra arguments apply left-associatively.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "Grouping",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Wrap a sub-expression in parentheses to use its result as an argument.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Values",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A value is the simplest possible argument: a number, a quoted string, true, false or null (any capitalisation), a [ ... ] list or {NBT#1} {NBT} object.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "a plain number is an Integer when it fits -2147483648 to 2147483647, a Long when it fits the long range, and a Double beyond that; any fraction is a Double, and .5, 3. and 1e3 are accepted as Doubles (written back as 0.5, 3.0 and 1000.0); 5l or 5L forces a Long and 3d or 3D forces a Double; leading zeros are read as the number (03 is 3); 3f and 1_0 are not numbers",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "every quote style decodes \\n \\r \\t \\b \\f \\\\ \\/ and its own quote, and rejects every other escape, including \\\" inside single quotes and \\' inside double quotes; inside triple quotes a bare \" is a literal quote anywhere, even as the first or last character, and \\\" is only accepted when two more quotes follow it, which writes a literal triple quote; any other escaped quote is rejected there; -- inside a string is not a comment",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "list",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "長",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "倍精度浮動小数点数",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "引数としての{NBT}オブジェクト",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "エスケープ文字を含むシングルクォート文字列",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "トリプルクォート文字列",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "ゲーム内の値",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ブロック、アイテム、流体、エンティティはコンストラクタ呼び出しとして記述します：型名、クォートされた{ID#1}、アイテムとブロックの場合は省略可能な整数のサイズ、流体の場合は省略可能な整数の量、そして省略可能なタグまたはプロパティオブジェクトを指定します。Block(\"{minecraft_oak_log}\", {NBT#1}) のように、タグまたはプロパティオブジェクトが指定されている場合は、サイズや量を省略できます。型名の大文字小文字は区別されません。{ID#2}は必ずクォートする必要があり、余分な引数は受け付けません。+ などの記号は、正確に1つの演算子によってのみ使用されます。Entity は{ID#3}とタグのみを受け取り、サイズはありません。Ingredients(items, fluids?, energies?) はアイテムのリスト、省略可能な流体のリスト、およびlong型で記述された省略可能なエネルギーを受け取ります。Recipe(input, output) は2つの Ingredients の値を受け取ります。",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "ID#1": "ID",
+              "minecraft_oak_log": "minecraft:oak_log",
+              "ID#2": "ID",
+              "ID#3": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "クォートが必要な名前を持つ参照",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "引数位置でのコンストラクタ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "タグオブジェクト付き",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "量が指定された流体",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "演算子名",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "演算子は、add などのニックネーム、公式名、表示名、記号、インタラクション名のいずれかの名前で記述できます。ただし、その名前が単一の演算子に属している場合に限ります。したがって、+ のような共有される記号は推測されず、拒否されます。apply、pipe、flip は通常通り記述される通常の演算子であり、反転された演算子には、反転形式を取得するための短縮形 flip&lt;Nickname&gt; があります。ニックネームは大文字小文字を維持する必要があるため、{flipAdd} は機能しますが flipadd は機能しません。",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "暗黙的な反転：flip + 演算子のニックネーム",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "数値を桁ごとに回転させます: {rotate_21} は {rotate_2_1} になります",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "論理{OR}",
+                "tokens": {
+                  "OR": "OR"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "適用",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "パイプ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "反転",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "リーダー",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "summary": {
+            "rawString": "リーダー呼び出しでは、リーダー名、省略可能なパート{ID#1}、アスペクト、省略可能なアスペクト設定、および省略可能なシミュレーション結果を指定します。リーダー名の大文字小文字は区別されず、アスペクトは列挙キーまたは表示名のいずれでも記述できます。パート{ID#2}は0以上の整数であり、{InventoryReader}(\"0\").{slotItem}のように引用符で囲まれた文字列としても記述できます。シミュレーション結果は、Materializeがカードに焼き込むことができるキャッシュされた値です。",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID",
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ドット形式。()はパート{ID#1}を省略した場合と同じであり、パート{ID#2}には引用符付き文字列を使用できます",
+                "tokens": {
+                  "ID#1": "ID",
+                  "ID#2": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Readerサフィックスが付いたリーダーのショートネーム",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ドット形式、パート{ID} 0",
+                "tokens": {
+                  "ID": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ショートネームとアスペクトの表示名",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "汎用形式",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt; 形式",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "インベントリリーダー",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "スロットアイテムアスペクト",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "ラムダ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ラムダは param =&gt; expression の形式で記述します。古い表記である param -&gt; expression や \\{param.expression} も受け付けられますが、出力では常に矢印形式が使用されます。本体は Code Line の空白規則に従い、(x, y) =&gt; expression のように複数のパラメータを記述できます。(x: integer) =&gt; expression のようにパラメータに型を持たせることもでき、() =&gt; expression でパラメータのないラムダになります。ラムダはラムダのまま維持され、パイプや適用呼び出しに書き換えられるのではなく、矢印形式で出力されます。ネストされたラムダはインラインのまま保持され、パラメータ名も保持されます。関数値の呼び出しには f x のようには記述せず、apply 演算子を使用します。",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "矢印形式",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "エイリアス、=&gt; として出力されます",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "型付きパラメータ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "パラメータなし",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ラムダ引数は括弧で囲まれます",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ネストされたラムダはインラインのままになります",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "リーダーの具現化",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) は式にマテリアライザーを適用します。デフォルトでは内部のすべてが静的なため、リーダーは読み取られてカードに組み込まれます。一方、Dynamic(expression) は式を具現化された演算子のパラメータにし、Static(expression) は式を固定して周囲の Dynamic を打ち消します。ラッパーの記述方法は <code>Condensed</code> と同様です。括弧内の <code>Code Line</code> 式は <code>Code Line</code> のままになりますが、括弧内の括弧付き呼び出しは <code>Condensed</code> になります。したがって、Materialize({numberAdd#1} 1 2) は <code>Code Line</code> であり、Materialize({numberAdd#2}(1, 2)) は <code>Condensed</code> です。",
+            "tokens": {
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Dynamic で囲まれていない限り、内部のすべての要素は静的です",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "式を具現化された演算子のパラメータにします",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "式を囲む Dynamic を打ち消し、固定された状態を維持します",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "具現化されたラムダを値に適用します",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "具現化されたラムダを引数として使用します",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "リーダーがカードに組み込まれます",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static が Dynamic を打ち消し、内部のすべてをカード内に保持します",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic はリーダーを持たないパラメータを追加します",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "インベントリリーダー",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "インベントリ数アスペクト",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "4": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "文",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "文をセミコロンで区切ります。最後の文がプログラムの結果になります。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "参照",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "複数の文で構成される入力内では、@&lt;statement number&gt; は前の文の最後のカードの変数 {ID#1} を参照します（文は 0 からインデックス付けされます）。また、@calculation は最後の文の最後のカードを参照します。これは前の文のみが使用でき、最後の文自体が自身の最後のカードを参照することはできません。出力において、デフォルトの数値参照スタイルはそのカード {ID#2} を出力します。これはテキストが読み戻される際には通常の数値リテラルになります。出力を参照として再パースする必要がある場合は @n を使用してください。#&lt;statement number&gt; は値の参照であり、表示されているティックにおけるその文の最後のカードの値を表します。",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 と @1 は前の 2 つの文です",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 は最初の文のカードの値です",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "表示とカード",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "出力形式が <code>{SNBT}</code> の場合にのみ機能する 2 つの識別子です。Display(expression) は「これを表示パネルに配置する」ことを意味し、Card(paste) または Cards(paste) は貼り付けた内容を「アンラップ」し、パーツ自体を解釈するのではなくパーツ内のカードを抽出します。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Cardは、独立した1行、定義の値、またはMaterializeの直下に配置する必要があり、呼び出しの内部に埋め込んだりリスト内に配置したりすると拒否されます。Card、Cards、およびラッパー名のMaterialize、Dynamic、Static、Displayは大文字と小文字を区別しません。Displayはどこでも受け入れられます。呼び出しの内部に埋め込まれた場合はパネルを出力せず、まるでラッパーが存在しなかったかのようにその式をそのまま表します。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Displayは、識別子があるパネルを最初に表示し、その後に式に必要なカードを表示します。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "MaterializeとDisplayはどちらの順序でもネストでき、意味は同じです（表示パネル内の実体化されたカード）。これは出力がベイクできる値にのみ適用されます。キャッシュされた値を持たないreaderはreaderのままであるため、MaterializeとDisplayを組み合わせてmaterializerにすることはできません。",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "最初に表示パネル、その後に式に必要なカード",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cardsはエイリアスとして受け入れられます。出力されるのはアンラップされたカードであり、Card(...)ラッパーではありません。",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "コメント",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "末尾のコメントはそれが続く式に属するため、前の引数に結びつけるには独自の行に移動してください。「コメントを保持」が有効な場合、引数のコメントはExpanded出力においてコメントの直前に -- [argument N] として出力されます。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "コメントは3に属します",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "コメントは2に属します",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "Condensed",
+          "tokens": {},
+          "method": "machine"
+        },
+        "calls": {
+          "heading": {
+            "rawString": "呼び出し",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "演算子名の後にカンマ区切りで引数をカッコで囲んで記述します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{operatorName}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "operatorName": "operatorName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "ネスト",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "呼び出しは直接ネストできます。余分なグループ化文字は必要ありません。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>outer</required>(<required>inner</required>(x), y)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "値",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "他のテキスト形式と同じ値が <code>Condensed</code> でも適用されます。数値、クォートされた文字列、大文字小文字を問わない true、false、null、[ ... ] リスト、および {NBT#1} {NBT} オブジェクトです。",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "プレーンな数値は、-2147483648から2147483647に収まる場合はInteger、longの範囲に収まる場合はLong、それを超える場合はDoubleになります。小数点はすべてDoubleになり、.5、3.、1e3はDoubleとして受け入れられます（書き戻される際は0.5、3.0、1000.0になります）。5lまたは5LはLongを強制し、3dまたは3DはDoubleを強制します。先頭のゼロはそのまま数値として読み取られます（03は3）。3fおよび1_0は数値ではありません。",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "すべてのクォートスタイルで、\\n、\\r、\\t、\\b、\\f、\\\\、\\/、および自身のクォートがデコードされ、シングルクォート内の \\\" やダブルクォート内の \\' を含むその他のエスケープはすべて拒否されます。トリプルクォートは \\\" を自身のクォートとして使用します。",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT} オブジェクト。キーはクォートされ、値はネストします",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "doubles",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "booleans",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT} オブジェクト",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "ゲーム内の値",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ブロック、アイテム、流体、エンティティはコンストラクタ呼び出しとして記述されます。型名、クォートされた {ID#1}、アイテムとブロックの場合は任意の整数サイズ、流体の場合は任意の整数量、そして任意のタグまたはプロパティオブジェクトを指定します。タグまたはプロパティオブジェクトが指定されている場合、サイズや量は省略できます（例：Block(\"{minecraft_oak_log}\", {NBT#1})）。型名は大文字小文字を区別せず、{ID#2}はクォートする必要があり、余分な引数は受け付けません。Operator は、記号を含めて1つのオペレーターに固有の任意の名前でオペレーター値を検索します。Entity は {ID#3} とタグのみを受け取り、サイズを持ちません。Ingredients(items, fluids?, energies?) はアイテムのリスト、任意の流体のリスト、および長整数として記述される任意のエネルギーを受け取り、Recipe(input, output) は2つの Ingredients の値を受け取ります。",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "ID#1": "ID",
+              "minecraft_oak_log": "minecraft:oak_log",
+              "ID#2": "ID",
+              "ID#3": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ニックネーム、正式名、表示名、記号はすべて、名前が一意である限り使用できます",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "呼び出し引数としてのコンストラクタ",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "オペレーター名",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "オペレーターは、add などのニックネーム、正式名、表示名、記号、インタラクション名のいずれかの名前の後に括弧で囲んだ引数を続けて記述します。複数のオペレーターで共有されている名前は曖昧であるため受け付けられません。flip&lt;Nickname&gt; は反転した形式を指定します。ニックネームは大文字と小文字が維持されるため、{flipAdd} は機能し、flipadd は機能しません。",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "数字でローテートを生成する：r21 は {rotate_2_1} です",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "適用",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "パイプ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "反転",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "リーダー",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "summary": {
+            "rawString": "リーダー呼び出しでは、リーダー、任意のパーツ {ID#1}、アスペクト、任意のアスペクト設定、および任意のシミュレート結果を指定します。リーダー名は大文字小文字を区別せず、アスペクトはその列挙キーまたは表示名として記述できます。パーツ {ID#2} は非負の整数であり、{InventoryReader}(\"0\").{slotItem} のようにクォートされた文字列として記述することもできます。シミュレート結果は、Materialize がカードに焼き付けることができるキャッシュされた値です。",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID",
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Reader サフィックスが付いたリーダーの短縮名",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "パート{ID} 0、アスペクト設定",
+                "tokens": {
+                  "ID": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "短縮名とアスペクト表示名",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "汎用形式",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "readers.&lt;{shortName}&gt; 形式",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "インベントリリーダー",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "スロットアイテムアスペクト",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "ラムダ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ラムダは param =&gt; expression のように記述します。古い表記である param -&gt; expression や \\{param.expression} も受け付けられますが、出力では常に矢印形式が使用されます。複数のパラメータを (x, y) =&gt; expression のように記述することもでき、パラメータに (x: integer) や (x: List&lt;integer&gt;) のような型を持たせることも可能です。また、() =&gt; expression でパラメータなしのラムダを作成できます。ラムダは現在、ラムダとして正しくラウンドトリップします。パイプ呼び出しや適用呼び出しとして出力されることはなくなりました。ネストされたラムダはインラインのまま保持され、パラメータ名は維持され、パラメータはそれをバインドするラムダから出力されます。関数値は f(x) と記述するのではなく、apply 演算子を使用して呼び出されます。",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "ラムダ展開ステップが有効な場合、ラムダを含む定義は、指定されたラムダからポイントフリー形式に至るまで、同じ名前の繰り返し定義として出力されます。",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "呼び出し引数としての矢印形式",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "型付きパラメータ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "パラメータなし",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "ネストされたラムダはインラインのまま保持されます",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "リーダーの具現化",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) は式の周囲にマテリアライザーを配置します。デフォルトでは内部のすべてが静的であるため、リーダーが読み取られてカードに組み込まれます。一方、Dynamic(expression) は式を具現化されたオペレータのパラメータにし、Static(expression) は式を固定して周囲の Dynamic をキャンセルします。パラメータには Dynamic(...) 内の式にちなんだ名前が付けられ、それらの式が最初に登場する順序に従います。複数回使用された同一の式は 1 つのパラメータを共有し、有効な名前を持たない式は arg0、arg1 のようになります。別の Materialize の中にある Materialize は内側のものによって消費され、外側のものに対しては静的なままになります。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Dynamic で囲まれていない限り、内部のすべてが静的になります",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "式を具現化されたオペレータのパラメータにする",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "式の周囲の Dynamic をキャンセルして固定状態を維持する",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "リーダーがパラメータになり、2 はカードに組み込まれます",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static が Dynamic をキャンセルし、リーダーをカード内に維持します",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic により、リーダーを含まないパラメータが追加されます",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "インベントリリーダー",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "インベントリ数アスペクト",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "足す / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "ステートメント",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ステートメントはセミコロンで区切ってください。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "参照",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "複数ステートメントの入力内では、@&lt;statement number&gt; は前のステートメントの最後のカードの変数{ID#1}を参照します（ステートメントは0からインデックス付けされます）。@calculation は最後のステートメントの最後のカードを参照します（これは前のステートメントのみが使用でき、最終ステートメント自体はその最後のカードを参照できません）。出力では、デフォルトの数値参照スタイルはそのカード{ID#2}を出力し、テキストが読み戻されるときはプレーンなリテラルになります。出力が参照として再パースされなければならない場合は @n を使用してください。#&lt;statement number&gt; は値参照です。これは、表示されているティックにおけるそのステートメントの最後のカードの値を表します。",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 は最初のステートメントのカードです",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 は最初のステートメントのカードの値です",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "DisplayとCard",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "出力が <code>{SNBT}</code> の場合にのみ機能する2つの識別子です。Display(expression) は「これを表示パネルに入れる」という意味になり、Card(paste) または Cards(paste) は貼り付けたものを「アンラップ」し、パーツ自体を解釈するのではなく、そのパーツ内のカードを抽出します。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card は、行全体の単独、定義の値、または Materialize の直内に配置する必要があり、呼び出しの内部に埋め込まれたりリスト内に配置されたりすると拒否されます。Card、Cards、およびラッパー名の Materialize、Dynamic、Static、Display は大文字と小文字を区別しません。Display はどこでも受け入れられます。呼び出しの内部に埋め込まれている場合はパネルを出力せず、ラッパーが存在しない場合とまったく同様にその式を表します。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display は、識別子がある位置にまずパネルを出力し、その後に式に必要なカードを出力します。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize と Display はどちらの順序でもネストでき、同じ意味（表示パネル内の実体化されたカード）になります。これは出力がベイクできる値にのみ適用されます。キャッシュされた値を持たないリーダーはリーダーのままであるため、Materialize と Display はそれに対してマテリアライザーに結合しません。",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "最初に表示パネル、その後に式に必要なカード",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards はエイリアスとして受け入れられます。出力はアンラップされたカードであり、Card(...) ラッパーではありません。",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "コメント",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "行末までが末尾コメントになります。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "貼り付ける内容",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "ゲームから提供されたものを貼り付けます: {keybind_F3_I}、<code>data get</code> のチャット出力、またはこのツールが提供した <code>/give</code> 行。出力はそれを再作成する <code>/give</code> リストであり、例をクリックするとそれが実行され、出力が <code>{SNBT}</code> に切り替わります。",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "ブロック上で {keybind_F3_I} を押すと <code>/setblock</code> 行が得られ、エンティティ上では <code>Pos</code>、<code>{UUID}</code>、<code>Item</code> を持つ複合が得られます。",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>data get</code> はブロックの内部名とそのデータ（{ID}、座標、スロットの空洞）を出力します。フォーマットされたブロックおよびエンティティデータ行が受け入れられ、ペイロードが複合であるコンテンツ行（チェストには次の内容があります: {NBT#1}）も受け入れられます。括弧で囲まれたリストのペイロードや、生の /data get … コマンドは受け入れられません。",
+              "tokens": {
+                "NBT#1": "{…}",
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "単体の {NBT#1} オブジェクトは常に {SNBT} として検出されるため、生の {NBT#2} 値を Expanded、Code Line、または Condensed 式として入力することはできません。",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "エンベロープ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "{NBT} の周囲のラッパーはその種類を示し、アイテム {ID} はペイロードを示します。",
+            "tokens": {
+              "NBT": "NBT",
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[state]</optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ブロック上での {keybind_F3_I}",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> targets <required>item-id</required><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "このツールが出力するもの、およびアイテム上で {keybind_F3_I} が提供するもの",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "独自の <code>Pos</code> / <code>{UUID}</code> / <code>Item</code> から特定される生の複合です。生のカード複合はカードがスキャンされるため /give 行は不要ですが、各カードには引き続き <code>_id</code> と認識された <code>_type</code> が必要です。",
+                "tokens": {
+                  "UUID": "UUID"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server has the following block data: </optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "<code>data get</code> 出力の例",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "<code>/give</code> の出力",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "すべてのカードと、そのリーダーが必要とするパーツは、<code>/give</code> コマンドとして出力されます。カード {ID#1} は <code>Initial variable {ID#2}</code> から始まります。また、<code>Output shape</code> を使用してカードをストアにまとめることもできます。",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Duplicate conflicts</code> では、2つのペーストで1つの変数が異なる定義をされている場合の動作（エラーにする、または最初を維持して警告する）を決定します。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Missing parts</code> では、カードがペーストに含まれていないパーツを読み取ろうとしたときの動作を決定します。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "インターフェースパーツが出力されることはありません。それらが保持しているカードは単体で出力されます。2回ペーストされたパーツは1回としてカウントされます。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "参照（@name または @&lt;statement&gt;）は、参照されたカード {ID#1} を値として保持する通常のカードとして出力されます。{ID#2} はライブリンクではなく数値であるため、コピーは他のカードではなくその数値を使用して計算を行います。",
+              "tokens": {
+                "ID#1": "ID",
+                "ID#2": "ID"
+              },
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "<code>Variable IDs</code> がペーストされた {ID#1} を保持するように設定されている場合を除き、カードおよびパーツの {ID#2} は <code>Initial variable {ID#3}</code> から振り直されます。その場合、ペーストされたカードとパーツはペースト元の {ID#4} を保持します。作成したリーダーには必ずパーツ {ID#5} が割り当てられます。",
+              "tokens": {
+                "ID#1": "ID",
+                "ID#2": "ID",
+                "ID#3": "ID",
+                "ID#4": "ID",
+                "ID#5": "ID"
+              },
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "設置時にインベントリを保持するパーツは、内部のカードと共に行として出力されます。ペーストされたパネル、リーダー、writer、exporter、importer は常に1行であり、生のパーツの後に緩いカードが続くことはありません。インターフェースパーツ内のカードなど、出力されたどのパーツも保持していないカードは単体で出力されます。これは、式にはステップごとにカードが必要であり、パネルの状態である <code>inventory</code> にはスロットが1つしかないためです。<code>Output shape = Variable stores</code> を使用すると、それらの緩いカードは代わりにストアにまとめられます。",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "カードごとに1つのコマンド",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ストアには最大 45 枚（9x5）のカードを格納でき、残りは最後のストアに格納されます",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ゲームが読み取る状態フィールドと保持していたカードを含むパネル",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "アスペクトの設定を含む、アスペクトカードが読み取るパーツ",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "保持していたカードを含む、writer、exporter、または importer",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> とマテリアライズ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "コピー＆ペーストする行を1つ選択するか、{NBT}をインデントして一目でわかるようにします。<code>Indentation</code> で深さを設定します。マテリアライズはリーダーの値をカードに焼き込むため、リーダーのカードは読み取ったアスペクトではなくキャッシュされた値を保持するようになります。評価可能な式はその結果へと折りたたまれ、それを構築するためだけに存在していたカードは破棄されます。",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "マテリアライズされたカードには、そのキャッシュされた値が必要です。式の中でリーダーにシミュレートされた結果を与えてください。持っていないカードはアプリケーションを保持したままその旨を示し、Materialize が有効な状態での Display(Materialize(reader)) は、マテリアライザーではなくリーダーとアスペクトのカードを引き続き出力します。Dynamic パラメータがない場合、マテリアライザーは値そのものへと折りたたまれます。Materialize(add(1, 2)) は整数カード 3 として出力されます。Dynamic パラメータがある場合、結果はリーダーが供給する値に依存するため、チェーン全体が保持されます。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "テキストブロックはブロックステートタグ（{NBT#1}）になります。Properties はブロックステートが指定されている場合にのみ表示され、サイズにはゲーム内での意味はありません。テキストエンティティはカード内で {UUID#1} 文字列になり、入力にすでに {UUID#2} や {NBT} {UUID#3} が含まれていない限り、出力は /summon 行で始まります。Entity {UUID#4} シード設定により、生成された {UUID#5} を再現可能にすることができます。",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "NBT": "NBT",
+                "UUID#3": "UUID",
+                "UUID#4": "UUID",
+                "UUID#5": "UUID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "リーダーを破棄するのが Materialize の目的です。writer や exporter には副作用があるため、有無にかかわらず保持されます。",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "ラムダ",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "{SNBT} にはラムダカードがないため、ラムダはカードが書き込まれる前にそれを計算するオペレーターチェーンにダウングレードされます。パラメータはそのチェーンに供給される引数となり、ネストされたラムダはその外側のラムダ内でダウングレードされます。出力は通常の複数のカードになり、単一のラムダやパラメータカードになることはありません。名前付き参照（@name）は、それが指す定義のカードへと解決されます。入力の一部ではない名前への参照は、カードを推測するのではなく、エラーを出力して処理を停止します。数値参照（@5）はカード {ID} 5 を意味し続けます。",
+            "tokens": {
+              "SNBT": "SNBT",
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lambda、Param、および未解決の変数は {SNBT} に出現できません。ダウングレード処理で見つかったブロック要素はすべて報告され、それらが修正されるまで何も書き込まれません。",
+              "tokens": {
+                "SNBT": "SNBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display と Card",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "これらは式形式（<code>Expanded</code>、<code>Code Line</code>、または <code>Condensed</code>）で記述され、出力が <code>{SNBT#1}</code> の場合にのみ機能します。これらは「このプログラムをディスプレイパネルに入れる」、「このペーストをカードに展開する」と指示するためのものであり、ペーストから生成されない <code>{SNBT#2}</code> 出力の唯一のパーツです。",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Display はパネルを先に出力し、その後に式に必要なカードを出力します。パネルの状態である <code>inventory</code> にはスロットが1つしかなく、ゲームは収まりきらないものを破棄するため、カードをパネルの中に入れることはできません。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Card は、ペーストをそれが保持するカードのみに展開します。パネル、writer、exporter、importer、ストア、またはペースト内の生の /give … {integrateddynamics_variable}{NBT#1} カードを受け取りますが、カードを保持しないリーダーは受け取りません。",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Card は単独で存在する必要があります。行全体、定義の値、または Materialize の直内に置く必要があります。呼び出しの内部に埋め込まれたり、リスト内に配置されたりすると、残りを配置する単一のパネルが存在しないため拒否されます。Card、Cards、およびラッパー名の Materialize、Dynamic、Static、Display は大文字と小文字を区別しません。Display はどこでも受け入れられます。呼び出しの内部に埋め込まれている場合はパネルを出力せずにその式を表すため、その式のカードのみが出力されます。",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "最初にディスプレイパネル、その後に式に必要なカード",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards はエイリアスとして受け入れられます。出力されるのは展開されたカードであり、Card(...) ラッパーが出力されることはありません",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "256文字の制限",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "256はクライアントのチャットボックスの制限であるため、有効なコマンドであっても、それより長いコマンドをそこに入力することはできません。これを超えるコマンドには、その長さとコマンドブロックを使用するよう促すリマインダーがインラインでマークされます。コマンドブロックは最大32,767文字を処理できます。このマーカーは、ペーストが読み戻されるときに再度取り除かれます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "ビジュアル",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "ビジュアル出力の読み取り",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "各ステップは、配置するゲーム内のカードです。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "すべてのカードには、型とシグネチャを表示するホバーツールチップがあります。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "ゲーム内でカードに名前を付けるにはラベラーが必要です。別の言語における変数名のようなものと考えてください。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "ディスプレイパネル上の赤いXのオーバーレイは、間違っている入力を指しています。赤いXにマウスカーソルを合わせると、エラーの内容を確認できます。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "左側のディスプレイパネルはゲーム内に表示されるもので、右側のディスプレイパネルはこのプロジェクトの追加ロジックを使用して、実際に期待されている内容の表示に近づけます。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "参照（@name または @&lt;statement&gt;）は、他のカードへのリンクとしてではなく、参照されたカード{ID}を保持する通常の値カードとして表示されます。",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "6": {
+              "rawString": "マテリアライザーのステップには、構築中のラムダが表示されます。マテリアライズするカードが上にあり、ラムダのパラメータが満たす変数スロットが左にあり、結果のラムダカードが右にあります。抽象化された各Dynamicの穴にはそれぞれ独自のカードが割り当てられ、そのラムダにそれを渡す適用ステップが実行されます。",
+              "tokens": {},
+              "method": "machine"
+            },
+            "7": {
+              "rawString": "ディレイラーステップには、上の入力カード、右のスロットの履歴リストカード、ディスプレイパネルのリスト自体が表示され、タイトルの横に現在のティック、スロットの下に間隔と容量が表示されます。",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "試してみる",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "サンプルをクリックするとそれが読み込まれ、出力が自動的にVisualに切り替わるため、生成されたカードがすぐに表示されます。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "小さな <code>Code Line</code> プログラム",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "出力内の最初のカードに付与された{ID}",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "シグネチャが単なる型名に折り畳まれる前に表示する、ネストされた &lt;...&gt; ジェネリックレベルの数を制限します。-1を指定すると、完全な無制限の解決になります。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "単純な Any の代わりに、型変数に {typeID}# ラベル（ラベル付きの a&lt;List&lt;b&gt;&gt; 形式）を描画します。",
+            "tokens": {
+              "typeID": "typeID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "関数矢印のグリフを選択します: unicode または {ASCII} -&gt;。",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "各定義のシグネチャを独立した行に表示するか、定義とインラインで表示するかを選択します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "シグネチャがインラインの場合に、シグネチャを定義の後ろに配置するか前に配置するかを指定します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力、およびシグネチャの行がインラインの場合にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "セミコロン区切りのステートメントを1行に結合するか、セミコロンなしで各ステートメントを独自の行に配置します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Code LineおよびCondensed出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "カード参照を数値の変数{ID}または @ref として描画します。",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Code LineおよびCondensed出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "Expanded出力の場合、カード参照を @name または定義の解決済みの数値カード{ID}として描画します。Expanded入力は、数値の @0 参照ではなく、@name 参照および @calculation を受け入れます。",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "すべてのテキストボックスを、自動折り返しまたは水平スクロールのいずれかにします。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "入力コメントを保持します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "非推奨: スタンドアロンの演算子宣言は、配置場所に関わらず常にカードを作成するようになりました。古い設定はレガシーリンクから引き続きデコードされますが、効果はありません。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "定義名を単なる名前ではなく Variable(\"name\") 形式で描画します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "部分適用された演算子を、ポイントフリー形式ではなく inc x = ... のパラメータシュガーとして記述します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力、およびポイントフリーの演算子チェーンにのみ適用されます。ラムダとして記述されたラムダは、これが有効な場合でも矢印形式を維持します。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "ラムダを含む各定義を、指定されたラムダから最終的なポイントフリー形式まで、繰り返される定義のチェーンとして出力します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "異なる定義で再定義された名前の処理方法: 厳格なエラーとするか、最初の定義を保持し後の定義を警告付きで破棄するかを指定します。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "組み込みの演算子名と一致する変数名の動作: 厳格なエラーとするか、出力がその演算子に別の名前を使用する警告を発するかを指定します。演算子の最後に使用可能な名前はシャドーイングできません。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "シグネチャの描画で使用するハーデニングロジック: ゲーム内ロジックまたは完全なハーデニングロジック。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "演算子か関数かの区別が重要ではない Operator&lt;...&gt; ラッパーを非表示にします。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "可能な場合は Any の型を解決します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "標準名ではなく、ユーザーが提供したニックネームで演算子値まりを描画します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "Expanded出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "出力する前にプログラム全体を Materialize(...) で囲むことで、リーダーの値を焼き込み、元のリーダーを破棄します。評価可能な値はその結果に折り畳まれ、それを構築するためだけに存在していたカードは破棄されますが、Dynamic パラメータはチェーンを維持します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "{SNBT} 出力にのみ適用されます。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "リーダーおよびマテリアライザーのステップの後の独自のラベラー・ステップとして命名を表示します。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "視覚的出力にのみ適用されます。",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "変数カードごとに 1 つの /give コマンドを出力するか、45 スロット (9×5) の変数ストアを満たします（最後のストアには余りが格納されます）。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "{SNBT} 出力にのみ適用されます。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "各コマンドを 1 行に記述するか、{NBT} をインデントされた複数行に分割します。",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "{SNBT} 出力にのみ適用されます。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "Readable レイアウトにおいて、各ネストレベルが何スペース分インデントされるか。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "{SNBT} 出力にのみ適用されます。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "ペーストで使用されていた変数およびパーツの {ID#1} を維持するか、初期変数 {ID#2} から振り直します。",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "{SNBT} 出力にのみ適用されます。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "ペーストに含まれないパーツを読み取るカードの動作: 失敗するか、警告を表示して続行するか。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "{SNBT} 出力にのみ適用されます。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "入力に同じ {ID} で異なる値を持つ 2 つのカードがある場合に、失敗するか警告するか。",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "{SNBT} 出力にのみ適用されます。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "テキストの Entity 値に対して生成される {UUID#1} のシード。同じシードとエンティティ {ID} は常に同じ {UUID#2} を生成するため、summon コマンドとカードは同期したままになります。",
+            "tokens": {
+              "UUID#1": "UUID",
+              "ID": "ID",
+              "UUID#2": "UUID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "{SNBT} 出力にのみ適用されます。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "ティック 0 からシミュレートするティック数。遅延は N ティックごとにサンプリングされ、最後の C 個のサンプルが保持されます。",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "視覚的および {SNBT} 出力における遅延にのみ影響します。",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

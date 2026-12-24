@@ -10,37 +10,10 @@ export class OPERATOR_ITEMSTACK_TOOLTIP extends BaseOperator<
   static override internalName =
     "integrateddynamics:itemstack_tooltip" as const;
   static override numericID = 292;
-  static override nicknames = [
-    "itemstackTooltip",
-    "ItemstackTooltip",
-    "itemTooltip",
-    "tooltip",
-    "item_tooltip",
-    "itemstack_tooltip",
-  ];
   static override symbol = "tooltip";
   static override interactName = "itemstackTooltip";
   static override operatorName = "tooltip" as const;
-  static override displayName = "Tooltip" as const;
-  static override fullDisplayName = "Item Tooltip" as const;
-  static override stringDisplayNames = [
-    "item tooltip",
-    "item Tooltip",
-    "Item tooltip",
-    "Item Tooltip",
-    "itemstack tooltip",
-    "itemstack Tooltip",
-    "Itemstack tooltip",
-    "Itemstack Tooltip",
-    "itemStack tooltip",
-    "itemStack Tooltip",
-    "ItemStack tooltip",
-    "ItemStack Tooltip",
-    "tooltip",
-    "Tooltip",
-  ];
   static override kind = "itemstack" as const;
-  static override signatureNames = ["Item", "Tooltip"];
 
   static override renderPattern = "SUFFIX_1_LONG" as const;
   constructor(normalizeSignature = true) {

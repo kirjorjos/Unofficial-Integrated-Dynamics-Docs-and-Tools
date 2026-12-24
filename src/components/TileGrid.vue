@@ -7,6 +7,7 @@ import {
   ref,
   shallowReactive,
 } from "vue";
+import { localize } from "lib/i18n";
 import {
   computeColumnCount,
   decodeLayout,
@@ -232,7 +233,7 @@ provide(TILE_GRID_KEY, {
       :style="{ left: `${dragPos.x}px`, top: `${dragPos.y}px` }"
       aria-hidden="true"
     >
-      Move
+      {{ localize("ui.common.move") }}
     </div>
   </div>
 </template>

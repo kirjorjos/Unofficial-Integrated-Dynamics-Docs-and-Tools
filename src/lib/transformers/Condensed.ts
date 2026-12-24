@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { assertReaderSimulatedOutputType } from "lib/IntegratedDynamicsClasses/readers/readerSimulatedValueResolver";
@@ -126,7 +127,10 @@ const unescapeDelimited = (s: string, escapeQuote: "'" | '"'): string => {
       i++;
     } else {
       throw new InvalidEscapeParseError(
-        `Invalid escape sequence "\\${next}" in string literal`
+        localize(
+          "message.error.condensed.invalid-escape-sequence-s-in-string-literal",
+          next
+        )
       );
     }
   }
@@ -139,12 +143,17 @@ const assertKnownEscapes = (body: string): void => {
     const next = body[i + 1];
     if (next === undefined) {
       throw new InvalidEscapeParseError(
-        "String literal ends with a lone backslash"
+        localize(
+          "message.error.condensed.string-literal-ends-with-a-lone-backslash"
+        )
       );
     }
     if (!/^[nrtbf"'\\/]$/.test(next)) {
       throw new InvalidEscapeParseError(
-        `Invalid escape sequence "\\${next}" in string literal`
+        localize(
+          "message.error.condensed.invalid-escape-sequence-s-in-string-literal",
+          next
+        )
       );
     }
     i++;
@@ -175,7 +184,9 @@ export const unquoteString = (raw: string): string => {
     const body = raw.slice(3, -3);
     if (hasEscapedDoubleQuote(body)) {
       throw new InvalidEscapeParseError(
-        "A triple-quoted string takes a bare quote, not an escaped one"
+        localize(
+          "message.error.condensed.a-triple-quoted-string-takes-a-bare-quote-not-an-esc"
+        )
       );
     }
     return unescapeDelimited(body, '"');
@@ -334,7 +345,11 @@ export const tokenizeWithComments = (
       if (state.isEscaped) {
         if (!/^[nrtbf"'\\\/]$/.test(char)) {
           throw new InvalidEscapeParseError(
-            `Invalid escape sequence "\\${char}" at position ${i}`
+            localize(
+              "message.error.condensed.invalid-escape-sequence-s-at-position-s",
+              char,
+              i
+            )
           );
         }
         state.isEscaped = false;
@@ -402,7 +417,11 @@ export const tokenizeWithComments = (
         continue;
       } else {
         throw new StructuralParseError(
-          `Unexpected character "${char}" at position ${i}`
+          localize(
+            "message.error.condensed.unexpected-character-s-at-position-s",
+            char,
+            i
+          )
         );
       }
     }
@@ -553,9 +572,11 @@ export const CondensedToAST = (
     if (!aliasKey) return;
     if ((opts.operatorShadow ?? "error") === "error") {
       throw new StructuralParseError(
-        `Variable name "${name}" clashes with an existing operator nickname (${operatorLabel(
-          aliasKey
-        )}). Rename it, or set "Operator shadow" to Warn.`
+        localize(
+          "message.error.condensed.variable-name-s-clashes-with-an-existing-operator-ni",
+          name,
+          operatorLabel(aliasKey)
+        )
       );
     }
     opts.warnings?.push(
@@ -607,7 +628,10 @@ export const CondensedToAST = (
           const param = parseLambdaParamEntry(parts, index);
           if (!getNicknameRegex().test(param.name)) {
             throw new StructuralParseError(
-              `Invalid lambda parameter name: "${param.name}"`
+              localize(
+                "message.error.condensed.invalid-lambda-parameter-name-s",
+                param.name
+              )
             );
           }
           checkParamShadow(param.name);
@@ -702,13 +726,17 @@ export const CondensedToAST = (
         pos++; // consume ','
         const argToken = tokens[pos];
         if (!argToken || argToken.type === "structural") {
-          throw new StructuralParseError("Expected ')' after Proxy part id");
+          throw new StructuralParseError(
+            localize("message.error.condensed.expected-after-proxy-part-id")
+          );
         }
         pos++;
         const parsed = Number(argToken.value);
         if (!Number.isInteger(parsed) || parsed < 0) {
           throw new StructuralParseError(
-            "Proxy's part id must be a non-negative integer"
+            localize(
+              "message.error.condensed.proxy-s-part-id-must-be-a-non-negative-integer"
+            )
           );
         }
         proxyId = parsed;
@@ -718,7 +746,9 @@ export const CondensedToAST = (
         tokens[pos]!.type !== "structural" ||
         tokens[pos]!.value !== ")"
       ) {
-        throw new StructuralParseError("Expected ')' after Proxy argument");
+        throw new StructuralParseError(
+          localize("message.error.condensed.expected-after-proxy-argument")
+        );
       }
       pos++; // consume ')'
       return {
@@ -746,7 +776,11 @@ export const CondensedToAST = (
         tokens[pos]!.value === ","
       ) {
         if (args.length === 3) {
-          throw new StructuralParseError("Delay takes at most four arguments");
+          throw new StructuralParseError(
+            localize(
+              "message.error.condensed.delay-takes-at-most-four-arguments"
+            )
+          );
         }
         pos++; // consume ','
         let sign = "";
@@ -760,7 +794,9 @@ export const CondensedToAST = (
         }
         const argToken = tokens[pos];
         if (!argToken || argToken.type === "structural") {
-          throw new StructuralParseError("Expected ')' after Delay argument");
+          throw new StructuralParseError(
+            localize("message.error.condensed.expected-after-delay-argument")
+          );
         }
         pos++;
         args.push(parseDelayArgument(args.length + 1, sign + argToken.value));
@@ -770,7 +806,9 @@ export const CondensedToAST = (
         tokens[pos]!.type !== "structural" ||
         tokens[pos]!.value !== ")"
       ) {
-        throw new StructuralParseError("Expected ')' after Delay argument");
+        throw new StructuralParseError(
+          localize("message.error.condensed.expected-after-delay-argument")
+        );
       }
       pos++; // consume ')'
       return {
@@ -785,7 +823,7 @@ export const CondensedToAST = (
       tokens[pos]!.value !== ")"
     ) {
       throw new StructuralParseError(
-        `Expected ')' after ${canonical} argument`
+        localize("message.error.condensed.expected-after-s-argument", canonical)
       );
     }
     pos++; // consume ')'
@@ -839,13 +877,18 @@ export const CondensedToAST = (
     if (readerExpr !== undefined) return readerExpr;
 
     const token = tokens[pos++];
-    if (!token) throw new StructuralParseError("Unexpected end of input");
+    if (!token)
+      throw new StructuralParseError(
+        localize("message.error.condensed.unexpected-end-of-input")
+      );
 
     if (token.type === "structural") {
       if (token.value === "(") {
         const expr = parseExpression(scope);
         if (!tokens[pos] || tokens[pos]!.value !== ")")
-          throw new StructuralParseError("Expected ')' after grouping");
+          throw new StructuralParseError(
+            localize("message.error.condensed.expected-after-grouping")
+          );
         pos++; // consume ')'
         return expr;
       }
@@ -869,21 +912,30 @@ export const CondensedToAST = (
           !tokens[pos] ||
           !(tokens[pos]!.type === "structural" && tokens[pos]!.value === "]")
         ) {
-          throw new StructuralParseError("Expected ']'");
+          throw new StructuralParseError(
+            localize("message.error.condensed.expected")
+          );
         }
         pos++;
         if (values.some((value) => value.type === "Card")) {
           throw new StructuralParseError(
-            "Card(...) cannot be used inside a list; give it a name of its own"
+            localize(
+              "message.error.condensed.card-cannot-be-used-inside-a-list-give-it-a-name-of-"
+            )
           );
         }
         return { type: "List", value: values };
       }
       if (token.value === ";") {
-        throw new StructuralParseError("Unexpected ';' inside expression");
+        throw new StructuralParseError(
+          localize("message.error.condensed.unexpected-inside-expression")
+        );
       }
       throw new StructuralParseError(
-        `Unexpected structural token: ${token.value}`
+        localize(
+          "message.error.condensed.unexpected-structural-token-s",
+          token.value
+        )
       );
     }
 
@@ -894,7 +946,7 @@ export const CondensedToAST = (
     ) {
       if (!isKnownCallName(token.value, scope)) {
         throw new UnknownIdentifierParseError(
-          `Unknown identifier: ${token.value}`
+          localize("message.error.condensed.unknown-identifier-s", token.value)
         );
       }
       pos++; // consume '('
@@ -910,10 +962,15 @@ export const CondensedToAST = (
         if (next && next.type === "structural" && next.value === ",") {
           pos++; // consume ','
         } else if (!next || next.value !== ")") {
-          throw new StructuralParseError("Expected ',' between arguments");
+          throw new StructuralParseError(
+            localize("message.error.condensed.expected-between-arguments")
+          );
         }
       }
-      if (!tokens[pos]) throw new StructuralParseError("Expected ')'");
+      if (!tokens[pos])
+        throw new StructuralParseError(
+          localize("message.error.condensed.expected-2")
+        );
       pos++; // consume ')'
 
       return handleCall(token.value, args, scope);
@@ -930,14 +987,18 @@ export const CondensedToAST = (
     for (const arg of args) {
       if (arg.type === "Card") {
         throw new StructuralParseError(
-          "Card(...) cannot be used inside a call; give it a name of its own"
+          localize(
+            "message.error.condensed.card-cannot-be-used-inside-a-call-give-it-a-name-of-"
+          )
         );
       }
     }
     if (name.startsWith("@") && name.slice(1).toLowerCase() === "variable") {
       if (args.length !== 1 || args[0]!.type !== "String") {
         throw new InvalidArityParseError(
-          "Variable(...) expects exactly one string argument"
+          localize(
+            "message.error.condensed.variable-expects-exactly-one-string-argument"
+          )
         );
       }
       return variableFromName((args[0] as { value: string }).value);
@@ -959,7 +1020,9 @@ export const CondensedToAST = (
 
     if (scope.has(name)) {
       throw new InvalidArityParseError(
-        `Non-base operator not directly callable, use apply`
+        localize(
+          "message.error.condensed.non-base-operator-not-directly-callable-use-apply"
+        )
       );
     }
     const internalKey = operatorRegistry.operatorByNickname(name);
@@ -984,7 +1047,9 @@ export const CondensedToAST = (
       if (arg.type === "NBT") {
         if (settings !== undefined) {
           throw new InvalidArityParseError(
-            "Reader call may only contain one settings json object"
+            localize(
+              "message.error.condensed.reader-call-may-only-contain-one-settings-json-objec"
+            )
           );
         }
         const value = arg.value;
@@ -994,14 +1059,18 @@ export const CondensedToAST = (
           Array.isArray(value)
         ) {
           throw new InvalidArityParseError(
-            "Reader settings must be a json object"
+            localize(
+              "message.error.condensed.reader-settings-must-be-a-json-object"
+            )
           );
         }
         settings = value as Record<string, number | boolean | string>;
       } else {
         if (simulatedOutput !== undefined) {
           throw new InvalidArityParseError(
-            "Reader call may only contain one simulated output"
+            localize(
+              "message.error.condensed.reader-call-may-only-contain-one-simulated-output"
+            )
           );
         }
         simulatedOutput = arg;
@@ -1036,7 +1105,9 @@ export const CondensedToAST = (
       }
     }
     if (!tokens[pos]) {
-      throw new StructuralParseError("Expected ')' after reader aspect args");
+      throw new StructuralParseError(
+        localize("message.error.condensed.expected-after-reader-aspect-args")
+      );
     }
     pos++; // consume )
     return parseReaderExtraArgs(args);
@@ -1063,13 +1134,17 @@ export const CondensedToAST = (
   const consumeDotAspectName = (): string => {
     const next = tokens[pos];
     if (!next || next.type !== "identifier") {
-      throw new StructuralParseError("Expected '.' before aspect name");
+      throw new StructuralParseError(
+        localize("message.error.condensed.expected-before-aspect-name")
+      );
     }
     if (next.value === ".") {
       pos++;
       const after = tokens[pos];
       if (!after || after.type !== "identifier") {
-        throw new StructuralParseError("Expected aspect name after '.'");
+        throw new StructuralParseError(
+          localize("message.error.condensed.expected-aspect-name-after")
+        );
       }
       pos++;
       return after.value;
@@ -1078,7 +1153,9 @@ export const CondensedToAST = (
       pos++;
       return next.value.slice(1);
     }
-    throw new StructuralParseError("Expected '.' before aspect name");
+    throw new StructuralParseError(
+      localize("message.error.condensed.expected-before-aspect-name")
+    );
   };
 
   const tryParseReaderExpression = (
@@ -1118,30 +1195,43 @@ export const CondensedToAST = (
         }
       }
       if (!tokens[pos])
-        throw new StructuralParseError("Expected ')' in reader(...)");
+        throw new StructuralParseError(
+          localize("message.error.condensed.expected-in-reader")
+        );
       pos++; // consume )
       if (args.length < 2) {
         throw new InvalidArityParseError(
-          "reader(...) requires a reader name and an aspect"
+          localize(
+            "message.error.condensed.reader-requires-a-reader-name-and-an-aspect"
+          )
         );
       }
       const readerNameArg = args[0]!;
       const aspectArg = args[1]!;
       if (readerNameArg.type !== "String" || aspectArg.type !== "String") {
         throw new InvalidArityParseError(
-          "reader(...) expects reader name and aspect as strings"
+          localize(
+            "message.error.condensed.reader-expects-reader-name-and-aspect-as-strings"
+          )
         );
       }
       const readerClass = getReaderClassByName(readerNameArg.value);
       if (!readerClass) {
         throw new UnknownIdentifierParseError(
-          `Unknown reader: ${readerNameArg.value}`
+          localize(
+            "message.error.condensed.unknown-reader-s",
+            readerNameArg.value
+          )
         );
       }
       const aspectKey = getReaderAspectKey(readerClass, aspectArg.value);
       if (!aspectKey) {
         throw new UnknownIdentifierParseError(
-          `Unknown aspect "${aspectArg.value}" for ${readerClass.typeName}`
+          localize(
+            "message.error.condensed.unknown-aspect-s-for-s",
+            aspectArg.value,
+            readerClass.typeName
+          )
         );
       }
       const { settings, simulatedOutput } = parseReaderExtraArgs(args.slice(2));
@@ -1199,13 +1289,17 @@ export const CondensedToAST = (
         }
       }
       if (!tokens[pos])
-        throw new StructuralParseError("Expected ')' after reader name");
+        throw new StructuralParseError(
+          localize("message.error.condensed.expected-after-reader-name")
+        );
       pos++; // consume )
 
       if (peekDotAspectName() !== undefined) {
         if (args.length > 1) {
           throw new InvalidArityParseError(
-            "Reader constructor takes at most one part id"
+            localize(
+              "message.error.condensed.reader-constructor-takes-at-most-one-part-id"
+            )
           );
         }
         let partId: string | undefined;
@@ -1218,13 +1312,18 @@ export const CondensedToAST = (
             a.type !== "String"
           ) {
             throw new InvalidArityParseError(
-              "Reader part id must be a literal value"
+              localize(
+                "message.error.condensed.reader-part-id-must-be-a-literal-value"
+              )
             );
           }
           partId = (a as { value: string }).value;
           if (!/^\d+$/.test(partId)) {
             throw new StructuralParseError(
-              `Reader part id must be a non-negative integer, got "${partId}"`
+              localize(
+                "message.error.condensed.reader-part-id-must-be-a-non-negative-integer-got-s",
+                partId
+              )
             );
           }
         }
@@ -1232,7 +1331,11 @@ export const CondensedToAST = (
         const aspectKey = getReaderAspectKey(readerClass, aspectName);
         if (!aspectKey) {
           throw new UnknownIdentifierParseError(
-            `Unknown aspect "${aspectName}" for ${readerClass.typeName}`
+            localize(
+              "message.error.condensed.unknown-aspect-s-for-s",
+              aspectName,
+              readerClass.typeName
+            )
           );
         }
         const { settings, simulatedOutput } = parseReaderCallArgs(scope);
@@ -1255,17 +1358,25 @@ export const CondensedToAST = (
 
       if (args.length < 1) {
         throw new InvalidArityParseError(
-          "Reader constructor requires an aspect"
+          localize(
+            "message.error.condensed.reader-constructor-requires-an-aspect"
+          )
         );
       }
       const aspectArg = args[0]!;
       if (aspectArg.type !== "String") {
-        throw new InvalidArityParseError("Reader aspect must be a string");
+        throw new InvalidArityParseError(
+          localize("message.error.condensed.reader-aspect-must-be-a-string")
+        );
       }
       const aspectKey = getReaderAspectKey(readerClass, aspectArg.value);
       if (!aspectKey) {
         throw new UnknownIdentifierParseError(
-          `Unknown aspect "${aspectArg.value}" for ${readerClass.typeName}`
+          localize(
+            "message.error.condensed.unknown-aspect-s-for-s",
+            aspectArg.value,
+            readerClass.typeName
+          )
         );
       }
       const { settings, simulatedOutput } = parseReaderExtraArgs(args.slice(1));
@@ -1292,7 +1403,11 @@ export const CondensedToAST = (
     const aspectKey = getReaderAspectKey(readerClass, aspectName);
     if (!aspectKey) {
       throw new UnknownIdentifierParseError(
-        `Unknown aspect "${aspectName}" for ${readerClass.typeName}`
+        localize(
+          "message.error.condensed.unknown-aspect-s-for-s",
+          aspectName,
+          readerClass.typeName
+        )
       );
     }
     const { settings, simulatedOutput } = parseReaderCallArgs(scope);
@@ -1321,7 +1436,9 @@ export const CondensedToAST = (
             operatorRegistry.operatorByNickname(arg.value))
         ) {
           if (!expectsOperatorArgument(base as TypeAST.AST, i)) {
-            throw new InvalidArityParseError(`Incorrect arity`);
+            throw new InvalidArityParseError(
+              localize("message.error.condensed.incorrect-arity")
+            );
           }
         }
       }
@@ -1349,7 +1466,11 @@ export const CondensedToAST = (
       if (args.length > arity && arity !== 0) {
         if (!op || op.serializer !== "integrateddynamics:curry") {
           throw new InvalidArityParseError(
-            `Incorrect arity: operator expects ${arity} arguments but received ${args.length}.`
+            localize(
+              "message.error.condensed.incorrect-arity-operator-expects-s-arguments-but-rec",
+              arity,
+              args.length
+            )
           );
         }
       }
@@ -1380,7 +1501,9 @@ export const CondensedToAST = (
         const opName = (args[0] as { value: string }).value;
         const internalKey = operatorRegistry.operatorByNickname(opName);
         if (!internalKey) {
-          throw new UnknownIdentifierParseError(`Unknown operator: ${opName}`);
+          throw new UnknownIdentifierParseError(
+            localize("message.error.condensed.unknown-operator-s", opName)
+          );
         }
         return setOperatorSourceName(
           { type: "Operator", opName: internalKey },
@@ -1390,7 +1513,9 @@ export const CondensedToAST = (
       if (lowerName === "variable") {
         if (args.length !== 1 || args[0]!.type !== "String") {
           throw new InvalidArityParseError(
-            "Variable(...) expects exactly one string argument"
+            localize(
+              "message.error.condensed.variable-expects-exactly-one-string-argument"
+            )
           );
         }
         const varName = (args[0] as { value: string }).value;
@@ -1404,9 +1529,11 @@ export const CondensedToAST = (
         if (aliasKey) {
           if ((opts.operatorShadow ?? "error") === "error") {
             throw new StructuralParseError(
-              `Variable("${varName}") overshadows an operator nickname (${operatorLabel(
-                aliasKey
-              )}). Rename it, or set "Operator shadow" to Warn.`
+              localize(
+                "message.error.condensed.variable-s-overshadows-an-operator-nickname-s-rename",
+                varName,
+                operatorLabel(aliasKey)
+              )
             );
           }
           opts.warnings?.push(
@@ -1482,7 +1609,10 @@ export const CondensedToAST = (
         const numeric = parseNumericLiteralToken(token.value);
         if (numeric === null) {
           throw new StructuralParseError(
-            `Invalid numeric literal: ${token.value}`
+            localize(
+              "message.error.condensed.invalid-numeric-literal-s",
+              token.value
+            )
           );
         }
         return { type: numeric.type, value: numeric.value };
@@ -1501,7 +1631,10 @@ export const CondensedToAST = (
           const operand = operands[operandIndex];
           if (operand === undefined) {
             throw new StructuralParseError(
-              `Unknown card operand ${token.value}`
+              localize(
+                "message.error.condensed.unknown-card-operand-s",
+                token.value
+              )
             );
           }
           return parseCardOperand(operand) as InternalAST;
@@ -1555,7 +1688,7 @@ export const CondensedToAST = (
           return calculationValueRefNode(token.value) as InternalAST;
         }
         throw new UnknownIdentifierParseError(
-          `Unknown identifier: ${token.value}`
+          localize("message.error.condensed.unknown-identifier-s", token.value)
         );
       }
       default:
@@ -1578,10 +1711,13 @@ export const CondensedToAST = (
   }
   if (pos < tokens.length) {
     throw new StructuralParseError(
-      `Unexpected trailing tokens in Condensed: ${tokens
-        .slice(pos)
-        .map((t) => t.value)
-        .join(" ")}`
+      localize(
+        "message.error.condensed.unexpected-trailing-tokens-in-condensed-s",
+        tokens
+          .slice(pos)
+          .map((t) => t.value)
+          .join(" ")
+      )
     );
   }
 
@@ -1667,18 +1803,30 @@ export const ASTToCondensed = (
     const binder = paramStack[paramStack.length - 1 - depth];
     if (!binder) {
       throw new StructuralParseError(
-        `Parameter #${node.index + 1} has no enclosing lambda for binder depth ${depth}`
+        localize(
+          "message.error.condensed.parameter-s-has-no-enclosing-lambda-for-binder-depth",
+          node.index + 1,
+          depth
+        )
       );
     }
     const param = binder[node.index];
     if (!param) {
       throw new StructuralParseError(
-        `Parameter index ${node.index} is out of range for the enclosing lambda`
+        localize(
+          "message.error.condensed.parameter-index-s-is-out-of-range-for-the-enclosing-",
+          node.index
+        )
       );
     }
     if (node.name !== undefined && node.name !== param.name) {
       throw new StructuralParseError(
-        `Parameter #${node.index + 1} is named "${node.name}" but its binder calls it "${param.name}"`
+        localize(
+          "message.error.condensed.parameter-s-is-named-s-but-its-binder-calls-it-s",
+          node.index + 1,
+          node.name,
+          param.name
+        )
       );
     }
     return param.name;
@@ -1746,7 +1894,9 @@ export const ASTToCondensed = (
         const refName = node.label ?? node.id;
         if (refName === undefined) {
           throw new StructuralParseError(
-            "A Variable node requires an id or a label"
+            localize(
+              "message.error.condensed.a-variable-node-requires-an-id-or-a-label"
+            )
           );
         }
         if (node.promise === true) {

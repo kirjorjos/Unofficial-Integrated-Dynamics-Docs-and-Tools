@@ -8,23 +8,9 @@ export class OPERATOR_OPERATOR_FLIP extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:operator_flip" as const;
   static override numericID = 96;
-  static override nicknames = ["flip", "operatorFlip", "operator_flip"];
   static override symbol = "flip";
   static override interactName = "operatorFlip";
   static override operatorName = "flip" as const;
-  static override displayName = "Flip" as const;
-  static override fullDisplayName = "Operator Flip" as const;
-  static override stringDisplayNames = [
-    "flip",
-    "Flip",
-    "operator flip",
-    "operator Flip",
-    "Operator flip",
-    "Operator Flip",
-  ];
-  static override signatureNames = ["Operator", "Flipped"];
-  static override tooltipInfo =
-    "Flip the two first input parameters of an operator." as const;
 
   static override kind = "operator" as const;
   static override renderPattern = "PREFIX_1" as const;

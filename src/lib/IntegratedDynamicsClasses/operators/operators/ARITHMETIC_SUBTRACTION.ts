@@ -9,30 +9,9 @@ export class OPERATOR_ARITHMETIC_SUBTRACTION extends BaseOperator<
   static override internalName =
     "integrateddynamics:arithmetic_subtraction" as const;
   static override numericID = 5;
-  static override nicknames = [
-    "arithmeticSubtraction",
-    "numberSubtract",
-    "subtract",
-    "subtraction",
-    "arithmetic_subtraction",
-    "number_subtract",
-    "minus",
-    "-",
-  ];
   static override symbol = "-";
   static override interactName = "numberSubtract";
   static override operatorName = "subtraction" as const;
-  static override displayName = "Subtraction" as const;
-  static override fullDisplayName = "Arithmetic Subtraction" as const;
-  static override stringDisplayNames = [
-    "subtraction",
-    "Subtraction",
-    "arithmetic subtraction",
-    "arithmetic Subtraction",
-    "Arithmetic subtraction",
-    "Arithmetic Subtraction",
-  ];
-  static override signatureNames = ["Minuend", "Subtrahend", "Difference"];
 
   static override kind = "arithmetic" as const;
   static override renderPattern = "INFIX" as const;

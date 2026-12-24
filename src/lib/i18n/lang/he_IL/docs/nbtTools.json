@@ -1,0 +1,708 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "הנתיב של בחירה זו, מוחלף לפני אימות: $a הופך ל-.{stats.health}.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "משווה את הערך בנקודה זו למספר: 1b כאשר הוא מתקיים, אחרת 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "משווה את הערך למחרוזת ליטרלית: 1b כאשר הוא שווה, אחרת 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "ספירת הרשומות של הרשימה או ה-Compound בנקודה זו.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "שומר רק את הילדים שהביטוי הפנימי תואם אליהם.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "הצומת שהמסנן הסובב בודק.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "מה כלי זה עושה",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "הדבק בלוב {SNBT}, בדוק אותו כעץ מפורמט, לחץ על המפתח שמעניין אותך, תן שם לבחירה אחת או יותר, וקרא את מחרוזת נתיב ה-{NBT} המדויקת שאופרטורי הנתיב מצפים לה.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "{nbtPathMatchFirst} מקבל נתיב מדויק שנבנו מבחירה בעלת שם אחת.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "{nbtPathMatchAll} מקבל נתיב מדויק מינימלי שנבנו על פני מספר בחירות בעלות שם.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "{nbtPathTest} מקבל נתיב בדיקה מאומת. תבנית לוגיקה מסופקת כדי לסייע בהרכבה.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "קלט {SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} היא צורת הטקסט של {NBT}.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "כל פורמט שהמשחק מספק צריך להיות קלט תקף. אם אתה מוצא אחד שאינו עובד, אנא פתח בעיה ב-<link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">מעקב הבעיות ב-{GitHub}</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHub": "GitHub"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "עם יותר מבלוב אחד, השתמש בבורר הבלובים; הבלוב הראשון פעיל כברירת מחדל.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "בלוב שלא ניתן לפענח מושהה עם אזהרה תחת הקלט, מה שמאפשר לבלובים האחרים להיטען בכל זאת.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "ההדבקה מאוחסנת ב-{URL} (?nbt=…) ומשוחזרת בטעינה מחדש. ניקוי הקלט מסיר את הפרמטר.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "רשומת השם בתוך stats",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Compound חשוף.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "שם התצוגה של ה-{ItemStack}",
+                  "tokens": {
+                    "ItemStack": "ItemStack"
+                  },
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "טקסט פקודה.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "העץ והבחירה",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "העץ מפרמט את הבלוב בדומה ל-{JSON.stringify}(value, null, 2) לנוחיות פיעוח מנטלי. מיכלים ריקים נכתבים כ-{}. סיווגי טיפוסים נשמרים: 1b, 5s, 1L, 1.5f, 1.0d, מחרוזות במרכאות, ו-[B;…], [{I};…] ו-[L;…].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "העץ לקריאה בלבד: לחיצה על שורה בוחרת אותה ומציגה את הנתיב שלה תחת Selection.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "מערכי Byte, int ו-long מוצגים כליטרל אחד; לא ניתן לגשת לרכיבים שלהם בנפרד.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "בחר ערך או מפתח להוספה, תן לו שם, ולחץ על Add כדי להוסיף לרשימת הבחירות. שמות חייבים להיות ייחודיים.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "ניתן לשנות שמות של רשומות בעלות שם בשורה או להסירן.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "ילד מסוג compound",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "רכיב רשימה",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "מפתח שדורש מרכאות",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "תחביר נתיב",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "נתיב הוא שרשרת של מקטעים. $ הוא השורש וניתן להשמיט אותו כאשר הנתיב מתחיל שם.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "מקטעים מורכבים משמאל לימין: .{stats.health}, .Inventory[0].Count, .stats[health,name] ו-.Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "&amp;&amp;, ||, ! וסוגרי קיבוץ אינם נתמכים.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "מערכים מטופלים כיחידה שלמה; לא ניתן לגשת לרכיבים שלהם בנפרד.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "תחביר",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "התאמות",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "השורש של הבלוב",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "בן מסוג compound עם שם רגיל",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "בן מסוג compound עם כל שם שהוא (מרכאות ו-backslashes עוברים escape)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "רכיב הרשימה באינדקס n",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "חיתוך רשימה; [{start_end_step}] מוסיף צעד",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "מספר שמות של בני משפחה או אינדקסים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "מספר הרשומות ברשימה או ב-compound",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* או .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "כל בן",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "ההורה",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "הצומת הנוכחי בתוך מסנן",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "הבנים שעבורם הביטוי הפנימי מתקיים",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "השוואה נומרית",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "שיוויון מחזות",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "שלושת האופרטורים",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "העמוד מייצר רק את היישום החלקי: האופרטור ומחרוזת הנתיב שלו. ודא שאתה בוחר את האופרטור לפני ההעתקה.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "כל דוגמה להלן מגדירה אופרטור משל עצמה כאשר לוחצים עליה.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "קריאה",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "חתימה",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "מחזיר",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "השתמש בזה כאשר",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "true כאשר הנתיב תואם למשהו, false אחרת",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "אתה צריך תנאי",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "הצומת התואם הראשון",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "אתה צריך ערך אחד",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "כל הצמתים התואמים",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "אתה צריך מספר ערכים, כולל בחירת אחים ממוזערת",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: בוחר גם ומגדיר בשם את בחירת הצומת selection1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: הפניה סטטית, הבנויה משתי בחירות בעלות שם",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "תבניות לוגיקה",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "תבניות לוגיקה חלות רק על {nbtPathTest}. $name מוחלף בנתיב של בחירה בעלת שם, ותבנית ללא $name היא פשוט נתיב. תבנית לא חוקית מציגה שגיאה מוטמעת, שומרת את התצוגה המקדימה החוקית האחרונה על המסך, ומושבתת את העתקת הלוגיקה.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;, ||, ! וסוגרי קיבוץ אינם חלק מהדקדוק.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "צורות ה-$name מוצגות בטבלה שלהלן.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "פלט ושיתוף",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "העתק נתיב מעתיק את המחרוזת לשימוש במשחק.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "העתק לוגיקה מעתיק ייצוג של החלת מחרוזת הנתיב/בדיקה על האופרטור.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "פתח בממיר פותח את דף הממירים עם שרשרת מלאה לאופרטור ה-{NBT} שנבחר.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "תבניות מקבלות ליטרל נתיב או מצייני מיקום <code>$name</code>;",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "ראה תבניות לוגיקה",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "במדריך שלעיל.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3572 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "fluidstack": {
+          "name": {
+            "rawString": "Fluidstack",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "سائل {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "fluidstack": {
+        "amount": {
+          "displayName": {
+            "rawString": "الكمية",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "كمية الملي باكت (mB)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "amount",
+              "fluidAmount",
+              "fluidstackAmount",
+              "fluidStackAmount",
+              "FluidstackAmount",
+              "fluid_amount",
+              "fluid_stack_amount",
+              "fluidstack_amount"
+            ],
+            "entries": {
+              "amount": {
+                "rawString": "الكمية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidAmount": {
+                "rawString": "{fluidAmount}",
+                "tokens": {
+                  "fluidAmount": "fluidAmount"
+                },
+                "method": "machine"
+              },
+              "fluidstackAmount": {
+                "rawString": "{fluidstackAmount}",
+                "tokens": {
+                  "fluidstackAmount": "fluidstackAmount"
+                },
+                "method": "machine"
+              },
+              "fluidStackAmount": {
+                "rawString": "{fluidStackAmount}",
+                "tokens": {
+                  "fluidStackAmount": "fluidStackAmount"
+                },
+                "method": "machine"
+              },
+              "FluidstackAmount": {
+                "rawString": "{FluidstackAmount}",
+                "tokens": {
+                  "FluidstackAmount": "FluidstackAmount"
+                },
+                "method": "machine"
+              },
+              "fluid_amount": {
+                "rawString": "{fluid_amount}",
+                "tokens": {
+                  "fluid_amount": "fluid_amount"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_amount": {
+                "rawString": "{fluid_stack_amount}",
+                "tokens": {
+                  "fluid_stack_amount": "fluid_stack_amount"
+                },
+                "method": "machine"
+              },
+              "fluidstack_amount": {
+                "rawString": "{fluidstack_amount}",
+                "tokens": {
+                  "fluidstack_amount": "fluidstack_amount"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid amount", "fluidstack amount", "amount"],
+            "entries": {
+              "fluid amount": {
+                "rawString": "fluid amount",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack amount": {
+                "rawString": "fluidstack amount",
+                "tokens": {},
+                "method": "machine"
+              },
+              "amount": {
+                "rawString": "الكمية",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Amount"],
+            "entries": {
+              "Fluid": {
+                "rawString": "السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Amount": {
+                "rawString": "الكمية",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "block": {
+          "displayName": {
+            "rawString": "الكتلة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "كتلة السائل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidBlock",
+              "fluidstackBlock",
+              "fluidStackBlock",
+              "FluidstackBlock",
+              "fluid_block",
+              "fluid_stack_block",
+              "fluidstack_block"
+            ],
+            "entries": {
+              "fluidBlock": {
+                "rawString": "{fluidBlock}",
+                "tokens": {
+                  "fluidBlock": "fluidBlock"
+                },
+                "method": "machine"
+              },
+              "fluidstackBlock": {
+                "rawString": "{fluidstackBlock}",
+                "tokens": {
+                  "fluidstackBlock": "fluidstackBlock"
+                },
+                "method": "machine"
+              },
+              "fluidStackBlock": {
+                "rawString": "{fluidStackBlock}",
+                "tokens": {
+                  "fluidStackBlock": "fluidStackBlock"
+                },
+                "method": "machine"
+              },
+              "FluidstackBlock": {
+                "rawString": "{FluidstackBlock}",
+                "tokens": {
+                  "FluidstackBlock": "FluidstackBlock"
+                },
+                "method": "machine"
+              },
+              "fluid_block": {
+                "rawString": "{fluid_block}",
+                "tokens": {
+                  "fluid_block": "fluid_block"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_block": {
+                "rawString": "{fluid_stack_block}",
+                "tokens": {
+                  "fluid_stack_block": "fluid_stack_block"
+                },
+                "method": "machine"
+              },
+              "fluidstack_block": {
+                "rawString": "{fluidstack_block}",
+                "tokens": {
+                  "fluidstack_block": "fluidstack_block"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid block", "fluidstack block"],
+            "entries": {
+              "fluid block": {
+                "rawString": "fluid block",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack block": {
+                "rawString": "fluidstack block",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Block"],
+            "entries": {
+              "Fluid": {
+                "rawString": "السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Block": {
+                "rawString": "كتلة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "bucket": {
+          "displayName": {
+            "rawString": "دلو",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "bucket",
+              "fluidBucket",
+              "fluidstackBucket",
+              "fluidStackBucket",
+              "FluidstackBucket",
+              "fluid_bucket",
+              "fluid_stack_bucket",
+              "fluidstack_bucket"
+            ],
+            "entries": {
+              "bucket": {
+                "rawString": "دلو",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidBucket": {
+                "rawString": "دلو السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstackBucket": {
+                "rawString": "دلو كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidStackBucket": {
+                "rawString": "دلو كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "FluidstackBucket": {
+                "rawString": "دلو كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid_bucket": {
+                "rawString": "دلو السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid_stack_bucket": {
+                "rawString": "دلو كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack_bucket": {
+                "rawString": "دلو كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid bucket", "fluidstack bucket", "bucket"],
+            "entries": {
+              "fluid bucket": {
+                "rawString": "دلو السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack bucket": {
+                "rawString": "دلو كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "bucket": {
+                "rawString": "دلو",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Bucket"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Bucket": {
+                "rawString": "دلو",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "density": {
+          "displayName": {
+            "rawString": "الكثافة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "كثافة السائل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "density",
+              "fluidDensity",
+              "fluidstackDensity",
+              "fluidStackDensity",
+              "FluidstackDensity",
+              "fluid_density",
+              "fluid_stack_density",
+              "fluidstack_density"
+            ],
+            "entries": {
+              "density": {
+                "rawString": "الكثافة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidDensity": {
+                "rawString": "كثافة السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstackDensity": {
+                "rawString": "كثافة كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidStackDensity": {
+                "rawString": "كثافة كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "FluidstackDensity": {
+                "rawString": "كثافة كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid_density": {
+                "rawString": "كثافة السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid_stack_density": {
+                "rawString": "كثافة كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack_density": {
+                "rawString": "كثافة كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid density", "fluidstack density", "density"],
+            "entries": {
+              "fluid density": {
+                "rawString": "كثافة السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack density": {
+                "rawString": "كثافة كومة السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "density": {
+                "rawString": "الكثافة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Density"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Density": {
+                "rawString": "الكثافة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "fluidbyname": {
+          "displayName": {
+            "rawString": "السائل حسب الاسم",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidbyname",
+              "fluidByName",
+              "fluidstackByName",
+              "FluidstackByName",
+              "fluidstackFluidbyname",
+              "stringFluidByName",
+              "fluid_by_name",
+              "fluidstack_by_name",
+              "fluidstack_fluidbyname",
+              "string_fluid_by_name"
+            ],
+            "entries": {
+              "fluidbyname": {
+                "rawString": "fluidbyname",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidByName": {
+                "rawString": "{fluidByName}",
+                "tokens": {
+                  "fluidByName": "fluidByName"
+                },
+                "method": "machine"
+              },
+              "fluidstackByName": {
+                "rawString": "{fluidstackByName}",
+                "tokens": {
+                  "fluidstackByName": "fluidstackByName"
+                },
+                "method": "machine"
+              },
+              "FluidstackByName": {
+                "rawString": "{FluidstackByName}",
+                "tokens": {
+                  "FluidstackByName": "FluidstackByName"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidbyname": {
+                "rawString": "{fluidstackFluidbyname}",
+                "tokens": {
+                  "fluidstackFluidbyname": "fluidstackFluidbyname"
+                },
+                "method": "machine"
+              },
+              "stringFluidByName": {
+                "rawString": "{stringFluidByName}",
+                "tokens": {
+                  "stringFluidByName": "stringFluidByName"
+                },
+                "method": "machine"
+              },
+              "fluid_by_name": {
+                "rawString": "{fluid_by_name}",
+                "tokens": {
+                  "fluid_by_name": "fluid_by_name"
+                },
+                "method": "machine"
+              },
+              "fluidstack_by_name": {
+                "rawString": "{fluidstack_by_name}",
+                "tokens": {
+                  "fluidstack_by_name": "fluidstack_by_name"
+                },
+                "method": "machine"
+              },
+              "fluidstack_fluidbyname": {
+                "rawString": "{fluidstack_fluidbyname}",
+                "tokens": {
+                  "fluidstack_fluidbyname": "fluidstack_fluidbyname"
+                },
+                "method": "machine"
+              },
+              "string_fluid_by_name": {
+                "rawString": "{string_fluid_by_name}",
+                "tokens": {
+                  "string_fluid_by_name": "string_fluid_by_name"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid by name",
+              "fluid fluidstack by name",
+              "مائع fluidstack حسب الاسم",
+              "fluidstack fluid by name",
+              "fluidstack fluidstack by name",
+              "fluid by name",
+              "fluidstack by name"
+            ],
+            "entries": {
+              "fluid fluid by name": {
+                "rawString": "سائل سائل حسب الاسم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack by name": {
+                "rawString": "سائل حزمة السوائل حسب الاسم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "مائع fluidstack حسب الاسم": {
+                "rawString": "مائع fluidstack حسب الاسم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid by name": {
+                "rawString": "مائع fluidstack حسب الاسم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack by name": {
+                "rawString": "fluidstack fluidstack حسب الاسم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid by name": {
+                "rawString": "السائل حسب الاسم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack by name": {
+                "rawString": "fluidstack حسب الاسم",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid ID", "Fluid"],
+            "entries": {
+              "Fluid ID": {
+                "rawString": "معرف السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "fluidstack_datakeys": {
+          "displayName": {
+            "rawString": "مفاتيح بيانات السائل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidDataKeys",
+              "fluidNBTKeys",
+              "fluidstackDatakeys",
+              "fluidstackDataKeys",
+              "fluidStackDataKeys",
+              "FluidstackDataKeys",
+              "fluidstackFluidstackDatakeys",
+              "fluidstackNBTKeys",
+              "fluidStackNBTKeys",
+              "fluid_data_keys",
+              "fluid_n_b_t_keys",
+              "fluid_NBT_keys",
+              "fluid_stack_data_keys",
+              "fluid_stack_n_b_t_keys",
+              "fluid_stack_NBT_keys",
+              "fluidstack_data_keys",
+              "fluidstack_datakeys",
+              "fluidstack_n_b_t_keys",
+              "fluidstack_NBT_keys",
+              "fluidstackFluidstack_datakeys"
+            ],
+            "entries": {
+              "fluidDataKeys": {
+                "rawString": "{fluidDataKeys}",
+                "tokens": {
+                  "fluidDataKeys": "fluidDataKeys"
+                },
+                "method": "machine"
+              },
+              "fluidNBTKeys": {
+                "rawString": "{fluidNBTKeys}",
+                "tokens": {
+                  "fluidNBTKeys": "fluidNBTKeys"
+                },
+                "method": "machine"
+              },
+              "fluidstackDatakeys": {
+                "rawString": "{fluidstackDatakeys}",
+                "tokens": {
+                  "fluidstackDatakeys": "fluidstackDatakeys"
+                },
+                "method": "machine"
+              },
+              "fluidstackDataKeys": {
+                "rawString": "{fluidstackDataKeys}",
+                "tokens": {
+                  "fluidstackDataKeys": "fluidstackDataKeys"
+                },
+                "method": "machine"
+              },
+              "fluidStackDataKeys": {
+                "rawString": "{fluidStackDataKeys}",
+                "tokens": {
+                  "fluidStackDataKeys": "fluidStackDataKeys"
+                },
+                "method": "machine"
+              },
+              "FluidstackDataKeys": {
+                "rawString": "{FluidstackDataKeys}",
+                "tokens": {
+                  "FluidstackDataKeys": "FluidstackDataKeys"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidstackDatakeys": {
+                "rawString": "{fluidstackFluidstackDatakeys}",
+                "tokens": {
+                  "fluidstackFluidstackDatakeys": "fluidstackFluidstackDatakeys"
+                },
+                "method": "machine"
+              },
+              "fluidstackNBTKeys": {
+                "rawString": "{fluidstackNBTKeys}",
+                "tokens": {
+                  "fluidstackNBTKeys": "fluidstackNBTKeys"
+                },
+                "method": "machine"
+              },
+              "fluidStackNBTKeys": {
+                "rawString": "{fluidStackNBTKeys}",
+                "tokens": {
+                  "fluidStackNBTKeys": "fluidStackNBTKeys"
+                },
+                "method": "machine"
+              },
+              "fluid_data_keys": {
+                "rawString": "{fluid_data_keys}",
+                "tokens": {
+                  "fluid_data_keys": "fluid_data_keys"
+                },
+                "method": "machine"
+              },
+              "fluid_n_b_t_keys": {
+                "rawString": "{fluid_n_b_t_keys}",
+                "tokens": {
+                  "fluid_n_b_t_keys": "fluid_n_b_t_keys"
+                },
+                "method": "machine"
+              },
+              "fluid_NBT_keys": {
+                "rawString": "{fluid_NBT_keys}",
+                "tokens": {
+                  "fluid_NBT_keys": "fluid_NBT_keys"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_data_keys": {
+                "rawString": "{fluid_stack_data_keys}",
+                "tokens": {
+                  "fluid_stack_data_keys": "fluid_stack_data_keys"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_n_b_t_keys": {
+                "rawString": "{fluid_stack_n_b_t_keys}",
+                "tokens": {
+                  "fluid_stack_n_b_t_keys": "fluid_stack_n_b_t_keys"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_NBT_keys": {
+                "rawString": "{fluid_stack_NBT_keys}",
+                "tokens": {
+                  "fluid_stack_NBT_keys": "fluid_stack_NBT_keys"
+                },
+                "method": "machine"
+              },
+              "fluidstack_data_keys": {
+                "rawString": "{fluidstack_data_keys}",
+                "tokens": {
+                  "fluidstack_data_keys": "fluidstack_data_keys"
+                },
+                "method": "machine"
+              },
+              "fluidstack_datakeys": {
+                "rawString": "مفاتيح بيانات مخزون السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack_n_b_t_keys": {
+                "rawString": "مفاتيح {NBT} لمخزون السائل",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "fluidstack_NBT_keys": {
+                "rawString": "مفاتيح {NBT} لمخزون السائل",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidstack_datakeys": {
+                "rawString": "مفاتيح بيانات مخزون السائل",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid data keys",
+              "fluid fluidstack data keys",
+              "مفاتيح بيانات fluid fluidstack",
+              "fluidstack fluid data keys",
+              "fluidstack fluidstack data keys",
+              "fluid data keys",
+              "fluidstack data keys"
+            ],
+            "entries": {
+              "fluid fluid data keys": {
+                "rawString": "مفاتيح بيانات السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack data keys": {
+                "rawString": "مفاتيح بيانات مخزون السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "مفاتيح بيانات fluid fluidstack": {
+                "rawString": "مفاتيح بيانات fluid {fluidstack}",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluid data keys": {
+                "rawString": "مفاتيح بيانات fluidstack fluid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack data keys": {
+                "rawString": "مفاتيح بيانات fluidstack fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid data keys": {
+                "rawString": "مفاتيح بيانات السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack data keys": {
+                "rawString": "مفاتيح بيانات {itemstack}",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Keys"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Keys": {
+                "rawString": "المفاتيح",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "fluidstack_datavalue": {
+          "displayName": {
+            "rawString": "قيمة بيانات السائل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidDataValue",
+              "fluidNBTValue",
+              "fluidstackDatavalue",
+              "fluidstackDataValue",
+              "fluidStackDataValue",
+              "FluidstackDataValue",
+              "fluidstackFluidstackDatavalue",
+              "fluidStackNBTValue",
+              "fluid_data_value",
+              "fluid_n_b_t_value",
+              "fluid_NBT_value",
+              "fluid_stack_data_value",
+              "fluid_stack_n_b_t_value",
+              "fluid_stack_NBT_value",
+              "fluidstack_data_value",
+              "fluidstack_datavalue",
+              "fluidstack_NBT_value",
+              "fluidstackFluidstack_datavalue"
+            ],
+            "entries": {
+              "fluidDataValue": {
+                "rawString": "{fluidDataValue}",
+                "tokens": {
+                  "fluidDataValue": "fluidDataValue"
+                },
+                "method": "machine"
+              },
+              "fluidNBTValue": {
+                "rawString": "{fluidNBTValue}",
+                "tokens": {
+                  "fluidNBTValue": "fluidNBTValue"
+                },
+                "method": "machine"
+              },
+              "fluidstackDatavalue": {
+                "rawString": "{fluidstackDatavalue}",
+                "tokens": {
+                  "fluidstackDatavalue": "fluidstackDatavalue"
+                },
+                "method": "machine"
+              },
+              "fluidstackDataValue": {
+                "rawString": "{fluidstackDataValue}",
+                "tokens": {
+                  "fluidstackDataValue": "fluidstackDataValue"
+                },
+                "method": "machine"
+              },
+              "fluidStackDataValue": {
+                "rawString": "{fluidStackDataValue}",
+                "tokens": {
+                  "fluidStackDataValue": "fluidStackDataValue"
+                },
+                "method": "machine"
+              },
+              "FluidstackDataValue": {
+                "rawString": "{FluidstackDataValue}",
+                "tokens": {
+                  "FluidstackDataValue": "FluidstackDataValue"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidstackDatavalue": {
+                "rawString": "{fluidstackFluidstackDatavalue}",
+                "tokens": {
+                  "fluidstackFluidstackDatavalue": "fluidstackFluidstackDatavalue"
+                },
+                "method": "machine"
+              },
+              "fluidStackNBTValue": {
+                "rawString": "{fluidStackNBTValue}",
+                "tokens": {
+                  "fluidStackNBTValue": "fluidStackNBTValue"
+                },
+                "method": "machine"
+              },
+              "fluid_data_value": {
+                "rawString": "{fluid_data_value}",
+                "tokens": {
+                  "fluid_data_value": "fluid_data_value"
+                },
+                "method": "machine"
+              },
+              "fluid_n_b_t_value": {
+                "rawString": "{fluid_n_b_t_value}",
+                "tokens": {
+                  "fluid_n_b_t_value": "fluid_n_b_t_value"
+                },
+                "method": "machine"
+              },
+              "fluid_NBT_value": {
+                "rawString": "{fluid_NBT_value}",
+                "tokens": {
+                  "fluid_NBT_value": "fluid_NBT_value"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_data_value": {
+                "rawString": "{fluid_stack_data_value}",
+                "tokens": {
+                  "fluid_stack_data_value": "fluid_stack_data_value"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_n_b_t_value": {
+                "rawString": "{fluid_stack_n_b_t_value}",
+                "tokens": {
+                  "fluid_stack_n_b_t_value": "fluid_stack_n_b_t_value"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_NBT_value": {
+                "rawString": "{fluid_stack_NBT_value}",
+                "tokens": {
+                  "fluid_stack_NBT_value": "fluid_stack_NBT_value"
+                },
+                "method": "machine"
+              },
+              "fluidstack_data_value": {
+                "rawString": "{fluidstack_data_value}",
+                "tokens": {
+                  "fluidstack_data_value": "fluidstack_data_value"
+                },
+                "method": "machine"
+              },
+              "fluidstack_datavalue": {
+                "rawString": "{fluidstack_datavalue}",
+                "tokens": {
+                  "fluidstack_datavalue": "fluidstack_datavalue"
+                },
+                "method": "machine"
+              },
+              "fluidstack_NBT_value": {
+                "rawString": "{fluidstack_NBT_value}",
+                "tokens": {
+                  "fluidstack_NBT_value": "fluidstack_NBT_value"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidstack_datavalue": {
+                "rawString": "{fluidstackFluidstack_datavalue}",
+                "tokens": {
+                  "fluidstackFluidstack_datavalue": "fluidstackFluidstack_datavalue"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid data value",
+              "قيمة بيانات سائل السائل",
+              "قيمة بيانات السائل سائل",
+              "fluid fluidstack data value",
+              "قيمة بيانات السائل fluidstack",
+              "fluidstack fluid data value",
+              "قيمة بيانات سائل fluidstack",
+              "fluidstack fluidstack data value",
+              "قيمة بيانات fluidstack fluidstack",
+              "fluid data value",
+              "fluidstack data value"
+            ],
+            "entries": {
+              "fluid fluid data value": {
+                "rawString": "قيمة بيانات سائل سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "قيمة بيانات سائل السائل": {
+                "rawString": "قيمة بيانات سائل السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "قيمة بيانات السائل سائل": {
+                "rawString": "قيمة بيانات السائل سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack data value": {
+                "rawString": "قيمة بيانات سائل fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "قيمة بيانات السائل fluidstack": {
+                "rawString": "قيمة بيانات السائل fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid data value": {
+                "rawString": "قيمة بيانات fluidstack سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "قيمة بيانات سائل fluidstack": {
+                "rawString": "قيمة بيانات سائل {fluidstack}",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluidstack data value": {
+                "rawString": "قيمة بيانات سائل {fluidstack}",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "قيمة بيانات fluidstack fluidstack": {
+                "rawString": "قيمة بيانات fluidstack {fluidstack}",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluid data value": {
+                "rawString": "قيمة بيانات السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack data value": {
+                "rawString": "قيمة بيانات fluidstack",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Key", "NBT"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Key": {
+                "rawString": "المفتاح",
+                "tokens": {},
+                "method": "machine"
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "fluidstack_withdata": {
+          "displayName": {
+            "rawString": "سائل مع بيانات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackFluidstackWithdata",
+              "fluidstackWithdata",
+              "fluidstackWithData",
+              "fluidStackWithData",
+              "FluidstackWithData",
+              "fluid_stack_with_data",
+              "fluidstack_with_data",
+              "fluidstack_withdata",
+              "fluidstackFluidstack_withdata"
+            ],
+            "entries": {
+              "fluidstackFluidstackWithdata": {
+                "rawString": "{fluidstackFluidstackWithdata}",
+                "tokens": {
+                  "fluidstackFluidstackWithdata": "fluidstackFluidstackWithdata"
+                },
+                "method": "machine"
+              },
+              "fluidstackWithdata": {
+                "rawString": "{fluidstackWithdata}",
+                "tokens": {
+                  "fluidstackWithdata": "fluidstackWithdata"
+                },
+                "method": "machine"
+              },
+              "fluidstackWithData": {
+                "rawString": "{fluidstackWithData}",
+                "tokens": {
+                  "fluidstackWithData": "fluidstackWithData"
+                },
+                "method": "machine"
+              },
+              "fluidStackWithData": {
+                "rawString": "{fluidStackWithData}",
+                "tokens": {
+                  "fluidStackWithData": "fluidStackWithData"
+                },
+                "method": "machine"
+              },
+              "FluidstackWithData": {
+                "rawString": "{FluidstackWithData}",
+                "tokens": {
+                  "FluidstackWithData": "FluidstackWithData"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_with_data": {
+                "rawString": "{fluid_stack_with_data}",
+                "tokens": {
+                  "fluid_stack_with_data": "fluid_stack_with_data"
+                },
+                "method": "machine"
+              },
+              "fluidstack_with_data": {
+                "rawString": "{fluidstack_with_data}",
+                "tokens": {
+                  "fluidstack_with_data": "fluidstack_with_data"
+                },
+                "method": "machine"
+              },
+              "fluidstack_withdata": {
+                "rawString": "{fluidstack_withdata}",
+                "tokens": {
+                  "fluidstack_withdata": "fluidstack_withdata"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidstack_withdata": {
+                "rawString": "{fluidstackFluidstack_withdata}",
+                "tokens": {
+                  "fluidstackFluidstack_withdata": "fluidstackFluidstack_withdata"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid with data",
+              "fluid fluidstack with data",
+              "مائع fluidstack مع البيانات",
+              "fluidstack fluid with data",
+              "fluidstack fluid مع البيانات",
+              "fluidstack fluidstack with data",
+              "fluidstack مع بيانات",
+              "fluid with data",
+              "fluidstack with data"
+            ],
+            "entries": {
+              "fluid fluid with data": {
+                "rawString": "سائل سائل مع بيانات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack with data": {
+                "rawString": "سائل fluidstack مع بيانات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "مائع fluidstack مع البيانات": {
+                "rawString": "مائع {fluidstack} مع البيانات",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluid with data": {
+                "rawString": "fluidstack مائع مع البيانات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid مع البيانات": {
+                "rawString": "fluidstack fluid مع البيانات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack with data": {
+                "rawString": "fluidstack fluidstack مع البيانات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack مع بيانات": {
+                "rawString": "{fluidstack} مع بيانات",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluid with data": {
+                "rawString": "سائل مع بيانات",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack with data": {
+                "rawString": "{fluidstack} مع بيانات",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Key", "NBT", "Result"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Key": {
+                "rawString": "مفتاح",
+                "tokens": {},
+                "method": "machine"
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "fluidwithtag": {
+          "displayName": {
+            "rawString": "Fluid مع علامة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackFluidwithtag",
+              "fluidstackWithNBT",
+              "fluidStackWithNbt",
+              "fluidStackWithNBT",
+              "fluidWithNBT",
+              "fluidwithtag",
+              "fluid_stack_with_n_b_t",
+              "fluid_stack_with_nbt",
+              "fluid_with_n_b_t",
+              "fluidstack_fluidwithtag",
+              "fluidstack_with_n_b_t"
+            ],
+            "entries": {
+              "fluidstackFluidwithtag": {
+                "rawString": "{fluidstackFluidwithtag}",
+                "tokens": {
+                  "fluidstackFluidwithtag": "fluidstackFluidwithtag"
+                },
+                "method": "machine"
+              },
+              "fluidstackWithNBT": {
+                "rawString": "{fluidstackWithNBT}",
+                "tokens": {
+                  "fluidstackWithNBT": "fluidstackWithNBT"
+                },
+                "method": "machine"
+              },
+              "fluidStackWithNbt": {
+                "rawString": "{fluidStackWithNbt}",
+                "tokens": {
+                  "fluidStackWithNbt": "fluidStackWithNbt"
+                },
+                "method": "machine"
+              },
+              "fluidStackWithNBT": {
+                "rawString": "{fluidStackWithNBT}",
+                "tokens": {
+                  "fluidStackWithNBT": "fluidStackWithNBT"
+                },
+                "method": "machine"
+              },
+              "fluidWithNBT": {
+                "rawString": "{fluidWithNBT}",
+                "tokens": {
+                  "fluidWithNBT": "fluidWithNBT"
+                },
+                "method": "machine"
+              },
+              "fluidwithtag": {
+                "rawString": "fluidwithtag",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid_stack_with_n_b_t": {
+                "rawString": "{fluid_stack_with_n_b_t}",
+                "tokens": {
+                  "fluid_stack_with_n_b_t": "fluid_stack_with_n_b_t"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_with_nbt": {
+                "rawString": "{fluid_stack_with_nbt}",
+                "tokens": {
+                  "fluid_stack_with_nbt": "fluid_stack_with_nbt"
+                },
+                "method": "machine"
+              },
+              "fluid_with_n_b_t": {
+                "rawString": "{fluid_with_n_b_t}",
+                "tokens": {
+                  "fluid_with_n_b_t": "fluid_with_n_b_t"
+                },
+                "method": "machine"
+              },
+              "fluidstack_fluidwithtag": {
+                "rawString": "{fluidstack_fluidwithtag}",
+                "tokens": {
+                  "fluidstack_fluidwithtag": "fluidstack_fluidwithtag"
+                },
+                "method": "machine"
+              },
+              "fluidstack_with_n_b_t": {
+                "rawString": "{fluidstack_with_n_b_t}",
+                "tokens": {
+                  "fluidstack_with_n_b_t": "fluidstack_with_n_b_t"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid with tag",
+              "fluid fluidstack with tag",
+              "مائع fluidstack مع الوسم",
+              "fluidstack fluid with tag",
+              "fluidstack fluidstack with tag",
+              "fluid with tag",
+              "fluidstack with tag"
+            ],
+            "entries": {
+              "fluid fluid with tag": {
+                "rawString": "مائع مائع مع وسم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack with tag": {
+                "rawString": "مائع {fluidstack} مع وسم",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "مائع fluidstack مع الوسم": {
+                "rawString": "مائع {fluidstack} مع الوسم",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluid with tag": {
+                "rawString": "fluidstack مائع مع الوسم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack with tag": {
+                "rawString": "fluidstack fluidstack مع الوسم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid with tag": {
+                "rawString": "سائل مع الوسم",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack with tag": {
+                "rawString": "fluidstack مع الوسم",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "NBT", "Result"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "israwfluidequal": {
+          "displayName": {
+            "rawString": "السائل الخام ي等於",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "إذا كانت السوائل الخام متساوية",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidIsrawfluidequal",
+              "fluidstackIsRawEqual",
+              "fluidstackIsrawfluidequal",
+              "fluidStackIsrawfluidequal",
+              "FluidstackIsrawfluidequal",
+              "israwfluidequal",
+              "isRawFluidEqual",
+              "rawFluidEquals",
+              "fluid_israwfluidequal",
+              "fluid_stack_israwfluidequal",
+              "fluidstack_is_raw_equal",
+              "fluidstack_israwfluidequal",
+              "is_raw_fluid_equal",
+              "raw_fluid_equals"
+            ],
+            "entries": {
+              "fluidIsrawfluidequal": {
+                "rawString": "{fluidIsrawfluidequal}",
+                "tokens": {
+                  "fluidIsrawfluidequal": "fluidIsrawfluidequal"
+                },
+                "method": "machine"
+              },
+              "fluidstackIsRawEqual": {
+                "rawString": "{fluidstackIsRawEqual}",
+                "tokens": {
+                  "fluidstackIsRawEqual": "fluidstackIsRawEqual"
+                },
+                "method": "machine"
+              },
+              "fluidstackIsrawfluidequal": {
+                "rawString": "{fluidstackIsrawfluidequal}",
+                "tokens": {
+                  "fluidstackIsrawfluidequal": "fluidstackIsrawfluidequal"
+                },
+                "method": "machine"
+              },
+              "fluidStackIsrawfluidequal": {
+                "rawString": "{fluidStackIsrawfluidequal}",
+                "tokens": {
+                  "fluidStackIsrawfluidequal": "fluidStackIsrawfluidequal"
+                },
+                "method": "machine"
+              },
+              "FluidstackIsrawfluidequal": {
+                "rawString": "{FluidstackIsrawfluidequal}",
+                "tokens": {
+                  "FluidstackIsrawfluidequal": "FluidstackIsrawfluidequal"
+                },
+                "method": "machine"
+              },
+              "israwfluidequal": {
+                "rawString": "israwfluidequal",
+                "tokens": {},
+                "method": "machine"
+              },
+              "isRawFluidEqual": {
+                "rawString": "{isRawFluidEqual}",
+                "tokens": {
+                  "isRawFluidEqual": "isRawFluidEqual"
+                },
+                "method": "machine"
+              },
+              "rawFluidEquals": {
+                "rawString": "{rawFluidEquals}",
+                "tokens": {
+                  "rawFluidEquals": "rawFluidEquals"
+                },
+                "method": "machine"
+              },
+              "fluid_israwfluidequal": {
+                "rawString": "{fluid_israwfluidequal}",
+                "tokens": {
+                  "fluid_israwfluidequal": "fluid_israwfluidequal"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_israwfluidequal": {
+                "rawString": "{fluid_stack_israwfluidequal}",
+                "tokens": {
+                  "fluid_stack_israwfluidequal": "fluid_stack_israwfluidequal"
+                },
+                "method": "machine"
+              },
+              "fluidstack_is_raw_equal": {
+                "rawString": "{fluidstack_is_raw_equal}",
+                "tokens": {
+                  "fluidstack_is_raw_equal": "fluidstack_is_raw_equal"
+                },
+                "method": "machine"
+              },
+              "fluidstack_israwfluidequal": {
+                "rawString": "{fluidstack_israwfluidequal}",
+                "tokens": {
+                  "fluidstack_israwfluidequal": "fluidstack_israwfluidequal"
+                },
+                "method": "machine"
+              },
+              "is_raw_fluid_equal": {
+                "rawString": "{is_raw_fluid_equal}",
+                "tokens": {
+                  "is_raw_fluid_equal": "is_raw_fluid_equal"
+                },
+                "method": "machine"
+              },
+              "raw_fluid_equals": {
+                "rawString": "{raw_fluid_equals}",
+                "tokens": {
+                  "raw_fluid_equals": "raw_fluid_equals"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid raw fluid equals",
+              "سائل سائل خام يساوي",
+              "fluid raw fluidstack equals",
+              "fluidstack raw fluid equals",
+              "مجموعة السوائل السائل الخام يساوي",
+              "fluidstack raw fluidstack equals",
+              "fluidstack raw fluidstack يساوي",
+              "raw fluid equals",
+              "raw fluidstack equals",
+              "raw fluidstack يساوي"
+            ],
+            "entries": {
+              "fluid raw fluid equals": {
+                "rawString": "سائل السائل الخام يساوي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "سائل سائل خام يساوي": {
+                "rawString": "سائل سائل خام يساوي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid raw fluidstack equals": {
+                "rawString": "سائل يساوي {itemstack} سائل خام",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack raw fluid equals": {
+                "rawString": "سائل يساوي سائل {itemstack} خام",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "مجموعة السوائل السائل الخام يساوي": {
+                "rawString": "مجموعة السوائل السائل الخام يساوي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack raw fluidstack equals": {
+                "rawString": "مجموعة السوائل مجموعة السوائل الخام يساوي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack raw fluidstack يساوي": {
+                "rawString": "fluidstack raw fluidstack يساوي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "raw fluid equals": {
+                "rawString": "raw fluid يساوي",
+                "tokens": {},
+                "method": "machine"
+              },
+              "raw fluidstack equals": {
+                "rawString": "raw fluidstack equals",
+                "tokens": {},
+                "method": "machine"
+              },
+              "raw fluidstack يساوي": {
+                "rawString": "raw fluidstack يساوي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid1", "Fluid2", "Equal"],
+            "entries": {
+              "Fluid1": {
+                "rawString": "سائل 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Fluid2": {
+                "rawString": "سائل 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equal": {
+                "rawString": "متساوي",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "light_level": {
+          "displayName": {
+            "rawString": "مستوى الإضاءة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidLightLevel",
+              "fluidstackLightLevel",
+              "fluidStackLightLevel",
+              "FluidstackLightLevel",
+              "lightLevel",
+              "fluid_light_level",
+              "fluid_stack_light_level",
+              "fluidstack_light_level",
+              "fluidstackLight_level",
+              "light_level"
+            ],
+            "entries": {
+              "fluidLightLevel": {
+                "rawString": "{fluidLightLevel}",
+                "tokens": {
+                  "fluidLightLevel": "fluidLightLevel"
+                },
+                "method": "machine"
+              },
+              "fluidstackLightLevel": {
+                "rawString": "{fluidstackLightLevel}",
+                "tokens": {
+                  "fluidstackLightLevel": "fluidstackLightLevel"
+                },
+                "method": "machine"
+              },
+              "fluidStackLightLevel": {
+                "rawString": "{fluidStackLightLevel}",
+                "tokens": {
+                  "fluidStackLightLevel": "fluidStackLightLevel"
+                },
+                "method": "machine"
+              },
+              "FluidstackLightLevel": {
+                "rawString": "{FluidstackLightLevel}",
+                "tokens": {
+                  "FluidstackLightLevel": "FluidstackLightLevel"
+                },
+                "method": "machine"
+              },
+              "lightLevel": {
+                "rawString": "{lightLevel}",
+                "tokens": {
+                  "lightLevel": "lightLevel"
+                },
+                "method": "machine"
+              },
+              "fluid_light_level": {
+                "rawString": "{fluid_light_level}",
+                "tokens": {
+                  "fluid_light_level": "fluid_light_level"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_light_level": {
+                "rawString": "{fluid_stack_light_level}",
+                "tokens": {
+                  "fluid_stack_light_level": "fluid_stack_light_level"
+                },
+                "method": "machine"
+              },
+              "fluidstack_light_level": {
+                "rawString": "{fluidstack_light_level}",
+                "tokens": {
+                  "fluidstack_light_level": "fluidstack_light_level"
+                },
+                "method": "machine"
+              },
+              "fluidstackLight_level": {
+                "rawString": "{fluidstackLight_level}",
+                "tokens": {
+                  "fluidstackLight_level": "fluidstackLight_level"
+                },
+                "method": "machine"
+              },
+              "light_level": {
+                "rawString": "{light_level}",
+                "tokens": {
+                  "light_level": "light_level"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid light level",
+              "fluidstack light level",
+              "مستوى إضاءة fluidstack",
+              "light level"
+            ],
+            "entries": {
+              "fluid light level": {
+                "rawString": "مستوى إضاءة السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack light level": {
+                "rawString": "مستوى إضاءة السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "مستوى إضاءة fluidstack": {
+                "rawString": "مستوى إضاءة {fluidstack}",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "light level": {
+                "rawString": "مستوى الإضاءة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Level"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Level": {
+                "rawString": "المستوى",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lighter_than_air": {
+          "displayName": {
+            "rawString": "أخف من الهواء",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidIsLighterThanAir",
+              "fluidstackIsLighterThanAir",
+              "fluidStackIsLighterThanAir",
+              "FluidstackIsLighterThanAir",
+              "fluidstackLighterThanAir",
+              "isLighterThanAir",
+              "lighterThanAir",
+              "fluid_is_lighter_than_air",
+              "fluid_stack_is_lighter_than_air",
+              "fluidstack_is_lighter_than_air",
+              "fluidstackLighter_than_air",
+              "is_lighter_than_air",
+              "lighter_than_air"
+            ],
+            "entries": {
+              "fluidIsLighterThanAir": {
+                "rawString": "{fluidIsLighterThanAir}",
+                "tokens": {
+                  "fluidIsLighterThanAir": "fluidIsLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "fluidstackIsLighterThanAir": {
+                "rawString": "{fluidstackIsLighterThanAir}",
+                "tokens": {
+                  "fluidstackIsLighterThanAir": "fluidstackIsLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "fluidStackIsLighterThanAir": {
+                "rawString": "{fluidStackIsLighterThanAir}",
+                "tokens": {
+                  "fluidStackIsLighterThanAir": "fluidStackIsLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "FluidstackIsLighterThanAir": {
+                "rawString": "{FluidstackIsLighterThanAir}",
+                "tokens": {
+                  "FluidstackIsLighterThanAir": "FluidstackIsLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "fluidstackLighterThanAir": {
+                "rawString": "{fluidstackLighterThanAir}",
+                "tokens": {
+                  "fluidstackLighterThanAir": "fluidstackLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "isLighterThanAir": {
+                "rawString": "{isLighterThanAir}",
+                "tokens": {
+                  "isLighterThanAir": "isLighterThanAir"
+                },
+                "method": "machine"
+              },
+              "lighterThanAir": {
+                "rawString": "{lighterThanAir}",
+                "tokens": {
+                  "lighterThanAir": "lighterThanAir"
+                },
+                "method": "machine"
+              },
+              "fluid_is_lighter_than_air": {
+                "rawString": "{fluid_is_lighter_than_air}",
+                "tokens": {
+                  "fluid_is_lighter_than_air": "fluid_is_lighter_than_air"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_is_lighter_than_air": {
+                "rawString": "{fluid_stack_is_lighter_than_air}",
+                "tokens": {
+                  "fluid_stack_is_lighter_than_air": "fluid_stack_is_lighter_than_air"
+                },
+                "method": "machine"
+              },
+              "fluidstack_is_lighter_than_air": {
+                "rawString": "{fluidstack_is_lighter_than_air}",
+                "tokens": {
+                  "fluidstack_is_lighter_than_air": "fluidstack_is_lighter_than_air"
+                },
+                "method": "machine"
+              },
+              "fluidstackLighter_than_air": {
+                "rawString": "{fluidstackLighter_than_air}",
+                "tokens": {
+                  "fluidstackLighter_than_air": "fluidstackLighter_than_air"
+                },
+                "method": "machine"
+              },
+              "is_lighter_than_air": {
+                "rawString": "{is_lighter_than_air}",
+                "tokens": {
+                  "is_lighter_than_air": "is_lighter_than_air"
+                },
+                "method": "machine"
+              },
+              "lighter_than_air": {
+                "rawString": "{lighter_than_air}",
+                "tokens": {
+                  "lighter_than_air": "lighter_than_air"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid is lighter than air",
+              "fluidstack is lighter than air",
+              "fluidstack أخيّف من الهواء",
+              "is lighter than air"
+            ],
+            "entries": {
+              "fluid is lighter than air": {
+                "rawString": "السائل أخف من الهواء",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack is lighter than air": {
+                "rawString": "fluidstack أخف من الهواء",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack أخيّف من الهواء": {
+                "rawString": "{fluidstack} أخيّف من الهواء",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "is lighter than air": {
+                "rawString": "أخيّف من الهواء",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Lighter"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Lighter": {
+                "rawString": "أخف",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "mod": {
+          "displayName": {
+            "rawString": "مود",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "اسم المود الذي يمتلك السائل المعطى",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidModName",
+              "fluidstackMod",
+              "fluidstackModname",
+              "fluidStackModname",
+              "FluidstackModname",
+              "fluid_mod_name",
+              "fluid_stack_modname",
+              "fluidstack_mod",
+              "fluidstack_modname"
+            ],
+            "entries": {
+              "fluidModName": {
+                "rawString": "{fluidModName}",
+                "tokens": {
+                  "fluidModName": "fluidModName"
+                },
+                "method": "machine"
+              },
+              "fluidstackMod": {
+                "rawString": "{fluidstackMod}",
+                "tokens": {
+                  "fluidstackMod": "fluidstackMod"
+                },
+                "method": "machine"
+              },
+              "fluidstackModname": {
+                "rawString": "{fluidstackModname}",
+                "tokens": {
+                  "fluidstackModname": "fluidstackModname"
+                },
+                "method": "machine"
+              },
+              "fluidStackModname": {
+                "rawString": "{fluidStackModname}",
+                "tokens": {
+                  "fluidStackModname": "fluidStackModname"
+                },
+                "method": "machine"
+              },
+              "FluidstackModname": {
+                "rawString": "{FluidstackModname}",
+                "tokens": {
+                  "FluidstackModname": "FluidstackModname"
+                },
+                "method": "machine"
+              },
+              "fluid_mod_name": {
+                "rawString": "{fluid_mod_name}",
+                "tokens": {
+                  "fluid_mod_name": "fluid_mod_name"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_modname": {
+                "rawString": "{fluid_stack_modname}",
+                "tokens": {
+                  "fluid_stack_modname": "fluid_stack_modname"
+                },
+                "method": "machine"
+              },
+              "fluidstack_mod": {
+                "rawString": "{fluidstack_mod}",
+                "tokens": {
+                  "fluidstack_mod": "fluidstack_mod"
+                },
+                "method": "machine"
+              },
+              "fluidstack_modname": {
+                "rawString": "{fluidstack_modname}",
+                "tokens": {
+                  "fluidstack_modname": "fluidstack_modname"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid mod", "fluidstack mod"],
+            "entries": {
+              "fluid mod": {
+                "rawString": "مود السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack mod": {
+                "rawString": "تعديل fluidstack",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Mod"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Mod": {
+                "rawString": "تعديل",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "nbt": {
+          "displayName": {
+            "rawString": "سائل {NBT}",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "احصل على علامة {NBT} الخاصة بالسائل المعطى.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidData",
+              "fluidNBT",
+              "fluidstackData",
+              "fluidStackData",
+              "FluidstackData",
+              "fluidstackNbt",
+              "fluidStackNBT",
+              "fluid_data",
+              "fluid_n_b_t",
+              "fluid_NBT",
+              "fluid_stack_data",
+              "fluid_stack_n_b_t",
+              "fluid_stack_NBT",
+              "fluidstack_data",
+              "fluidstack_nbt",
+              "fluidstack_NBT"
+            ],
+            "entries": {
+              "fluidData": {
+                "rawString": "{fluidData}",
+                "tokens": {
+                  "fluidData": "fluidData"
+                },
+                "method": "machine"
+              },
+              "fluidNBT": {
+                "rawString": "{fluidNBT}",
+                "tokens": {
+                  "fluidNBT": "fluidNBT"
+                },
+                "method": "machine"
+              },
+              "fluidstackData": {
+                "rawString": "{fluidstackData}",
+                "tokens": {
+                  "fluidstackData": "fluidstackData"
+                },
+                "method": "machine"
+              },
+              "fluidStackData": {
+                "rawString": "{fluidStackData}",
+                "tokens": {
+                  "fluidStackData": "fluidStackData"
+                },
+                "method": "machine"
+              },
+              "FluidstackData": {
+                "rawString": "{FluidstackData}",
+                "tokens": {
+                  "FluidstackData": "FluidstackData"
+                },
+                "method": "machine"
+              },
+              "fluidstackNbt": {
+                "rawString": "{fluidstackNbt}",
+                "tokens": {
+                  "fluidstackNbt": "fluidstackNbt"
+                },
+                "method": "machine"
+              },
+              "fluidStackNBT": {
+                "rawString": "{fluidStackNBT}",
+                "tokens": {
+                  "fluidStackNBT": "fluidStackNBT"
+                },
+                "method": "machine"
+              },
+              "fluid_data": {
+                "rawString": "{fluid_data}",
+                "tokens": {
+                  "fluid_data": "fluid_data"
+                },
+                "method": "machine"
+              },
+              "fluid_n_b_t": {
+                "rawString": "{fluid_n_b_t}",
+                "tokens": {
+                  "fluid_n_b_t": "fluid_n_b_t"
+                },
+                "method": "machine"
+              },
+              "fluid_NBT": {
+                "rawString": "{fluid_NBT}",
+                "tokens": {
+                  "fluid_NBT": "fluid_NBT"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_data": {
+                "rawString": "{fluid_stack_data}",
+                "tokens": {
+                  "fluid_stack_data": "fluid_stack_data"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_n_b_t": {
+                "rawString": "{fluid_stack_n_b_t}",
+                "tokens": {
+                  "fluid_stack_n_b_t": "fluid_stack_n_b_t"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_NBT": {
+                "rawString": "{fluid_stack_NBT}",
+                "tokens": {
+                  "fluid_stack_NBT": "fluid_stack_NBT"
+                },
+                "method": "machine"
+              },
+              "fluidstack_data": {
+                "rawString": "{fluidstack_data}",
+                "tokens": {
+                  "fluidstack_data": "fluidstack_data"
+                },
+                "method": "machine"
+              },
+              "fluidstack_nbt": {
+                "rawString": "{fluidstack_nbt}",
+                "tokens": {
+                  "fluidstack_nbt": "fluidstack_nbt"
+                },
+                "method": "machine"
+              },
+              "fluidstack_NBT": {
+                "rawString": "{fluidstack_NBT}",
+                "tokens": {
+                  "fluidstack_NBT": "fluidstack_NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid nbt",
+              "fluid fluidstack nbt",
+              "مائع fluidstack بـ nbt",
+              "fluidstack fluid nbt",
+              "fluidstack fluidstack nbt",
+              "fluidstack وfluidstack بـ nbt",
+              "fluid nbt",
+              "fluidstack nbt"
+            ],
+            "entries": {
+              "fluid fluid nbt": {
+                "rawString": "سائل سائل nbt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack nbt": {
+                "rawString": "سائل fluidstack nbt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "مائع fluidstack بـ nbt": {
+                "rawString": "مائع {fluidstack} بـ {nbt}",
+                "tokens": {
+                  "fluidstack": "fluidstack",
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluid nbt": {
+                "rawString": "{fluidstack} ومائع بـ {nbt}",
+                "tokens": {
+                  "fluidstack": "fluidstack",
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluidstack nbt": {
+                "rawString": "fluidstack {fluidstack} {nbt}",
+                "tokens": {
+                  "fluidstack": "fluidstack",
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              },
+              "fluidstack وfluidstack بـ nbt": {
+                "rawString": "{fluidstack#1} و{fluidstack#2} بـ {nbt}",
+                "tokens": {
+                  "fluidstack#1": "fluidstack",
+                  "fluidstack#2": "fluidstack",
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              },
+              "fluid nbt": {
+                "rawString": "مائع {nbt}",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              },
+              "fluidstack nbt": {
+                "rawString": "fluidstack {nbt}",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "NBT"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "NBT": {
+                "rawString": "{NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rarity": {
+          "displayName": {
+            "rawString": "الندرة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "ندرة السائل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidRarity",
+              "fluidstackRarity",
+              "fluidStackRarity",
+              "FluidstackRarity",
+              "fluid_rarity",
+              "fluid_stack_rarity",
+              "fluidstack_rarity"
+            ],
+            "entries": {
+              "fluidRarity": {
+                "rawString": "{fluidRarity}",
+                "tokens": {
+                  "fluidRarity": "fluidRarity"
+                },
+                "method": "machine"
+              },
+              "fluidstackRarity": {
+                "rawString": "{fluidstackRarity}",
+                "tokens": {
+                  "fluidstackRarity": "fluidstackRarity"
+                },
+                "method": "machine"
+              },
+              "fluidStackRarity": {
+                "rawString": "{fluidStackRarity}",
+                "tokens": {
+                  "fluidStackRarity": "fluidStackRarity"
+                },
+                "method": "machine"
+              },
+              "FluidstackRarity": {
+                "rawString": "{FluidstackRarity}",
+                "tokens": {
+                  "FluidstackRarity": "FluidstackRarity"
+                },
+                "method": "machine"
+              },
+              "fluid_rarity": {
+                "rawString": "{fluid_rarity}",
+                "tokens": {
+                  "fluid_rarity": "fluid_rarity"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_rarity": {
+                "rawString": "{fluid_stack_rarity}",
+                "tokens": {
+                  "fluid_stack_rarity": "fluid_stack_rarity"
+                },
+                "method": "machine"
+              },
+              "fluidstack_rarity": {
+                "rawString": "{fluidstack_rarity}",
+                "tokens": {
+                  "fluidstack_rarity": "fluidstack_rarity"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid rarity", "fluidstack rarity"],
+            "entries": {
+              "fluid rarity": {
+                "rawString": "ندرة السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack rarity": {
+                "rawString": "ندرة fluidstack",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Rarity"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Rarity": {
+                "rawString": "الندرة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "sound_bucket_empty": {
+          "displayName": {
+            "rawString": "صوت تفريغ الدلو",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidSoundBucketEmpty",
+              "fluidstackBucketEmptySound",
+              "fluidstackSoundBucketEmpty",
+              "fluidStackSoundBucketEmpty",
+              "FluidstackSoundBucketEmpty",
+              "soundBucketEmpty",
+              "fluid_sound_bucket_empty",
+              "fluid_stack_sound_bucket_empty",
+              "fluidstack_bucket_empty_sound",
+              "fluidstack_sound_bucket_empty",
+              "fluidstackSound_bucket_empty",
+              "sound_bucket_empty"
+            ],
+            "entries": {
+              "fluidSoundBucketEmpty": {
+                "rawString": "{fluidSoundBucketEmpty}",
+                "tokens": {
+                  "fluidSoundBucketEmpty": "fluidSoundBucketEmpty"
+                },
+                "method": "machine"
+              },
+              "fluidstackBucketEmptySound": {
+                "rawString": "{fluidstackBucketEmptySound}",
+                "tokens": {
+                  "fluidstackBucketEmptySound": "fluidstackBucketEmptySound"
+                },
+                "method": "machine"
+              },
+              "fluidstackSoundBucketEmpty": {
+                "rawString": "{fluidstackSoundBucketEmpty}",
+                "tokens": {
+                  "fluidstackSoundBucketEmpty": "fluidstackSoundBucketEmpty"
+                },
+                "method": "machine"
+              },
+              "fluidStackSoundBucketEmpty": {
+                "rawString": "{fluidStackSoundBucketEmpty}",
+                "tokens": {
+                  "fluidStackSoundBucketEmpty": "fluidStackSoundBucketEmpty"
+                },
+                "method": "machine"
+              },
+              "FluidstackSoundBucketEmpty": {
+                "rawString": "{FluidstackSoundBucketEmpty}",
+                "tokens": {
+                  "FluidstackSoundBucketEmpty": "FluidstackSoundBucketEmpty"
+                },
+                "method": "machine"
+              },
+              "soundBucketEmpty": {
+                "rawString": "{soundBucketEmpty}",
+                "tokens": {
+                  "soundBucketEmpty": "soundBucketEmpty"
+                },
+                "method": "machine"
+              },
+              "fluid_sound_bucket_empty": {
+                "rawString": "{fluid_sound_bucket_empty}",
+                "tokens": {
+                  "fluid_sound_bucket_empty": "fluid_sound_bucket_empty"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_sound_bucket_empty": {
+                "rawString": "{fluid_stack_sound_bucket_empty}",
+                "tokens": {
+                  "fluid_stack_sound_bucket_empty": "fluid_stack_sound_bucket_empty"
+                },
+                "method": "machine"
+              },
+              "fluidstack_bucket_empty_sound": {
+                "rawString": "{fluidstack_bucket_empty_sound}",
+                "tokens": {
+                  "fluidstack_bucket_empty_sound": "fluidstack_bucket_empty_sound"
+                },
+                "method": "machine"
+              },
+              "fluidstack_sound_bucket_empty": {
+                "rawString": "{fluidstack_sound_bucket_empty}",
+                "tokens": {
+                  "fluidstack_sound_bucket_empty": "fluidstack_sound_bucket_empty"
+                },
+                "method": "machine"
+              },
+              "fluidstackSound_bucket_empty": {
+                "rawString": "{fluidstackSound_bucket_empty}",
+                "tokens": {
+                  "fluidstackSound_bucket_empty": "fluidstackSound_bucket_empty"
+                },
+                "method": "machine"
+              },
+              "sound_bucket_empty": {
+                "rawString": "{sound_bucket_empty}",
+                "tokens": {
+                  "sound_bucket_empty": "sound_bucket_empty"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid bucket empty sound",
+              "صوت تفريغ دلو السائل",
+              "fluidstack bucket empty sound",
+              "bucket empty sound"
+            ],
+            "entries": {
+              "fluid bucket empty sound": {
+                "rawString": "صوت دلو السائل الفارغ",
+                "tokens": {},
+                "method": "machine"
+              },
+              "صوت تفريغ دلو السائل": {
+                "rawString": "صوت تفريغ دلو السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack bucket empty sound": {
+                "rawString": "صوت تفريغ دلو fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "bucket empty sound": {
+                "rawString": "صوت تفريغ الدلو",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Sound"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sound": {
+                "rawString": "صوت",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "sound_bucket_fill": {
+          "displayName": {
+            "rawString": "صوت ملء الدلو",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidSoundBucketFill",
+              "fluidstackBucketFillSound",
+              "fluidstackSoundBucketFill",
+              "fluidStackSoundBucketFill",
+              "FluidstackSoundBucketFill",
+              "soundBucketFill",
+              "fluid_sound_bucket_fill",
+              "fluid_stack_sound_bucket_fill",
+              "fluidstack_bucket_fill_sound",
+              "fluidstack_sound_bucket_fill",
+              "fluidstackSound_bucket_fill",
+              "sound_bucket_fill"
+            ],
+            "entries": {
+              "fluidSoundBucketFill": {
+                "rawString": "{fluidSoundBucketFill}",
+                "tokens": {
+                  "fluidSoundBucketFill": "fluidSoundBucketFill"
+                },
+                "method": "machine"
+              },
+              "fluidstackBucketFillSound": {
+                "rawString": "{fluidstackBucketFillSound}",
+                "tokens": {
+                  "fluidstackBucketFillSound": "fluidstackBucketFillSound"
+                },
+                "method": "machine"
+              },
+              "fluidstackSoundBucketFill": {
+                "rawString": "{fluidstackSoundBucketFill}",
+                "tokens": {
+                  "fluidstackSoundBucketFill": "fluidstackSoundBucketFill"
+                },
+                "method": "machine"
+              },
+              "fluidStackSoundBucketFill": {
+                "rawString": "{fluidStackSoundBucketFill}",
+                "tokens": {
+                  "fluidStackSoundBucketFill": "fluidStackSoundBucketFill"
+                },
+                "method": "machine"
+              },
+              "FluidstackSoundBucketFill": {
+                "rawString": "{FluidstackSoundBucketFill}",
+                "tokens": {
+                  "FluidstackSoundBucketFill": "FluidstackSoundBucketFill"
+                },
+                "method": "machine"
+              },
+              "soundBucketFill": {
+                "rawString": "{soundBucketFill}",
+                "tokens": {
+                  "soundBucketFill": "soundBucketFill"
+                },
+                "method": "machine"
+              },
+              "fluid_sound_bucket_fill": {
+                "rawString": "{fluid_sound_bucket_fill}",
+                "tokens": {
+                  "fluid_sound_bucket_fill": "fluid_sound_bucket_fill"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_sound_bucket_fill": {
+                "rawString": "{fluid_stack_sound_bucket_fill}",
+                "tokens": {
+                  "fluid_stack_sound_bucket_fill": "fluid_stack_sound_bucket_fill"
+                },
+                "method": "machine"
+              },
+              "fluidstack_bucket_fill_sound": {
+                "rawString": "{fluidstack_bucket_fill_sound}",
+                "tokens": {
+                  "fluidstack_bucket_fill_sound": "fluidstack_bucket_fill_sound"
+                },
+                "method": "machine"
+              },
+              "fluidstack_sound_bucket_fill": {
+                "rawString": "{fluidstack_sound_bucket_fill}",
+                "tokens": {
+                  "fluidstack_sound_bucket_fill": "fluidstack_sound_bucket_fill"
+                },
+                "method": "machine"
+              },
+              "fluidstackSound_bucket_fill": {
+                "rawString": "{fluidstackSound_bucket_fill}",
+                "tokens": {
+                  "fluidstackSound_bucket_fill": "fluidstackSound_bucket_fill"
+                },
+                "method": "machine"
+              },
+              "sound_bucket_fill": {
+                "rawString": "{sound_bucket_fill}",
+                "tokens": {
+                  "sound_bucket_fill": "sound_bucket_fill"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid bucket fill sound",
+              "fluidstack bucket fill sound",
+              "صوت ملء دلو fluidstack",
+              "bucket fill sound"
+            ],
+            "entries": {
+              "fluid bucket fill sound": {
+                "rawString": "صوت ملء دلو السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack bucket fill sound": {
+                "rawString": "fluidstack bucket fill sound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "صوت ملء دلو fluidstack": {
+                "rawString": "صوت ملء دلو {fluidstack}",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "bucket fill sound": {
+                "rawString": "صوت ملء الدلو",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Sound"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sound": {
+                "rawString": "صوت",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "sound_fluid_vaporize": {
+          "displayName": {
+            "rawString": "صوت تبخر السائل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidSoundFluidVaporize",
+              "fluidstackFluidVaporizeSound",
+              "fluidstackSoundFluidVaporize",
+              "fluidStackSoundFluidVaporize",
+              "FluidstackSoundFluidVaporize",
+              "soundFluidVaporize",
+              "fluid_sound_fluid_vaporize",
+              "fluid_stack_sound_fluid_vaporize",
+              "fluidstack_fluid_vaporize_sound",
+              "fluidstack_sound_fluid_vaporize",
+              "fluidstackSound_fluid_vaporize",
+              "sound_fluid_vaporize"
+            ],
+            "entries": {
+              "fluidSoundFluidVaporize": {
+                "rawString": "{fluidSoundFluidVaporize}",
+                "tokens": {
+                  "fluidSoundFluidVaporize": "fluidSoundFluidVaporize"
+                },
+                "method": "machine"
+              },
+              "fluidstackFluidVaporizeSound": {
+                "rawString": "{fluidstackFluidVaporizeSound}",
+                "tokens": {
+                  "fluidstackFluidVaporizeSound": "fluidstackFluidVaporizeSound"
+                },
+                "method": "machine"
+              },
+              "fluidstackSoundFluidVaporize": {
+                "rawString": "{fluidstackSoundFluidVaporize}",
+                "tokens": {
+                  "fluidstackSoundFluidVaporize": "fluidstackSoundFluidVaporize"
+                },
+                "method": "machine"
+              },
+              "fluidStackSoundFluidVaporize": {
+                "rawString": "{fluidStackSoundFluidVaporize}",
+                "tokens": {
+                  "fluidStackSoundFluidVaporize": "fluidStackSoundFluidVaporize"
+                },
+                "method": "machine"
+              },
+              "FluidstackSoundFluidVaporize": {
+                "rawString": "{FluidstackSoundFluidVaporize}",
+                "tokens": {
+                  "FluidstackSoundFluidVaporize": "FluidstackSoundFluidVaporize"
+                },
+                "method": "machine"
+              },
+              "soundFluidVaporize": {
+                "rawString": "{soundFluidVaporize}",
+                "tokens": {
+                  "soundFluidVaporize": "soundFluidVaporize"
+                },
+                "method": "machine"
+              },
+              "fluid_sound_fluid_vaporize": {
+                "rawString": "{fluid_sound_fluid_vaporize}",
+                "tokens": {
+                  "fluid_sound_fluid_vaporize": "fluid_sound_fluid_vaporize"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_sound_fluid_vaporize": {
+                "rawString": "{fluid_stack_sound_fluid_vaporize}",
+                "tokens": {
+                  "fluid_stack_sound_fluid_vaporize": "fluid_stack_sound_fluid_vaporize"
+                },
+                "method": "machine"
+              },
+              "fluidstack_fluid_vaporize_sound": {
+                "rawString": "{fluidstack_fluid_vaporize_sound}",
+                "tokens": {
+                  "fluidstack_fluid_vaporize_sound": "fluidstack_fluid_vaporize_sound"
+                },
+                "method": "machine"
+              },
+              "fluidstack_sound_fluid_vaporize": {
+                "rawString": "{fluidstack_sound_fluid_vaporize}",
+                "tokens": {
+                  "fluidstack_sound_fluid_vaporize": "fluidstack_sound_fluid_vaporize"
+                },
+                "method": "machine"
+              },
+              "fluidstackSound_fluid_vaporize": {
+                "rawString": "{fluidstackSound_fluid_vaporize}",
+                "tokens": {
+                  "fluidstackSound_fluid_vaporize": "fluidstackSound_fluid_vaporize"
+                },
+                "method": "machine"
+              },
+              "sound_fluid_vaporize": {
+                "rawString": "{sound_fluid_vaporize}",
+                "tokens": {
+                  "sound_fluid_vaporize": "sound_fluid_vaporize"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid vaporize sound",
+              "fluid fluidstack vaporize sound",
+              "سائل fluidstack تبخير صوت",
+              "سائل fluidstack تبخير sound",
+              "سائل fluidstack vaporize صوت",
+              "سائل fluidstack vaporize sound",
+              "fluid fluidstack تبخير صوت",
+              "fluid fluidstack تبخير sound",
+              "fluid fluidstack vaporize صوت",
+              "fluidstack fluid vaporize sound",
+              "fluidstack سائل تبخير صوت",
+              "fluidstack سائل تبخير sound",
+              "fluidstack سائل vaporize صوت",
+              "fluidstack سائل vaporize sound",
+              "fluidstack fluid تبخير صوت",
+              "fluidstack fluid تبخير sound",
+              "fluidstack fluid vaporize صوت",
+              "صوت تبخر السوائل fluidstack",
+              "fluidstack fluidstack vaporize sound",
+              "صوت تبخر fluidstack fluidstack",
+              "fluid vaporize sound",
+              "fluidstack vaporize sound"
+            ],
+            "entries": {
+              "fluid fluid vaporize sound": {
+                "rawString": "صوت تبخر السائل السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack vaporize sound": {
+                "rawString": "fluid fluidstack vaporize sound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "سائل fluidstack تبخير صوت": {
+                "rawString": "سائل fluidstack تبخير صوت",
+                "tokens": {},
+                "method": "machine"
+              },
+              "سائل fluidstack تبخير sound": {
+                "rawString": "سائل fluidstack تبخير sound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "سائل fluidstack vaporize صوت": {
+                "rawString": "سائل fluidstack vaporize صوت",
+                "tokens": {},
+                "method": "machine"
+              },
+              "سائل fluidstack vaporize sound": {
+                "rawString": "سائل fluidstack vaporize sound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack تبخير صوت": {
+                "rawString": "fluid fluidstack تبخير صوت",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack تبخير sound": {
+                "rawString": "fluid fluidstack تبخير sound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack vaporize صوت": {
+                "rawString": "fluid fluidstack vaporize صوت",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid vaporize sound": {
+                "rawString": "fluidstack fluid vaporize sound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack سائل تبخير صوت": {
+                "rawString": "fluidstack سائل تبخير صوت",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack سائل تبخير sound": {
+                "rawString": "fluidstack سائل تبخير sound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack سائل vaporize صوت": {
+                "rawString": "fluidstack سائل vaporize صوت",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack سائل vaporize sound": {
+                "rawString": "fluidstack سائل vaporize sound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid تبخير صوت": {
+                "rawString": "fluidstack fluid تبخير صوت",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid تبخير sound": {
+                "rawString": "fluidstack fluid تبخير sound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid vaporize صوت": {
+                "rawString": "fluidstack fluid vaporize صوت",
+                "tokens": {},
+                "method": "machine"
+              },
+              "صوت تبخر السوائل fluidstack": {
+                "rawString": "صوت تبخر السوائل {fluidstack}",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluidstack vaporize sound": {
+                "rawString": "صوت تبخر السوائل fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "صوت تبخر fluidstack fluidstack": {
+                "rawString": "صوت تبخر {fluidstack} fluidstack",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluid vaporize sound": {
+                "rawString": "صوت تبخر السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack vaporize sound": {
+                "rawString": "صوت تبخر fluidstack",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Sound"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sound": {
+                "rawString": "صوت",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": {
+            "rawString": "أسماء وسوم السوائل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackTag",
+              "FluidstackTag",
+              "fluidstackTags",
+              "fluidTag",
+              "fluid_tag",
+              "fluidstack_tag",
+              "fluidstack_tags"
+            ],
+            "entries": {
+              "fluidstackTag": {
+                "rawString": "{fluidstackTag}",
+                "tokens": {
+                  "fluidstackTag": "fluidstackTag"
+                },
+                "method": "machine"
+              },
+              "FluidstackTag": {
+                "rawString": "{FluidstackTag}",
+                "tokens": {
+                  "FluidstackTag": "FluidstackTag"
+                },
+                "method": "machine"
+              },
+              "fluidstackTags": {
+                "rawString": "{fluidstackTags}",
+                "tokens": {
+                  "fluidstackTags": "fluidstackTags"
+                },
+                "method": "machine"
+              },
+              "fluidTag": {
+                "rawString": "{fluidTag}",
+                "tokens": {
+                  "fluidTag": "fluidTag"
+                },
+                "method": "machine"
+              },
+              "fluid_tag": {
+                "rawString": "{fluid_tag}",
+                "tokens": {
+                  "fluid_tag": "fluid_tag"
+                },
+                "method": "machine"
+              },
+              "fluidstack_tag": {
+                "rawString": "{fluidstack_tag}",
+                "tokens": {
+                  "fluidstack_tag": "fluidstack_tag"
+                },
+                "method": "machine"
+              },
+              "fluidstack_tags": {
+                "rawString": "{fluidstack_tags}",
+                "tokens": {
+                  "fluidstack_tags": "fluidstack_tags"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid tag names",
+              "fluid fluidstack tag names",
+              "أسماء وسوم fluid fluidstack",
+              "fluidstack fluid tag names",
+              "fluidstack fluidstack tag names",
+              "أسماء علامات fluidstack fluidstack",
+              "fluid tag names",
+              "fluidstack tag names"
+            ],
+            "entries": {
+              "fluid fluid tag names": {
+                "rawString": "أسماء وسوم السوائل سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack tag names": {
+                "rawString": "أسماء وسوم وسوم fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "أسماء وسوم fluid fluidstack": {
+                "rawString": "أسماء وسوم fluid fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluid tag names": {
+                "rawString": "أسماء وسوم fluidstack fluid",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack tag names": {
+                "rawString": "أسماء وسوم fluidstack fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "أسماء علامات fluidstack fluidstack": {
+                "rawString": "أسماء علامات fluidstack {fluidstack}",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluid tag names": {
+                "rawString": "أسماء وسوم السوائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack tag names": {
+                "rawString": "أسماء وسوم fluidstack",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Tags"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Tags": {
+                "rawString": "وسوم",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "temperature": {
+          "displayName": {
+            "rawString": "درجة الحرارة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidstackTemperature",
+              "fluidStackTemperature",
+              "FluidstackTemperature",
+              "fluidTemperature",
+              "temperature",
+              "fluid_stack_temperature",
+              "fluid_temperature",
+              "fluidstack_temperature"
+            ],
+            "entries": {
+              "fluidstackTemperature": {
+                "rawString": "{fluidstackTemperature}",
+                "tokens": {
+                  "fluidstackTemperature": "fluidstackTemperature"
+                },
+                "method": "machine"
+              },
+              "fluidStackTemperature": {
+                "rawString": "{fluidStackTemperature}",
+                "tokens": {
+                  "fluidStackTemperature": "fluidStackTemperature"
+                },
+                "method": "machine"
+              },
+              "FluidstackTemperature": {
+                "rawString": "{FluidstackTemperature}",
+                "tokens": {
+                  "FluidstackTemperature": "FluidstackTemperature"
+                },
+                "method": "machine"
+              },
+              "fluidTemperature": {
+                "rawString": "{fluidTemperature}",
+                "tokens": {
+                  "fluidTemperature": "fluidTemperature"
+                },
+                "method": "machine"
+              },
+              "temperature": {
+                "rawString": "درجة الحرارة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid_stack_temperature": {
+                "rawString": "{fluid_stack_temperature}",
+                "tokens": {
+                  "fluid_stack_temperature": "fluid_stack_temperature"
+                },
+                "method": "machine"
+              },
+              "fluid_temperature": {
+                "rawString": "{fluid_temperature}",
+                "tokens": {
+                  "fluid_temperature": "fluid_temperature"
+                },
+                "method": "machine"
+              },
+              "fluidstack_temperature": {
+                "rawString": "{fluidstack_temperature}",
+                "tokens": {
+                  "fluidstack_temperature": "fluidstack_temperature"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid temperature",
+              "fluidstack temperature",
+              "حرارة fluidstack",
+              "temperature"
+            ],
+            "entries": {
+              "fluid temperature": {
+                "rawString": "درجة حرارة السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack temperature": {
+                "rawString": "درجة حرارة fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "حرارة fluidstack": {
+                "rawString": "حرارة {fluidstack}",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "temperature": {
+                "rawString": "الحرارة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Temperature"],
+            "entries": {
+              "Fluid": {
+                "rawString": "السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Temperature": {
+                "rawString": "الحرارة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "viscosity": {
+          "displayName": {
+            "rawString": "اللزوجة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "لزوجة السائل",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidstackViscosity",
+              "fluidStackViscosity",
+              "FluidstackViscosity",
+              "fluidViscosity",
+              "viscosity",
+              "fluid_stack_viscosity",
+              "fluid_viscosity",
+              "fluidstack_viscosity"
+            ],
+            "entries": {
+              "fluidstackViscosity": {
+                "rawString": "{fluidstackViscosity}",
+                "tokens": {
+                  "fluidstackViscosity": "fluidstackViscosity"
+                },
+                "method": "machine"
+              },
+              "fluidStackViscosity": {
+                "rawString": "{fluidStackViscosity}",
+                "tokens": {
+                  "fluidStackViscosity": "fluidStackViscosity"
+                },
+                "method": "machine"
+              },
+              "FluidstackViscosity": {
+                "rawString": "{FluidstackViscosity}",
+                "tokens": {
+                  "FluidstackViscosity": "FluidstackViscosity"
+                },
+                "method": "machine"
+              },
+              "fluidViscosity": {
+                "rawString": "{fluidViscosity}",
+                "tokens": {
+                  "fluidViscosity": "fluidViscosity"
+                },
+                "method": "machine"
+              },
+              "viscosity": {
+                "rawString": "اللزوجة",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid_stack_viscosity": {
+                "rawString": "{fluid_stack_viscosity}",
+                "tokens": {
+                  "fluid_stack_viscosity": "fluid_stack_viscosity"
+                },
+                "method": "machine"
+              },
+              "fluid_viscosity": {
+                "rawString": "{fluid_viscosity}",
+                "tokens": {
+                  "fluid_viscosity": "fluid_viscosity"
+                },
+                "method": "machine"
+              },
+              "fluidstack_viscosity": {
+                "rawString": "{fluidstack_viscosity}",
+                "tokens": {
+                  "fluidstack_viscosity": "fluidstack_viscosity"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["fluid viscosity", "fluidstack viscosity", "viscosity"],
+            "entries": {
+              "fluid viscosity": {
+                "rawString": "لزوجة السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack viscosity": {
+                "rawString": "لزوجة fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "viscosity": {
+                "rawString": "اللزوجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Viscosity"],
+            "entries": {
+              "Fluid": {
+                "rawString": "السائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Viscosity": {
+                "rawString": "اللزوجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "with_amount": {
+          "displayName": {
+            "rawString": "سائل مع الكمية",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "نسخ السائل المحدد بالكمية المحددة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "fluidstackWithAmount",
+              "fluidStackWithAmount",
+              "FluidstackWithAmount",
+              "fluidWithAmount",
+              "withAmount",
+              "fluid_stack_with_amount",
+              "fluid_with_amount",
+              "fluidstack_with_amount",
+              "fluidstackWith_amount",
+              "with_amount"
+            ],
+            "entries": {
+              "fluidstackWithAmount": {
+                "rawString": "{fluidstackWithAmount}",
+                "tokens": {
+                  "fluidstackWithAmount": "fluidstackWithAmount"
+                },
+                "method": "machine"
+              },
+              "fluidStackWithAmount": {
+                "rawString": "{fluidStackWithAmount}",
+                "tokens": {
+                  "fluidStackWithAmount": "fluidStackWithAmount"
+                },
+                "method": "machine"
+              },
+              "FluidstackWithAmount": {
+                "rawString": "{FluidstackWithAmount}",
+                "tokens": {
+                  "FluidstackWithAmount": "FluidstackWithAmount"
+                },
+                "method": "machine"
+              },
+              "fluidWithAmount": {
+                "rawString": "{fluidWithAmount}",
+                "tokens": {
+                  "fluidWithAmount": "fluidWithAmount"
+                },
+                "method": "machine"
+              },
+              "withAmount": {
+                "rawString": "{withAmount}",
+                "tokens": {
+                  "withAmount": "withAmount"
+                },
+                "method": "machine"
+              },
+              "fluid_stack_with_amount": {
+                "rawString": "{fluid_stack_with_amount}",
+                "tokens": {
+                  "fluid_stack_with_amount": "fluid_stack_with_amount"
+                },
+                "method": "machine"
+              },
+              "fluid_with_amount": {
+                "rawString": "{fluid_with_amount}",
+                "tokens": {
+                  "fluid_with_amount": "fluid_with_amount"
+                },
+                "method": "machine"
+              },
+              "fluidstack_with_amount": {
+                "rawString": "{fluidstack_with_amount}",
+                "tokens": {
+                  "fluidstack_with_amount": "fluidstack_with_amount"
+                },
+                "method": "machine"
+              },
+              "fluidstackWith_amount": {
+                "rawString": "{fluidstackWith_amount}",
+                "tokens": {
+                  "fluidstackWith_amount": "fluidstackWith_amount"
+                },
+                "method": "machine"
+              },
+              "with_amount": {
+                "rawString": "{with_amount}",
+                "tokens": {
+                  "with_amount": "with_amount"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid fluid with amount",
+              "fluid fluidstack with amount",
+              "fluidstack fluid with amount",
+              "itemstack سائل مع الكمية",
+              "fluidstack fluidstack with amount",
+              "fluidstack fluidstack مع الكمية",
+              "fluid with amount",
+              "fluidstack with amount",
+              "حزمة السوائل مع الكمية"
+            ],
+            "entries": {
+              "fluid fluid with amount": {
+                "rawString": "سائل سائل مع الكمية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluid fluidstack with amount": {
+                "rawString": "سائل {itemstack} مع الكمية",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluid with amount": {
+                "rawString": "fluidstack fluid with amount",
+                "tokens": {},
+                "method": "machine"
+              },
+              "itemstack سائل مع الكمية": {
+                "rawString": "{itemstack} سائل مع الكمية",
+                "tokens": {
+                  "itemstack": "itemstack"
+                },
+                "method": "machine"
+              },
+              "fluidstack fluidstack with amount": {
+                "rawString": "fluidstack fluidstack with amount",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack fluidstack مع الكمية": {
+                "rawString": "fluidstack {fluidstack} مع الكمية",
+                "tokens": {
+                  "fluidstack": "fluidstack"
+                },
+                "method": "machine"
+              },
+              "fluid with amount": {
+                "rawString": "سائل مع الكمية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack with amount": {
+                "rawString": "fluidstack مع الكمية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "حزمة السوائل مع الكمية": {
+                "rawString": "حزمة السوائل مع الكمية",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Fluid", "Amount", "Result"],
+            "entries": {
+              "Fluid": {
+                "rawString": "سائل",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Amount": {
+                "rawString": "الكمية",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "النتيجة",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

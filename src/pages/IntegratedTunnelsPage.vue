@@ -1,6 +1,10 @@
+<script setup lang="ts">
+import { localize } from "lib/i18n";
+</script>
+
 <template>
   <article class="doc-page">
-    <h2>Integrated Tunnels</h2>
-    <p>Placeholder page for Integrated Tunnels.</p>
+    <h2>{{ localize("ui.app.pages.integratedTunnels") }}</h2>
+    <p>{{ localize("ui.pages.integratedTunnels") }}</p>
   </article>
 </template>

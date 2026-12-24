@@ -1,0 +1,2531 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "itemstack": {
+          "name": null,
+          "basename": {
+            "rawString": "物品{format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "itemstack": {
+        "block": {
+          "displayName": {
+            "rawString": "方块",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定物品对应的方块",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "itemBlock",
+              "itemstackBlock",
+              "ItemstackBlock",
+              "item_block",
+              "itemstack_block"
+            ],
+            "entries": {
+              "itemBlock": null,
+              "itemstackBlock": null,
+              "ItemstackBlock": null,
+              "item_block": null,
+              "itemstack_block": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item block", "itemstack block"],
+            "entries": {
+              "item block": null,
+              "itemstack block": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Block"],
+            "entries": {
+              "Item": null,
+              "Block": null
+            }
+          }
+        },
+        "burntime": {
+          "displayName": {
+            "rawString": "燃烧时间",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定物品的燃烧时间(Tick)",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "burntime",
+              "fuelBurnTime",
+              "itemFuelBurnTime",
+              "itemstackBurntime",
+              "itemstackBurnTime",
+              "ItemstackFuelburntime",
+              "fuel_burn_time",
+              "item_fuel_burn_time",
+              "itemstack_burn_time",
+              "itemstack_burntime",
+              "itemstack_fuelburntime"
+            ],
+            "entries": {
+              "burntime": null,
+              "fuelBurnTime": null,
+              "itemFuelBurnTime": null,
+              "itemstackBurntime": null,
+              "itemstackBurnTime": null,
+              "ItemstackFuelburntime": null,
+              "fuel_burn_time": null,
+              "item_fuel_burn_time": null,
+              "itemstack_burn_time": null,
+              "itemstack_burntime": null,
+              "itemstack_fuelburntime": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item fuel burn time",
+              "itemstack fuel burn time",
+              "fuel burn time",
+              "燃烧时间"
+            ],
+            "entries": {
+              "item fuel burn time": null,
+              "itemstack fuel burn time": null,
+              "fuel burn time": null,
+              "燃烧时间": {
+                "rawString": "燃烧时间",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Fuel"],
+            "entries": {
+              "Item": null,
+              "Fuel": null
+            }
+          }
+        },
+        "canburn": {
+          "displayName": {
+            "rawString": "可否燃烧",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定物品是否可用作燃料",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "canburn",
+              "canBurn",
+              "isFuel",
+              "itemCanBurn",
+              "itemIsFuel",
+              "itemstackCanburn",
+              "itemstackCanBurn",
+              "ItemstackCanburn",
+              "can_burn",
+              "is_fuel",
+              "item_can_burn",
+              "item_is_fuel",
+              "itemstack_can_burn",
+              "itemstack_canburn"
+            ],
+            "entries": {
+              "canburn": null,
+              "canBurn": null,
+              "isFuel": null,
+              "itemCanBurn": null,
+              "itemIsFuel": null,
+              "itemstackCanburn": null,
+              "itemstackCanBurn": null,
+              "ItemstackCanburn": null,
+              "can_burn": null,
+              "is_fuel": null,
+              "item_can_burn": null,
+              "item_is_fuel": null,
+              "itemstack_can_burn": null,
+              "itemstack_canburn": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item is fuel",
+              "itemstack is fuel",
+              "is fuel",
+              "可否燃烧"
+            ],
+            "entries": {
+              "item is fuel": null,
+              "itemstack is fuel": null,
+              "is fuel": null,
+              "可否燃烧": {
+                "rawString": "可否燃烧",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Can Burn"],
+            "entries": {
+              "Item": null,
+              "Can Burn": null
+            }
+          }
+        },
+        "canharvest": {
+          "displayName": {
+            "rawString": "能否采集",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "该物品能否采集指定方块",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "canharvest",
+              "canHarvestBlock",
+              "itemstackCanharvest",
+              "itemstackCanHarvest",
+              "itemstackCanHarvestBlock",
+              "ItemstackCanHarvestBlock",
+              "can_harvest_block",
+              "itemstack_can_harvest",
+              "itemstack_can_harvest_block",
+              "itemstack_canharvest"
+            ],
+            "entries": {
+              "canharvest": null,
+              "canHarvestBlock": null,
+              "itemstackCanharvest": null,
+              "itemstackCanHarvest": null,
+              "itemstackCanHarvestBlock": null,
+              "ItemstackCanHarvestBlock": null,
+              "can_harvest_block": null,
+              "itemstack_can_harvest": null,
+              "itemstack_can_harvest_block": null,
+              "itemstack_canharvest": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item can harvest",
+              "itemstack can harvest",
+              "can harvest",
+              "能否采集"
+            ],
+            "entries": {
+              "item can harvest": null,
+              "itemstack can harvest": null,
+              "can harvest": null,
+              "能否采集": {
+                "rawString": "能否采集",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Block", "Can Harvest"],
+            "entries": {
+              "Item": null,
+              "Block": null,
+              "Can Harvest": {
+                "rawString": "能否采集",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "damage": {
+          "displayName": {
+            "rawString": "损害值",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "当前物品的损害值",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "damage",
+              "itemstackDamage",
+              "ItemstackDamage",
+              "itemstack_damage"
+            ],
+            "entries": {
+              "damage": null,
+              "itemstackDamage": null,
+              "ItemstackDamage": null,
+              "itemstack_damage": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item damage", "itemstack damage", "damage", "损害值"],
+            "entries": {
+              "item damage": null,
+              "itemstack damage": null,
+              "damage": null,
+              "损害值": {
+                "rawString": "损害值",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Damage"],
+            "entries": {
+              "Item": null,
+              "Damage": {
+                "rawString": "损害值",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "damageable": {
+          "displayName": {
+            "rawString": "可损坏",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "物品可以损坏",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "damageable",
+              "isDamageable",
+              "itemstackDamageable",
+              "itemstackIsDamageable",
+              "ItemstackIsdamageable",
+              "is_damageable",
+              "itemstack_damageable",
+              "itemstack_is_damageable",
+              "itemstack_isdamageable"
+            ],
+            "entries": {
+              "damageable": null,
+              "isDamageable": null,
+              "itemstackDamageable": null,
+              "itemstackIsDamageable": null,
+              "ItemstackIsdamageable": null,
+              "is_damageable": null,
+              "itemstack_damageable": null,
+              "itemstack_is_damageable": null,
+              "itemstack_isdamageable": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item damageable",
+              "itemstack damageable",
+              "damageable",
+              "可损坏"
+            ],
+            "entries": {
+              "item damageable": null,
+              "itemstack damageable": null,
+              "damageable": null,
+              "可损坏": {
+                "rawString": "可损坏",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Damageable"],
+            "entries": {
+              "Item": null,
+              "Damageable": {
+                "rawString": "可损坏",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "enchantable": {
+          "displayName": {
+            "rawString": "能否附魔",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "物品能否附魔",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "enchantable",
+              "itemstackEnchantable",
+              "itemstackIsEnchantable",
+              "ItemstackIsenchantable",
+              "itemstack_enchantable",
+              "itemstack_is_enchantable",
+              "itemstack_isenchantable"
+            ],
+            "entries": {
+              "enchantable": null,
+              "itemstackEnchantable": null,
+              "itemstackIsEnchantable": null,
+              "ItemstackIsenchantable": null,
+              "itemstack_enchantable": null,
+              "itemstack_is_enchantable": null,
+              "itemstack_isenchantable": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item enchantable",
+              "itemstack enchantable",
+              "enchantable",
+              "能否附魔"
+            ],
+            "entries": {
+              "item enchantable": null,
+              "itemstack enchantable": null,
+              "enchantable": null,
+              "能否附魔": {
+                "rawString": "能否附魔",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Enchantable"],
+            "entries": {
+              "Item": null,
+              "Enchantable": {
+                "rawString": "能否附魔",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "enchanted": {
+          "displayName": {
+            "rawString": "已附魔",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "物品是否已经附魔",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "enchanted",
+              "isEnchanted",
+              "itemstackEnchanted",
+              "itemstackIsEnchanted",
+              "ItemstackIsenchanted",
+              "is_enchanted",
+              "itemstack_enchanted",
+              "itemstack_is_enchanted",
+              "itemstack_isenchanted"
+            ],
+            "entries": {
+              "enchanted": null,
+              "isEnchanted": null,
+              "itemstackEnchanted": null,
+              "itemstackIsEnchanted": null,
+              "ItemstackIsenchanted": null,
+              "is_enchanted": null,
+              "itemstack_enchanted": null,
+              "itemstack_is_enchanted": null,
+              "itemstack_isenchanted": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item enchanted",
+              "itemstack enchanted",
+              "enchanted",
+              "已附魔"
+            ],
+            "entries": {
+              "item enchanted": null,
+              "itemstack enchanted": null,
+              "enchanted": null,
+              "已附魔": {
+                "rawString": "已附魔",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Enchanted"],
+            "entries": {
+              "Item": null,
+              "Enchanted": {
+                "rawString": "已附魔",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "fecapacity": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fecapacity",
+              "feCapacity",
+              "itemstackFecapacity",
+              "itemstackFeCapacity",
+              "itemstackFECapacity",
+              "ItemstackFecapacity",
+              "fe_capacity",
+              "itemstack_f_e_capacity",
+              "itemstack_fe_capacity",
+              "itemstack_fecapacity"
+            ],
+            "entries": {
+              "fecapacity": null,
+              "feCapacity": null,
+              "itemstackFecapacity": null,
+              "itemstackFeCapacity": null,
+              "itemstackFECapacity": null,
+              "ItemstackFecapacity": null,
+              "fe_capacity": null,
+              "itemstack_f_e_capacity": null,
+              "itemstack_fe_capacity": null,
+              "itemstack_fecapacity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item fe capacity",
+              "itemstack fe capacity",
+              "fe capacity"
+            ],
+            "entries": {
+              "item fe capacity": null,
+              "itemstack fe capacity": null,
+              "fe capacity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "FE Capacity"],
+            "entries": {
+              "Item": null,
+              "FE Capacity": null
+            }
+          }
+        },
+        "fluidstack": {
+          "displayName": {
+            "rawString": "对应流体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定物品中对应的流体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "fluidstack",
+              "itemFluid",
+              "itemFluidstack",
+              "itemstackFluid",
+              "itemstackFluidstack",
+              "itemstackFluidStack",
+              "ItemstackFluidstack",
+              "item_fluid",
+              "item_fluidstack",
+              "itemstack_fluid",
+              "itemstack_fluid_stack",
+              "itemstack_fluidstack"
+            ],
+            "entries": {
+              "fluidstack": null,
+              "itemFluid": null,
+              "itemFluidstack": null,
+              "itemstackFluid": null,
+              "itemstackFluidstack": null,
+              "itemstackFluidStack": null,
+              "ItemstackFluidstack": null,
+              "item_fluid": null,
+              "item_fluidstack": null,
+              "itemstack_fluid": null,
+              "itemstack_fluid_stack": null,
+              "itemstack_fluidstack": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item fluid",
+              "item fluidstack",
+              "itemstack fluid",
+              "itemstack fluidstack",
+              "fluid",
+              "fluidstack"
+            ],
+            "entries": {
+              "item fluid": null,
+              "item fluidstack": null,
+              "itemstack fluid": null,
+              "itemstack fluidstack": null,
+              "fluid": null,
+              "fluidstack": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Fluid"],
+            "entries": {
+              "Item": null,
+              "Fluid": null
+            }
+          }
+        },
+        "fluidstackcapacity": {
+          "displayName": {
+            "rawString": "流体容器容量",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定流体容器的容量(mB)",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "fluidCapatity",
+              "fluidstackcapacity",
+              "itemFluidCapacity",
+              "itemFluidstackCapacity",
+              "itemstackFluidCapacity",
+              "itemstackFluidstackcapacity",
+              "itemstackFluidstackCapacity",
+              "ItemstackFluidstackcapacity",
+              "fluid_capatity",
+              "item_fluid_capacity",
+              "item_fluidstack_capacity",
+              "itemstack_fluid_capacity",
+              "itemstack_fluidstack_capacity",
+              "itemstack_fluidstackcapacity"
+            ],
+            "entries": {
+              "fluidCapatity": null,
+              "fluidstackcapacity": null,
+              "itemFluidCapacity": null,
+              "itemFluidstackCapacity": null,
+              "itemstackFluidCapacity": null,
+              "itemstackFluidstackcapacity": null,
+              "itemstackFluidstackCapacity": null,
+              "ItemstackFluidstackcapacity": null,
+              "fluid_capatity": null,
+              "item_fluid_capacity": null,
+              "item_fluidstack_capacity": null,
+              "itemstack_fluid_capacity": null,
+              "itemstack_fluidstack_capacity": null,
+              "itemstack_fluidstackcapacity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item fluid capacity",
+              "item fluidstack capacity",
+              "itemstack fluid capacity",
+              "itemstack fluidstack capacity",
+              "fluid capacity",
+              "流体容器容量",
+              "fluidstack capacity"
+            ],
+            "entries": {
+              "item fluid capacity": null,
+              "item fluidstack capacity": null,
+              "itemstack fluid capacity": null,
+              "itemstack fluidstack capacity": null,
+              "fluid capacity": null,
+              "流体容器容量": {
+                "rawString": "流体容器容量",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "fluidstack capacity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Capacity"],
+            "entries": {
+              "Item": null,
+              "Capacity": {
+                "rawString": "容量",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "hasinventory": {
+          "displayName": {
+            "rawString": "物品具有存储能力",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "如果物品具有存储能力",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "hasinventory",
+              "hasInventory",
+              "itemstackHasinventory",
+              "itemstackHasInventory",
+              "ItemstackHasinventory",
+              "has_inventory",
+              "itemstack_has_inventory",
+              "itemstack_hasinventory"
+            ],
+            "entries": {
+              "hasinventory": null,
+              "hasInventory": null,
+              "itemstackHasinventory": null,
+              "itemstackHasInventory": null,
+              "ItemstackHasinventory": null,
+              "has_inventory": null,
+              "itemstack_has_inventory": null,
+              "itemstack_hasinventory": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item has inventory",
+              "item itemstack has inventory",
+              "itemstack item has inventory",
+              "itemstack itemstack has inventory",
+              "item has inventory",
+              "物品具有存储能力",
+              "itemstack has inventory"
+            ],
+            "entries": {
+              "item item has inventory": null,
+              "item itemstack has inventory": null,
+              "itemstack item has inventory": null,
+              "itemstack itemstack has inventory": null,
+              "item has inventory": null,
+              "物品具有存储能力": {
+                "rawString": "物品具有存储能力",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack has inventory": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Has Inv"],
+            "entries": {
+              "Item": null,
+              "Has Inv": null
+            }
+          }
+        },
+        "hasnbt": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "hasnbt",
+              "hasNBT",
+              "itemstackHasnbt",
+              "itemstackHasNbt",
+              "itemstackHasNBT",
+              "itemStackHasNBT",
+              "ItemstackHasnbt",
+              "has_n_b_t",
+              "item_stack_has_n_b_t",
+              "itemstack_has_n_b_t",
+              "itemstack_has_nbt",
+              "itemstack_hasnbt"
+            ],
+            "entries": {
+              "hasnbt": null,
+              "hasNBT": null,
+              "itemstackHasnbt": null,
+              "itemstackHasNbt": null,
+              "itemstackHasNBT": null,
+              "itemStackHasNBT": null,
+              "ItemstackHasnbt": null,
+              "has_n_b_t": null,
+              "item_stack_has_n_b_t": null,
+              "itemstack_has_n_b_t": null,
+              "itemstack_has_nbt": null,
+              "itemstack_hasnbt": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item has nbt", "itemstack has nbt", "has nbt"],
+            "entries": {
+              "item has nbt": null,
+              "itemstack has nbt": null,
+              "has nbt": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Has NBT"],
+            "entries": {
+              "Item": null,
+              "Has NBT": null
+            }
+          }
+        },
+        "inventory": {
+          "displayName": {
+            "rawString": "物品存储",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "获取物品处理容器的库存",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "itemInventory",
+              "itemstackInventory",
+              "ItemstackInventory",
+              "item_inventory",
+              "itemstack_inventory"
+            ],
+            "entries": {
+              "itemInventory": null,
+              "itemstackInventory": null,
+              "ItemstackInventory": null,
+              "item_inventory": null,
+              "itemstack_inventory": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item inventory",
+              "item itemstack inventory",
+              "itemstack item inventory",
+              "itemstack itemstack inventory",
+              "item inventory",
+              "物品存储",
+              "itemstack inventory"
+            ],
+            "entries": {
+              "item item inventory": null,
+              "item itemstack inventory": null,
+              "itemstack item inventory": null,
+              "itemstack itemstack inventory": null,
+              "item inventory": null,
+              "物品存储": {
+                "rawString": "物品存储",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack inventory": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Inventory"],
+            "entries": {
+              "Item": null,
+              "Inventory": {
+                "rawString": "物品栏",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "inventorysize": {
+          "displayName": {
+            "rawString": "物品存储容量",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "获取物品处理容器的存储容量",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "inventorysize",
+              "inventorySize",
+              "itemInventorySize",
+              "itemstackInventorysize",
+              "itemstackInventorySize",
+              "ItemstackInventorysize",
+              "inventory_size",
+              "item_inventory_size",
+              "itemstack_inventory_size",
+              "itemstack_inventorysize"
+            ],
+            "entries": {
+              "inventorysize": null,
+              "inventorySize": null,
+              "itemInventorySize": null,
+              "itemstackInventorysize": null,
+              "itemstackInventorySize": null,
+              "ItemstackInventorysize": null,
+              "inventory_size": null,
+              "item_inventory_size": null,
+              "itemstack_inventory_size": null,
+              "itemstack_inventorysize": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item inventory size",
+              "item itemstack inventory size",
+              "itemstack item inventory size",
+              "itemstack itemstack inventory size",
+              "item inventory size",
+              "物品存储容量",
+              "itemstack inventory size"
+            ],
+            "entries": {
+              "item item inventory size": null,
+              "item itemstack inventory size": null,
+              "itemstack item inventory size": null,
+              "itemstack itemstack inventory size": null,
+              "item inventory size": null,
+              "物品存储容量": {
+                "rawString": "物品存储容量",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack inventory size": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Inv Size"],
+            "entries": {
+              "Item": null,
+              "Inv Size": null
+            }
+          }
+        },
+        "isfecontainer": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "isfecontainer",
+              "isFeContainer",
+              "itemIsFecontainer",
+              "itemIsFeContainer",
+              "itemstackIsfecontainer",
+              "itemstackIsFecontainer",
+              "itemstackIsFeContainer",
+              "ItemstackIsfecontainer",
+              "is_fe_container",
+              "item_is_fe_container",
+              "item_is_fecontainer",
+              "itemstack_is_fe_container",
+              "itemstack_is_fecontainer",
+              "itemstack_isfecontainer"
+            ],
+            "entries": {
+              "isfecontainer": null,
+              "isFeContainer": null,
+              "itemIsFecontainer": null,
+              "itemIsFeContainer": null,
+              "itemstackIsfecontainer": null,
+              "itemstackIsFecontainer": null,
+              "itemstackIsFeContainer": null,
+              "ItemstackIsfecontainer": null,
+              "is_fe_container": null,
+              "item_is_fe_container": null,
+              "item_is_fecontainer": null,
+              "itemstack_is_fe_container": null,
+              "itemstack_is_fecontainer": null,
+              "itemstack_isfecontainer": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item is fe container",
+              "itemstack is fe container",
+              "is fe container"
+            ],
+            "entries": {
+              "item is fe container": null,
+              "itemstack is fe container": null,
+              "is fe container": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Can hold FE"],
+            "entries": {
+              "Item": null,
+              "Can hold FE": null
+            }
+          }
+        },
+        "isfluidstack": {
+          "displayName": {
+            "rawString": "是内有流体的流体容器",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定物品中有流体",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "isfluidstack",
+              "isFluidstack",
+              "itemHasFluid",
+              "itemstackIsfluidstack",
+              "itemstackIsFluidstack",
+              "itemstackIsFluidStack",
+              "ItemstackIsfluidstack",
+              "is_fluidstack",
+              "item_has_fluid",
+              "itemstack_is_fluid_stack",
+              "itemstack_is_fluidstack",
+              "itemstack_isfluidstack"
+            ],
+            "entries": {
+              "isfluidstack": null,
+              "isFluidstack": null,
+              "itemHasFluid": null,
+              "itemstackIsfluidstack": null,
+              "itemstackIsFluidstack": null,
+              "itemstackIsFluidStack": null,
+              "ItemstackIsfluidstack": null,
+              "is_fluidstack": null,
+              "item_has_fluid": null,
+              "itemstack_is_fluid_stack": null,
+              "itemstack_is_fluidstack": null,
+              "itemstack_isfluidstack": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item has fluid",
+              "item has fluidstack",
+              "itemstack has fluid",
+              "itemstack has fluidstack",
+              "has fluid",
+              "是内有流体的流体容器",
+              "has fluidstack"
+            ],
+            "entries": {
+              "item has fluid": null,
+              "item has fluidstack": null,
+              "itemstack has fluid": null,
+              "itemstack has fluidstack": null,
+              "has fluid": null,
+              "是内有流体的流体容器": {
+                "rawString": "是内有流体的流体容器",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "has fluidstack": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Has Fluid"],
+            "entries": {
+              "Item": null,
+              "Has Fluid": {
+                "rawString": "是内有流体的流体容器",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "isitemequalnonnbt": {
+          "displayName": {
+            "rawString": "物品比较(排除{NBT})",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "isitemequalnonbt",
+              "isItemEqualNonNbt",
+              "isItemEqualNonNBT",
+              "isEqualNoNBT",
+              "itemstackIsItemequalnodata",
+              "ItemstackIsitemequalnodata",
+              "itemstackIsitemequalnonbt",
+              "itemstackIsEqualNonNbt",
+              "itemstack_is_itemequalnodata",
+              "itemstack_isitemequalnodata",
+              "itemstack_isitemequalnonbt",
+              "is_item_equal_no_nbt",
+              "is_equal_no_nbt"
+            ],
+            "entries": {
+              "isitemequalnonbt": null,
+              "isItemEqualNonNbt": null,
+              "isItemEqualNonNBT": null,
+              "isEqualNoNBT": null,
+              "itemstackIsItemequalnodata": null,
+              "ItemstackIsitemequalnodata": null,
+              "itemstackIsitemequalnonbt": null,
+              "itemstackIsEqualNonNbt": null,
+              "itemstack_is_itemequalnodata": null,
+              "itemstack_isitemequalnodata": null,
+              "itemstack_isitemequalnonbt": null,
+              "is_item_equal_no_nbt": null,
+              "is_equal_no_nbt": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item raw item equals no nbt",
+              "item raw itemstack equals no nbt",
+              "itemstack raw item equals no nbt",
+              "itemstack raw itemstack equals no nbt",
+              "raw item equals no nbt",
+              "物品比较(排除nbt)",
+              "raw itemstack equals no nbt"
+            ],
+            "entries": {
+              "item raw item equals no nbt": null,
+              "item raw itemstack equals no nbt": null,
+              "itemstack raw item equals no nbt": null,
+              "itemstack raw itemstack equals no nbt": null,
+              "raw item equals no nbt": null,
+              "物品比较(排除nbt)": {
+                "rawString": "物品比较(排除{nbt})",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "upstream"
+              },
+              "raw itemstack equals no nbt": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item1", "Item2", "Equal"],
+            "entries": {
+              "Item1": null,
+              "Item2": null,
+              "Equal": null
+            }
+          }
+        },
+        "isnbtequal": {
+          "displayName": {
+            "rawString": "物品比较(完全相等)",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "isnbtequal",
+              "itemstackIsDataequal",
+              "ItemstackIsdataequal",
+              "itemstackIsnbtequal",
+              "itemstackIsNbtEqual",
+              "itemstack_is_dataequal",
+              "itemstack_is_nbt_equal",
+              "itemstack_isdataequal",
+              "itemstack_isnbtequal"
+            ],
+            "entries": {
+              "isnbtequal": null,
+              "itemstackIsDataequal": null,
+              "ItemstackIsdataequal": null,
+              "itemstackIsnbtequal": null,
+              "itemstackIsNbtEqual": null,
+              "itemstack_is_dataequal": null,
+              "itemstack_is_nbt_equal": null,
+              "itemstack_isdataequal": null,
+              "itemstack_isnbtequal": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item nbt equals",
+              "itemstack nbt equals",
+              "nbt equals",
+              "物品比较(完全相等)"
+            ],
+            "entries": {
+              "item nbt equals": null,
+              "itemstack nbt equals": null,
+              "nbt equals": null,
+              "物品比较(完全相等)": {
+                "rawString": "物品比较(完全相等)",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item1", "Item2", "Equal"],
+            "entries": {
+              "Item1": null,
+              "Item2": null,
+              "Equal": null
+            }
+          }
+        },
+        "isplantable": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemIsPlantable",
+              "itemstackIsPlantable",
+              "item_is_plantable",
+              "itemstack_is_plantable"
+            ],
+            "entries": {
+              "itemIsPlantable": null,
+              "itemstackIsPlantable": null,
+              "item_is_plantable": null,
+              "itemstack_is_plantable": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item is plant",
+              "item itemstack is plant",
+              "itemstack item is plant",
+              "itemstack itemstack is plant",
+              "item is plant",
+              "itemstack is plant"
+            ],
+            "entries": {
+              "item item is plant": null,
+              "item itemstack is plant": null,
+              "itemstack item is plant": null,
+              "itemstack itemstack is plant": null,
+              "item is plant": null,
+              "itemstack is plant": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Plantable"],
+            "entries": {
+              "Item": null,
+              "Plantable": null
+            }
+          }
+        },
+        "israwitemequal": {
+          "displayName": {
+            "rawString": "物品比较(模糊)",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "israwitemequal",
+              "itemstackIsEqualRaw",
+              "itemstackIsrawitemequal",
+              "itemstackIsRawitemequal",
+              "ItemstackIsrawitemequal",
+              "rawItemEquals",
+              "itemstack_is_equal_raw",
+              "itemstack_is_rawitemequal",
+              "itemstack_israwitemequal",
+              "raw_item_equals"
+            ],
+            "entries": {
+              "israwitemequal": null,
+              "itemstackIsEqualRaw": null,
+              "itemstackIsrawitemequal": null,
+              "itemstackIsRawitemequal": null,
+              "ItemstackIsrawitemequal": null,
+              "rawItemEquals": null,
+              "itemstack_is_equal_raw": null,
+              "itemstack_is_rawitemequal": null,
+              "itemstack_israwitemequal": null,
+              "raw_item_equals": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item raw item equals",
+              "item raw itemstack equals",
+              "itemstack raw item equals",
+              "itemstack raw itemstack equals",
+              "raw item equals",
+              "物品比较(模糊)",
+              "raw itemstack equals"
+            ],
+            "entries": {
+              "item raw item equals": null,
+              "item raw itemstack equals": null,
+              "itemstack raw item equals": null,
+              "itemstack raw itemstack equals": null,
+              "raw item equals": null,
+              "物品比较(模糊)": {
+                "rawString": "物品比较(模糊)",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "raw itemstack equals": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item1", "Item2", "Equal"],
+            "entries": {
+              "Item1": null,
+              "Item2": null,
+              "Equal": null
+            }
+          }
+        },
+        "itembyname": {
+          "displayName": {
+            "rawString": "通过名称检索物品",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itembyname",
+              "itemByName",
+              "itemstackByName",
+              "ItemstackByName",
+              "itemstackItembyname",
+              "stringItemByName",
+              "item_by_name",
+              "itemstack_by_name",
+              "itemstack_itembyname",
+              "string_item_by_name"
+            ],
+            "entries": {
+              "itembyname": null,
+              "itemByName": null,
+              "itemstackByName": null,
+              "ItemstackByName": null,
+              "itemstackItembyname": null,
+              "stringItemByName": null,
+              "item_by_name": null,
+              "itemstack_by_name": null,
+              "itemstack_itembyname": null,
+              "string_item_by_name": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item by name",
+              "item itemstack by name",
+              "itemstack item by name",
+              "itemstack itemstack by name",
+              "item by name",
+              "通过名称检索物品",
+              "itemstack by name"
+            ],
+            "entries": {
+              "item item by name": null,
+              "item itemstack by name": null,
+              "itemstack item by name": null,
+              "itemstack itemstack by name": null,
+              "item by name": null,
+              "通过名称检索物品": {
+                "rawString": "通过名称检索物品",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack by name": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item ID", "Item"],
+            "entries": {
+              "Item ID": null,
+              "Item": null
+            }
+          }
+        },
+        "itemlistcount": {
+          "displayName": {
+            "rawString": "物品列表总数",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "获取指定物品在列表中的数量",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "itemlistcount",
+              "itemListCount",
+              "itemstackItemlistcount",
+              "itemstackListCount",
+              "ItemstackListCount",
+              "listItemListCount",
+              "item_list_count",
+              "itemstack_itemlistcount",
+              "itemstack_list_count",
+              "list_item_list_count"
+            ],
+            "entries": {
+              "itemlistcount": null,
+              "itemListCount": null,
+              "itemstackItemlistcount": null,
+              "itemstackListCount": null,
+              "ItemstackListCount": null,
+              "listItemListCount": null,
+              "item_list_count": null,
+              "itemstack_itemlistcount": null,
+              "itemstack_list_count": null,
+              "list_item_list_count": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item list count",
+              "item itemstack list count",
+              "itemstack item list count",
+              "itemstack itemstack list count",
+              "item list count",
+              "物品列表总数",
+              "itemstack list count"
+            ],
+            "entries": {
+              "item item list count": null,
+              "item itemstack list count": null,
+              "itemstack item list count": null,
+              "itemstack itemstack list count": null,
+              "item list count": null,
+              "物品列表总数": {
+                "rawString": "物品列表总数",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack list count": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Items", "Item", "Count"],
+            "entries": {
+              "Items": {
+                "rawString": "物品",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Item": null,
+              "Count": {
+                "rawString": "计数",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "itemstack_datakeys": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemNBTKeys",
+              "itemstackDatakeys",
+              "itemstackDataKeys",
+              "itemStackDataKeys",
+              "ItemstackDatakeys",
+              "itemstackItemstackDatakeys",
+              "item_n_b_t_keys",
+              "item_stack_data_keys",
+              "itemstack_data_keys",
+              "itemstack_datakeys",
+              "itemstackItemstack_datakeys"
+            ],
+            "entries": {
+              "itemNBTKeys": null,
+              "itemstackDatakeys": null,
+              "itemstackDataKeys": null,
+              "itemStackDataKeys": null,
+              "ItemstackDatakeys": null,
+              "itemstackItemstackDatakeys": null,
+              "item_n_b_t_keys": null,
+              "item_stack_data_keys": null,
+              "itemstack_data_keys": null,
+              "itemstack_datakeys": null,
+              "itemstackItemstack_datakeys": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item data keys",
+              "item itemstack data keys",
+              "itemstack item data keys",
+              "itemstack itemstack data keys",
+              "item data keys",
+              "itemstack data keys"
+            ],
+            "entries": {
+              "item item data keys": null,
+              "item itemstack data keys": null,
+              "itemstack item data keys": null,
+              "itemstack itemstack data keys": null,
+              "item data keys": null,
+              "itemstack data keys": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Keys"],
+            "entries": {
+              "Item": null,
+              "Keys": null
+            }
+          }
+        },
+        "itemstack_datavalue": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemDataValue",
+              "itemNBTValue",
+              "itemstackDatavalue",
+              "itemstackDataValue",
+              "ItemstackDataValue",
+              "itemstackItemstackDatavalue",
+              "item_data_value",
+              "item_n_b_t_value",
+              "itemstack_data_value",
+              "itemstack_datavalue",
+              "itemstackItemstack_datavalue"
+            ],
+            "entries": {
+              "itemDataValue": null,
+              "itemNBTValue": null,
+              "itemstackDatavalue": null,
+              "itemstackDataValue": null,
+              "ItemstackDataValue": null,
+              "itemstackItemstackDatavalue": null,
+              "item_data_value": null,
+              "item_n_b_t_value": null,
+              "itemstack_data_value": null,
+              "itemstack_datavalue": null,
+              "itemstackItemstack_datavalue": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item data value",
+              "item itemstack data value",
+              "itemstack item data value",
+              "itemstack itemstack data value",
+              "item data value",
+              "itemstack data value"
+            ],
+            "entries": {
+              "item item data value": null,
+              "item itemstack data value": null,
+              "itemstack item data value": null,
+              "itemstack itemstack data value": null,
+              "item data value": null,
+              "itemstack data value": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Key", "NBT"],
+            "entries": {
+              "Item": null,
+              "Key": null,
+              "NBT": {
+                "rawString": "{NBT}标签",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "itemstack_withdata": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemstackItemstackWithdata",
+              "itemstackWithdata",
+              "itemstackWithData",
+              "ItemstackWithData",
+              "itemWithData",
+              "item_with_data",
+              "itemstack_with_data",
+              "itemstack_withdata",
+              "itemstackItemstack_withdata"
+            ],
+            "entries": {
+              "itemstackItemstackWithdata": null,
+              "itemstackWithdata": null,
+              "itemstackWithData": null,
+              "ItemstackWithData": null,
+              "itemWithData": null,
+              "item_with_data": null,
+              "itemstack_with_data": null,
+              "itemstack_withdata": null,
+              "itemstackItemstack_withdata": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item with data",
+              "item itemstack with data",
+              "itemstack item with data",
+              "itemstack itemstack with data",
+              "item with data",
+              "itemstack with data"
+            ],
+            "entries": {
+              "item item with data": null,
+              "item itemstack with data": null,
+              "itemstack item with data": null,
+              "itemstack itemstack with data": null,
+              "item with data": null,
+              "itemstack with data": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Key", "NBT", "Result"],
+            "entries": {
+              "Item": null,
+              "Key": null,
+              "NBT": {
+                "rawString": "{NBT}标签",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "itemwithtag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemstackItemwithtag",
+              "itemstackWithNBT",
+              "itemStackWithNbt",
+              "itemStackWithNBT",
+              "itemWithNBT",
+              "itemwithtag",
+              "item_stack_with_n_b_t",
+              "item_stack_with_nbt",
+              "item_with_n_b_t",
+              "itemstack_itemwithtag",
+              "itemstack_with_n_b_t"
+            ],
+            "entries": {
+              "itemstackItemwithtag": null,
+              "itemstackWithNBT": null,
+              "itemStackWithNbt": null,
+              "itemStackWithNBT": null,
+              "itemWithNBT": null,
+              "itemwithtag": null,
+              "item_stack_with_n_b_t": null,
+              "item_stack_with_nbt": null,
+              "item_with_n_b_t": null,
+              "itemstack_itemwithtag": null,
+              "itemstack_with_n_b_t": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item with tag",
+              "item itemstack with tag",
+              "itemstack item with tag",
+              "itemstack itemstack with tag",
+              "item with tag",
+              "itemstack with tag"
+            ],
+            "entries": {
+              "item item with tag": null,
+              "item itemstack with tag": null,
+              "itemstack item with tag": null,
+              "itemstack itemstack with tag": null,
+              "item with tag": null,
+              "itemstack with tag": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "NBT", "Result"],
+            "entries": {
+              "Item": null,
+              "NBT": {
+                "rawString": "{NBT}标签",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "maxdamage": {
+          "displayName": {
+            "rawString": "损害值上限",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "物品损害值上限",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "itemstackMaxdamage",
+              "itemstackMaxDamage",
+              "ItemstackMaxdamage",
+              "maxdamage",
+              "maxDamage",
+              "itemstack_max_damage",
+              "itemstack_maxdamage",
+              "max_damage"
+            ],
+            "entries": {
+              "itemstackMaxdamage": null,
+              "itemstackMaxDamage": null,
+              "ItemstackMaxdamage": null,
+              "maxdamage": null,
+              "maxDamage": null,
+              "itemstack_max_damage": null,
+              "itemstack_maxdamage": null,
+              "max_damage": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item max damage",
+              "itemstack max damage",
+              "max damage",
+              "损害值上限"
+            ],
+            "entries": {
+              "item max damage": null,
+              "itemstack max damage": null,
+              "max damage": null,
+              "损害值上限": {
+                "rawString": "损害值上限",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Max Damage"],
+            "entries": {
+              "Item": null,
+              "Max Damage": {
+                "rawString": "损害值上限",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "maxsize": {
+          "displayName": {
+            "rawString": "数量上限",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "当前物品的堆叠上限",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "itemstackMaxsize",
+              "itemstackMaxSize",
+              "ItemstackMaxsize",
+              "maxsize",
+              "maxSize",
+              "itemstack_max_size",
+              "itemstack_maxsize",
+              "max_size"
+            ],
+            "entries": {
+              "itemstackMaxsize": null,
+              "itemstackMaxSize": null,
+              "ItemstackMaxsize": null,
+              "maxsize": null,
+              "maxSize": null,
+              "itemstack_max_size": null,
+              "itemstack_maxsize": null,
+              "max_size": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item max size",
+              "itemstack max size",
+              "max size",
+              "数量上限"
+            ],
+            "entries": {
+              "item max size": null,
+              "itemstack max size": null,
+              "max size": null,
+              "数量上限": {
+                "rawString": "数量上限",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Max Size"],
+            "entries": {
+              "Item": null,
+              "Max Size": null
+            }
+          }
+        },
+        "mod": {
+          "displayName": {
+            "rawString": "物品所属Mod",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定物品对应的Mod名称",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "itemMod",
+              "itemModname",
+              "itemstackMod",
+              "ItemstackModname",
+              "item_mod",
+              "item_modname",
+              "itemstack_mod",
+              "itemstack_modname"
+            ],
+            "entries": {
+              "itemMod": null,
+              "itemModname": null,
+              "itemstackMod": null,
+              "ItemstackModname": null,
+              "item_mod": null,
+              "item_modname": null,
+              "itemstack_mod": null,
+              "itemstack_modname": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item mod", "itemstack mod"],
+            "entries": {
+              "item mod": null,
+              "itemstack mod": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Mod"],
+            "entries": {
+              "Item": null,
+              "Mod": null
+            }
+          }
+        },
+        "nbt": {
+          "displayName": {
+            "rawString": "物品{NBT}标签",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemNBT",
+              "itemstackNbt",
+              "itemstackNBT",
+              "itemStackNBT",
+              "ItemstackNbt",
+              "item_n_b_t",
+              "item_stack_n_b_t",
+              "itemstack_n_b_t",
+              "itemstack_nbt"
+            ],
+            "entries": {
+              "itemNBT": null,
+              "itemstackNbt": null,
+              "itemstackNBT": null,
+              "itemStackNBT": null,
+              "ItemstackNbt": null,
+              "item_n_b_t": null,
+              "item_stack_n_b_t": null,
+              "itemstack_n_b_t": null,
+              "itemstack_nbt": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item nbt",
+              "item itemstack nbt",
+              "itemstack item nbt",
+              "itemstack itemstack nbt",
+              "item nbt",
+              "物品nbt标签",
+              "itemstack nbt"
+            ],
+            "entries": {
+              "item item nbt": null,
+              "item itemstack nbt": null,
+              "itemstack item nbt": null,
+              "itemstack itemstack nbt": null,
+              "item nbt": null,
+              "物品nbt标签": {
+                "rawString": "物品{nbt}标签",
+                "tokens": {
+                  "nbt": "nbt"
+                },
+                "method": "upstream"
+              },
+              "itemstack nbt": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "NBT"],
+            "entries": {
+              "Item": null,
+              "NBT": {
+                "rawString": "{NBT}标签",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "plant": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": ["itemstackPlant", "itemstack_plant"],
+            "entries": {
+              "itemstackPlant": null,
+              "itemstack_plant": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item plant",
+              "item itemstack plant",
+              "itemstack item plant",
+              "itemstack itemstack plant",
+              "item plant",
+              "itemstack plant"
+            ],
+            "entries": {
+              "item item plant": null,
+              "item itemstack plant": null,
+              "itemstack item plant": null,
+              "itemstack itemstack plant": null,
+              "item plant": null,
+              "itemstack plant": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Plant"],
+            "entries": {
+              "Item": null,
+              "Plant": null
+            }
+          }
+        },
+        "planttype": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemPlantType",
+              "itemstackPlantType",
+              "itemstackPlanttype",
+              "item_plant_type",
+              "itemstack_planttype",
+              "itemstack_plant_type"
+            ],
+            "entries": {
+              "itemPlantType": null,
+              "itemstackPlantType": null,
+              "itemstackPlanttype": null,
+              "item_plant_type": null,
+              "itemstack_planttype": null,
+              "itemstack_plant_type": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item plant type",
+              "item itemstack plant type",
+              "itemstack item plant type",
+              "itemstack itemstack plant type",
+              "item plant type",
+              "itemstack plant type"
+            ],
+            "entries": {
+              "item item plant type": null,
+              "item itemstack plant type": null,
+              "itemstack item plant type": null,
+              "itemstack itemstack plant type": null,
+              "item plant type": null,
+              "itemstack plant type": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Type"],
+            "entries": {
+              "Item": null,
+              "Type": null
+            }
+          }
+        },
+        "rarity": {
+          "displayName": {
+            "rawString": "稀有度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "物品的稀有度",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["itemstackRarity", "ItemstackRarity", "itemstack_rarity"],
+            "entries": {
+              "itemstackRarity": null,
+              "ItemstackRarity": null,
+              "itemstack_rarity": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item rarity", "itemstack rarity"],
+            "entries": {
+              "item rarity": null,
+              "itemstack rarity": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Rarity"],
+            "entries": {
+              "Item": null,
+              "Rarity": {
+                "rawString": "稀有度",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "repaircost": {
+          "displayName": {
+            "rawString": "修复花费",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "修复此物品的花费",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "itemstackRepaircost",
+              "itemstackRepairCost",
+              "ItemstackRepaircost",
+              "repaircost",
+              "repairCost",
+              "itemstack_repair_cost",
+              "itemstack_repaircost",
+              "repair_cost"
+            ],
+            "entries": {
+              "itemstackRepaircost": null,
+              "itemstackRepairCost": null,
+              "ItemstackRepaircost": null,
+              "repaircost": null,
+              "repairCost": null,
+              "itemstack_repair_cost": null,
+              "itemstack_repaircost": null,
+              "repair_cost": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item repair cost",
+              "itemstack repair cost",
+              "repair cost",
+              "修复花费"
+            ],
+            "entries": {
+              "item repair cost": null,
+              "itemstack repair cost": null,
+              "repair cost": null,
+              "修复花费": {
+                "rawString": "修复花费",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Repair Cost"],
+            "entries": {
+              "Item": null,
+              "Repair Cost": {
+                "rawString": "修复花费",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "size": {
+          "displayName": {
+            "rawString": "数量",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "当前物品栈物品数量",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "itemstackSize",
+              "ItemstackSize",
+              "size",
+              "itemstack_size"
+            ],
+            "entries": {
+              "itemstackSize": null,
+              "ItemstackSize": null,
+              "size": null,
+              "itemstack_size": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item size", "itemstack size", "size", "数量"],
+            "entries": {
+              "item size": null,
+              "itemstack size": null,
+              "size": null,
+              "数量": {
+                "rawString": "数量",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Size"],
+            "entries": {
+              "Item": null,
+              "Size": {
+                "rawString": "数量",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "stackable": {
+          "displayName": {
+            "rawString": "可堆叠",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "物品能否堆叠两个及以上",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "isStackable",
+              "itemstackIsStackable",
+              "ItemstackIsstackable",
+              "itemstackStackable",
+              "stackable",
+              "is_stackable",
+              "itemstack_is_stackable",
+              "itemstack_isstackable",
+              "itemstack_stackable"
+            ],
+            "entries": {
+              "isStackable": null,
+              "itemstackIsStackable": null,
+              "ItemstackIsstackable": null,
+              "itemstackStackable": null,
+              "stackable": null,
+              "is_stackable": null,
+              "itemstack_is_stackable": null,
+              "itemstack_isstackable": null,
+              "itemstack_stackable": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item stackable",
+              "itemstack stackable",
+              "stackable",
+              "可堆叠"
+            ],
+            "entries": {
+              "item stackable": null,
+              "itemstack stackable": null,
+              "stackable": null,
+              "可堆叠": {
+                "rawString": "可堆叠",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Stackable"],
+            "entries": {
+              "Item": null,
+              "Stackable": {
+                "rawString": "可堆叠",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "storedfe": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemstackFeStored",
+              "itemstackStoredfe",
+              "itemstackStoredFe",
+              "ItemstackStoredfe",
+              "itemStoredFe",
+              "storedfe",
+              "storedFe",
+              "item_stored_fe",
+              "itemstack_fe_stored",
+              "itemstack_stored_fe",
+              "itemstack_storedfe",
+              "stored_fe"
+            ],
+            "entries": {
+              "itemstackFeStored": null,
+              "itemstackStoredfe": null,
+              "itemstackStoredFe": null,
+              "ItemstackStoredfe": null,
+              "itemStoredFe": null,
+              "storedfe": null,
+              "storedFe": null,
+              "item_stored_fe": null,
+              "itemstack_fe_stored": null,
+              "itemstack_stored_fe": null,
+              "itemstack_storedfe": null,
+              "stored_fe": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item fe stored", "itemstack fe stored", "fe stored"],
+            "entries": {
+              "item fe stored": null,
+              "itemstack fe stored": null,
+              "fe stored": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Stored FE"],
+            "entries": {
+              "Item": null,
+              "Stored FE": null
+            }
+          }
+        },
+        "strength": {
+          "displayName": {
+            "rawString": "挖掘强度比较",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "该物品的挖掘强度与指定的方块的强度比较",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "itemstackStrength",
+              "itemstackStrengthVsBlock",
+              "ItemstackStrengthVsBlock",
+              "strength",
+              "strengthVsBlock",
+              "itemstack_strength",
+              "itemstack_strength_vs_block",
+              "strength_vs_block"
+            ],
+            "entries": {
+              "itemstackStrength": null,
+              "itemstackStrengthVsBlock": null,
+              "ItemstackStrengthVsBlock": null,
+              "strength": null,
+              "strengthVsBlock": null,
+              "itemstack_strength": null,
+              "itemstack_strength_vs_block": null,
+              "strength_vs_block": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item strength vs block",
+              "itemstack strength vs block",
+              "strength vs block",
+              "挖掘强度比较"
+            ],
+            "entries": {
+              "item strength vs block": null,
+              "itemstack strength vs block": null,
+              "strength vs block": null,
+              "挖掘强度比较": {
+                "rawString": "挖掘强度比较",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Block", "Strength"],
+            "entries": {
+              "Item": null,
+              "Block": null,
+              "Strength": {
+                "rawString": "力量",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemstackTag",
+              "ItemstackTag",
+              "itemstackTagNames",
+              "itemstackTags",
+              "itemTagNames",
+              "item_tag_names",
+              "itemstack_tag",
+              "itemstack_tag_names",
+              "itemstack_tags"
+            ],
+            "entries": {
+              "itemstackTag": null,
+              "ItemstackTag": null,
+              "itemstackTagNames": null,
+              "itemstackTags": null,
+              "itemTagNames": null,
+              "item_tag_names": null,
+              "itemstack_tag": null,
+              "itemstack_tag_names": null,
+              "itemstack_tags": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item tag names",
+              "item itemstack tag names",
+              "itemstack item tag names",
+              "itemstack itemstack tag names",
+              "item tag names",
+              "itemstack tag names"
+            ],
+            "entries": {
+              "item item tag names": null,
+              "item itemstack tag names": null,
+              "itemstack item tag names": null,
+              "itemstack itemstack tag names": null,
+              "item tag names": null,
+              "itemstack tag names": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Tags"],
+            "entries": {
+              "Item": null,
+              "Tags": null
+            }
+          }
+        },
+        "tooltip": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "itemstackTooltip",
+              "ItemstackTooltip",
+              "itemTooltip",
+              "tooltip",
+              "item_tooltip",
+              "itemstack_tooltip"
+            ],
+            "entries": {
+              "itemstackTooltip": null,
+              "ItemstackTooltip": null,
+              "itemTooltip": null,
+              "tooltip": null,
+              "item_tooltip": null,
+              "itemstack_tooltip": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["item tooltip", "itemstack tooltip", "tooltip"],
+            "entries": {
+              "item tooltip": null,
+              "itemstack tooltip": null,
+              "tooltip": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Tooltip"],
+            "entries": {
+              "Item": null,
+              "Tooltip": null
+            }
+          }
+        },
+        "withsize": {
+          "displayName": {
+            "rawString": "物品堆叠大小",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "设置指定物品的堆叠大小",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "itemstackWithsize",
+              "itemstackWithSize",
+              "ItemstackWithSize",
+              "itemWithSize",
+              "withsize",
+              "item_with_size",
+              "itemstack_with_size",
+              "itemstack_withsize"
+            ],
+            "entries": {
+              "itemstackWithsize": null,
+              "itemstackWithSize": null,
+              "ItemstackWithSize": null,
+              "itemWithSize": null,
+              "withsize": null,
+              "item_with_size": null,
+              "itemstack_with_size": null,
+              "itemstack_withsize": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "item item with stacksize",
+              "item itemstack with stacksize",
+              "itemstack item with stacksize",
+              "itemstack itemstack with stacksize",
+              "item with stacksize",
+              "物品堆叠大小",
+              "itemstack with stacksize"
+            ],
+            "entries": {
+              "item item with stacksize": null,
+              "item itemstack with stacksize": null,
+              "itemstack item with stacksize": null,
+              "itemstack itemstack with stacksize": null,
+              "item with stacksize": null,
+              "物品堆叠大小": {
+                "rawString": "物品堆叠大小",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "itemstack with stacksize": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Item", "Size", "Result"],
+            "entries": {
+              "Item": null,
+              "Size": {
+                "rawString": "数量",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

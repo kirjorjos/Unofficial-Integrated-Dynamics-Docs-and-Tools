@@ -1,0 +1,990 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "list": {
+          "name": {
+            "rawString": "リスト",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "リスト {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "list": {
+        "append": {
+          "displayName": {
+            "rawString": "追加",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定されたリストに指定されたアイテムを追加します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["append", "listAppend", "list_append"],
+            "entries": {
+              "append": null,
+              "listAppend": null,
+              "list_append": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["append", "追加", "list append"],
+            "entries": {
+              "append": null,
+              "追加": {
+                "rawString": "追加",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list append": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Element": null,
+              "Result": null
+            }
+          }
+        },
+        "concat": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "listConcat",
+              "list_concat",
+              "listConcatenate",
+              "list_concatenate"
+            ],
+            "entries": {
+              "listConcat": null,
+              "list_concat": null,
+              "listConcatenate": null,
+              "list_concatenate": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list concat"],
+            "entries": {
+              "list concat": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Result"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Result": null
+            }
+          }
+        },
+        "contains": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "リストに指定された要素が含まれている場合。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["lcontains", "listContains", "list_contains"],
+            "entries": {
+              "lcontains": null,
+              "listContains": null,
+              "list_contains": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains", "list contains"],
+            "entries": {
+              "contains": null,
+              "list contains": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Element": null,
+              "Contains": null
+            }
+          }
+        },
+        "contains_p": {
+          "displayName": {
+            "rawString": "述語を含む",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "リストの要素の少なくとも1つが指定された述語に対してtrueを返す場合。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "containsP",
+              "containsPredicate",
+              "listContainsP",
+              "listContainsPredicate",
+              "contains_p",
+              "contains_predicate",
+              "list_contains_p",
+              "list_contains_predicate",
+              "listContains_p"
+            ],
+            "entries": {
+              "containsP": null,
+              "containsPredicate": null,
+              "listContainsP": null,
+              "listContainsPredicate": null,
+              "contains_p": null,
+              "contains_predicate": null,
+              "list_contains_p": null,
+              "list_contains_predicate": null,
+              "listContains_p": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "contains predicate",
+              "述語を含む",
+              "list contains predicate"
+            ],
+            "entries": {
+              "contains predicate": null,
+              "述語を含む": {
+                "rawString": "述語を含む",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list contains predicate": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Predicate": null,
+              "Contains": null
+            }
+          }
+        },
+        "count": {
+          "displayName": {
+            "rawString": "カウント",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された要素がリスト内で見つかった回数。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["count", "listCount", "list_count"],
+            "entries": {
+              "count": null,
+              "listCount": null,
+              "list_count": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["count", "カウント", "list count"],
+            "entries": {
+              "count": null,
+              "カウント": {
+                "rawString": "カウント",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list count": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Element": null,
+              "Count": {
+                "rawString": "カウント",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "count_p": {
+          "displayName": {
+            "rawString": "述語回数",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "リスト内の要素に対して、指定された述語がtrueを返す回数。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "countP",
+              "listCountP",
+              "listCountPredicate",
+              "count_p",
+              "list_count_p",
+              "list_count_predicate",
+              "listCount_p"
+            ],
+            "entries": {
+              "countP": null,
+              "listCountP": null,
+              "listCountPredicate": null,
+              "count_p": null,
+              "list_count_p": null,
+              "list_count_predicate": null,
+              "listCount_p": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["count predicate", "述語回数", "list count predicate"],
+            "entries": {
+              "count predicate": null,
+              "述語回数": {
+                "rawString": "述語回数",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list count predicate": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Predicate": null,
+              "Count": {
+                "rawString": "カウント",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "empty": {
+          "displayName": {
+            "rawString": "空",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "リストが空の場合",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "empty",
+              "listEmpty",
+              "listIsEmpty",
+              "isEmpty",
+              "list_empty",
+              "list_is_empty",
+              "is_empty"
+            ],
+            "entries": {
+              "empty": null,
+              "listEmpty": null,
+              "listIsEmpty": null,
+              "isEmpty": null,
+              "list_empty": null,
+              "list_is_empty": null,
+              "is_empty": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["empty", "空", "list empty"],
+            "entries": {
+              "empty": null,
+              "空": {
+                "rawString": "空",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list empty": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Empty"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Empty": {
+                "rawString": "空",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "equals_multiset": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsMultiset",
+              "listEqualsMultiset",
+              "equals_multiset",
+              "list_equals_multiset",
+              "listEquals_multiset",
+              "=multiset="
+            ],
+            "entries": {
+              "equalsMultiset": null,
+              "listEqualsMultiset": null,
+              "equals_multiset": null,
+              "list_equals_multiset": null,
+              "listEquals_multiset": null,
+              "=multiset=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (multiset)", "list list equals (multiset)"],
+            "entries": {
+              "list equals (multiset)": null,
+              "list list equals (multiset)": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Equal": null
+            }
+          }
+        },
+        "equals_set": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsSet",
+              "listEqualsSet",
+              "equals_set",
+              "list_equals_set",
+              "listEquals_set",
+              "=set="
+            ],
+            "entries": {
+              "equalsSet": null,
+              "listEqualsSet": null,
+              "equals_set": null,
+              "list_equals_set": null,
+              "listEquals_set": null,
+              "=set=": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (set)", "list list equals (set)"],
+            "entries": {
+              "list equals (set)": null,
+              "list list equals (set)": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Equal": null
+            }
+          }
+        },
+        "get": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "指定された位置にあるリスト要素を取得します。インデックスが範囲外の場合はエラーがスローされます。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "get",
+              "listElement",
+              "listGet",
+              "list_element",
+              "list_get"
+            ],
+            "entries": {
+              "get": null,
+              "listElement": null,
+              "listGet": null,
+              "list_element": null,
+              "list_get": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get", "list get"],
+            "entries": {
+              "get": null,
+              "list get": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Element"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Index": null,
+              "Element": null
+            }
+          }
+        },
+        "get_or_default": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "指定された位置にあるリスト要素を安全に取得し、その要素が利用できない場合は、指定されたデフォルト値を返します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "getOrDefault",
+              "listElementDefault",
+              "listGetOrDefault",
+              "get_or_default",
+              "list_element_default",
+              "list_get_or_default",
+              "listGet_or_default"
+            ],
+            "entries": {
+              "getOrDefault": null,
+              "listElementDefault": null,
+              "listGetOrDefault": null,
+              "get_or_default": null,
+              "list_element_default": null,
+              "list_get_or_default": null,
+              "listGet_or_default": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get or default", "list get or default"],
+            "entries": {
+              "get or default": null,
+              "list get or default": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Default", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Index": null,
+              "Default": {
+                "rawString": "デフォルト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "head": {
+          "displayName": {
+            "rawString": "ヘッド",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定されたリストの最初の要素を取得します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["head", "listHead", "list_head"],
+            "entries": {
+              "head": null,
+              "listHead": null,
+              "list_head": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["head", "ヘッド", "list head"],
+            "entries": {
+              "head": null,
+              "ヘッド": {
+                "rawString": "ヘッド",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list head": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Head"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Head": {
+                "rawString": "ヘッド",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "intersection": {
+          "displayName": {
+            "rawString": "交差",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "intersection",
+              "listIntersection",
+              "list_intersection",
+              "∩"
+            ],
+            "entries": {
+              "intersection": null,
+              "listIntersection": null,
+              "list_intersection": null,
+              "∩": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["intersection", "交差", "list intersection"],
+            "entries": {
+              "intersection": null,
+              "交差": {
+                "rawString": "交差",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list intersection": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Intersection"],
+            "entries": {
+              "List1": null,
+              "List2": null,
+              "Intersection": {
+                "rawString": "交差",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "lazybuilt": {
+          "displayName": {
+            "rawString": "遅延リストビルダー",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "開始値と前の要素に適用されて次の要素を取得する演算子を使用して、リストを遅延的に構築します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "anyLazyBuilt",
+              "lazybuilt",
+              "listLazybuilt",
+              "any_lazy_built",
+              "list_lazybuilt"
+            ],
+            "entries": {
+              "anyLazyBuilt": null,
+              "lazybuilt": null,
+              "listLazybuilt": null,
+              "any_lazy_built": null,
+              "list_lazybuilt": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "lazy list builder",
+              "遅延リストビルダー",
+              "list lazy list builder"
+            ],
+            "entries": {
+              "lazy list builder": null,
+              "遅延リストビルダー": {
+                "rawString": "遅延リストビルダー",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list lazy list builder": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "Generator", "List"],
+            "entries": {
+              "Start": null,
+              "Generator": {
+                "rawString": "発電機",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "長さ",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定したリストの長さ",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["listLength", "list_length"],
+            "entries": {
+              "listLength": null,
+              "list_length": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list length"],
+            "entries": {
+              "list length": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Length"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Length": {
+                "rawString": "長さ",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "notempty": {
+          "displayName": {
+            "rawString": "空でない",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "リストが空でない場合",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "listIsNotEmpty",
+              "listNotEmpty",
+              "notEmpty",
+              "list_is_not_empty",
+              "list_not_empty"
+            ],
+            "entries": {
+              "listIsNotEmpty": null,
+              "listNotEmpty": null,
+              "notEmpty": null,
+              "list_is_not_empty": null,
+              "list_not_empty": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["not empty", "空でない", "list not empty"],
+            "entries": {
+              "not empty": null,
+              "空でない": {
+                "rawString": "空でない",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list not empty": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Not Empty"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Not Empty": {
+                "rawString": "空でない",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "slice": {
+          "displayName": {
+            "rawString": "スライス",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定されたインデックス(含む)から指定されたインデックス(含まない)までの指定されたリストのサブセットを取得します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["listSlice", "slice", "list_slice"],
+            "entries": {
+              "listSlice": null,
+              "slice": null,
+              "list_slice": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["slice", "スライス", "list slice"],
+            "entries": {
+              "slice": null,
+              "スライス": {
+                "rawString": "スライス",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list slice": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Start", "End", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Start": null,
+              "End": null,
+              "Result": null
+            }
+          }
+        },
+        "tail": {
+          "displayName": {
+            "rawString": "テイル",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "リストから最初の要素を削除します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["listTail", "tail", "list_tail"],
+            "entries": {
+              "listTail": null,
+              "tail": null,
+              "list_tail": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["tail", "テイル", "list tail"],
+            "entries": {
+              "tail": null,
+              "テイル": {
+                "rawString": "テイル",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list tail": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Tail"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Tail": {
+                "rawString": "テイル",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "uniq": {
+          "displayName": {
+            "rawString": "ユニーク",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "リスト内のすべての要素を重複排除します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "listUniq",
+              "listUnique",
+              "uniq",
+              "list_uniq",
+              "list_unique"
+            ],
+            "entries": {
+              "listUniq": null,
+              "listUnique": null,
+              "uniq": null,
+              "list_uniq": null,
+              "list_unique": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["uniq", "ユニーク", "list uniq"],
+            "entries": {
+              "uniq": null,
+              "ユニーク": {
+                "rawString": "ユニーク",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list uniq": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Result": null
+            }
+          }
+        },
+        "uniq_p": {
+          "displayName": {
+            "rawString": "一意の述語",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された比較述語に基づいて、リスト内のすべての要素を重複排除します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "listUniqP",
+              "listUniqPredicate",
+              "listUniquePredicate",
+              "uniqP",
+              "list_uniq_p",
+              "list_uniq_predicate",
+              "list_unique_predicate",
+              "listUniq_p",
+              "uniq_p"
+            ],
+            "entries": {
+              "listUniqP": null,
+              "listUniqPredicate": null,
+              "listUniquePredicate": null,
+              "uniqP": null,
+              "list_uniq_p": null,
+              "list_uniq_predicate": null,
+              "list_unique_predicate": null,
+              "listUniq_p": null,
+              "uniq_p": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "unique predicate",
+              "一意の述語",
+              "list unique predicate"
+            ],
+            "entries": {
+              "unique predicate": null,
+              "一意の述語": {
+                "rawString": "一意の述語",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "list unique predicate": null
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "リスト",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Predicate": null,
+              "Result": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

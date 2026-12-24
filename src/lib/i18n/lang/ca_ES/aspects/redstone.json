@@ -1,0 +1,328 @@
+{
+  "aspect": {
+    "redstone": {
+      "BOOLEAN_CLOCK": {
+        "displayName": {
+          "rawString": "{rellotgeDeRedstone}",
+          "tokens": {
+            "rellotgeDeRedstone": "rellotgeDeRedstone"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Rellotge de Redstone",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Emet polsos amb una durada i un interval configurables.",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["redstoneClock", "redstone_clock", "clock"],
+          "entries": {
+            "redstoneClock": {
+              "rawString": "{rellotgeDeRedstone}",
+              "tokens": {
+                "rellotgeDeRedstone": "rellotgeDeRedstone"
+              },
+              "method": "machine"
+            },
+            "redstone_clock": {
+              "rawString": "{redstone_clock}",
+              "tokens": {
+                "redstone_clock": "redstone_clock"
+              },
+              "method": "machine"
+            },
+            "clock": {
+              "rawString": "rellotge",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {
+          "interval": {
+            "displayName": {
+              "rawString": "Interval del pols",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "length": {
+            "displayName": {
+              "rawString": "Durada del pols",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "offset": {
+            "displayName": {
+              "rawString": "Desplaçament temporal del pols",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "BOOLEAN_HIGH": {
+        "displayName": {
+          "rawString": "{redstoneAlt}",
+          "tokens": {
+            "redstoneAlt": "redstoneAlt"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Redstone alt",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si el nivell de redstone està al màxim",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["redstoneHigh", "redstone_high", "high", "isRedstoneHigh"],
+          "entries": {
+            "redstoneHigh": {
+              "rawString": "{redstoneAlt}",
+              "tokens": {
+                "redstoneAlt": "redstoneAlt"
+              },
+              "method": "machine"
+            },
+            "redstone_high": {
+              "rawString": "{redstone_high}",
+              "tokens": {
+                "redstone_high": "redstone_high"
+              },
+              "method": "machine"
+            },
+            "high": {
+              "rawString": "alt",
+              "tokens": {},
+              "method": "machine"
+            },
+            "isRedstoneHigh": {
+              "rawString": "{esRedstoneAlt}",
+              "tokens": {
+                "esRedstoneAlt": "esRedstoneAlt"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_LOW": {
+        "displayName": {
+          "rawString": "{redstoneBaix}",
+          "tokens": {
+            "redstoneBaix": "redstoneBaix"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Redstone baix",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si no hi ha cap nivell de redstone",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["redstoneLow", "redstone_low", "low", "isRedstoneLow"],
+          "entries": {
+            "redstoneLow": {
+              "rawString": "{redstoneBaix}",
+              "tokens": {
+                "redstoneBaix": "redstoneBaix"
+              },
+              "method": "machine"
+            },
+            "redstone_low": {
+              "rawString": "{redstone_low}",
+              "tokens": {
+                "redstone_low": "redstone_low"
+              },
+              "method": "machine"
+            },
+            "low": {
+              "rawString": "baix",
+              "tokens": {},
+              "method": "machine"
+            },
+            "isRedstoneLow": {
+              "rawString": "{esRedstoneBaix}",
+              "tokens": {
+                "esRedstoneBaix": "esRedstoneBaix"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "BOOLEAN_NONLOW": {
+        "displayName": {
+          "rawString": "redstone",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Redstone",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Si hi ha un nivell de redstone",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "redstone",
+            "redstoneNonLow",
+            "redstone_signal",
+            "hasRedstone"
+          ],
+          "entries": {
+            "redstone": {
+              "rawString": "redstone",
+              "tokens": {},
+              "method": "machine"
+            },
+            "redstoneNonLow": {
+              "rawString": "{redstoneNoBaix}",
+              "tokens": {
+                "redstoneNoBaix": "redstoneNoBaix"
+              },
+              "method": "machine"
+            },
+            "redstone_signal": {
+              "rawString": "{senyal_de_redstone}",
+              "tokens": {
+                "senyal_de_redstone": "senyal_de_redstone"
+              },
+              "method": "machine"
+            },
+            "hasRedstone": {
+              "rawString": "{teRedstone}",
+              "tokens": {
+                "teRedstone": "teRedstone"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_COMPARATOR": {
+        "displayName": {
+          "rawString": "comparador",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Comparador",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Obté el valor del comparador",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": ["comparator", "redstoneComparator", "redstone_comparator"],
+          "entries": {
+            "comparator": {
+              "rawString": "comparador",
+              "tokens": {},
+              "method": "machine"
+            },
+            "redstoneComparator": {
+              "rawString": "{comparadorDeRedstone}",
+              "tokens": {
+                "comparadorDeRedstone": "comparadorDeRedstone"
+              },
+              "method": "machine"
+            },
+            "redstone_comparator": {
+              "rawString": "{redstone_comparator}",
+              "tokens": {
+                "redstone_comparator": "redstone_comparator"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      },
+      "INTEGER_VALUE": {
+        "displayName": {
+          "rawString": "{valorRedstone}",
+          "tokens": {
+            "valorRedstone": "valorRedstone"
+          },
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Redstone",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Obté el nivell exacte de redstone",
+          "tokens": {},
+          "method": "machine"
+        },
+        "nicknames": {
+          "order": [
+            "redstoneValue",
+            "redstoneLevel",
+            "redstone_level",
+            "signalStrength"
+          ],
+          "entries": {
+            "redstoneValue": {
+              "rawString": "{valorRedstone}",
+              "tokens": {
+                "valorRedstone": "valorRedstone"
+              },
+              "method": "machine"
+            },
+            "redstoneLevel": {
+              "rawString": "{nivellRedstone}",
+              "tokens": {
+                "nivellRedstone": "nivellRedstone"
+              },
+              "method": "machine"
+            },
+            "redstone_level": {
+              "rawString": "{redstone_level}",
+              "tokens": {
+                "redstone_level": "redstone_level"
+              },
+              "method": "machine"
+            },
+            "signalStrength": {
+              "rawString": "{intensitatSenyal}",
+              "tokens": {
+                "intensitatSenyal": "intensitatSenyal"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "settings": {}
+      }
+    }
+  }
+}

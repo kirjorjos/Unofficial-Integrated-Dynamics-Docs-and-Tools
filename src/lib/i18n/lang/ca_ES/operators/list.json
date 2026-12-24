@@ -1,0 +1,1815 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "list": {
+          "name": {
+            "rawString": "Llista",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Llista {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "list": {
+        "append": {
+          "displayName": {
+            "rawString": "Afegeix",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Afegeix l'element indicat a la llista donada.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["append", "listAppend", "list_append"],
+            "entries": {
+              "append": {
+                "rawString": "afegeix",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listAppend": {
+                "rawString": "{listAppend}",
+                "tokens": {
+                  "listAppend": "listAppend"
+                },
+                "method": "machine"
+              },
+              "list_append": {
+                "rawString": "{list_append}",
+                "tokens": {
+                  "list_append": "list_append"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["append", "list append"],
+            "entries": {
+              "append": {
+                "rawString": "afegeix",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list append": {
+                "rawString": "list append",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "concat": {
+          "displayName": {
+            "rawString": "Concatena",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Concatena les dues llistes l'una amb l'altra.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listConcat",
+              "list_concat",
+              "listConcatenate",
+              "list_concatenate"
+            ],
+            "entries": {
+              "listConcat": {
+                "rawString": "{listConcat}",
+                "tokens": {
+                  "listConcat": "listConcat"
+                },
+                "method": "machine"
+              },
+              "list_concat": {
+                "rawString": "{list_concat}",
+                "tokens": {
+                  "list_concat": "list_concat"
+                },
+                "method": "machine"
+              },
+              "listConcatenate": {
+                "rawString": "{listConcatenate}",
+                "tokens": {
+                  "listConcatenate": "listConcatenate"
+                },
+                "method": "machine"
+              },
+              "list_concatenate": {
+                "rawString": "{list_concatenate}",
+                "tokens": {
+                  "list_concatenate": "list_concatenate"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list concat"],
+            "entries": {
+              "list concat": {
+                "rawString": "list concat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Result"],
+            "entries": {
+              "List1": {
+                "rawString": "Llista1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "Llista2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "Conté",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Si la llista conté l'element donat.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["lcontains", "listContains", "list_contains"],
+            "entries": {
+              "lcontains": {
+                "rawString": "lcontains",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listContains": {
+                "rawString": "{listContains}",
+                "tokens": {
+                  "listContains": "listContains"
+                },
+                "method": "machine"
+              },
+              "list_contains": {
+                "rawString": "{list_contains}",
+                "tokens": {
+                  "list_contains": "list_contains"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains", "list contains"],
+            "entries": {
+              "contains": {
+                "rawString": "conté",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list contains": {
+                "rawString": "list contains",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Contains": {
+                "rawString": "Conté",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "contains_p": {
+          "displayName": {
+            "rawString": "Predicat de contingut",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Si almenys un dels elements de la llista retorna cert per al predicat donat.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "containsP",
+              "containsPredicate",
+              "listContainsP",
+              "listContainsPredicate",
+              "contains_p",
+              "contains_predicate",
+              "list_contains_p",
+              "list_contains_predicate",
+              "listContains_p"
+            ],
+            "entries": {
+              "containsP": {
+                "rawString": "{containsP}",
+                "tokens": {
+                  "containsP": "containsP"
+                },
+                "method": "machine"
+              },
+              "containsPredicate": {
+                "rawString": "{containsPredicate}",
+                "tokens": {
+                  "containsPredicate": "containsPredicate"
+                },
+                "method": "machine"
+              },
+              "listContainsP": {
+                "rawString": "{listContainsP}",
+                "tokens": {
+                  "listContainsP": "listContainsP"
+                },
+                "method": "machine"
+              },
+              "listContainsPredicate": {
+                "rawString": "{listContainsPredicate}",
+                "tokens": {
+                  "listContainsPredicate": "listContainsPredicate"
+                },
+                "method": "machine"
+              },
+              "contains_p": {
+                "rawString": "{contains_p}",
+                "tokens": {
+                  "contains_p": "contains_p"
+                },
+                "method": "machine"
+              },
+              "contains_predicate": {
+                "rawString": "conté_predicat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_contains_p": {
+                "rawString": "{llista_cont}é_p",
+                "tokens": {
+                  "llista_cont": "llista_cont"
+                },
+                "method": "machine"
+              },
+              "list_contains_predicate": {
+                "rawString": "{llista_cont}é_predicat",
+                "tokens": {
+                  "llista_cont": "llista_cont"
+                },
+                "method": "machine"
+              },
+              "listContains_p": {
+                "rawString": "{llistaCont}é_p",
+                "tokens": {
+                  "llistaCont": "llistaCont"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["contains predicate", "list contains predicate"],
+            "entries": {
+              "contains predicate": {
+                "rawString": "conté predicat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list contains predicate": {
+                "rawString": "llista conté predicat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Contains"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Predicate": {
+                "rawString": "Predicat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Contains": {
+                "rawString": "Conté",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "count": {
+          "displayName": {
+            "rawString": "Recompte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "El nombre de vegades que l'element donat es troba a la llista.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["count", "listCount", "list_count"],
+            "entries": {
+              "count": {
+                "rawString": "recompte",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listCount": {
+                "rawString": "{llistaRecompte}",
+                "tokens": {
+                  "llistaRecompte": "llistaRecompte"
+                },
+                "method": "machine"
+              },
+              "list_count": {
+                "rawString": "{llista_recompte}",
+                "tokens": {
+                  "llista_recompte": "llista_recompte"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["count", "list count"],
+            "entries": {
+              "count": {
+                "rawString": "recompte",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list count": {
+                "rawString": "recompte de la llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Element", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Count": {
+                "rawString": "Recompte",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "count_p": {
+          "displayName": {
+            "rawString": "Recompte de predicat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "El nombre de vegades que el predicat donat retorna cert per als elements de la llista.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "countP",
+              "listCountP",
+              "listCountPredicate",
+              "count_p",
+              "list_count_p",
+              "list_count_predicate",
+              "listCount_p"
+            ],
+            "entries": {
+              "countP": {
+                "rawString": "{recompteP}",
+                "tokens": {
+                  "recompteP": "recompteP"
+                },
+                "method": "machine"
+              },
+              "listCountP": {
+                "rawString": "{llistaRecompteP}",
+                "tokens": {
+                  "llistaRecompteP": "llistaRecompteP"
+                },
+                "method": "machine"
+              },
+              "listCountPredicate": {
+                "rawString": "{llistaRecomptePredicat}",
+                "tokens": {
+                  "llistaRecomptePredicat": "llistaRecomptePredicat"
+                },
+                "method": "machine"
+              },
+              "count_p": {
+                "rawString": "{recompte_p}",
+                "tokens": {
+                  "recompte_p": "recompte_p"
+                },
+                "method": "machine"
+              },
+              "list_count_p": {
+                "rawString": "{llista_recompte_p}",
+                "tokens": {
+                  "llista_recompte_p": "llista_recompte_p"
+                },
+                "method": "machine"
+              },
+              "list_count_predicate": {
+                "rawString": "{llista_recompte_predicat}",
+                "tokens": {
+                  "llista_recompte_predicat": "llista_recompte_predicat"
+                },
+                "method": "machine"
+              },
+              "listCount_p": {
+                "rawString": "{llistaRecompte_p}",
+                "tokens": {
+                  "llistaRecompte_p": "llistaRecompte_p"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "count predicate",
+              "list count predicate",
+              "predicat de recompte de llista"
+            ],
+            "entries": {
+              "count predicate": {
+                "rawString": "recompte predicat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list count predicate": {
+                "rawString": "recompte de predicat de la llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "predicat de recompte de llista": {
+                "rawString": "predicat de recompte de llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Count"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Predicate": {
+                "rawString": "Predicat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Count": {
+                "rawString": "Recompte",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "empty": {
+          "displayName": {
+            "rawString": "Buit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Si la llista és buida",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "empty",
+              "listEmpty",
+              "listIsEmpty",
+              "isEmpty",
+              "list_empty",
+              "list_is_empty",
+              "is_empty"
+            ],
+            "entries": {
+              "empty": {
+                "rawString": "buit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listEmpty": {
+                "rawString": "{listEmpty}",
+                "tokens": {
+                  "listEmpty": "listEmpty"
+                },
+                "method": "machine"
+              },
+              "listIsEmpty": {
+                "rawString": "{listIsEmpty}",
+                "tokens": {
+                  "listIsEmpty": "listIsEmpty"
+                },
+                "method": "machine"
+              },
+              "isEmpty": {
+                "rawString": "{isEmpty}",
+                "tokens": {
+                  "isEmpty": "isEmpty"
+                },
+                "method": "machine"
+              },
+              "list_empty": {
+                "rawString": "{list_empty}",
+                "tokens": {
+                  "list_empty": "list_empty"
+                },
+                "method": "machine"
+              },
+              "list_is_empty": {
+                "rawString": "{list_is_empty}",
+                "tokens": {
+                  "list_is_empty": "list_is_empty"
+                },
+                "method": "machine"
+              },
+              "is_empty": {
+                "rawString": "{is_empty}",
+                "tokens": {
+                  "is_empty": "is_empty"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["empty", "list empty"],
+            "entries": {
+              "empty": {
+                "rawString": "buit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list empty": {
+                "rawString": "llista buida",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Empty"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Empty": {
+                "rawString": "Buit",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "equals_multiset": {
+          "displayName": {
+            "rawString": "Llista iguals (multiconjunt)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsMultiset",
+              "listEqualsMultiset",
+              "equals_multiset",
+              "list_equals_multiset",
+              "listEquals_multiset",
+              "=multiset="
+            ],
+            "entries": {
+              "equalsMultiset": {
+                "rawString": "{equalsMultiset}",
+                "tokens": {
+                  "equalsMultiset": "equalsMultiset"
+                },
+                "method": "machine"
+              },
+              "listEqualsMultiset": {
+                "rawString": "{listEqualsMultiset}",
+                "tokens": {
+                  "listEqualsMultiset": "listEqualsMultiset"
+                },
+                "method": "machine"
+              },
+              "equals_multiset": {
+                "rawString": "{equals_multiset}",
+                "tokens": {
+                  "equals_multiset": "equals_multiset"
+                },
+                "method": "machine"
+              },
+              "list_equals_multiset": {
+                "rawString": "{list_equals_multiset}",
+                "tokens": {
+                  "list_equals_multiset": "list_equals_multiset"
+                },
+                "method": "machine"
+              },
+              "listEquals_multiset": {
+                "rawString": "{listEquals_multiset}",
+                "tokens": {
+                  "listEquals_multiset": "listEquals_multiset"
+                },
+                "method": "machine"
+              },
+              "=multiset=": {
+                "rawString": "=multiset=",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (multiset)", "list list equals (multiset)"],
+            "entries": {
+              "list equals (multiset)": {
+                "rawString": "llista iguals (multiconjunt)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list list equals (multiset)": {
+                "rawString": "llista llista iguals (multiconjunt)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": {
+                "rawString": "Llista1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "Llista2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equal": {
+                "rawString": "Igual",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "equals_set": {
+          "displayName": {
+            "rawString": "Llista Iguals (Conjunt)",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "equalsSet",
+              "listEqualsSet",
+              "equals_set",
+              "list_equals_set",
+              "listEquals_set",
+              "=set="
+            ],
+            "entries": {
+              "equalsSet": {
+                "rawString": "{igualsConjunt}",
+                "tokens": {
+                  "igualsConjunt": "igualsConjunt"
+                },
+                "method": "machine"
+              },
+              "listEqualsSet": {
+                "rawString": "{llistaIgualsConjunt}",
+                "tokens": {
+                  "llistaIgualsConjunt": "llistaIgualsConjunt"
+                },
+                "method": "machine"
+              },
+              "equals_set": {
+                "rawString": "{iguals_conjunt}",
+                "tokens": {
+                  "iguals_conjunt": "iguals_conjunt"
+                },
+                "method": "machine"
+              },
+              "list_equals_set": {
+                "rawString": "{llista_iguals_conjunt}",
+                "tokens": {
+                  "llista_iguals_conjunt": "llista_iguals_conjunt"
+                },
+                "method": "machine"
+              },
+              "listEquals_set": {
+                "rawString": "{llistaIguals_conjunt}",
+                "tokens": {
+                  "llistaIguals_conjunt": "llistaIguals_conjunt"
+                },
+                "method": "machine"
+              },
+              "=set=": {
+                "rawString": "=conjunt=",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list equals (set)", "list list equals (set)"],
+            "entries": {
+              "list equals (set)": {
+                "rawString": "llista iguals (conjunt)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list list equals (set)": {
+                "rawString": "llista llista iguals (conjunt)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Equal"],
+            "entries": {
+              "List1": {
+                "rawString": "Llista1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "Llista2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equal": {
+                "rawString": "Igual",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "get": {
+          "displayName": {
+            "rawString": "Obtenir",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Obté l'element de la llista a la posició donada, llança un error si l'índex està fora dels límits.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "get",
+              "listElement",
+              "listGet",
+              "list_element",
+              "list_get"
+            ],
+            "entries": {
+              "get": {
+                "rawString": "obtenir",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listElement": {
+                "rawString": "{elementLlista}",
+                "tokens": {
+                  "elementLlista": "elementLlista"
+                },
+                "method": "machine"
+              },
+              "listGet": {
+                "rawString": "{llistaObtenir}",
+                "tokens": {
+                  "llistaObtenir": "llistaObtenir"
+                },
+                "method": "machine"
+              },
+              "list_element": {
+                "rawString": "{element_llista}",
+                "tokens": {
+                  "element_llista": "element_llista"
+                },
+                "method": "machine"
+              },
+              "list_get": {
+                "rawString": "{llista_obtenir}",
+                "tokens": {
+                  "llista_obtenir": "llista_obtenir"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get", "list get"],
+            "entries": {
+              "get": {
+                "rawString": "obtenir",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list get": {
+                "rawString": "obtenir llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Element"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Index": {
+                "rawString": "Índex",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Element": {
+                "rawString": "Element",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "get_or_default": {
+          "displayName": {
+            "rawString": "Obtenir O Predeterminat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Obté de manera segura l'element de la llista a la posició indicada; si aquest element no està disponible, retorna el valor predeterminat indicat.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "getOrDefault",
+              "listElementDefault",
+              "listGetOrDefault",
+              "get_or_default",
+              "list_element_default",
+              "list_get_or_default",
+              "listGet_or_default"
+            ],
+            "entries": {
+              "getOrDefault": {
+                "rawString": "{obtenirOPredeterminat}",
+                "tokens": {
+                  "obtenirOPredeterminat": "obtenirOPredeterminat"
+                },
+                "method": "machine"
+              },
+              "listElementDefault": {
+                "rawString": "{elementLlistaPredeterminat}",
+                "tokens": {
+                  "elementLlistaPredeterminat": "elementLlistaPredeterminat"
+                },
+                "method": "machine"
+              },
+              "listGetOrDefault": {
+                "rawString": "{obtenirOPredeterminatLlista}",
+                "tokens": {
+                  "obtenirOPredeterminatLlista": "obtenirOPredeterminatLlista"
+                },
+                "method": "machine"
+              },
+              "get_or_default": {
+                "rawString": "{obtenir_o_predeterminat}",
+                "tokens": {
+                  "obtenir_o_predeterminat": "obtenir_o_predeterminat"
+                },
+                "method": "machine"
+              },
+              "list_element_default": {
+                "rawString": "{element_llista_predeterminat}",
+                "tokens": {
+                  "element_llista_predeterminat": "element_llista_predeterminat"
+                },
+                "method": "machine"
+              },
+              "list_get_or_default": {
+                "rawString": "{obtenir_o_predeterminat_llista}",
+                "tokens": {
+                  "obtenir_o_predeterminat_llista": "obtenir_o_predeterminat_llista"
+                },
+                "method": "machine"
+              },
+              "listGet_or_default": {
+                "rawString": "{obtenirO_predeterminat_llista}",
+                "tokens": {
+                  "obtenirO_predeterminat_llista": "obtenirO_predeterminat_llista"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["get or default", "list get or default"],
+            "entries": {
+              "get or default": {
+                "rawString": "obtenir o predeterminat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list get or default": {
+                "rawString": "obtenir o predeterminat de la llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Index", "Default", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Index": {
+                "rawString": "Índex",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Default": {
+                "rawString": "Predeterminat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "head": {
+          "displayName": {
+            "rawString": "Cap",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Obté el primer element de la llista indicada.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["head", "listHead", "list_head"],
+            "entries": {
+              "head": {
+                "rawString": "cap",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listHead": {
+                "rawString": "{capLlista}",
+                "tokens": {
+                  "capLlista": "capLlista"
+                },
+                "method": "machine"
+              },
+              "list_head": {
+                "rawString": "{cap_llista}",
+                "tokens": {
+                  "cap_llista": "cap_llista"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["head", "list head"],
+            "entries": {
+              "head": {
+                "rawString": "cap",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list head": {
+                "rawString": "cap de llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Head"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Head": {
+                "rawString": "Cap",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "intersection": {
+          "displayName": {
+            "rawString": "Intersecció",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "intersection",
+              "listIntersection",
+              "list_intersection",
+              "∩"
+            ],
+            "entries": {
+              "intersection": {
+                "rawString": "intersecció",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listIntersection": {
+                "rawString": "{listIntersection}",
+                "tokens": {
+                  "listIntersection": "listIntersection"
+                },
+                "method": "machine"
+              },
+              "list_intersection": {
+                "rawString": "{list_intersection}",
+                "tokens": {
+                  "list_intersection": "list_intersection"
+                },
+                "method": "machine"
+              },
+              "∩": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["intersection", "list intersection"],
+            "entries": {
+              "intersection": {
+                "rawString": "intersecció",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list intersection": {
+                "rawString": "intersecció de llistes",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List1", "List2", "Intersection"],
+            "entries": {
+              "List1": {
+                "rawString": "Llista1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "Llista2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Intersection": {
+                "rawString": "Intersecció",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lazybuilt": {
+          "displayName": {
+            "rawString": "Constructor de llistes per bere",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Construeix una llista per bere utilitzant un valor inicial i un operador que s'aplica a l'element anterior per obtenir el següent.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "anyLazyBuilt",
+              "lazybuilt",
+              "listLazybuilt",
+              "any_lazy_built",
+              "list_lazybuilt"
+            ],
+            "entries": {
+              "anyLazyBuilt": {
+                "rawString": "{anyLazyBuilt}",
+                "tokens": {
+                  "anyLazyBuilt": "anyLazyBuilt"
+                },
+                "method": "machine"
+              },
+              "lazybuilt": {
+                "rawString": "lazybuilt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listLazybuilt": {
+                "rawString": "{listLazybuilt}",
+                "tokens": {
+                  "listLazybuilt": "listLazybuilt"
+                },
+                "method": "machine"
+              },
+              "any_lazy_built": {
+                "rawString": "{any_lazy_built}",
+                "tokens": {
+                  "any_lazy_built": "any_lazy_built"
+                },
+                "method": "machine"
+              },
+              "list_lazybuilt": {
+                "rawString": "{list_lazybuilt}",
+                "tokens": {
+                  "list_lazybuilt": "list_lazybuilt"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "lazy list builder",
+              "list lazy list builder",
+              "constructor de llista lazy list"
+            ],
+            "entries": {
+              "lazy list builder": {
+                "rawString": "constructor de llistes per bere",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list lazy list builder": {
+                "rawString": "constructor de llistes per bere",
+                "tokens": {},
+                "method": "machine"
+              },
+              "constructor de llista lazy list": {
+                "rawString": "constructor de llista lazy list",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "Generator", "List"],
+            "entries": {
+              "Start": {
+                "rawString": "Inici",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Generator": {
+                "rawString": "Generador",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "Longitud",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "La longitud de la llista donada",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["listLength", "list_length"],
+            "entries": {
+              "listLength": {
+                "rawString": "{listLength}",
+                "tokens": {
+                  "listLength": "listLength"
+                },
+                "method": "machine"
+              },
+              "list_length": {
+                "rawString": "{list_length}",
+                "tokens": {
+                  "list_length": "list_length"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["list length"],
+            "entries": {
+              "list length": {
+                "rawString": "longitud de la llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Length"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Length": {
+                "rawString": "Longitud",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "notempty": {
+          "displayName": {
+            "rawString": "No buida",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Si la llista no està buida",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listIsNotEmpty",
+              "listNotEmpty",
+              "notEmpty",
+              "list_is_not_empty",
+              "list_not_empty"
+            ],
+            "entries": {
+              "listIsNotEmpty": {
+                "rawString": "{listIsNotEmpty}",
+                "tokens": {
+                  "listIsNotEmpty": "listIsNotEmpty"
+                },
+                "method": "machine"
+              },
+              "listNotEmpty": {
+                "rawString": "{listNotEmpty}",
+                "tokens": {
+                  "listNotEmpty": "listNotEmpty"
+                },
+                "method": "machine"
+              },
+              "notEmpty": {
+                "rawString": "{notEmpty}",
+                "tokens": {
+                  "notEmpty": "notEmpty"
+                },
+                "method": "machine"
+              },
+              "list_is_not_empty": {
+                "rawString": "{list_is_not_empty}",
+                "tokens": {
+                  "list_is_not_empty": "list_is_not_empty"
+                },
+                "method": "machine"
+              },
+              "list_not_empty": {
+                "rawString": "{list_not_empty}",
+                "tokens": {
+                  "list_not_empty": "list_not_empty"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["not empty", "list not empty"],
+            "entries": {
+              "not empty": {
+                "rawString": "no buida",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list not empty": {
+                "rawString": "llista no buida",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Not Empty"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Not Empty": {
+                "rawString": "No buida",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "slice": {
+          "displayName": {
+            "rawString": "Tall",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Pren un subconjunt de la llista donada des de l'índex donat (inclòs) fins a l'índex donat (exclòs).",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["listSlice", "slice", "list_slice"],
+            "entries": {
+              "listSlice": {
+                "rawString": "{listSlice}",
+                "tokens": {
+                  "listSlice": "listSlice"
+                },
+                "method": "machine"
+              },
+              "slice": {
+                "rawString": "slice",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_slice": {
+                "rawString": "{list_slice}",
+                "tokens": {
+                  "list_slice": "list_slice"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["slice", "tall", "list slice"],
+            "entries": {
+              "slice": {
+                "rawString": "slice",
+                "tokens": {},
+                "method": "machine"
+              },
+              "tall": {
+                "rawString": "tall",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list slice": {
+                "rawString": "tall de llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Start", "End", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Start": {
+                "rawString": "Inici",
+                "tokens": {},
+                "method": "machine"
+              },
+              "End": {
+                "rawString": "Final",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "tail": {
+          "displayName": {
+            "rawString": "Cua",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Elimina el primer element de la llista.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": ["listTail", "tail", "list_tail"],
+            "entries": {
+              "listTail": {
+                "rawString": "{listTail}",
+                "tokens": {
+                  "listTail": "listTail"
+                },
+                "method": "machine"
+              },
+              "tail": {
+                "rawString": "tail",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_tail": {
+                "rawString": "{list_tail}",
+                "tokens": {
+                  "list_tail": "list_tail"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["tail", "cua", "list tail"],
+            "entries": {
+              "tail": {
+                "rawString": "tail",
+                "tokens": {},
+                "method": "machine"
+              },
+              "cua": {
+                "rawString": "cua",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list tail": {
+                "rawString": "cua de la llista",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Tail"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Tail": {
+                "rawString": "Cua",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "uniq": {
+          "displayName": {
+            "rawString": "Únic",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Elimina els duplicats de tots els elements de la llista.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listUniq",
+              "listUnique",
+              "uniq",
+              "list_uniq",
+              "list_unique"
+            ],
+            "entries": {
+              "listUniq": {
+                "rawString": "{listUniq}",
+                "tokens": {
+                  "listUniq": "listUniq"
+                },
+                "method": "machine"
+              },
+              "listUnique": {
+                "rawString": "{listUnique}",
+                "tokens": {
+                  "listUnique": "listUnique"
+                },
+                "method": "machine"
+              },
+              "uniq": {
+                "rawString": "uniq",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_uniq": {
+                "rawString": "{list_uniq}",
+                "tokens": {
+                  "list_uniq": "list_uniq"
+                },
+                "method": "machine"
+              },
+              "list_unique": {
+                "rawString": "{list_unique}",
+                "tokens": {
+                  "list_unique": "list_unique"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["uniq", "únic", "list uniq"],
+            "entries": {
+              "uniq": {
+                "rawString": "uniq",
+                "tokens": {},
+                "method": "machine"
+              },
+              "únic": {
+                "rawString": "únic",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list uniq": {
+                "rawString": "list uniq",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "uniq_p": {
+          "displayName": {
+            "rawString": "Predicat únic",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Elimina els duplicats de tots els elements de la llista basant-se en el predicat de comparació donat.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "nicknames": {
+            "order": [
+              "listUniqP",
+              "listUniqPredicate",
+              "listUniquePredicate",
+              "uniqP",
+              "list_uniq_p",
+              "list_uniq_predicate",
+              "list_unique_predicate",
+              "listUniq_p",
+              "uniq_p"
+            ],
+            "entries": {
+              "listUniqP": {
+                "rawString": "{listUniqP}",
+                "tokens": {
+                  "listUniqP": "listUniqP"
+                },
+                "method": "machine"
+              },
+              "listUniqPredicate": {
+                "rawString": "{listUniqPredicate}",
+                "tokens": {
+                  "listUniqPredicate": "listUniqPredicate"
+                },
+                "method": "machine"
+              },
+              "listUniquePredicate": {
+                "rawString": "{listUniquePredicate}",
+                "tokens": {
+                  "listUniquePredicate": "listUniquePredicate"
+                },
+                "method": "machine"
+              },
+              "uniqP": {
+                "rawString": "{uniqP}",
+                "tokens": {
+                  "uniqP": "uniqP"
+                },
+                "method": "machine"
+              },
+              "list_uniq_p": {
+                "rawString": "{list_uniq_p}",
+                "tokens": {
+                  "list_uniq_p": "list_uniq_p"
+                },
+                "method": "machine"
+              },
+              "list_uniq_predicate": {
+                "rawString": "{list_uniq_predicate}",
+                "tokens": {
+                  "list_uniq_predicate": "list_uniq_predicate"
+                },
+                "method": "machine"
+              },
+              "list_unique_predicate": {
+                "rawString": "{list_unique_predicate}",
+                "tokens": {
+                  "list_unique_predicate": "list_unique_predicate"
+                },
+                "method": "machine"
+              },
+              "listUniq_p": {
+                "rawString": "{listUniq_p}",
+                "tokens": {
+                  "listUniq_p": "listUniq_p"
+                },
+                "method": "machine"
+              },
+              "uniq_p": {
+                "rawString": "{uniq_p}",
+                "tokens": {
+                  "uniq_p": "uniq_p"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "unique predicate",
+              "list unique predicate",
+              "predicat de llista única"
+            ],
+            "entries": {
+              "unique predicate": {
+                "rawString": "predicat únic",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list unique predicate": {
+                "rawString": "predicat únic de la llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "predicat de llista única": {
+                "rawString": "predicat de llista única",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["List", "Predicate", "Result"],
+            "entries": {
+              "List": {
+                "rawString": "Llista",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Predicate": {
+                "rawString": "Predicat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultat",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1135 @@
+{
+  "operator": {
+    "integrateddynamics": {
+      "categories": {
+        "string": {
+          "name": {
+            "rawString": "文字列",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "basename": {
+            "rawString": "文字列 {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "upstream"
+          }
+        }
+      },
+      "string": {
+        "blocktag": {
+          "displayName": {
+            "rawString": "ブロックタグ値",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "blocktag",
+              "blockTagStacks",
+              "BlockTagStacks",
+              "stringBlocksByTag",
+              "stringBlocktag",
+              "block_tag_stacks",
+              "string_blocks_by_tag",
+              "string_blocktag"
+            ],
+            "entries": {
+              "blocktag": null,
+              "blockTagStacks": null,
+              "BlockTagStacks": null,
+              "stringBlocksByTag": null,
+              "stringBlocktag": null,
+              "block_tag_stacks": null,
+              "string_blocks_by_tag": null,
+              "string_blocktag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string block tag values",
+              "block tag values",
+              "ブロックタグ値"
+            ],
+            "entries": {
+              "string block tag values": null,
+              "block tag values": null,
+              "ブロックタグ値": {
+                "rawString": "ブロックタグ値",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Blocks"],
+            "entries": {
+              "Tag": null,
+              "Blocks": {
+                "rawString": "ブロック",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "concat": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "指定した2つの文字列を1つに連結",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "stringConcat",
+              "stringConcatenate",
+              "string_concat",
+              "string_concatenate"
+            ],
+            "entries": {
+              "stringConcat": null,
+              "stringConcatenate": null,
+              "string_concat": null,
+              "string_concatenate": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string concat"],
+            "entries": {
+              "string concat": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Prefix", "Suffix", "Combined"],
+            "entries": {
+              "Prefix": null,
+              "Suffix": null,
+              "Combined": null
+            }
+          }
+        },
+        "contains": {
+          "displayName": {
+            "rawString": "文字列を含む",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定した部分文字列が指定した文字列の中に含まれている場合。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["scontains", "stringContains", "string_contains"],
+            "entries": {
+              "scontains": null,
+              "stringContains": null,
+              "string_contains": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string contains",
+              "文字列を含む",
+              "string string contains"
+            ],
+            "entries": {
+              "string contains": null,
+              "文字列を含む": {
+                "rawString": "文字列を含む",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string string contains": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Result"],
+            "entries": {
+              "Needle": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "contains_regex": {
+          "displayName": {
+            "rawString": "正規表現を含む",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された正規表現が、指定された文字列の任意の部分文字列と一致する場合。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "containsRegex",
+              "stringContainsRegex",
+              "stringContains_regex",
+              "contains_regex",
+              "string_contains_regex"
+            ],
+            "entries": {
+              "containsRegex": null,
+              "stringContainsRegex": null,
+              "stringContains_regex": null,
+              "contains_regex": null,
+              "string_contains_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "contains regex",
+              "正規表現を含む",
+              "string contains regex"
+            ],
+            "entries": {
+              "contains regex": null,
+              "正規表現を含む": {
+                "rawString": "正規表現を含む",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string contains regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "ends_with": {
+          "displayName": {
+            "rawString": "以下で終わる",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された文字列が指定された文字列の末尾と一致する場合。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "endsWith",
+              "stringEndsWith",
+              "ends_with",
+              "string_ends_with"
+            ],
+            "entries": {
+              "endsWith": null,
+              "stringEndsWith": null,
+              "ends_with": null,
+              "string_ends_with": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["ends with", "以下で終わる", "string ends with"],
+            "entries": {
+              "ends with": null,
+              "以下で終わる": {
+                "rawString": "以下で終わる",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string ends with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Ending", "Haystack", "Matches"],
+            "entries": {
+              "Ending": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "fluidtag": {
+          "displayName": {
+            "rawString": "流体タグ値",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "fluidStackTagStacks",
+              "FluidstackTagStacks",
+              "fluidTagStacks",
+              "stringFluidsByTag",
+              "fluid_stack_tag_stacks",
+              "fluid_tag_stacks",
+              "fluidstack_tag_stacks",
+              "string_fluids_by_tag",
+              "string_fluidtag"
+            ],
+            "entries": {
+              "fluidStackTagStacks": null,
+              "FluidstackTagStacks": null,
+              "fluidTagStacks": null,
+              "stringFluidsByTag": null,
+              "fluid_stack_tag_stacks": null,
+              "fluid_tag_stacks": null,
+              "fluidstack_tag_stacks": null,
+              "string_fluids_by_tag": null,
+              "string_fluidtag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "fluid tag values",
+              "流体タグ値",
+              "fluidstack tag values",
+              "string fluid tag values",
+              "string fluidstack tag values"
+            ],
+            "entries": {
+              "fluid tag values": null,
+              "流体タグ値": {
+                "rawString": "流体タグ値",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "fluidstack tag values": null,
+              "string fluid tag values": null,
+              "string fluidstack tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Fluids"],
+            "entries": {
+              "Tag": null,
+              "Fluids": {
+                "rawString": "流体",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "index_of": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "指定された文字列内の検索語に一致する部分文字列の最初の出現のインデックスを取得します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "indexOf",
+              "stringIndexOf",
+              "index_of",
+              "string_index_of"
+            ],
+            "entries": {
+              "indexOf": null,
+              "stringIndexOf": null,
+              "index_of": null,
+              "string_index_of": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["index of", "string index of"],
+            "entries": {
+              "index of": null,
+              "string index of": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Haystack", "Index"],
+            "entries": {
+              "Needle": null,
+              "Haystack": null,
+              "Index": null
+            }
+          }
+        },
+        "index_of_regex": {
+          "displayName": {
+            "rawString": "正規表現のインデックス",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された文字列内のパターンに一致する部分文字列の最初の出現のインデックスを取得します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "indexOfRegex",
+              "stringIndexOfRegex",
+              "index_of_regex",
+              "string_index_of_regex"
+            ],
+            "entries": {
+              "indexOfRegex": null,
+              "stringIndexOfRegex": null,
+              "index_of_regex": null,
+              "string_index_of_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "index of regex",
+              "正規表現のインデックス",
+              "string index of regex"
+            ],
+            "entries": {
+              "index of regex": null,
+              "正規表現のインデックス": {
+                "rawString": "正規表現のインデックス",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string index of regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Index"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Index": null
+            }
+          }
+        },
+        "length": {
+          "displayName": {
+            "rawString": "長さ",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定した文字列の長さ",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["stringLength", "string_length", "strlen"],
+            "entries": {
+              "stringLength": null,
+              "string_length": null,
+              "strlen": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["string length"],
+            "entries": {
+              "string length": null
+            }
+          },
+          "signatureNames": {
+            "order": ["String", "Length"],
+            "entries": {
+              "String": {
+                "rawString": "文字列",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Length": {
+                "rawString": "長さ",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "matches_regex": {
+          "displayName": {
+            "rawString": "正規表現に一致",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された正規表現が指定された文字列と一致する場合。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "matchesRegex",
+              "stringMatchesRegex",
+              "stringMatches_regex",
+              "matches_regex",
+              "string_matches_regex"
+            ],
+            "entries": {
+              "matchesRegex": null,
+              "stringMatchesRegex": null,
+              "stringMatches_regex": null,
+              "matches_regex": null,
+              "string_matches_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "matches regex",
+              "正規表現に一致",
+              "string matches regex"
+            ],
+            "entries": {
+              "matches regex": null,
+              "正規表現に一致": {
+                "rawString": "正規表現に一致",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string matches regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Matches"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "name": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "名前付きオブジェクトの文字列または名前を取得するか、文字列に変換",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "name",
+              "namedName",
+              "stringName",
+              "toString",
+              "named_name",
+              "string_name",
+              "to_string"
+            ],
+            "entries": {
+              "name": null,
+              "namedName": null,
+              "stringName": null,
+              "toString": null,
+              "named_name": null,
+              "string_name": null,
+              "to_string": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["to string", "string to string"],
+            "entries": {
+              "to string": null,
+              "string to string": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Name"],
+            "entries": {
+              "Named": {
+                "rawString": "名前付き",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Name": null
+            }
+          }
+        },
+        "regex_group": {
+          "displayName": {
+            "rawString": "正規表現グループ",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された正規表現を検索し、指定された文字列内の指定されたインデックスのグループに一致するものを返します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexGroup",
+              "stringRegexGroup",
+              "regex_group",
+              "string_regex_group"
+            ],
+            "entries": {
+              "regexGroup": null,
+              "stringRegexGroup": null,
+              "regex_group": null,
+              "string_regex_group": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex group", "正規表現グループ", "string regex group"],
+            "entries": {
+              "regex group": null,
+              "正規表現グループ": {
+                "rawString": "正規表現グループ",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex group": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captured"],
+            "entries": {
+              "Pattern": null,
+              "Index": null,
+              "Haystack": null,
+              "Captured": null
+            }
+          }
+        },
+        "regex_groups": {
+          "displayName": {
+            "rawString": "正規表現グループ",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された正規表現を検索し、指定された文字列内で一致するすべてのグループのリストを返します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexGroups",
+              "stringRegexGroups",
+              "regex_groups",
+              "string_regex_groups"
+            ],
+            "entries": {
+              "regexGroups": null,
+              "stringRegexGroups": null,
+              "regex_groups": null,
+              "string_regex_groups": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "regex groups",
+              "正規表現グループ",
+              "string regex groups"
+            ],
+            "entries": {
+              "regex groups": null,
+              "正規表現グループ": {
+                "rawString": "正規表現グループ",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex groups": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Captures": null
+            }
+          }
+        },
+        "regex_scan": {
+          "displayName": {
+            "rawString": "正規表現スキャン",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された正規表現に一致するすべての部分を検索し、指定された文字列内の指定されたインデックスにあるグループを返します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "regexScan",
+              "stringRegexScan",
+              "regex_scan",
+              "string_regex_scan"
+            ],
+            "entries": {
+              "regexScan": null,
+              "stringRegexScan": null,
+              "regex_scan": null,
+              "string_regex_scan": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["regex scan", "正規表現スキャン", "string regex scan"],
+            "entries": {
+              "regex scan": null,
+              "正規表現スキャン": {
+                "rawString": "正規表現スキャン",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string regex scan": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Index", "Haystack", "Captures"],
+            "entries": {
+              "Pattern": null,
+              "Index": null,
+              "Haystack": null,
+              "Captures": null
+            }
+          }
+        },
+        "replace": {
+          "displayName": {
+            "rawString": "置換",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された文字列内で、検索用語のすべてのインスタンスを検索し、指定された文字列に置き換えます。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": ["replace", "stringReplace", "string_replace"],
+            "entries": {
+              "replace": null,
+              "stringReplace": null,
+              "string_replace": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["replace", "置換", "string replace"],
+            "entries": {
+              "replace": null,
+              "置換": {
+                "rawString": "置換",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string replace": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Needle", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Needle": null,
+              "Replacement": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "replace_regex": {
+          "displayName": {
+            "rawString": "正規表現の置換",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "検索パターンに一致するすべての部分を検索し、指定された文字列で置き換えます。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "replaceRegex",
+              "stringReplaceRegex",
+              "replace_regex",
+              "string_replace_regex"
+            ],
+            "entries": {
+              "replaceRegex": null,
+              "stringReplaceRegex": null,
+              "replace_regex": null,
+              "string_replace_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "replace regex",
+              "正規表現の置換",
+              "string replace regex"
+            ],
+            "entries": {
+              "replace regex": null,
+              "正規表現の置換": {
+                "rawString": "正規表現の置換",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string replace regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Replacement", "Haystack", "Result"],
+            "entries": {
+              "Pattern": null,
+              "Replacement": null,
+              "Haystack": null,
+              "Result": null
+            }
+          }
+        },
+        "split_on": {
+          "displayName": null,
+          "tooltipInfo": {
+            "rawString": "指定された文字列を指定された (リテラル) 区切り文字で分割した部分を含むリストを取得します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "splitOn",
+              "stringSplitOn",
+              "split_on",
+              "string_split_on"
+            ],
+            "entries": {
+              "splitOn": null,
+              "stringSplitOn": null,
+              "split_on": null,
+              "string_split_on": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["split on", "string split on"],
+            "entries": {
+              "split on": null,
+              "string split on": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Delimiter", "Haystack", "Elements"],
+            "entries": {
+              "Delimiter": null,
+              "Haystack": null,
+              "Elements": {
+                "rawString": "要素",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "split_on_regex": {
+          "displayName": {
+            "rawString": "正規表現で分割",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された正規表現で分割された、指定された文字列の部分を含むリストを取得します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "splitOnRegex",
+              "stringSplitOnRegex",
+              "split_on_regex",
+              "string_split_on_regex"
+            ],
+            "entries": {
+              "splitOnRegex": null,
+              "stringSplitOnRegex": null,
+              "split_on_regex": null,
+              "string_split_on_regex": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "split on regex",
+              "正規表現で分割",
+              "string split on regex"
+            ],
+            "entries": {
+              "split on regex": null,
+              "正規表現で分割": {
+                "rawString": "正規表現で分割",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string split on regex": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Pattern", "Haystack", "Parts"],
+            "entries": {
+              "Pattern": null,
+              "Haystack": null,
+              "Parts": {
+                "rawString": "パーツ",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "starts_with": {
+          "displayName": {
+            "rawString": "以下で始まる",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された部分文字列が指定された文字列の先頭と一致する場合。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "startsWith",
+              "stringStartsWith",
+              "starts_with",
+              "string_starts_with"
+            ],
+            "entries": {
+              "startsWith": null,
+              "stringStartsWith": null,
+              "starts_with": null,
+              "string_starts_with": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["starts with", "以下で始まる", "string starts with"],
+            "entries": {
+              "starts with": null,
+              "以下で始まる": {
+                "rawString": "以下で始まる",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string starts with": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Beginning", "Haystack", "Matches"],
+            "entries": {
+              "Beginning": null,
+              "Haystack": null,
+              "Matches": null
+            }
+          }
+        },
+        "string_error": {
+          "displayName": {
+            "rawString": "エラー",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "error",
+              "stringError",
+              "stringStringError",
+              "string_error",
+              "string_string_error"
+            ],
+            "entries": {
+              "error": null,
+              "stringError": null,
+              "stringStringError": null,
+              "string_error": null,
+              "string_string_error": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["error", "エラー", "string error"],
+            "entries": {
+              "error": null,
+              "エラー": {
+                "rawString": "エラー",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string error": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Message", "Error"],
+            "entries": {
+              "Message": null,
+              "Error": {
+                "rawString": "エラー",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "substring": {
+          "displayName": {
+            "rawString": "部分文字列",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "指定された文字列の、指定されたインデックス(含む)から指定されたインデックス(含まない)までの部分文字列を取得します。",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "integerSubstring",
+              "stringSubstring",
+              "substring",
+              "integer_substring",
+              "string_substring"
+            ],
+            "entries": {
+              "integerSubstring": null,
+              "stringSubstring": null,
+              "substring": null,
+              "integer_substring": null,
+              "string_substring": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["substring", "部分文字列", "string substring"],
+            "entries": {
+              "substring": null,
+              "部分文字列": {
+                "rawString": "部分文字列",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string substring": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Start", "End", "String", "Substring"],
+            "entries": {
+              "Start": null,
+              "End": null,
+              "String": {
+                "rawString": "文字列",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Substring": {
+                "rawString": "部分文字列",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        },
+        "tag": {
+          "displayName": null,
+          "tooltipInfo": null,
+          "nicknames": {
+            "order": [
+              "ItemstackTags",
+              "itemstackTagVal",
+              "itemstackTagValues",
+              "stringTag",
+              "itemstack_tag_val",
+              "itemstack_tag_values",
+              "string_tag"
+            ],
+            "entries": {
+              "ItemstackTags": null,
+              "itemstackTagVal": null,
+              "itemstackTagValues": null,
+              "stringTag": null,
+              "itemstack_tag_val": null,
+              "itemstack_tag_values": null,
+              "string_tag": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": [
+              "string item tag values",
+              "string itemstack tag values",
+              "item tag values",
+              "itemstack tag values"
+            ],
+            "entries": {
+              "string item tag values": null,
+              "string itemstack tag values": null,
+              "item tag values": null,
+              "itemstack tag values": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Tag", "Items"],
+            "entries": {
+              "Tag": null,
+              "Items": null
+            }
+          }
+        },
+        "unique_name": {
+          "displayName": {
+            "rawString": "固有の名前",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "tooltipInfo": {
+            "rawString": "オブジェクトの一意の名前を取得",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "nicknames": {
+            "order": [
+              "stringUniqueName",
+              "uname",
+              "uniquelynamedUniquename",
+              "uniquely_namedUniqueName",
+              "uniqueName",
+              "string_unique_name",
+              "unique_name",
+              "uniquely_named_unique_name"
+            ],
+            "entries": {
+              "stringUniqueName": null,
+              "uname": null,
+              "uniquelynamedUniquename": null,
+              "uniquely_namedUniqueName": null,
+              "uniqueName": null,
+              "string_unique_name": null,
+              "unique_name": null,
+              "uniquely_named_unique_name": null
+            }
+          },
+          "stringDisplayNames": {
+            "order": ["unique name", "固有の名前", "string unique name"],
+            "entries": {
+              "unique name": null,
+              "固有の名前": {
+                "rawString": "固有の名前",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "string unique name": null
+            }
+          },
+          "signatureNames": {
+            "order": ["Named", "Unique Name"],
+            "entries": {
+              "Named": {
+                "rawString": "名前付き",
+                "tokens": {},
+                "method": "upstream"
+              },
+              "Unique Name": {
+                "rawString": "固有の名前",
+                "tokens": {},
+                "method": "upstream"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -10,29 +10,9 @@ export class OPERATOR_STRING_SUBSTRING extends BaseOperator<
 > {
   static override internalName = "integrateddynamics:string_substring" as const;
   static override numericID = 163;
-  static override nicknames = [
-    "integerSubstring",
-    "stringSubstring",
-    "substring",
-    "integer_substring",
-    "string_substring",
-  ];
   static override symbol = "substring";
   static override interactName = "integerSubstring";
   static override operatorName = "substring" as const;
-  static override displayName = "Substring" as const;
-  static override fullDisplayName = "String Substring" as const;
-  static override stringDisplayNames = [
-    "substring",
-    "Substring",
-    "string substring",
-    "string Substring",
-    "String substring",
-    "String Substring",
-  ];
-  static override signatureNames = ["Start", "End", "String", "Substring"];
-  static override tooltipInfo =
-    "Get a substring, from the given index (inclusive) to the given index (exclusive), of the given string." as const;
 
   static override kind = "string" as const;
   static override renderPattern = "PREFIX_3_LONG" as const;

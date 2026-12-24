@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { localize } from "lib/i18n";
 import FitText from "./FitText.vue";
 import HoverMinecraftTooltip from "./HoverMinecraftTooltip.vue";
 import { buildAspectCardTooltip } from "pages-lib/visualTransformerLogic";
@@ -7,6 +8,7 @@ import { publicAsset } from "pages-lib/visualTransformerHelpers";
 import { LOGIC_PROGRAMMER_TYPE_COLORS } from "pages-lib/visualTransformer";
 import type { ReaderStatic } from "lib/IntegratedDynamicsClasses/readers/ReaderBase";
 import { getReaderAspectDefaultValue } from "lib/IntegratedDynamicsClasses/readers/readerRegistry";
+import { getAspectStrings } from "lib/i18n/aspects";
 
 const props = withDefaults(
   defineProps<{
@@ -23,24 +25,14 @@ const props = withDefaults(
 const ASPECT_BOX_HEIGHT = 36;
 const PAGE_SIZE = 3;
 
-const READER_TITLES: Record<string, string> = {
-  redstone: "Redstone Reader",
-  inventory: "Inventory Reader",
-  world: "World Reader",
-  fluid: "Fluid Reader",
-  network: "Network Reader",
-  block: "Block Reader",
-  entity: "Entity Reader",
-  extradimensional: "Extra-Dimensional Reader",
-  machine: "Machine Reader",
-  audio: "Audio Reader",
-};
+const getReaderTitle = (shortName: string): string =>
+  localize(`ui.readers.titles.${shortName}`);
 
 const getTypeName = (aspectKey: AspectKey): string =>
   props.reader.aspects[aspectKey]!!.outputType;
 
 const getAspectName = (aspectKey: AspectKey): string =>
-  props.reader.aspects[aspectKey]!!.fullDisplayName;
+  getAspectStrings(props.reader.shortName, aspectKey).fullDisplayName;
 
 const STRING_RED = LOGIC_PROGRAMMER_TYPE_COLORS["String"]?.primary ?? "#fa0a0d";
 
@@ -127,10 +119,7 @@ const cardStyle = (aspectKey: string): Record<string, string> => {
   return { backgroundImage: layers.map((u) => `url('${u}')`).join(", ") };
 };
 
-const title = computed(
-  () =>
-    READER_TITLES[props.reader.shortName] ?? `${props.reader.shortName} Reader`
-);
+const title = computed(() => getReaderTitle(props.reader.shortName));
 
 const outputSlotTooltip = computed(() => {
   const aspectKey = props.focusedAspect;

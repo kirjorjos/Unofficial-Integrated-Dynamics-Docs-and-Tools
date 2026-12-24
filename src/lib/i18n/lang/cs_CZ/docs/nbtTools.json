@@ -1,0 +1,709 @@
+{
+  "docs": {
+    "nbtTools": {
+      "tokenRows": {
+        "0": {
+          "meaning": {
+            "rawString": "Cesta tohoto výběru, která se dosadí před ověřením: $a se stane .{stats.health}.",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          }
+        },
+        "1": {
+          "meaning": {
+            "rawString": "Porovná hodnotu v daném bodě s číslem: 1b, pokud platí, jinak 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "2": {
+          "meaning": {
+            "rawString": "Porovná hodnotu s řetězcovým literálem: 1b, pokud se shoduje, jinak 0b.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "3": {
+          "meaning": {
+            "rawString": "Počet položek seznamu nebo compoundu v daném bodě.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "4": {
+          "meaning": {
+            "rawString": "Zachová pouze potomky, které odpovídají vnitřnímu výrazu.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "5": {
+          "meaning": {
+            "rawString": "Uzel, který okolní filtr kontroluje.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "what-this-tool-does": {
+        "heading": {
+          "rawString": "Co tento nástroj dělá",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Vložte {SNBT} objekt, zkontrolujte ho jako formátovaný strom, klikněte na klíč, který vás zajímá, pojmenujte jeden nebo více výběrů a přečtěte si přesný řetězec {NBT} cesty, který operátory cest očekávají.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "{nbtPathMatchFirst} bere přesnou cestu sestavenou z jednoho pojmenovaného výběru.",
+            "tokens": {
+              "nbtPathMatchFirst": "nbtPathMatchFirst"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "{nbtPathMatchAll} bere minimální přesnou cestu sestavenou napříč několika pojmenovanými výběry.",
+            "tokens": {
+              "nbtPathMatchAll": "nbtPathMatchAll"
+            },
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "{nbtPathTest} bere ověřenou testovací cestu. {K} dispozici je logická šablona, která pomáhá s sestavením.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest",
+              "K": "K"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "snbt-input": {
+        "heading": {
+          "rawString": "{SNBT} vstup",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "{SNBT} je textová forma {NBT}.",
+            "tokens": {
+              "SNBT": "SNBT",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Jakýkoli formát, který hra poskytuje, by měl být platným vstupem. Pokud zjistíte, že některý nefunguje, otevřete prosím hlášení o chybě na <link href=\"https://{github.com}/kirjorjos/Unofficial-Integrated-Dynamics-Docs-and-Tools/issues\">{GitHubu}</link>.",
+            "tokens": {
+              "github.com": "github.com",
+              "GitHubu": "GitHubu"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Při použití více než jednoho objektu použijte volič objektů; první objekt je ve výchozím nastavení aktivní.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Objekt, který nelze analyzovat, se přeskočí s varováním pod vstupem, což umožňuje načtení ostatních objektů.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "3": {
+            "rawString": "Vložený text je uložen v {URL} (?nbt=…) a obnoven při načtení. Vymazáním vstupu se parametr odstraní.",
+            "tokens": {
+              "URL": "URL"
+            },
+            "method": "machine"
+          }
+        },
+        "samples": {
+          "0": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "položka name uvnitř stats",
+                  "tokens": {},
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Samostatný compound.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "examples": {
+              "0": {
+                "code": null,
+                "operator": null,
+                "note": {
+                  "rawString": "zobrazovaný název {ItemStacku}",
+                  "tokens": {
+                    "ItemStacku": "ItemStacku"
+                  },
+                  "method": "machine"
+                }
+              }
+            },
+            "note": {
+              "rawString": "Text příkazu.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "tree-and-selection": {
+        "heading": {
+          "rawString": "Strom a výběr",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Strom formátuje objekt podobně jako {JSON.stringify}(value, null, 2) pro snadnější mentální parsování. Prázdné kontejnery jsou zapsány jako {}. Přípony typů jsou zachovány: 1b, 5s, 1L, 1.5f, 1.0d, uvozovkové řetězce a [B;…], [{I};…] a [L;…].",
+            "tokens": {
+              "JSON.stringify": "JSON.stringify",
+              "I": "I"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Strom je pouze pro čtení: kliknutí na řádek jej vybere a zobrazí jeho cestu v části Výběr.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Pole Byte, int a long se zobrazují jako jeden literál; jejich prvky nelze adresovat.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Vyberte hodnotu nebo klíč k přidání, pojmenujte jej a stiskněte Přidat pro přidání do seznamu výběru. Názvy musí být unikátní.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Pojmenované položky lze přejmenovat přímo v řádku nebo odstranit.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "potomek compoundu",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "prvek seznamu",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "klíč, který vyžaduje uvozovky",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "path-syntax": {
+        "heading": {
+          "rawString": "Syntaxe cesty",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Cesta je řetězec segmentů. $ je kořen a lze jej vynechat, když cesta začíná tam.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Segmenty se skládají zleva doprava: .{stats.health}, .Inventory[0].Count, .stats[health,name] a .Inventory[0:2].",
+            "tokens": {
+              "stats.health": "stats.health"
+            },
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "&amp;&amp;, ||, ! a závorky pro seskupení nejsou podporovány.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Pole jsou adresována jako celek; jejich prvky nejsou jednotlivě adresovatelné.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Syntaxe",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Shody",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": null,
+              "1": {
+                "rawString": "kořen objektu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": ".key",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "compound potomek s obyčejným názvem",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "[\"key\"]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "compound potomek s libovolným názvem (uvozovky a zpětná lomítka jsou escapovaná)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "0": {
+                "rawString": "[n]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "prvek seznamu na indexu n",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "0": {
+                "rawString": "[{start_end}]",
+                "tokens": {
+                  "start_end": "start:end"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "výřez seznamu; [{start_end_step}] přidává krok",
+                "tokens": {
+                  "start_end_step": "start:end:step"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "0": {
+                "rawString": "[a,b]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "několik sourozeneckých názvů nebo indexů",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "0": {
+                "rawString": ".length",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "počet položek v seznamu nebo compound",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "7": {
+              "0": {
+                "rawString": "* nebo .*",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "každý potomek",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "8": {
+              "0": null,
+              "1": {
+                "rawString": "rodič",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "9": {
+              "0": null,
+              "1": {
+                "rawString": "aktuální uzly uvnitř filtru",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "10": {
+              "0": null,
+              "1": {
+                "rawString": "potomci, pro které platí vnitřní výraz",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "11": {
+              "0": {
+                "rawString": "&gt; n, &gt;= n, &lt; n, &lt;= n",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "číselné porovnání",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "12": {
+              "0": {
+                "rawString": "== \"text\"",
+                "tokens": {},
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "rovnost řetězců",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          },
+          "3": {
+            "code": null,
+            "operator": null
+          },
+          "4": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "operators": {
+        "heading": {
+          "rawString": "Tři operátory",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Stránka generuje pouze částečnou aplikaci: operátor a jeho řetězec cesty. Před kopírováním se ujistěte, že jste vybrali operátor.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Každý příklad níže po kliknutí nastaví svůj vlastní operátor.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "table": {
+          "headers": {
+            "0": {
+              "rawString": "Volání",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Podpis",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Vrací",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Použijte, když",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "rows": {
+            "0": {
+              "0": {
+                "rawString": "{nbtPathTest}",
+                "tokens": {
+                  "nbtPathTest": "nbtPathTest"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT} → Boolean",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "true, pokud cesta čemukoliv odpovídá, jinak false",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "potřebujete podmínku",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "0": {
+                "rawString": "{nbtPathMatchFirst}",
+                "tokens": {
+                  "nbtPathMatchFirst": "nbtPathMatchFirst"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "první odpovídající uzel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "potřebujete jednu hodnotu",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "0": {
+                "rawString": "{nbtPathMatchAll}",
+                "tokens": {
+                  "nbtPathMatchAll": "nbtPathMatchAll"
+                },
+                "method": "machine"
+              },
+              "1": {
+                "rawString": "String → {NBT#1} → {NBT#2}",
+                "tokens": {
+                  "NBT#1": "NBT",
+                  "NBT#2": "NBT"
+                },
+                "method": "machine"
+              },
+              "2": {
+                "rawString": "všechny odpovídající uzly",
+                "tokens": {},
+                "method": "machine"
+              },
+              "3": {
+                "rawString": "potřebujete několik hodnot včetně minimalizovaného výběru sourozenců",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathTest}",
+              "tokens": {
+                "nbtPathTest": "nbtPathTest"
+              },
+              "method": "machine"
+            }
+          },
+          "1": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchFirst}: also selects and names the node selection1",
+              "tokens": {
+                "nbtPathMatchFirst": "nbtPathMatchFirst"
+              },
+              "method": "machine"
+            }
+          },
+          "2": {
+            "code": null,
+            "operator": null,
+            "note": {
+              "rawString": "{nbtPathMatchAll}: a static reference, built from two named selections",
+              "tokens": {
+                "nbtPathMatchAll": "nbtPathMatchAll"
+              },
+              "method": "machine"
+            }
+          }
+        }
+      },
+      "logic-templates": {
+        "heading": {
+          "rawString": "Logické šablony",
+          "tokens": {},
+          "method": "machine"
+        },
+        "paragraphs": {
+          "0": {
+            "rawString": "Logické šablony platí pouze pro {nbtPathTest}. $name je nahrazeno cestou pojmenovaného výběru a šablona bez $name je pouze cesta. Neplatná šablona zobrazi chybu v řádku, ponechá na obrazovce poslední platný náhled a zakáže Kopírovat logiku.",
+            "tokens": {
+              "nbtPathTest": "nbtPathTest"
+            },
+            "method": "machine"
+          }
+        },
+        "bullets": {
+          "0": {
+            "rawString": "&amp;&amp;, ||, ! a závorky pro seskupování nejsou součástí gramatiky.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Tvary $name jsou zobrazeny v tabulce níže.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "examples": {
+          "0": {
+            "code": null,
+            "operator": null
+          },
+          "1": {
+            "code": null,
+            "operator": null
+          },
+          "2": {
+            "code": null,
+            "operator": null
+          }
+        }
+      },
+      "outputs-and-sharing": {
+        "heading": {
+          "rawString": "Výstupy a sdílení",
+          "tokens": {},
+          "method": "machine"
+        },
+        "bullets": {
+          "0": {
+            "rawString": "Kopírovat cestu zkopíruje řetězec pro použití ve hře.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "1": {
+            "rawString": "Kopírovat logiku zkopíruje reprezentaci použití řetězce cesty/testu na operátor.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "2": {
+            "rawString": "Otevřít v transformátoru otevře stránku Transformátorů s úplným řetězcem k vybranému aplikovanému {NBT} operátoru.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          }
+        }
+      },
+      "hints": {
+        "templateBefore": {
+          "rawString": "Šablony přijímají literál cesty nebo zástupné symboly <code>$name</code>;",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateLink": {
+          "rawString": "viz Logické šablony",
+          "tokens": {},
+          "method": "machine"
+        },
+        "templateAfter": {
+          "rawString": "v průvodci výše.",
+          "tokens": {},
+          "method": "machine"
+        }
+      }
+    }
+  }
+}

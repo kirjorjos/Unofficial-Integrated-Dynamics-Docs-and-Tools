@@ -1,0 +1,339 @@
+{
+  "message": {
+    "warning": {
+      "__name": {
+        "rawString": "warning",
+        "tokens": {}
+      },
+      "parser": {
+        "the-part-id-s-is-used-by-two-parts-and-parts-share-o": {
+          "rawString": "The part id {format_s} is used by two parts, and parts share one id space, so only one of them can be placed",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-s-has-no-value-to-materialize-so-it-was-written-as": {
+          "rawString": "{format_s#1} {format_s#2}: has no value to materialize, so it was written as an aspect card",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "part-s-is-claimed-by-both-a-s-and-a-s-the-first-one-": {
+          "rawString": "Part {format_s#1} is claimed by both a {format_s#2} and a {format_s#3}; the first one was kept",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          }
+        },
+        "s-is-a-reader-whose-part-this-tool-cannot-emit-so-no": {
+          "rawString": "{format_s#1} is a reader whose part this tool cannot emit, so no part command was written for {format_s#2}; the card still reads part {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          }
+        },
+        "the-settings-of-the-aspect-s-of-part-s-were-given-tw": {
+          "rawString": "The settings of the aspect {format_s#1} of part {format_s#2} were given twice; the first ones were kept",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "operator-tag-did-not-decode-to-an-operator": {
+          "rawString": "Operator tag did not decode to an operator",
+          "tokens": {}
+        },
+        "could-not-decode-operator-s": {
+          "rawString": "Could not decode operator: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-value-is-not-a-compound": {
+          "rawString": "{format_s} value is not a compound",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "could-not-decode-a-s-value-s": {
+          "rawString": "Could not decode a {format_s#1} value: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "infinite-lazy-list-values-cannot-be-rendered-the-lis": {
+          "rawString": "Infinite (lazy) list values cannot be rendered, the list is left out",
+          "tokens": {}
+        },
+        "could-not-decode-a-list-proxy-s": {
+          "rawString": "Could not decode a list proxy: {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "the-part-id-s-is-not-a-number-so-a-new-part-id-was-c": {
+          "rawString": "The part id \"{format_s}\" is not a number, so a new part id was chosen for it",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "the-reader-setting-s-is-not-a-number-or-a-boolean-so": {
+          "rawString": "The reader setting \"{format_s}\" is not a number or a boolean, so the part was left with the default",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "the-part-setting-s-is-null-which-has-no-nbt-spelling": {
+          "rawString": "The part setting \"{format_s}\" is null, which has no {NBT} spelling, so it was left out",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          }
+        },
+        "s-is-not-a-part-this-tool-can-emit-as-an-item-so-its": {
+          "rawString": "{format_s} is not a part this tool can emit as an item, so its cards were left out",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "card-id-s-is-held-by-s-so-it-was-not-given-as-an-ite": {
+          "rawString": "Card _id:{format_s#1} is held by {format_s#2}, so it was not given as an item of its own",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "operator-serializer-s-has-no-payload": {
+          "rawString": "Operator serializer \"{format_s}\" has no payload",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "operator-serializer-s-has-no-operators": {
+          "rawString": "Operator serializer \"{format_s}\" has no operators",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "unsupported-operator-serializer-s-the-operator-is-le": {
+          "rawString": "Unsupported operator serializer \"{format_s}\", the operator is left out",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-the-aspect-card-has-no-aspect-or-part": {
+          "rawString": "{format_s}: the aspect card has no aspect or part",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-s-is-not-an-aspect-this-tool-knows": {
+          "rawString": "{format_s#1}: \"{format_s#2}\" is not an aspect this tool knows",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-reads-aspect-s-from-part-s-which-is-not-in-the-pas": {
+          "rawString": "{format_s#1}: reads aspect \"{format_s#2}\" from part {format_s#3}, which is not in the paste",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          }
+        },
+        "s-part-s-is-a-s-which-does-not-read-aspects": {
+          "rawString": "{format_s#1}: part {format_s#2} is a {format_s#3}, which does not read aspects",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          }
+        },
+        "s-delay-parts-are-approximated-with-the-identity-ope": {
+          "rawString": "{format_s}: delay parts are approximated with the identity operator",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-an-operator-card-needs-both-operatorname-and-varia": {
+          "rawString": "{format_s}: an operator card needs both {operatorName} and {variableIds}",
+          "tokens": {
+            "operatorName": "operatorName",
+            "variableIds": "variableIds",
+            "format_s": "%s"
+          }
+        },
+        "s-the-operator-application-could-not-be-decoded": {
+          "rawString": "{format_s}: the operator application could not be decoded",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-a-valuetype-card-needs-both-typename-and-value": {
+          "rawString": "{format_s}: a valuetype card needs both {typeName} and value",
+          "tokens": {
+            "typeName": "typeName",
+            "format_s": "%s"
+          }
+        },
+        "s-has-no-facade-this-tool-knows-s": {
+          "rawString": "{format_s#1}: has no facade this tool knows{format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-has-no-cached-value-to-materialize-so-its-applicat": {
+          "rawString": "{format_s}: has no cached value to materialize, so its application was kept",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "part-s-s-is-an-interface-part-which-is-never-emitted": {
+          "rawString": "Part {format_s#1} ({format_s#2}) is an interface part, which is never emitted; its cards come out on their own",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "part-s-is-of-a-family-this-tool-cannot-emit-it-was-l": {
+          "rawString": "Part {format_s} is of a family this tool cannot emit; it was left out",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "card-s-reads-part-s-which-is-not-in-the-paste-so-no-": {
+          "rawString": "Card {format_s#1} reads part {format_s#2}, which is not in the paste, so no part command was emitted",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "part-s-s-is-in-the-paste-but-no-emitted-card-reads-i": {
+          "rawString": "Part {format_s#1} ({format_s#2}) is in the paste but no emitted card reads it; it was left out",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "s-a-stored-history-value-has-no-type-so-it-was-left-": {
+          "rawString": "{format_s}: a stored history value has no type, so it was left out",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-the-input-card-is-missing-so-its-stored-history-is": {
+          "rawString": "{format_s}: the input card is missing, so its stored history is shown as a plain list",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-the-first-was-kept": {
+          "rawString": "{format_s}. The first was kept",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-duplicate-s-collapsed-onto-an-identical-definition": {
+          "rawString": "{format_s#1} duplicate {format_s#2} collapsed onto an identical definition",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "the-pasted-cards-refer-to-each-other-in-a-cycle-so-t": {
+          "rawString": "The pasted cards refer to each other in a cycle, so they are left in the paste's order",
+          "tokens": {}
+        },
+        "blob-s-not-valid-snbt-s": {
+          "rawString": "Blob {format_s#1}: not valid {SNBT} ({format_s#2})",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "blob-s-not-a-setblock-give-data-get-or-compound-inpu": {
+          "rawString": "Blob {format_s}: not a /setblock, /give, data get or compound input",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "blob-s-no-variable-cards-or-parts-were-found-in-it": {
+          "rawString": "Blob {format_s}: no variable cards or parts were found in it",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "s-refers-to-variable-s-which-is-not-in-the-paste": {
+          "rawString": "{format_s#1} refers to variable {format_s#2}, which is not in the paste",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "label-prefix": {
+          "rawString": "{format_s#1}: {format_s#2}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        }
+      },
+      "expanded": {
+        "variable-s-is-already-used-as-an-operator-on-line-s-": {
+          "rawString": "Variable \"{format_s#1}\" is already used as an operator on line {format_s#2}; the definition was dropped.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        },
+        "variable-s-shadows-the-operator-s-output-will-use-s-": {
+          "rawString": "Variable \"{format_s#1}\" shadows the operator {format_s#2}. Output will use \"{format_s#3}\" for the operator.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          }
+        },
+        "variable-s-was-defined-twice-the-first-definition-wa": {
+          "rawString": "Variable \"{format_s}\" was defined twice; the first definition was kept and the later one was dropped.",
+          "tokens": {
+            "format_s": "%s"
+          }
+        },
+        "variable-s-is-still-used-as-an-operator-s-time-s-s": {
+          "rawString": "Variable \"{format_s#1}\" is still used as an operator {format_s#2} time{format_s#3}{format_s#4}.",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s",
+            "format_s#4": "%s"
+          }
+        }
+      },
+      "snbt": {
+        "blob-s-this-command-has-no-nbt-to-format": {
+          "rawString": "Blob {format_s}: this command has no {NBT} to format",
+          "tokens": {
+            "NBT": "NBT",
+            "format_s": "%s"
+          }
+        },
+        "blob-s-not-valid-snbt-s": {
+          "rawString": "Blob {format_s#1}: not valid {SNBT} ({format_s#2})",
+          "tokens": {
+            "SNBT": "SNBT",
+            "format_s#1": "%s",
+            "format_s#2": "%s"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3954 @@
+{
+  "docs": {
+    "transformers": {
+      "overview": {
+        "label": {
+          "rawString": "Aperçu",
+          "tokens": {},
+          "method": "machine"
+        },
+        "what-these-docs-cover": {
+          "heading": {
+            "rawString": "Ce que couvrent ces documents",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ces onglets décrivent chaque entrée acceptée par chacun des transformateurs. Le format est détecté automatiquement à partir de ce que vous tapez, choisissez donc un format de sortie et cliquez sur transformer lorsque vous êtes prêt. <code>{SNBT}</code> est différent : il prend une sortie de Minecraft plutôt qu'une expression.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "shared-vs-unique-syntax": {
+          "heading": {
+            "rawString": "Syntaxe partagée ou unique",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "La plupart des éléments sont partagés, mais pas tous. Les principales différences résident dans les définitions et le regroupement des arguments.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "names-and-references": {
+          "heading": {
+            "rawString": "Noms et références",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "L'onglet propre à chaque format montre comment y sont écrites les définitions et les références.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Expanded</code> déclare des noms de variables avec {varName} = {someValue}, et @name résout l'identifiant de variable pour une définition précédente.",
+              "tokens": {
+                "varName": "varName",
+                "someValue": "someValue"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Code Line</code> n'a pas de définitions : au niveau supérieur, il s'agit d'instructions séparées par des points-virgules, et @&lt;statement number&gt; résout l'identifiant de variable de la carte finale d'une instruction précédente.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "<code>Condensed</code> n'a pas de définitions, mais @&lt;statement number&gt; fait référence à la dernière carte d'une instruction précédente, tout comme dans Code Line.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Dans <code>Expanded</code>, un nom qui doit être mis entre guillemets est enveloppé sous la forme Variable(\"name\") à la fois là où il est défini et là où il est utilisé, et Operator(\"name\") recherche une valeur d'opérateur par son nom dans tous les formats.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Materialize(expression) enveloppe une expression dans un matérialiseur. Tout à l'intérieur est statique par défaut, y compris les lecteurs. Enveloppez une expression dans Dynamic(...) pour en faire à la place un paramètre de l'opérateur matérialisé, ou dans Static(...) pour annuler un Dynamic qui l'entoure.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "delay": {
+          "heading": {
+            "rawString": "Délai",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Delay(expression, {tickInterval}, capacity, {freezeAt}) construit une valeur retardée à partir d'un retardateur dont l'intervalle de ticks (opérations par tick), la capacité et l'étape de gel sont tous facultatifs, à condition qu'aucun valeur d'un argument ultérieur ne soit utilisée.",
+            "tokens": {
+              "tickInterval": "tickInterval",
+              "freezeAt": "freezeAt"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Le paramètre du tick cible détermine combien de ticks sont simulés à partir du tick 0. Un retardateur collé alimente la liste avec les échantillons qu'il a déjà stockés, de sorte qu'un délai collé avec un historique complet affiche cet historique au lieu de l'échantillonner à partir de zéro.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "{freezeAt#1} spécifie le tick auquel un appel de Materialize prend effet : Delay(5, 1, 5, 3) conserve l'historique qu'il avait au tick 3 pour chaque tick cible ultérieur. L'argument {freezeAt#2} n'est valide que lorsque Materialized est utilisé conjointement.",
+              "tokens": {
+                "freezeAt#1": "freezeAt",
+                "freezeAt#2": "freezeAt"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Delay</required>(<required>expression</required><optional>, {tickInterval}</optional><optional>, capacity</optional><optional>, {freezeAt}</optional>)",
+                "tokens": {
+                  "tickInterval": "tickInterval",
+                  "freezeAt": "freezeAt"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "valeurs par défaut : intervalle 1 et capacité 5 ; le nom est insensible à la casse, comme Materialize",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "rotate-names": {
+          "heading": {
+            "rawString": "Noms de rotation",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Une rotation est un nom qui réordonne les arguments de l'opérateur qui lui est fourni, et elle est disponible sans avoir besoin d'être définie nulle part. Les chiffres après rotate donnent les positions des arguments, et chaque position de 1 à n doit apparaître exactement une fois. La définition est générée à partir des chiffres, il n'y a donc pas de liste fixe à vérifier : <code>{rotate_1_2_4_3}</code>, <code>{rotate_1_2_4_3_6_5}</code> et <code>{rotate_2_3_4_5_6_1}</code> fonctionnent tous tels qu'écrits.",
+            "tokens": {
+              "rotate_1_2_4_3": "rotate_1_2_4_3",
+              "rotate_1_2_4_3_6_5": "rotate_1_2_4_3_6_5",
+              "rotate_2_3_4_5_6_1": "rotate_2_3_4_5_6_1"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Chaque chiffre indique lequel des arguments de la rotation atterrit dans cet emplacement de l'opérateur qu'elle enveloppe : {rotate_3_1_2}(t) est l'opérateur qui appelle t(z, x, y), donc {rotate_2_1}(t) est un échange.",
+              "tokens": {
+                "rotate_3_1_2": "rotate_3_1_2",
+                "rotate_2_1": "rotate_2_1"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Seuls les chiffres comptent. {rotate_1_3_2} et {rotate_132} sont deux graphies de la même définition générée, et les underscores ou les chiffres condensés ne peuvent pas être mélangés au sein d'un même nom.",
+              "tokens": {
+                "rotate_1_3_2": "rotate_1_3_2",
+                "rotate_132": "rotate_132"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Un nom peut atteindre un nombre quelconque d'arguments. La graphie séparée prend un nombre par position, de sorte que {rotate_10_1_2_3_4_5_6_7_8_9} place le dixième argument au premier plan, tandis que la graphie condensée s'arrête à neuf car chaque position y est un seul chiffre. {rotate_1_2_10} et {rotate_12_3} sont toujours rejetés : 10 et 12 ne sont pas des positions d'une rotation à trois ou deux arguments.",
+              "tokens": {
+                "rotate_10_1_2_3_4_5_6_7_8_9": "rotate_10_1_2_3_4_5_6_7_8_9",
+                "rotate_1_2_10": "rotate_1_2_10",
+                "rotate_12_3": "rotate_12_3"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Les trois formats textuels acceptent un rotate partout où un opérateur est attendu, et une définition personnelle portant le même nom prévaut sur celle générée.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "{pipe_N#1} est l'autre nom utilisable sans définition, généré pour tout N à partir de 2. {pipe_2}(f, g) transmet à g le résultat étendu de f au lieu de l'opérateur renvoyé par f, et chaque {pipe_N#2} ultérieur fait de même pour un opérateur qui prend N arguments : {pipe_5}(f, g) est l'opérateur qui appelle g(f(x, y, z, w, v)).",
+              "tokens": {
+                "pipe_N#1": "pipe_N",
+                "pipe_2": "pipe_2",
+                "pipe_N#2": "pipe_N",
+                "pipe_5": "pipe_5"
+              },
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>rotate</required>_<required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "une position par argument, écrite {rotate_3_1_2} ou {rotate_312}",
+                "tokens": {
+                  "rotate_3_1_2": "rotate_3_1_2",
+                  "rotate_312": "rotate_312"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>r</required><required>positions</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "la graphie courte : {r_3_1_2} ou r312",
+                "tokens": {
+                  "r_3_1_2": "r_3_1_2"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-settings-panel": {
+          "heading": {
+            "rawString": "Le panneau des paramètres",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Le panneau des paramètres vous permet de contrôler l'apparence de la sortie dans le format que vous choisissez, et propose également quelques options pour l'entrée. Chaque paramètre dispose d'une infobulle au survol pour sa description.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "required-vs-optional": {
+          "heading": {
+            "rawString": "Requis ou optionnel",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Chaque squelette structurel utilise un code couleur :",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "requis",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Données nécessaires pour pouvoir effectuer la transformation",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "label": {
+                "rawString": "optionnel",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Données supplémentaires que vous pouvez choisir d'ajouter",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "label": {
+                "rawString": "simple",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "Syntaxe normale",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "reading-the-examples": {
+          "heading": {
+            "rawString": "Lecture des exemples",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Chaque onglet d'information présente des squelettes de syntaxe et des exemples exécutables. Cliquer sur un exemple exécutable l'exécute à travers le transformateur et affiche ce qu'il produit ; une commande longue est affichée de manière abrégée et cliquer dessus charge le texte intégral.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "legend": {
+            "0": {
+              "label": {
+                "rawString": "abrégé",
+                "tokens": {},
+                "method": "machine"
+              },
+              "description": {
+                "rawString": "un exemple long, affiché avec sa partie médiane retirée",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Commentaires",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "-- commence un commentaire qui court jusqu'à la fin de la ligne. Les trois formats textuels les acceptent, et un commentaire en fin de ligne appartient à l'expression qu'il suit. Activez <code>Preserve comments</code> pour les conserver dans la sortie <code>Expanded</code> ; les sorties <code>Code Line</code> et <code>Condensed</code> ne les réémettent pas pour l'instant.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "expanded": {
+        "label": {
+          "rawString": "Expanded",
+          "tokens": {},
+          "method": "machine"
+        },
+        "definitions": {
+          "heading": {
+            "rawString": "Définitions",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Une définition par ligne. Un nom est attribué à une expression avec =, et peut porter une signature de type écrite avec ::. Dans la sortie, chaque définition obtient également une ligne de signature déduite : Signature depth 0 réduit le type à son nom de base mais ne supprime jamais la ligne, et Signature lines place cette ligne sur sa propre ligne ou en ligne (inline), où Signature placement choisit avant ou après.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Donner un nom à une expression",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>Type</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Définition typée",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "faire référence à une définition précédente par son nom",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "output-and-generated-names": {
+          "heading": {
+            "rawString": "Sortie et noms générés",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Une expression sans nom reçoit un nom généré dans la sortie : le nom est construit à partir des éléments de l'expression et de l'{ID} de variable, ainsi add(3, 4) devient {addBy3}by4. Les accolades font partie du nom, de sorte que la sortie est re-analysée. Les wrappers ajoutent leur propre préfixe, ainsi Materialize devient Materialized{expression}, Dynamic devient Dynamic{expression} et Static devient Static{expression}, et les accolades peuvent se doubler. Un littéral nu n'est pas un nom : il est écrit en ligne sans définition, donc 5 reste 5, bien qu'un littéral puisse apparaître à l'intérieur d'un nom généré ({addBy3#1}). Un bloc, un item, un fluide ou une entité utilise son nom d'affichage de registre en {camelCase} (Oak Log devient {oakLog}) ; lorsque le registre n'a pas de nom d'affichage, il se replie sur item0, block0, fluid0 ou entity0, en comptant par type.",
+              "tokens": {
+                "ID": "ID",
+                "addBy3#1": "addBy3",
+                "camelCase": "camelCase",
+                "oakLog": "oakLog"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Une signature inférée est toujours le type calculé, même lorsqu'une définition typée déclare un type plus large tel que Number.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "La sortie développée peut ajouter des définitions d'aide que l'entrée n'a pas écrites : un Materialize imbriqué remonte d'abord son opérande ({addBy1}by2 = {numberAdd}(1, 2)), et une lambda dont le paramètre abstrait une inversion émet {flipNumberSubtract} = {operatorFlip}({numberSubtract}). Les lignes suivantes font référence à ces aides par leurs noms générés.",
+              "tokens": {
+                "numberAdd": "numberAdd",
+                "flipNumberSubtract": "flipNumberSubtract",
+                "operatorFlip": "operatorFlip",
+                "numberSubtract": "numberSubtract"
+              },
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "L'entrée accepte les références @name (ainsi que @variable(\"name\") comme étant la même référence) et @calculation ; @0 et les autres références numériques sont rejetées. @calculation est la dernière carte de l'instruction finale, donc seule une définition précédente peut l'utiliser ; dans la définition finale elle-même, elle est rejetée, car cette carte n'existe pas encore. La forme de référence développée choisit @name (par défaut) ou l'{ID#1} de carte résolu de chaque définition en sortie : avec l'{ID#2} de variable, b = add(a, 1) s'écrit b = add(0, 1). Un {ID#3} numérique est lu comme un littéral plutôt que comme une référence.",
+              "tokens": {
+                "ID#1": "ID",
+                "ID#2": "ID",
+                "ID#3": "ID"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "application": {
+          "heading": {
+            "rawString": "Application",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un appel est le nom de l'opérateur suivi de ses arguments. La partie expression d'une assignation peut être sous forme de <code>Code Line</code> ou <code>Condensed</code>. Un opérateur peut être nommé par n'importe quel nom unique ou symbole, et flip&lt;Nickname&gt; donne sa forme inversée ; la casse a son importance, donc {flipAdd} fonctionne et flipadd non.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "entre parenthèses",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "séparé par des espaces",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "un nom de rotation ne nécessite aucune définition",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "type-signatures": {
+          "heading": {
+            "rawString": "Signatures de type",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Une définition typée est appliquée : le type déclaré doit correspondre au type inféré de l'expression. Dans une définition typée, le type doit être concret, il doit donc s'agir de l'un des types du jeu (Any, Integer, Long, Double, Number, String, Boolean, Null, {NBT}, Block, Item, Fluid, Entity, Ingredients, Recipe, Operator ou List). Number accepte une valeur Integer, Long ou Double, tandis que Integer, Long et Double n'acceptent que leur propre type. List&lt;type&gt; vérifie chaque élément, pas seulement le premier, et List&lt;Integer&gt; est un type de définition valide. Une variable de type nommée telle que A ou Any&lt;A&gt; n'est valide qu'à l'intérieur d'une signature de fonction : f :: A -&gt; A et f :: List&lt;A&gt; -&gt; A s'analysent correctement, tandis que x :: List&lt;A&gt; = [1] et x :: Any&lt;A&gt; = 5 sont rejetés.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required> :: <required>Type</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "la signature peut également suivre l'expression",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> :: <required>signature</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ligne isolée ; le nom doit déjà être défini, ou être un opérateur intégré visible dans les pages de référence",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "définition typée",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "signature après l'expression",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "A et B sont des emplacements génériques",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "signature isolée d'un opérateur intégré",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Valeurs",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Les nombres, chaînes, listes et objets {NBT} sont écrits de la même manière dans <code>Code Line</code> et <code>Condensed</code>, ce qui signifie qu'ils sont identiques pour une expression <code>Expanded</code>.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "un nombre simple est un Integer s'il se situe entre -2147483648 et 2147483647, un Long s'il entre dans la plage des long, et un Double au-delà ; toute fraction est un Double, et .5, 3. et 1e3 sont acceptés comme des Double (réécrits sous la forme 0.5, 3.0 et 1000.0) ; 5l ou 5L force un Long et 3d ou 3D force un Double ; les zéros non significatifs sont lus comme le nombre (03 vaut 3) ; 3f et 1_0 ne sont pas des nombres",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"texte\"</required> / <required>'texte'</required> / <required>\"\"\"texte\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "chaque style de guillemets décode \\n \\r \\t \\b \\f \\\\ \\/ ainsi que ses propres guillemets, et rejette tout autre échappement, y compris \\\" à l'intérieur de guillemets simples et \\' à l'intérieur de guillemets doubles ; à l'intérieur de guillemets triples, un \" nu est un guillemet littéral n'importe où, même comme premier ou dernier caractère, et \\\" n'est accepté que lorsque deux autres guillemets le suivent, ce qui écrit un triple guillemet littéral ; tout autre guillemet échappé y est rejeté.",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>valeur</required>, <required>valeur</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"clé\"</required>: <required>valeur</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "objet {NBT} ; les clés sont des chaînes {JSON} entre guillemets, les valeurs s'imbriquent (une liste ou un autre objet), et {} est valide",
+                "tokens": {
+                  "NBT": "NBT",
+                  "JSON": "JSON"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "long",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "chaîne entre triples guillemets",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "objet {NBT} vide",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "objet {NBT} imbriqué",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "listes dans un objet {NBT}",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Valeurs en jeu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Les blocs, {ItemStack#1}, fluides et entités sont écrits sous forme d'appel de constructeur : le nom du type, un identifiant entre guillemets, puis une taille entière optionnelle pour les {ItemStack#2} et les blocs, une quantité entière optionnelle pour les fluides, et un tag ou un objet de propriétés optionnel ; la taille ou la quantité peut être omise lorsqu'un tag ou un objet de propriétés est fourni, comme dans Block(\"{minecraft_oak_log}\", {NBT#1}). Le nom du type est insensible à la casse, l'identifiant doit être entre guillemets, et aucun argument supplémentaire n'est accepté ; Operator recherche une valeur d'opérateur par l'un de ses noms qui est unique à un seul opérateur. Un symbole tel que + n'utilisable que lorsqu'un seul opérateur le revendique. Entity ne prend que son identifiant et son tag : il n'a pas de taille. Ingredients(items, fluids?, energies?) prend une liste d'{ItemStack#3}, des listes de fluides optionnelles et des énergies optionnelles écrites sous forme de long ; Recipe(input, output) prend deux valeurs Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "ItemStack#1": "ItemStack",
+              "ItemStack#2": "ItemStack",
+              "minecraft_oak_log": "minecraft:oak_log",
+              "ItemStack#3": "ItemStack"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, taille</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "par ex. Item(\"{minecraft_stone}\", 64, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"display\":{\"Name\":\"Stone\"}}",
+                  "minecraft_stone": "minecraft:stone"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, taille</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "par ex. Block(\"{minecraft_oak_log}\", 1, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"axis\":\"x\"}",
+                  "minecraft_oak_log": "minecraft:oak_log"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, quantité</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "par ex. Fluid(\"{minecraft_water}\", 1000, {NBT#1})",
+                "tokens": {
+                  "NBT#1": "{\"x\":1}",
+                  "minecraft_water": "minecraft:water"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "par ex. Entity(\"{minecraft_cow}\")",
+                "tokens": {
+                  "minecraft_cow": "minecraft:cow"
+                },
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"nom\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{ItemStack} avec une taille",
+                "tokens": {
+                  "ItemStack": "ItemStack"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "objet tag sans taille",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "bloc avec une taille",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null
+            },
+            "4": {
+              "kind": null,
+              "text": null
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "le surnom, le nom officiel, le nom d'affichage et le symbole fonctionnent tous, tant que le nom est unique",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lecteurs",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "summary": {
+            "rawString": "Un appel de lecteur nomme un lecteur, un identifiant de pièce optionnel, un aspect, des paramètres d'aspect optionnels et un résultat simulé optionnel. Les noms de lecteur sont insensibles à la casse et l'aspect peut être écrit sous la forme de sa clé d'énumération ou de son nom d'affichage. Un identifiant de pièce est un entier non négatif, et peut également être écrit sous la forme d'une chaîne entre guillemets, telle que {InventoryReader}(\"0\").{slotItem}. Le résultat simulé est la valeur mise en cache que Materialize peut intégrer dans la carte.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "forme pointée ; () équivaut à omettre l'identifiant de pièce, et un identifiant de pièce peut être une chaîne entre guillemets",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "le nom court du lecteur avec un suffixe Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "identifiant de pièce 0, paramètres d'aspect",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nom court et nom d'affichage de l'aspect",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forme générique",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forme readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lecteur d'inventaire",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspect Slot Item",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "quoted-names-and-references": {
+          "heading": {
+            "rawString": "Noms entre guillemets et références",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un nom simple peut utiliser des lettres, des chiffres, des underscores, des points, des accolades, des tirets et la plupart des ponctuations, mais pas d'espaces, de parenthèses, de crochets, de virgules, de barres obliques inverses, de guillemets, de @ ou de ;, ni les séquences --, ::, =&gt; ou -&gt;. Il ne peut pas non plus s'agir d'un surnom d'opérateur tel que add ou apply, car cela masquerait l'opérateur ; la seule exception est une définition qui assigne ce même opérateur, comme dans add = Operator(\"add\"). Une définition peut être nommée comme un littéral (123 = 5) et sa propre ligne est écrite nue ; une référence à celle-ci est toujours écrite Variable(\"123\"), car un 123 nu est le nombre. Tout autre nom qui n'est pas simple, ou qui contient = ou ', est écrit sous la forme Variable(\"...\"), à la fois là où il est défini et là où il est utilisé. @name fait référence à l'{ID} de variable d'une définition antérieure, et @calculation à la dernière carte de l'instruction finale, que seule une définition antérieure peut utiliser ; les références numériques @0 sont rejetées dans Expanded, car il n'y a pas de numéros d'instruction. @variable(\"name\") est la même référence que @name.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>name</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "identifiant simple, par ex. picked",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Variable(\"name\")</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "déclarer un nom qui nécessite des guillemets",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "@<required>name</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "dernière carte d'une définition antérieure, par ex. @step0",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nom entre guillemets défini et utilisé",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@name à l'intérieur d'une liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Une lambda s'écrit param =&gt; expression, param -&gt; expression ou \\{param.expression}, ou sous forme de définition dont les paramètres nomment ses arguments. Plusieurs paramètres entre parenthèses sont autorisés, comme dans (x, y) =&gt; expression, et un paramètre peut porter un type tel que (x: integer). Une définition avec plusieurs paramètres construit une seule lambda, et non une chaîne de lambdas imbriquées, et la sortie utilise toujours la forme fléchée. Une définition de lambda conserve son nom du côté gauche. Une lambda de niveau supérieur sans nom devient lambda, lambda2, etc. Les lambdas imbriquées restent en ligne et ne se voient jamais attribuer leur propre définition, car déplacer une lambda capturant des variables transformerait ses paramètres capturés en variables libres.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>param</required> =&gt; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>name</required> <required>param...</required> = <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "forme de définition ; les paramètres deviennent les arguments de la lambda",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forme fléchée",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "même chose, forme de définition",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "paramètres entre parenthèses",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "deux paramètres, affichés comme une seule lambda",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "paramètre typé",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "aucun paramètre",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "6": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "la lambda imbriquée reste en ligne",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Matérialisation des lecteurs",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) ajoute un matérialiseur autour de l'expression. Tout à l'intérieur est statique par défaut, les lecteurs sont donc lus et intégrés dans la carte. Dynamic(expression) fait d'un opérateur matérialisé un paramètre à la place, et Static(expression) maintient une expression fixe, annulant un Dynamic l'environnant. Les paramètres portent le nom de l'expression à l'intérieur de Dynamic(...) et suivent l'ordre d'apparition de ces expressions ; une expression identique utilisée plusieurs fois partage un même paramètre, et une expression sans nom utilisable devient arg0, arg1, et ainsi de suite. Un Materialize situé à l'intérieur d'un autre Materialize est consommé par le plus interne, ce qui le rend statique pour le plus externe.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tout à l'intérieur est statique sauf si cela est enveloppé dans Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "faire d'une expression un paramètre de l'opérateur matérialisé",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "annuler un Dynamic autour d'une expression en la maintenant fixe",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "le résultat du matérialiseur est une lambda sur le lecteur",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "le lecteur devient le paramètre, le 2 est intégré dans la carte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static annule Dynamic, gardant le lecteur à l'intérieur de la carte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic ajoute un paramètre qui ne contient aucun lecteur",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lecteur d'inventaire",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspect Nombre d'inventaire",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Affichage et carte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Deux identifiants qui n'ont d'effet que lorsque la sortie est <code>{SNBT}</code>. Display(expression) indique \"mettre ceci dans un panneau d'affichage\" ; Card(paste) ou Cards(paste) \"déballe\" un élément que vous avez collé, extrayant les cartes des composants plutôt que d'interpréter les composants eux-mêmes.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card must stand alone as a whole line, the value of a definition, or directly inside Materialize; buried inside a call or placed in a list it is rejected. Card, Cards and the wrapper names Materialize, Dynamic, Static and Display are case-insensitive. Display is accepted anywhere: buried inside a call it emits no panel and stands for its expression, exactly as if the wrapper were not there.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display emits the panel first, where the identifier sits, and then the cards the expression needs.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize and Display nest in either order and mean the same thing: the materialized card in a display panel. This only holds for values the output can bake; a reader without a cached value stays a reader, so Materialize and Display do not combine into a materializer for it.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "le panneau d'affichage d'abord, puis les cartes dont l'expression a besoin",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards is accepted as an alias; the output is the cards it unwraps, never a Card(...) wrapper",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Commentaires",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A comment can sit on its own line or trail a definition.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "propre ligne",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "en fin de ligne",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "putting-it-together": {
+          "heading": {
+            "rawString": "Assemblage",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A definition can refer by name only to definitions written before it; a later definition is not in scope yet.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "un petit programme",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "définition typée utilisée par une définition ultérieure",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        }
+      },
+      "codeline": {
+        "label": {
+          "rawString": "Ligne de code",
+          "tokens": {},
+          "method": "machine"
+        },
+        "application": {
+          "heading": {
+            "rawString": "Application",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Write the operator first, then its arguments separated by spaces. Parentheses may be used to make sub-calls as arguments as shown in Grouping. Supplying more arguments than the operator takes is an error unless the operator's result is itself callable, in which case the extra arguments apply left-associatively.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>operator</required> <required>arg1</required> <required>arg2</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "grouping": {
+          "heading": {
+            "rawString": "Groupement",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Wrap a sub-expression in parentheses to use its result as an argument.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "multiply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Valeurs",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A value is the simplest possible argument: a number, a quoted string, true, false or null (any capitalisation), a [ ... ] list or {NBT#1} {NBT} object.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "un nombre simple est un Integer lorsqu'il est compris entre -2147483648 et 2147483647, un Long lorsqu'il est dans la plage des entiers longs, et un Double au-delà ; toute fraction est un Double, et .5, 3. et 1e3 sont acceptés comme des Doubles (réécrits sous la forme 0.5, 3.0 et 1000.0) ; 5l ou 5L force un Long et 3d ou 3D force un Double ; les zéros non significatifs sont lus comme le nombre (03 vaut 3) ; 3f et 1_0 ne sont pas des nombres",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "chaque style de citation décode \\n \\r \\t \\b \\f \\\\ \\/ ainsi que sa propre citation, et rejette tout autre échappement, y compris \\\" à l'intérieur de guillemets simples et \\' à l'intérieur de guillemets doubles ; à l'intérieur de triples guillemets, un \" nu est un guillemet littéral n'importe où, même comme premier ou dernier caractère, et \\\" n'est accepté que lorsque deux autres guillemets le suivent, ce qui écrit un triple guillemet littéral ; tout autre guillemet échappé y est rejeté ; -- à l'intérieur d'une chaîne n'est pas un commentaire",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "long",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "double",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Objet {NBT} en tant qu'argument",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "chaîne entre guillemets simples avec un échappement",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "chaîne entre triples guillemets",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Valeurs en jeu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Les blocs, items, fluides et entités sont écrits sous forme d'appel de constructeur : le nom du type, un identifiant entre guillemets, puis une taille entière optionnelle pour les items et blocs, un montant entier optionnel pour les fluides, et un objet de tag ou de propriétés optionnel ; la taille ou le montant peuvent être omis lorsqu'un objet de tag ou de propriétés est fourni, comme dans Block(\"{minecraft_oak_log}\", {NBT#1}). Le nom du type est insensible à la casse, l'identifiant doit être entre guillemets, et aucun argument supplémentaire n'est accepté. Un symbole tel que + n'est utilisable que lorsqu'un seul opérateur le revendique. Entity ne prend que son identifiant et son tag : il n'a pas de taille. Ingredients(items, fluids?, energies?) prend une liste d'items, des listes optionnelles de fluides, et des énergies optionnelles écrites sous forme de longs ; Recipe(input, output) prend deux valeurs de type Ingredients.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "spans": {
+                "rawString": "<required>Variable</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "une référence dont le nom doit être mis entre guillemets",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "constructeur en position d'argument",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "avec un objet de tag",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "fluide avec un montant",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Noms d'opérateurs",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un opérateur est écrit par l'un de ses noms : un surnom tel que add, son nom officiel, son nom affiché, son symbole ou son nom d'interaction, pourvu que ce nom appartienne à un seul opérateur. Un symbole partagé tel que + est par conséquent rejeté plutôt que deviné. apply, pipe et flip sont des opérateurs ordinaires écrits de la même manière, et les opérateurs inversés disposent d'un raccourci, flip&lt;Nickname&gt;, pour obtenir la forme inversée ; le surnom doit conserver ses majuscules, ainsi {flipAdd} fonctionne et flipadd ne fonctionne pas.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "inversion implicite : flip + le surnom de l'opérateur",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "générer une rotation par ses chiffres : {rotate_21} est {rotate_2_1}",
+                "tokens": {
+                  "rotate_21": "rotate_21",
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{OU} logique",
+                "tokens": {
+                  "OU": "OU"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "appliquer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "pipeline",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "inverser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lecteurs",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "summary": {
+            "rawString": "Un appel de reader nomme un reader, un {ID#1} de part optionnel, un aspect, des paramètres d'aspect optionnels et un résultat simulé optionnel. Les noms de reader ne sont pas sensibles à la casse et l'aspect peut être écrit sous la forme de sa clé d'énumération ou de son nom d'affichage. Un {ID#2} de part est un entier non négatif, et peut également être écrit sous forme de chaîne entre guillemets, telle que {InventoryReader}(\"0\").{slotItem}. Le résultat simulé est la valeur mise en cache que Materialize peut intégrer dans la carte.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID",
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{NomLecteur}</required><optional>({partID})</optional>.<required>{nomAspect}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "NomLecteur": "NomLecteur",
+                  "partID": "partID",
+                  "nomAspect": "nomAspect",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "forme pointée ; () équivaut à omettre l'{ID#1} de part, et un {ID#2} de part peut être une chaîne entre guillemets",
+                "tokens": {
+                  "ID#1": "ID",
+                  "ID#2": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{nomCourtLecteur}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "nomCourtLecteur": "nomCourtLecteur",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "le nom court du reader avec un suffixe Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>lecteur</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{nomCourt}</required>.<required>aspect</required>",
+                "tokens": {
+                  "nomCourt": "nomCourt"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forme pointée, {ID} de part 0",
+                "tokens": {
+                  "ID": "ID"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nom court et nom d'affichage de l'aspect",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forme générique",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forme readers.&lt;{nomCourt}&gt;",
+                "tokens": {
+                  "nomCourt": "nomCourt"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Reader d'inventaire",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspect de l'élément d'emplacement",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Une lambda s'écrit param =&gt; expression ; les anciennes orthographes param -&gt; expression et \\{param.expression} sont également acceptées, mais la sortie utilise toujours la forme avec flèche. Le corps suit l'application des espaces blancs de Code Line, et plusieurs paramètres peuvent être écrits (x, y) =&gt; expression. Un paramètre peut porter un type, comme dans (x: integer) =&gt; expression, et () =&gt; expression crée une lambda sans paramètres. Une lambda reste une lambda : elle est réaffichée sous forme de flèche au lieu d'être réécrite en appels pipe ou apply. Les lambdas imbriquées restent en ligne et un paramètre conserve son nom. Une valeur de fonction est appelée avec un opérateur apply, et non en écrivant f x.",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forme fléchée",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "alias, affiché comme =&gt;",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "paramètres typés",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "aucun paramètre",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "un argument lambda est mis entre parenthèses",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "5": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "lambda imbriquée reste en ligne",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Matérialisation des lecteurs",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) ajoute un matérialiseur autour de l'expression. Tout à l'intérieur est statique par défaut, les lecteurs sont donc lus et intégrés dans la carte. Dynamic(expression) fait d'un autre côté d'une expression un paramètre de l'opérateur matérialisé, et Static(expression) maintient une expression fixe, annulant un Dynamic l'entourant. L'enveloppe s'écrit de la même manière que dans <code>Condensed</code> ; une expression <code>Code Line</code> à l'intérieur des crochets maintient la ligne <code>Code Line</code>, tandis qu'un appel entre parenthèses à l'intérieur les transforme en <code>Condensed</code>, donc Materialize({numberAdd#1} 1 2) est <code>Code Line</code> et Materialize({numberAdd#2}(1, 2)) est <code>Condensed</code>.",
+            "tokens": {
+              "numberAdd#1": "numberAdd",
+              "numberAdd#2": "numberAdd"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tout à l'intérieur est statique sauf si enveloppé dans Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "fait d'une expression un paramètre de l'opérateur matérialisé",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "annule un Dynamic autour d'une expression, en la gardant fixe",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "applique la lambda matérialisée à une valeur",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "utilise la lambda matérialisée comme argument",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "le lecteur est intégré dans la carte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static annule Dynamic, gardant tout à l'intérieur de la carte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic ajoute un paramètre qui ne contient aucun lecteur",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lecteur d'inventaire",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspect Nombre d'inventaire",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "add / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "4": {
+              "label": {
+                "rawString": "pipe",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Instructions",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Séparez les instructions par un point-virgule ; la dernière instruction est le résultat du programme.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Références",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dans une entrée à instructions multiples, @&lt;statement number&gt; fait référence à l'{ID} de variable de la dernière carte d'une instruction précédente, où les instructions sont indexées à partir de 0, et @calculation fait référence à la dernière carte de l'instruction finale, ce que seule une instruction précédente peut utiliser ; l'instruction finale elle-même ne peut pas faire référence à sa propre dernière carte. En sortie, le style de référence numérique par défaut affiche cet identifiant de carte, qui est un littéral brut lorsque le texte est relu ; utilisez @n lorsque la sortie doit être réanalysée en tant que référence. #&lt;statement number&gt; est la référence de valeur : elle représente la valeur de la dernière carte de cette instruction au tick affiché.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 et @1 sont les deux instructions précédentes",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 est la valeur de la carte de la première instruction",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Affichage et carte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Deux identifiants qui n'ont d'effet que lorsque la sortie est <code>{SNBT}</code>. Display(expression) indique \"mettre ceci dans un panneau d'affichage\" ; Card(paste) ou Cards(paste) \"déballe\" quelque chose que vous avez collé, extrayant les cartes des parties plutôt que d'interpréter les parties elles-mêmes.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Card must stand alone as a whole line, the value of a definition, or directly inside Materialize; buried inside a call or placed in a list it is rejected. Card, Cards and the wrapper names Materialize, Dynamic, Static and Display are case-insensitive. Display is accepted anywhere: buried inside a call it emits no panel and stands for its expression, exactly as if the wrapper were not there.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display emits the panel first, where the identifier sits, and then the cards the expression needs.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize and Display nest in either order and mean the same thing: the materialized card in a display panel. This only holds for values the output can bake; a reader without a cached value stays a reader, so Materialize and Display do not combine into a materializer for it.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "the display panel first, then the cards the expression needs",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards is accepted as an alias; the output is the cards it unwraps, never a Card(...) wrapper",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Commentaires",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "A trailing comment belongs to the expression it follows, so move it to its own line to attach it to an earlier argument. With Preserve comments on, argument comments are emitted in Expanded output as -- [argument N] just before the comment.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "the comment belongs to the 3",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "the comment belongs to the 2",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        }
+      },
+      "condensed": {
+        "label": {
+          "rawString": "Condensé",
+          "tokens": {},
+          "method": "machine"
+        },
+        "calls": {
+          "heading": {
+            "rawString": "Appels",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Write the operator name followed by its arguments in parentheses, comma-separated.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{operatorName}</required>(<required>arg1</required>, <required>arg2</required>)",
+                "tokens": {
+                  "operatorName": "operatorName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "apply",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "{stringConcat}",
+                "tokens": {
+                  "stringConcat": "stringConcat"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "nesting": {
+          "heading": {
+            "rawString": "Imbrication",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Calls nest directly; no extra grouping characters are needed.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>outer</required>(<required>inner</required>(x), y)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "values": {
+          "heading": {
+            "rawString": "Valeurs",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "The same values as the other text forms apply in <code>Condensed</code>: numbers, quoted strings, true, false and null in any capitalisation, [ ... ] lists, and {NBT#1} {NBT} objects.",
+            "tokens": {
+              "NBT#1": "{ ... }",
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>5</required> / <required>5l</required> / <required>3.0</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "a plain number is an Integer when it fits -2147483648 to 2147483647, a Long when it fits the long range, and a Double beyond that; any fraction is a Double, and .5, 3. and 1e3 are accepted as Doubles (written back as 0.5, 3.0 and 1000.0); 5l or 5L forces a Long and 3d or 3D forces a Double; leading zeros are read as the number (03 is 3); 3f and 1_0 are not numbers",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>\"text\"</required> / <required>'text'</required> / <required>\"\"\"text\"\"\"</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "every quote style decodes \\n \\r \\t \\b \\f \\\\ \\/ and its own quote, and rejects every other escape, including \\\" inside single quotes and \\' inside double quotes; triple quotes use \\\" as their quote",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "[<required>value</required>, <required>value</required>]",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "liste",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "{NBT#1}",
+                "tokens": {
+                  "NBT#1": "{<required>\"key\"</required>: <required>value</required>, ...}"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{NBT} object; keys are quoted and values nest",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "doubles",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "booleans",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "listes",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "{NBT} object",
+                "tokens": {
+                  "NBT": "NBT"
+                },
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        },
+        "in-game-values": {
+          "heading": {
+            "rawString": "Valeurs en jeu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Blocks, items, fluids and entities are written as a constructor call: the type name, a quoted id, then an optional integer size for items and blocks, an optional integer amount for fluids, and an optional tag or properties object; the size or amount may be left out when a tag or properties object is given, as in Block(\"{minecraft_oak_log}\", {NBT#1}). The type name is case-insensitive, the id must be quoted, and no extra arguments are accepted. Operator looks up an operator value by any name that is unique to one operator, symbol included. Entity takes only its id and tag: it has no size. Ingredients(items, fluids?, energies?) takes a list of items, optional lists of fluids, and optional energies written as longs; Recipe(input, output) takes two Ingredients values.",
+            "tokens": {
+              "NBT#1": "{\"axis\":\"x\"}",
+              "minecraft_oak_log": "minecraft:oak_log"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Item</required>(<required>\"id\"</required><optional>, size</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Block</required>(<required>\"id\"</required><optional>, size</optional><optional>, {properties}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Fluid</required>(<required>\"id\"</required><optional>, amount</optional><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>Entity</required>(<required>\"id\"</required><optional>, {tag}</optional>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>Operator</required>(<required>\"name\"</required>)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null
+            },
+            "2": {
+              "kind": null,
+              "text": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nickname, official name, display name and symbol all work, as long as the name is unique",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "constructeur en tant qu'argument d'appel",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "{logical_or}",
+                "tokens": {
+                  "logical_or": "logical_or"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "operator-names": {
+          "heading": {
+            "rawString": "Noms d'opérateur",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "An operator is written by any of its names: a nickname such as add, its official name, its display name, its symbol or its interaction name, followed by its arguments in parentheses; a name shared by several operators is ambiguous and is not accepted. flip&lt;Nickname&gt; gives the flipped form, and the nickname keeps its capitalisation, so {flipAdd} works and flipadd does not.",
+            "tokens": {
+              "flipAdd": "flipAdd"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "generate a rotate by its digits: r21 is {rotate_2_1}",
+                "tokens": {
+                  "rotate_2_1": "rotate_2_1"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "appliquer",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "canalisation",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "inverser",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "3": {
+              "label": {
+                "rawString": "{booleanOr}",
+                "tokens": {
+                  "booleanOr": "booleanOr"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "readers": {
+          "heading": {
+            "rawString": "Lecteurs",
+            "tokens": {},
+            "method": "upstream"
+          },
+          "summary": {
+            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "tokens": {
+              "InventoryReader": "InventoryReader",
+              "slotItem": "slotItem"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "ReaderName": "ReaderName",
+                  "partID": "partID",
+                  "aspectName": "aspectName",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "shortNameReader": "shortNameReader",
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "le nom court du lecteur avec un suffixe Reader",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "tokens": {
+                  "simulatedOutput": "simulatedOutput"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "part id 0, paramètres d'aspect",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "nom court et nom d'affichage de l'aspect",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forme générique",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forme readers.&lt;{shortName}&gt;",
+                "tokens": {
+                  "shortName": "shortName"
+                },
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lecteur d'inventaire",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspect Slot Item",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Une lambda s'écrit param =&gt; expression ; les anciennes écritures param -&gt; expression et \\{param.expression} sont également acceptées, mais la sortie utilise toujours la forme fléchée. Plusieurs paramètres peuvent être écrits (x, y) =&gt; expression, un paramètre peut porter un type tel que (x: integer) ou (x: List&lt;integer&gt;), et () =&gt; expression crée une lambda sans paramètres. Une lambda est désormais convertie de manière bidirectionnelle en tant que lambda : elle n'est plus affichée sous forme d'appels pipe ou apply. Les lambdas imbriquées restent en ligne, les noms des paramètres sont conservés, et un paramètre est affiché à partir de la lambda qui le lie. Une fonction est appelée avec un opérateur apply, et non en écrivant f(x).",
+            "tokens": {
+              "param.expression": "param.expression"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lorsque les étapes d'expansion des lambdas sont activées, une définition contenant une lambda est affichée sous forme de définitions répétées du même nom, de la lambda donnée jusqu'à la forme point-free.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "forme fléchée comme argument d'appel",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "paramètre typé",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "aucun paramètre",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "la lambda imbriquée reste en ligne",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "materializing-readers": {
+          "heading": {
+            "rawString": "Matérialisation des lecteurs",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Materialize(expression) place un matérialiseur autour de l'expression. Tout à l'intérieur est statique par défaut, de sorte que les lecteurs sont lus et intégrés dans la carte. Dynamic(expression) fait d'une expression un paramètre de l'opérateur matérialisé à la place, et Static(expression) maintient une expression fixe, annulant un Dynamic autour d'elle. Les paramètres sont nommés d'après l'expression à l'intérieur de Dynamic(...) et suivent l'ordre d'apparition de ces expressions ; une expression identique utilisée plusieurs fois partage un seul paramètre, et une expression sans nom utilisable devient arg0, arg1, et ainsi de suite. Un Materialize à l'intérieur d'un autre Materialize est consommé par le plus interne, ce qui le laisse statique pour le plus externe.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Materialize</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "tout à l'intérieur est statique à moins d'être enveloppé dans Dynamic",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Dynamic</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "faire d'une expression un paramètre de l'opérateur matérialisé",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>Static</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "annuler un Dynamic autour d'une expression en la maintenant fixe",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "le lecteur devient le paramètre, le 2 est intégré dans la carte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Static annule Dynamic, maintenant le lecteur à l'intérieur de la carte",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "Dynamic ajoute un paramètre qui ne contient aucun lecteur",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "links": {
+            "0": {
+              "label": {
+                "rawString": "Lecteur d'inventaire",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "1": {
+              "label": {
+                "rawString": "Aspect Inventory Count",
+                "tokens": {},
+                "method": "machine"
+              },
+              "href": null
+            },
+            "2": {
+              "label": {
+                "rawString": "additionner / {additionnerNombre}",
+                "tokens": {
+                  "additionnerNombre": "additionnerNombre"
+                },
+                "method": "machine"
+              },
+              "href": null
+            }
+          }
+        },
+        "statements": {
+          "heading": {
+            "rawString": "Instructions",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Séparez les instructions par un point-virgule.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>expression</required> ; <required>expression</required>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        },
+        "references": {
+          "heading": {
+            "rawString": "Références",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Dans une entrée à instructions multiples, @&lt;numéro d'instruction&gt; fait référence à l'{ID#1} de variable de la dernière carte d'une instruction précédente, les instructions étant indexées à partir de 0, et @calculation fait référence à la dernière carte de l'instruction finale, ce qu'une instruction précédente est la seule à pouvoir utiliser ; l'instruction finale elle-même ne peut pas faire référence à sa propre dernière carte. Dans la sortie, le style de référence numérique par défaut affiche cet {ID#2} de carte, qui est un littéral brut lorsque le texte est relu ; utilisez @n lorsque la sortie doit être réanalysée en tant que référence. #&lt;numéro d'instruction&gt; est la référence de valeur : elle représente la valeur de la dernière carte de cette instruction au tic visualisé.",
+            "tokens": {
+              "ID#1": "ID",
+              "ID#2": "ID"
+            },
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "@0 est la carte de la première instruction",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "#0 est la valeur de la carte de la première instruction",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Affichage et carte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Deux identifiants qui n'ont d'effet que lorsque la sortie est <code>{SNBT}</code>. Display(expression) signifie « placer ceci dans un panneau d'affichage » ; Card(paste) ou Cards(paste) « déballe » quelque chose que vous avez collé, en extrayant les cartes des pièces plutôt qu'en interprétant les pièces elles-mêmes.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "La carte doit figurer seule sur une ligne entière, constituer la valeur d'une définition ou se trouver directement à l'intérieur de Materialize ; imbriquée au sein d'un appel ou placée dans une liste, elle est rejetée. Card, Cards et les noms de conteneurs Materialize, Dynamic, Static et Display ne sont pas sensibles à la casse. Display est accepté partout : imbriqué au sein d'un appel, il n'émet aucun panneau et représente son expression, exactement comme si le conteneur n'était pas présent.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Display émet d'abord le panneau, à l'endroit où se trouve l'identifiant, puis les cartes dont l'expression a besoin.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Materialize et Display s'imbriquent dans n'importe quel ordre et signifient la même chose : la carte matérialisée dans un panneau d'affichage. Cela ne s'applique qu'aux valeurs que la sortie peut figer ; un lecteur sans valeur mise en cache reste un lecteur, de sorte que Materialize et Display ne se combinent pas en un matérialiseur pour celui-ci.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expression</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "le panneau d'affichage d'abord, puis les cartes dont l'expression a besoin",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards est accepté comme alias ; la sortie correspond aux cartes qu'il déballe, jamais à un conteneur Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "comments": {
+          "heading": {
+            "rawString": "Commentaires",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un commentaire de fin de ligne s'étend jusqu'à la fin de la ligne.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null
+            }
+          }
+        }
+      },
+      "snbt": {
+        "label": {
+          "rawString": "{SNBT}",
+          "tokens": {
+            "SNBT": "SNBT"
+          },
+          "method": "machine"
+        },
+        "what-you-paste": {
+          "heading": {
+            "rawString": "Ce que vous collez",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Collez ce que le jeu vous fournit : {keybind_F3_I}, la sortie de chat de <code>data get</code> ou une ligne <code>/give</code> fournie par cet outil. La sortie est la liste <code>/give</code> qui la recrée, et cliquer sur un exemple l'exécute et fait basculer la sortie sur <code>{SNBT}</code>.",
+            "tokens": {
+              "keybind_F3_I": "F3+I",
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "{keybind_F3_I} sur un bloc donne une ligne <code>/setblock</code> ; sur une entité, cela donne un composé avec <code>Pos</code>, <code>{UUID}</code> et <code>Item</code>.",
+              "tokens": {
+                "keybind_F3_I": "F3+I",
+                "UUID": "UUID"
+              },
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>data get</code> donne le nom interne du bloc, puis ses données : {ID}, coordonnées et emplacements d'inventaire. Les lignes de données formatées des blocs et entités sont acceptées, de même qu'une ligne de contenu dont la charge utile est un composé (Chest has the following contents: {NBT#1}) ; une charge utile de liste entre crochets et la commande brute /data get … ne le sont pas.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Un objet {NBT#1} autonome est toujours détecté comme {SNBT}, de sorte qu'une valeur {NBT#2} brute ne peut pas être saisie en tant qu'expression Expanded, Code Line ou Condensed.",
+              "tokens": {
+                "NBT#1": "NBT",
+                "SNBT": "SNBT",
+                "NBT#2": "NBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "envelopes": {
+          "heading": {
+            "rawString": "Enveloppes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Le conteneur autour du {NBT} indique ce qu'il est, et l'{ID} d'item indique ce qu'est la charge utile.",
+            "tokens": {
+              "NBT": "NBT",
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/setblock</required> x y z <required>block-id</required><optional>[state]</optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "{keybind_F3_I} sur un bloc",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give</required> targets <required>item-id</required><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Ce que cet outil émet, et ce que {keybind_F3_I} fournit sur un item",
+                "tokens": {
+                  "keybind_F3_I": "F3+I"
+                },
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Un composé brut, identifié par ses propres champs <code>Pos</code> / <code>{UUID}</code> / <code>Item</code> ; un composé de carte brut est analysé à la recherche de cartes, il ne nécessite donc aucune ligne /give, mais chaque carte a tout de même besoin de son <code>_id</code> et d'un <code>_type</code> reconnu.",
+                "tokens": {
+                  "UUID": "UUID"
+                },
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<optional>Server has the following block data: </optional><required>{nbt}</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Exemple de sortie <code>data get</code>",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "1": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "2": {
+              "kind": null,
+              "text": null,
+              "output": null
+            },
+            "3": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "the-give-output": {
+          "heading": {
+            "rawString": "The <code>/give</code> output",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Every card, and the parts its readers need, comes out as <code>/give</code> commands. Card ids start at <code>Initial variable {ID}</code>; <code>Output shape</code> can pack the cards into stores instead.",
+            "tokens": {
+              "ID": "ID"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "<code>Duplicate conflicts</code> decides what happens when two pastes define one variable differently: error, or keep the first and warn.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "<code>Missing parts</code> decides what happens when a card reads a part the paste does not contain.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Interface parts are never emitted; the cards they hold come out on their own. A part pasted twice counts once.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "A reference (@name or @&lt;statement&gt;) comes out as an ordinary card holding the referenced card id as its value. The id is a number, not a live link, so the copy computes with that number rather than with the other card.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Card and part ids are renumbered from <code>Initial variable {ID}</code> unless <code>Variable IDs</code> is set to keep the pasted ids, in which case a pasted card and part keep the ids from the paste. A reader you write is always given a part id.",
+              "tokens": {
+                "ID": "ID"
+              },
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "A part that keeps its inventory when placed comes out as one line with the cards inside; a pasted panel, reader, writer, exporter or importer is always one line, never a bare part followed by loose cards. Cards that no emitted part holds, such as the cards inside an interface part, come out on their own, because an expression needs a card per step and a panel's state <code>inventory</code> has one slot. With <code>Output shape = Variable stores</code>, those loose cards are packed into stores instead.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variable}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{_id, _type, …}",
+                  "integrateddynamics_variable": "integrateddynamics:variable"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "one command per card",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_variablestore}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{inventory:[…]}",
+                  "integrateddynamics_variablestore": "integrateddynamics:variablestore"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "a store holds up to 45 cards (9x5); the last store holds the rest",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "2": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_display_panel}</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties, enabled, updateInterval, inventory:[…]}",
+                  "integrateddynamics_part_display_panel": "integrateddynamics:part_display_panel"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "a panel, with the state fields the game reads and the cards it held",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "3": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_reader</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, aspectProperties:[…], inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "the part its aspect card reads, with the aspect's settings",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "4": {
+              "spans": {
+                "rawString": "<required>/give @p {integrateddynamics_part_}&lt;part&gt;_writer</required><required>{NBT#1}</required>",
+                "tokens": {
+                  "NBT#1": "{id, inventory:[…]}",
+                  "integrateddynamics_part_": "integrateddynamics:part_"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "a writer, exporter or importer, with the cards it held",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "output": null
+            }
+          }
+        },
+        "layout-and-materialize": {
+          "heading": {
+            "rawString": "<code>Layout</code> et matérialisation",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Choisissez une ligne à copier-coller, ou indentez le {NBT} pour le lire en un coup d'œil ; <code>Indentation</code> définit la distance. La matérialisation intègre les valeurs des lecteurs dans les cartes, de sorte qu'une carte de lecteur transporte sa valeur mise en cache au lieu de l'aspect qu'elle a lu. Une expression évaluable se réduit à son résultat, et les cartes qui n'existaient que pour la construire sont ignorées.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Une carte matérialisée a besoin de sa valeur mise en cache : donnez au lecteur un résultat simulé dans l'expression. Une carte qui n'en a pas conserve son application et l'indique, et Display(Materialize(reader)) avec Materialize activé émet toujours les cartes de lecteur et d'aspect plutôt qu'un matérialiseur. Sans paramètre Dynamic, le matérialiseur se réduit à la valeur elle-même : Materialize(add(1, 2)) est émis en tant que carte entière 3. Avec un paramètre Dynamic, toute la chaîne est conservée, car le résultat dépend d'une valeur fournie par le lecteur.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Un bloc texte devient un tag de blockstate ({NBT#1}) ; Properties n'apparaît que lorsque des états de bloc sont fournis, et la taille n'a aucune signification en jeu. Une entité texte devient une chaîne {UUID#1} dans sa carte, et la sortie commence par une ligne /summon à moins que l'entrée ne contienne déjà un {UUID#2} ou un {NBT} {UUID#3}. Le paramètre de graine d'{UUID#4} d'entité rend les UUIDs générés reproductibles.",
+              "tokens": {
+                "NBT#1": "{Name, Properties}",
+                "UUID#1": "UUID",
+                "UUID#2": "UUID",
+                "NBT": "NBT",
+                "UUID#3": "UUID",
+                "UUID#4": "UUID"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Ignorer les lecteurs est le but de Materialize ; un writer ou un exporter a des effets secondaires et est conservé quoi qu'il arrive.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "lambdas": {
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Le {SNBT} ne possède pas de carte lambda, donc un lambda est converti en la chaîne d'opérateurs qui le calcule avant qu'aucune carte ne soit écrite. Un paramètre devient l'argument transmis à cette chaîne, et un lambda imbriqué est converti à l'intérieur de celui qui l'encadre. La sortie est constituée des plusieurs cartes habituelles, jamais d'une seule carte de lambda ou de paramètre. Une référence nommée (@name) est résolue vers la carte de la définition qu'elle nomme ; une référence à un nom qui ne fait pas partie de l'entrée arrête la sortie avec une erreur plutôt que de deviner une carte. Les références numériques (@5) continuent de désigner l'id de carte 5.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Lambda, Param et une Variable non résolue ne peuvent pas apparaître en {SNBT}. La conversion signale chaque obstacle qu'elle trouve et n'écrit rien tant qu'ils ne sont pas corrigés.",
+              "tokens": {
+                "SNBT": "SNBT"
+              },
+              "method": "machine"
+            }
+          }
+        },
+        "display-and-card": {
+          "heading": {
+            "rawString": "Display et Card",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Ceux-ci sont écrits dans un format d'expression (<code>Expanded</code>, <code>Code Line</code> ou <code>Condensed</code>) et ne font quelque chose que lorsque la sortie est en <code>{SNBT#1}</code>. C'est ainsi que l'on indique \"mettre ce programme dans un panneau d'affichage\" ou \"déballer ce copier-coller en cartes\" ; c'est la seule partie de la sortie <code>{SNBT#2}</code> qui ne provient pas d'un copier-coller.",
+            "tokens": {
+              "SNBT#1": "SNBT",
+              "SNBT#2": "SNBT"
+            },
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Display fournit d'abord le panneau, puis les cartes dont l'expression a besoin ; les cartes ne peuvent pas y être placées, car le <code>inventory</code> de l'état d'un panneau n'a qu'un seul emplacement et le jeu supprime ce qui ne rentre pas.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Card déballe un copier-coller dans les cartes qu'il contient et rien d'autre ; il prend un panneau, un writer, un exporter, un importer, un store ou une carte brute /give … {integrateddynamics_variable}{NBT#1} provenant du copier-coller, mais pas un lecteur, qui ne contient aucune carte.",
+              "tokens": {
+                "NBT#1": "{…}",
+                "integrateddynamics_variable": "integrateddynamics:variable"
+              },
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Card doit être seul : une ligne entière, la valeur d'une définition ou directement à l'intérieur de Materialize ; enfoui au fond d'un appel ou placé dans une liste, il est rejeté car il n'y a pas de panneau unique où placer le reste. Card, Cards et les noms de conteneurs Materialize, Dynamic, Static et Display ne sont pas sensibles à la casse. Display est accepté partout : enfoui dans un appel, il n'émet aucun panneau et représente son expression, de sorte que seules les cartes de cette expression sortent.",
+              "tokens": {},
+              "method": "machine"
+            }
+          },
+          "syntax": {
+            "0": {
+              "spans": {
+                "rawString": "<required>Display</required>(<required>expr</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "le panneau d'affichage en premier, puis les cartes dont l'expression a besoin",
+                "tokens": {},
+                "method": "machine"
+              }
+            },
+            "1": {
+              "spans": {
+                "rawString": "<required>Card</required>(<required>paste</required>)",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "Cards est accepté comme alias ; la sortie est constituée des cartes qu'il déballe, jamais d'un conteneur Card(...)",
+                "tokens": {},
+                "method": "machine"
+              }
+            }
+          }
+        },
+        "the-256-character-limit": {
+          "heading": {
+            "rawString": "La limite de 256 caractères",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "256 est la limite de la boîte de discussion du client, il est donc impossible d'y taper une commande plus longue même si elle est valide. Toute commande la dépassant est marquée en ligne avec sa longueur et un rappel d'utiliser un bloc de commande, qui accepte au maximum 32 767 caractères ; le marqueur est retiré à nouveau lorsque le copier-coller est relu.",
+            "tokens": {},
+            "method": "machine"
+          }
+        }
+      },
+      "visual": {
+        "label": {
+          "rawString": "Visuel",
+          "tokens": {},
+          "method": "machine"
+        },
+        "reading-the-visual-output": {
+          "heading": {
+            "rawString": "Lecture de la sortie visuelle",
+            "tokens": {},
+            "method": "machine"
+          },
+          "bullets": {
+            "0": {
+              "rawString": "Chaque étape est une carte en jeu que vous placez.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "1": {
+              "rawString": "Chaque carte dispose d'une infobulle affichant son type et sa signature.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "2": {
+              "rawString": "Nommer les cartes en jeu nécessite un étiqueteur ; pensez-y comme à des noms de variables dans un autre langage.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "3": {
+              "rawString": "Une croix rouge en superposition sur un panneau d'affichage indique l'entrée incorrecte. Vous pouvez survoler la croix rouge pour voir quel est l'erreur.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "4": {
+              "rawString": "Le panneau d'affichage de gauche est celui affiché en jeu, le panneau d'affichage de droite utilise une logique supplémentaire dans ce projet pour se rapprocher de ce qui est réellement attendu.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "5": {
+              "rawString": "Une référence (@name ou @&lt;statement&gt;) est affichée sous forme de carte de valeur ordinaire contenant l'identifiant de la carte référencée, et non sous forme de lien vers l'autre carte.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "6": {
+              "rawString": "Une étape de matérialisation montre le lambda en cours de construction : la carte que vous matérialisez se trouve en haut, l'emplacement de variable rempli par le paramètre du lambda est à gauche, et la carte de lambda résultante est à droite. Chaque trou Dynamic qu'il a abstrait obtient ensuite sa propre carte et une étape d'application qui l'injecte dans ce lambda.",
+              "tokens": {},
+              "method": "machine"
+            },
+            "7": {
+              "rawString": "Une étape de temporisation montre la carte d'entrée en haut, la carte de la liste d'historique dans l'emplacement de droite, et la liste elle-même dans le panneau d'affichage, avec le tic actuel à côté du titre et l'intervalle ainsi que la capacité sous les emplacements.",
+              "tokens": {},
+              "method": "machine"
+            }
+          }
+        },
+        "try-it": {
+          "heading": {
+            "rawString": "Essayer",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Cliquer sur l'exemple le charge et bascule automatiquement la sortie sur Visuel, de sorte que les cartes qu'il produit s'affichent immédiatement.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "examples": {
+            "0": {
+              "kind": null,
+              "text": null,
+              "caption": {
+                "rawString": "un petit programme <code>Code Line</code>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "output": null
+            }
+          }
+        }
+      },
+      "settings": {
+        "initialVariableId": {
+          "description": {
+            "rawString": "L'identifiant attribué à la première carte dans la sortie",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureDepth": {
+          "description": {
+            "rawString": "Limite le nombre de niveaux génériques imbriqués &lt;...&gt; qu'une signature affiche avant de se réduire à un nom de type simple. -1 conserve la résolution complète et illimitée.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "depthLabels": {
+          "description": {
+            "rawString": "Affiche les étiquettes {typeID}# sur les variables de type (la forme étiquetée a&lt;List&lt;b&gt;&gt;) au lieu d'un simple Any.",
+            "tokens": {
+              "typeID": "typeID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "arrowGlyph": {
+          "description": {
+            "rawString": "Choisit le glyphe de flèche de fonction : unicode ou {ASCII} -&gt;.",
+            "tokens": {
+              "ASCII": "ASCII"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "signatureLayout": {
+          "description": {
+            "rawString": "Affiche la signature de chaque définition sur sa propre ligne, ou en ligne avec la définition.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "inlinePlacement": {
+          "description": {
+            "rawString": "Lorsque les signatures sont en ligne, place la signature après la définition ou avant celle-ci.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue, et uniquement lorsque les lignes de signature sont en ligne.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "statementLayout": {
+          "description": {
+            "rawString": "Joint les instructions séparées par des points-virgules sur une seule ligne, ou place chaque instruction sur sa propre ligne sans point-virgule.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement aux sorties Code Line et Condensée.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "referenceStyle": {
+          "description": {
+            "rawString": "Affiche les références de cartes sous forme d'identifiants de variables numériques ou sous forme de @refs.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement aux sorties Code Line et Condensée.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "expandedRefForm": {
+          "description": {
+            "rawString": "Pour la sortie Étendue, affiche les références de cartes sous forme de @name ou sous la forme de l'identifiant de carte numérique résolu de la définition. L'entrée Étendue accepte les références @name et @calculation, mais pas les références numériques @0.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "wrap": {
+          "description": {
+            "rawString": "Fait en sorte que chaque zone de texte effectue un renvoi à la ligne automatique ou défile horizontalement.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "comments": {
+          "description": {
+            "rawString": "Conserve les commentaires d'entrée.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "declarationCards": {
+          "description": {
+            "rawString": "Obsolète : une déclaration d'opérateur autonome crée désormais toujours sa carte, quel que soit son emplacement. L'ancien paramètre est toujours décodé des liens hérités mais n'a aucun effet.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "variableWrapper": {
+          "description": {
+            "rawString": "Affiche les noms de définition sous la forme Variable(\"name\") au lieu de noms bruts.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaParamSugar": {
+          "description": {
+            "rawString": "Écrit un opérateur partiellement appliqué sous la forme de sucre syntaxique de paramètre inc x = ... au lieu de la forme sans point.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue, et uniquement à la chaîne d'opérateurs sans point. Un lambda qui a été écrit sous forme de lambda conserve sa forme de flèche même lorsque cette option est activée.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "lambdaExpansionSteps": {
+          "description": {
+            "rawString": "Imprime chaque définition contenant un lambda sous forme d'une chaîne de définitions répétées, du lambda donné jusqu'à la forme finale sans point.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "duplicateNames": {
+          "description": {
+            "rawString": "Comment est géré un nom redéfini avec une définition différente : une erreur critique, ou la première définition est conservée et les suivantes sont ignorées avec un avertissement.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "operatorShadow": {
+          "description": {
+            "rawString": "Ce que fait un nom de variable qui correspond au nom d'un opérateur intégré : une erreur critique, ou un avertissement après quoi la sortie utilise un autre nom pour cet opérateur. Le dernier nom utilisable d'un opérateur ne peut jamais être masqué.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hardening": {
+          "description": {
+            "rawString": "Quelle logique de durcissement l'affichage de la signature utilise : la logique du jeu ou la logique de durcissement complète.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "hideOperatorWrappers": {
+          "description": {
+            "rawString": "Masque les enveloppes Operator&lt;...&gt; là où la distinction entre opérateur et fonction n'est pas déterminante.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "resolve": {
+          "description": {
+            "rawString": "Résout le type d'un Any lorsque cela est possible.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "preferSourceNames": {
+          "description": {
+            "rawString": "Affiche les valeurs d'opérateurs avec le surnom fourni par l'utilisateur plutôt que le nom canonique.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie Étendue.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "materialize": {
+          "description": {
+            "rawString": "Enveloppe tout le programme dans Materialize(...) avant l'émission, de sorte que les valeurs des lecteurs soient intégrées et que les lecteurs d'origine soient supprimés. Une valeur évaluable est réduite à son résultat et les cartes qui ont seulement servi à la construire sont supprimées ; les paramètres dynamiques conservent la chaîne.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "labeller": {
+          "description": {
+            "rawString": "Affiche le nommage comme une étape de labellisation distincte après les étapes du lecteur et du matérialiseur.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie visuelle.",
+            "tokens": {},
+            "method": "machine"
+          }
+        },
+        "outputShape": {
+          "description": {
+            "rawString": "Émet une commande /give par carte variable, ou remplit les stocks de variables de 45 emplacements (9×5), le dernier stock contenant le reste.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "layout": {
+          "description": {
+            "rawString": "Écrit chaque commande sur une seule ligne, ou répartit le {NBT} sur des lignes indentées.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "indentation": {
+          "description": {
+            "rawString": "Nombre d'espaces pour l'indentation de chaque niveau d'imbrication dans la disposition lisible.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "cardIds": {
+          "description": {
+            "rawString": "Conserve les identifiants de variables et de pièces utilisés par le collage, ou les renote à partir de l'identifiant de variable initial.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "missingParts": {
+          "description": {
+            "rawString": "Comportement lorsqu'une carte lit une pièce que le collage ne contient pas : échec ou continuation avec un avertissement.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "conflicts": {
+          "description": {
+            "rawString": "Échoue ou avertit lorsque l'entrée comporte 2 cartes avec le même identifiant et des valeurs différentes.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "entityUuidSeed": {
+          "description": {
+            "rawString": "Graine pour les {UUID#1} générés pour les valeurs d'entité textuelle. Une même graine et un même identifiant d'entité produisent toujours le même {UUID#2}, afin que la commande summon et la carte restent synchronisées.",
+            "tokens": {
+              "UUID#1": "UUID",
+              "UUID#2": "UUID"
+            },
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "S'applique uniquement à la sortie {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        },
+        "targetTick": {
+          "description": {
+            "rawString": "Nombre de ticks à simuler à partir du tick 0. Les retards échantillonnent toutes les N ticks et conservent les C derniers échantillons.",
+            "tokens": {},
+            "method": "machine"
+          },
+          "appliesTo": {
+            "rawString": "N'affecte que les retards dans la sortie visuelle et {SNBT}.",
+            "tokens": {
+              "SNBT": "SNBT"
+            },
+            "method": "machine"
+          }
+        }
+      }
+    }
+  }
+}

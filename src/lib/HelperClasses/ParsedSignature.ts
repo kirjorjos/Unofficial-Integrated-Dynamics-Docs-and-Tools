@@ -1,3 +1,4 @@
+import { localize } from "lib/i18n/messages";
 import { globalMap } from "lib/HelperClasses/TypeMap";
 
 const rewritingTypeIds = new Set<number>();
@@ -54,7 +55,9 @@ export class ParsedSignature {
       if (node.type === "Function") {
         if (!node.from || !node.to) {
           console.error("Malformed Function node in remap:", node);
-          throw new Error("Malformed Function node in remap");
+          throw new Error(
+            localize("message.error.parser.malformed-function-node-in-remap")
+          );
         }
         result = {
           type: "Function",
@@ -128,7 +131,10 @@ export class ParsedSignature {
     if (index < this.inputCache.length) return this.inputCache[index]!;
     if (this.ast.type !== "Function") {
       throw new Error(
-        `Cannot get input of a non-function signature. Got ${this.ast.type}`
+        localize(
+          "message.error.parser.cannot-get-input-of-a-non-function-signature-got-s",
+          this.ast.type
+        )
       );
     }
     let current = this.ast;
@@ -138,7 +144,11 @@ export class ParsedSignature {
         current = current.to;
       } else {
         throw new Error(
-          `No input at index ${index} in signature: ${JSON.stringify(this.ast, null, 2)}`
+          localize(
+            "message.error.parser.no-input-at-index-s-in-signature-s",
+            index,
+            JSON.stringify(this.ast, null, 2)
+          )
         );
       }
     }
@@ -167,7 +177,10 @@ export class ParsedSignature {
     if (index < 0) index = this.getArity() + index;
     if (this.ast.type !== "Function") {
       throw new Error(
-        `Cannot get output of a non-function signature. Got ${this.ast.type}`
+        localize(
+          "message.error.parser.cannot-get-output-of-a-non-function-signature-got-s",
+          this.ast.type
+        )
       );
     }
     let current = this.ast;
@@ -177,7 +190,12 @@ export class ParsedSignature {
         current = current.to;
       } else {
         throw new Error(
-          `Expected index less than arity, got index ${index} and arity ${this.getArity()} in signature: ${JSON.stringify(this.ast, null, 2)}`
+          localize(
+            "message.error.parser.expected-index-less-than-arity-got-index-s-and-arity",
+            index,
+            this.getArity(),
+            JSON.stringify(this.ast, null, 2)
+          )
         );
       }
     }
@@ -350,7 +368,9 @@ export class ParsedSignature {
 
   flip() {
     if (this.ast.type !== "Function" || this.ast.to.type !== "Function") {
-      throw new Error('Flip needs at least 2 "inputs".');
+      throw new Error(
+        localize("message.error.parser.flip-needs-at-least-2-inputs")
+      );
     }
 
     const a = this.ast.from;
@@ -387,13 +407,20 @@ export class ParsedSignature {
 
   getTypeID() {
     if (this.ast.type !== "Any")
-      throw new Error("Can't get the type ID of a non-Any node");
+      throw new Error(
+        localize("message.error.parser.can-t-get-the-type-id-of-a-non-any-node")
+      );
     return this.ast.typeID;
   }
 
   rewrite(): ParsedSignature {
     if (this.errorInfo) {
-      throw new Error(`Type error during rewrite: ${this.errorInfo.message}`);
+      throw new Error(
+        localize(
+          "message.error.parser.type-error-during-rewrite-s",
+          this.errorInfo.message
+        )
+      );
     }
     const currentVersion = globalMap.getUnificationVersion();
     if (this._cachedRewrite && this._cachedAtVersion === currentVersion) {
