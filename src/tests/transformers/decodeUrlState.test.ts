@@ -9,6 +9,7 @@ import {
   stripAutoCurryVarNames,
 } from "lib/transformers/inputState";
 import { decodeTransformerUrlCode } from "lib/transformers/decodeUrlState";
+import { MLToAST } from "lib/transformers/mlLowering";
 import { globalMap } from "lib/HelperClasses/TypeMap";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { resetExpandedVarCounter } from "lib/transformers/Expanded";
@@ -34,6 +35,20 @@ describe("decodeTransformerUrlCode", () => {
 
     const decoded = decodeTransformerUrlCode(code, "visual");
     expect(decoded.input).toBe(INPUT);
+  });
+
+  it("testDecodesMlRawInputStateSection", () => {
+    const input =
+      "let modifyList list num =\n    let mappedList = map (fun x -> + x num) list in\n    concat (append [] num) (append mappedList num)\n;\n\nlet exampleList = modifyList [1,2,3] 5;\n";
+    const ast = MLToAST(input);
+    const code = compressWithInputState(ast, "condensed", {
+      format: "ml",
+      mode: "raw",
+      rawText: input,
+    });
+
+    const decoded = decodeTransformerUrlCode(code, "condensed");
+    expect(decoded.input).toBe(input);
   });
 
   it("testDecodesOverlayInputStateSection", () => {

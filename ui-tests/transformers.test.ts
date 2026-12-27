@@ -562,6 +562,14 @@ test.describe("transformersPageInputStateRestore", () => {
     );
   });
 
+  test("testReloadRestoresMlInputByteForByte", async ({ page }) => {
+    const input = "let x = 1;\nlet y = + x 2;\n";
+    await runTransformReload(page, input, "condensed");
+    await expect(
+      page.locator('textarea[aria-label="Transformer input"]')
+    ).toHaveValue(input);
+  });
+
   test("testSignatureDepthSettingCollapsesGenericLevels", async ({ page }) => {
     const input = "flipFilter = flip(filter)\nend = flipFilter";
     await runTransform(page, input, "expanded");
