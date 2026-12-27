@@ -1,0 +1,86 @@
+name: Extract registry assets
+description: Run RegistryExtractor v0.4.0 for the 1.19.2 vanilla & integrated suite assets.
+
+inputs:
+  token:
+    description: GitHub token with packages:read.
+    required: true
+  stage:
+    description: Copy icons and textures into public/registry so Vite serves them.
+    required: false
+    default: "true"
+
+outputs:
+  assets_dir:
+    description: Directory containing the extracted icons/ and textures/ folders.
+    value: ${{ steps.stage.outputs.assets_dir }}
+
+runs:
+  using: composite
+  steps:
+    - name: Ensure xvfb
+      shell: bash
+      run: |
+        set -euo pipefail
+        if ! command -v xvfb-run >/dev/null 2>&1; then
+          if [ "$(id -u)" -eq 0 ]; then
+            apt-get update
+            apt-get install -y xvfb
+          else
+            sudo apt-get update
+            sudo apt-get install -y xvfb
+          fi
+        fi
+
+    - name: Install JDK 17
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "17"
+
+    - name: Check out RegistryExtractor
+      uses: actions/checkout@v5
+      with:
+        repository: kirjorjos/RegistryExtractor
+        ref: v0.4.0
+        path: registry-extractor
+
+    - name: Fetch the mod set
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+      run: |
+        set -euo pipefail
+        cd registry-extractor
+        bash tests/minecheck/fetch-mods.sh --select all --minecraft 1.19.2 --dest build/extraction/mods
+
+    - name: Run the registry extraction
+      shell: bash
+      env:
+        MODS_EXTRA_DIR: build/extraction/mods
+        SCRIPT: extract-registry.lua
+        OUTPUT_FILE: registry-snapshot.zip
+        REPORT_DIR: build/extraction/run
+        LOCALES: ""
+      run: |
+        set -euo pipefail
+        cd registry-extractor
+        bash tests/minecheck/run.sh
+
+    - name: Stage extracted assets
+      id: stage
+      shell: bash
+      env:
+        STAGE_INTO_PUBLIC: ${{ inputs.stage }}
+      run: |
+        set -euo pipefail
+        rm -rf _registry_assets
+        mkdir -p _registry_assets
+        (cd _registry_assets && jar xf "$GITHUB_WORKSPACE/registry-extractor/build/extraction/run/client/registry-snapshot.zip")
+        if [ "${STAGE_INTO_PUBLIC}" = "true" ]; then
+          mkdir -p public/registry
+          rm -rf public/registry/icons public/registry/textures
+          cp -R _registry_assets/icons public/registry/
+          cp -R _registry_assets/textures public/registry/
+        fi
+        echo "assets_dir=${GITHUB_WORKSPACE}/_registry_assets" >> "$GITHUB_OUTPUT"

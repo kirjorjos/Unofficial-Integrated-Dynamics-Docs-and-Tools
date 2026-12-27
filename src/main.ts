@@ -17,6 +17,7 @@ import {
   setActiveLocale,
   stripBasePath,
 } from "lib/i18n";
+import { configureRegistryBaseUrl } from "lib/registry/registryContent";
 
 const registryDebugTarget = window as typeof window & {
   blockRegistry?: typeof blockRegistry;
@@ -33,6 +34,7 @@ registryDebugTarget.blockRegistry = blockRegistry;
 registryDebugTarget.entityRegistry = entityRegistry;
 
 const bootstrap = async (): Promise<void> => {
+  configureRegistryBaseUrl(import.meta.env.BASE_URL);
   const locale = resolveLocaleFromPath(
     window.location.pathname,
     getAvailableLocales(),
