@@ -11,6 +11,10 @@ import {
 } from "pages-lib/visualTransformerLogic";
 import { getDisplayPanelColor } from "pages-lib/visualTransformer";
 import type { VisualStep } from "pages-lib/visualTransformerLogic";
+import {
+  getDisplayPanelVisual,
+  type PanelVisual,
+} from "lib/registry/valueVisual";
 
 const props = withDefaults(
   defineProps<{
@@ -26,6 +30,7 @@ const props = withDefaults(
     displayPanelAlign?: string;
     displayPanelTypeName?: string;
     displayPanelError?: string;
+    displayPanelVisual?: PanelVisual | null;
     reproUrl?: string;
     showDisplayPanels?: boolean;
   }>(),
@@ -58,6 +63,12 @@ const panelAlign = computed(
 
 const panelTypeName = computed(
   () => props.displayPanelTypeName ?? panelSourceStep.value.sourceType
+);
+
+const panelVisual = computed(() =>
+  props.displayPanelVisual !== undefined
+    ? props.displayPanelVisual
+    : getDisplayPanelVisual(panelSourceStep.value)
 );
 
 const panelError = computed(
@@ -117,6 +128,7 @@ const panelError = computed(
         :type-name="panelTypeName"
         :type-error="panelError"
         :repro-url="props.reproUrl"
+        :visual="panelVisual"
       />
       <DisplayPanelView
         :text="panelHardenedText"
@@ -125,6 +137,7 @@ const panelError = computed(
         :type-name="panelTypeName"
         :type-error="panelError"
         :repro-url="props.reproUrl"
+        :visual="panelVisual"
       />
     </DisplayPanelViewHolder>
   </article>

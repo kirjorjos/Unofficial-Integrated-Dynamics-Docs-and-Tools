@@ -116,8 +116,15 @@ export const ASTtoOperator = (
       return new Block(new Properties(ast.value));
     case "Item":
       return new Item(new Properties(ast.value));
-    case "Fluid":
-      return new Fluid(new Properties(ast.value));
+    case "Fluid": {
+      const props = new Properties(ast.value);
+      const amount = ast.value["amount"];
+      if (amount !== undefined) {
+        const parsed = Number.parseInt(String(amount), 10);
+        props.set("amount", new Integer(Number.isFinite(parsed) ? parsed : 0));
+      }
+      return new Fluid(props);
+    }
     case "Entity":
       return new Entity(
         new Properties(

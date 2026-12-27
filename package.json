@@ -40,6 +40,8 @@
     "compare": "node scripts/compare.mjs",
     "generate": "npm run generate:screenshots",
     "generate:screenshots": "node scripts/generate-screenshots.mjs",
+    "registry:check": "node scripts/ensure-registry-assets.mjs --check",
+    "registry:generate": "node scripts/ensure-registry-assets.mjs",
     "format": "prettier --write .",
     "format:staged": "git diff --cached --name-only --diff-filter=ACMR | xargs -r git-format-staged --formatter 'prettier --ignore-unknown --stdin-filepath \"{}\"'",
     "typecheck": "vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.ui-tests.json && tsc --noEmit -p tsconfig.pagesDeploy.json",

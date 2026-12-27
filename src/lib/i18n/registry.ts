@@ -1,3 +1,7 @@
+import {
+  getUploadedRegistryField,
+  getUploadedRegistryTooltip,
+} from "lib/registry/registryContent";
 import { localizeList } from "./namedArray";
 import { isNamedArrayNode } from "./resolve";
 import { localizeRuntimeOptional, runtimeNode } from "./runtime";
@@ -42,6 +46,8 @@ export const localizeRegistryName = (
   id: string,
   fallback: string
 ): string => {
+  const uploaded = getUploadedRegistryField(kind, id, "name");
+  if (uploaded !== undefined) return uploaded;
   const key = registryStringKey(kind, id, "name");
   return key === undefined
     ? fallback
@@ -53,6 +59,8 @@ export const localizeRegistryModName = (
   id: string,
   fallback: string
 ): string => {
+  const uploaded = getUploadedRegistryField(kind, id, "modName");
+  if (uploaded !== undefined) return uploaded;
   const key = registryStringKey(kind, id, "modName");
   return key === undefined
     ? fallback
@@ -64,6 +72,8 @@ export const localizeRegistryTooltip = (
   id: string,
   fallback: readonly string[]
 ): string[] => {
+  const uploaded = getUploadedRegistryTooltip(kind, id);
+  if (uploaded !== undefined) return uploaded;
   const base = registryStringKey(kind, id, "tooltip");
 
   if (base === undefined) {

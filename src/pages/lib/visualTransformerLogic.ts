@@ -1572,9 +1572,6 @@ export const getOutputSlotTooltip = (step: VisualStep): TooltipData => {
 export const isItemStackBackedValueType = (type: TypeAST.AST["type"]) =>
   type === "Item" || type === "Block" || type === "Fluid";
 
-export const getItemStackPlaceholder = (type: TypeAST.AST["type"]) =>
-  `${type} here`;
-
 export const getPatternBox = (step: VisualStep): PatternBox => {
   const workspaceX = 88;
   const workspaceY = 18;

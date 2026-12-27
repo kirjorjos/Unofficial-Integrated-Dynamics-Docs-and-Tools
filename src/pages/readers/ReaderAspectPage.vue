@@ -12,6 +12,7 @@ import type { ReaderClass } from "lib/IntegratedDynamicsClasses/readers/readerRe
 import { localize } from "lib/i18n";
 import { getAspectStrings } from "lib/i18n/aspects";
 import { resolveReaderSimulatedValue } from "lib/IntegratedDynamicsClasses/readers/readerSimulatedValueResolver";
+import { getPanelVisualFromAst } from "lib/registry/valueVisual";
 import {
   getAspectSettingsEntries,
   getReaderAspect,
@@ -167,6 +168,10 @@ const effectiveText = computed(() => {
   }
   return valueText.value.trim() || defaultText.value;
 });
+
+const panelVisual = computed(() =>
+  getPanelVisualFromAst(resolvedValueAst.value)
+);
 
 const readerValues = computed<Record<string, string> | undefined>(() => {
   if (isOperatorAspect.value || !resolvedAspectKey.value) return undefined;
@@ -336,6 +341,7 @@ const hasSettings = computed(() => settingsEntries.value.length > 0);
               :text="effectiveText"
               :type-name="outputType"
               :type-error="typeError"
+              :visual="panelVisual"
             />
           </DisplayPanelViewHolder>
         </section>
