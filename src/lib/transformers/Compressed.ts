@@ -54,23 +54,25 @@ const COMPRESSED_MAGIC = 0x1d2a;
 const COMPRESSED_VERSION = 1;
 const COMPRESSED_VERSION_WITH_CODEC = 2;
 const COMPRESSED_VERSION_LOCALE_CODEC = 3;
-const SUPPORTED_COMPRESSED_VERSIONS = "1, 2 or 3";
+const COMPRESSED_VERSION_EXTENDED_INPUT_FORMAT = 4;
+const SUPPORTED_COMPRESSED_VERSIONS = "1, 2, 3 or 4";
 const ML_OPAQUE_MARKER = "\u0000integrateddynamics:ml-opaque";
 
 export const oldCompressedCodeMessage = (): string =>
   localize("message.error.compressed.old-code");
 
 type CompressedHeader = {
-  version: 1 | 2 | 3;
+  version: 1 | 2 | 3 | 4;
   legacyCodec?: LegacyStringCodec;
 };
 
-const writeCompressedHeader = (writer: BitWriter, legacyV1 = false) => {
+const writeCompressedHeader = (
+  writer: BitWriter,
+  legacyV1 = false,
+  version: 3 | 4 = COMPRESSED_VERSION_LOCALE_CODEC
+) => {
   writer.writeBits(COMPRESSED_MAGIC, 16);
-  writer.writeBits(
-    legacyV1 ? COMPRESSED_VERSION : COMPRESSED_VERSION_LOCALE_CODEC,
-    4
-  );
+  writer.writeBits(legacyV1 ? COMPRESSED_VERSION : version, 4);
 };
 
 const readCompressedHeader = (reader: BitReader): CompressedHeader => {
@@ -89,6 +91,9 @@ const readCompressedHeader = (reader: BitReader): CompressedHeader => {
     };
   }
   if (version === COMPRESSED_VERSION_LOCALE_CODEC) return { version: 3 };
+  if (version === COMPRESSED_VERSION_EXTENDED_INPUT_FORMAT) {
+    return { version: 4 };
+  }
   throw new Error(
     localize(
       "message.error.compressed.unsupported-compressed-code-version-s-expected-s",
@@ -280,9 +285,13 @@ const withPayloadCodec = <T>(
 
 const encodeCompressed = <T>(
   codec: StringCodec,
-  body: (writer: BitWriter) => T
+  body: (writer: BitWriter) => T,
+  version: 3 | 4 = COMPRESSED_VERSION_LOCALE_CODEC
 ): T => {
-  if (codec === EN_US_STRING_CODEC) {
+  if (
+    codec === EN_US_STRING_CODEC &&
+    version === COMPRESSED_VERSION_LOCALE_CODEC
+  ) {
     return withLegacyStringCodec(getLegacyStringCodec(0), () => {
       const writer = new BitWriter();
       writeCompressedHeader(writer, true);
@@ -291,12 +300,17 @@ const encodeCompressed = <T>(
   }
   return withStringCodec(codec, () => {
     const writer = new BitWriter();
-    writeCompressedHeader(writer, false);
+    writeCompressedHeader(writer, false, version);
     return body(writer);
   });
 };
 
-export type InputFormatKey = "condensed" | "expanded" | "codeline" | "snbt";
+export type InputFormatKey =
+  | "condensed"
+  | "expanded"
+  | "codeline"
+  | "snbt"
+  | "ml";
 
 export type InputStateSection =
   | {
@@ -312,6 +326,7 @@ const FORMAT_IDS: Record<InputFormatKey, number> = {
   expanded: 1,
   codeline: 2,
   snbt: 3,
+  ml: 4,
 };
 
 const FORMATS_BY_ID: InputFormatKey[] = [
@@ -319,6 +334,7 @@ const FORMATS_BY_ID: InputFormatKey[] = [
   "expanded",
   "codeline",
   "snbt",
+  "ml",
 ];
 
 const writeCondensedOverlay = (
@@ -612,13 +628,14 @@ const readExpandedOverlay = (reader: BitReader): ExpandedOverlay => {
 const writeInputStateSection = (
   writer: BitWriter,
   outputFormat: InputFormatKey | "visual",
-  inputState: InputStateSection
+  inputState: InputStateSection,
+  formatBits: 2 | 3 = 2
 ) => {
   writer.writeBit(true);
   const formatStored = inputState.format !== outputFormat;
   writer.writeBit(formatStored);
   if (formatStored) {
-    writer.writeBits(FORMAT_IDS[inputState.format], 2);
+    writer.writeBits(FORMAT_IDS[inputState.format], formatBits);
   }
   if (inputState.mode === "overlay") {
     writer.writeBit(false); // overlay-vs-raw: 0 = token overlay
@@ -645,12 +662,23 @@ export const compressWithInputState = (
   outputFormat: InputFormatKey | "visual",
   inputState: InputStateSection,
   codec: StringCodec = EN_US_STRING_CODEC
-): string =>
-  encodeCompressed(codec, (writer) => {
-    writeNode(writer, ast, new Map());
-    writeInputStateSection(writer, outputFormat, inputState);
-    return writer.toBase64URL();
-  });
+): string => {
+  const formatStored = inputState.format !== outputFormat;
+  const needsExtendedFormat = formatStored && FORMAT_IDS[inputState.format] > 3;
+  const version: 3 | 4 = needsExtendedFormat
+    ? COMPRESSED_VERSION_EXTENDED_INPUT_FORMAT
+    : COMPRESSED_VERSION_LOCALE_CODEC;
+  const formatBits: 2 | 3 = needsExtendedFormat ? 3 : 2;
+  return encodeCompressed(
+    codec,
+    (writer) => {
+      writeNode(writer, ast, new Map());
+      writeInputStateSection(writer, outputFormat, inputState, formatBits);
+      return writer.toBase64URL();
+    },
+    version
+  );
+};
 
 export const decodeInputStateFromCompressed = (
   compressed: string,
@@ -676,7 +704,7 @@ export const decodeInputStateFromCompressed = (
     const formatStored = reader.readBit();
     let format: InputFormatKey;
     if (formatStored) {
-      const id = reader.readNumber(2);
+      const id = reader.readNumber(header.version === 4 ? 3 : 2);
       const key = FORMATS_BY_ID[id];
       if (key === undefined)
         throw new Error(
@@ -697,6 +725,11 @@ export const decodeInputStateFromCompressed = (
     const isRaw = reader.readBit();
     if (isRaw) {
       return { format, mode: "raw", rawText: readClusteredString(reader) };
+    }
+    if (format === "ml") {
+      throw new Error(
+        localize("message.error.compressed.unknown-input-format-id-s", 4)
+      );
     }
     if (format === "expanded") {
       return { format, mode: "overlay", overlay: readExpandedOverlay(reader) };
@@ -1154,16 +1187,6 @@ const readOperatorID = (reader: BitReader): TypeOperatorKey => {
       )
     );
   return opName;
-};
-
-const isOperatorNode = (node: ASTNode): node is TypeAST.Operator => {
-  return (
-    node.type === "Operator" ||
-    node.type === "Curry" ||
-    node.type === "Pipe" ||
-    node.type === "Pipe2" ||
-    node.type === "Flip"
-  );
 };
 
 const writeLiteralKind = (writer: BitWriter, kind: LiteralKind) => {
@@ -2000,19 +2023,16 @@ const readNode = (
         }
         case LiteralKind.Curry: {
           const base = readNode(reader, decoded);
-          if (!isOperatorNode(base)) {
-            throw new Error(
-              localize(
-                "message.error.compressed.compressed-curry-base-must-decode-to-an-operator-nod"
-              )
-            );
-          }
           const argLength = readVarUint(reader);
           const args: ASTNode[] = [];
           for (let i = 0; i < argLength; i++) {
             args.push(readNode(reader, decoded));
           }
-          node = { type: "Curry", base, args };
+          node = {
+            type: "Curry",
+            base: base as TypeAST.Operator,
+            args,
+          };
           break;
         }
         case LiteralKind.RedstoneReader:
