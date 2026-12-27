@@ -1,4 +1,5 @@
 import { localizeDoc, localize } from "lib/i18n/docs";
+import { detectInputFormat } from "lib/transformers/detectFormat";
 
 export type DocEmphasis = "required" | "optional";
 
@@ -54,6 +55,7 @@ export type InputDocTabId =
   | "expanded"
   | "codeline"
   | "condensed"
+  | "ml"
   | "snbt"
   | "visual";
 
@@ -71,10 +73,11 @@ export const INPUT_DOC_FORMAT_TAB_IDS = [
 
 export type InputDocFormatTabId = (typeof INPUT_DOC_FORMAT_TAB_IDS)[number];
 
-export const inputDocExampleInput = (example: InputDocExample): string =>
-  example.caption
-    ? `-- ${docText(example.caption)}\n${example.text}`
-    : example.text;
+export const inputDocExampleInput = (example: InputDocExample): string => {
+  if (!example.caption) return example.text;
+  const commentPrefix = detectInputFormat(example.text) === "ml" ? "#" : "--";
+  return `${commentPrefix} ${docText(example.caption)}\n${example.text}`;
+};
 
 const overviewSections: InputDocSection[] = [
   {
@@ -1898,6 +1901,212 @@ const condensedSections: InputDocSection[] = [
   },
 ];
 
+const mlSections: InputDocSection[] = [
+  {
+    heading: localizeDoc("docs.transformers.ml.definitions.heading"),
+    summary: localizeDoc("docs.transformers.ml.definitions.summary"),
+    syntax: [
+      {
+        spans: localizeDoc("docs.transformers.ml.definitions.syntax.0.spans"),
+        note: localizeDoc("docs.transformers.ml.definitions.syntax.0.note"),
+      },
+      {
+        spans: localizeDoc("docs.transformers.ml.definitions.syntax.1.spans"),
+        note: localizeDoc("docs.transformers.ml.definitions.syntax.1.note"),
+      },
+    ],
+    examples: [
+      {
+        kind: "concrete",
+        text: "let x = 1;",
+        caption: localizeDoc(
+          "docs.transformers.ml.definitions.examples.0.caption"
+        ),
+      },
+      {
+        kind: "concrete",
+        text: "let addOne n = + n 1;",
+        caption: localizeDoc(
+          "docs.transformers.ml.definitions.examples.1.caption"
+        ),
+      },
+      {
+        kind: "concrete",
+        text: "let a = 1;\nlet b = + a 2;",
+        caption: localizeDoc(
+          "docs.transformers.ml.definitions.examples.2.caption"
+        ),
+      },
+    ],
+  },
+  {
+    heading: localizeDoc("docs.transformers.ml.application.heading"),
+    summary: localizeDoc("docs.transformers.ml.application.summary"),
+    bullets: [localizeDoc("docs.transformers.ml.application.bullets.0")],
+    syntax: [
+      {
+        spans: localizeDoc("docs.transformers.ml.application.syntax.0.spans"),
+        note: localizeDoc("docs.transformers.ml.application.syntax.0.note"),
+      },
+      {
+        spans: localizeDoc("docs.transformers.ml.application.syntax.1.spans"),
+        note: localizeDoc("docs.transformers.ml.application.syntax.1.note"),
+      },
+    ],
+    examples: [
+      {
+        kind: "concrete",
+        text: "let x = + 1 2;",
+        caption: localizeDoc(
+          "docs.transformers.ml.application.examples.0.caption"
+        ),
+      },
+      {
+        kind: "concrete",
+        text: "let x = ? (eq 1 1) 2 3;",
+        caption: localizeDoc(
+          "docs.transformers.ml.application.examples.1.caption"
+        ),
+      },
+      {
+        kind: "concrete",
+        text: "let x = apply + 1 2;",
+        caption: localizeDoc(
+          "docs.transformers.ml.application.examples.2.caption"
+        ),
+      },
+    ],
+    links: [
+      {
+        label: localizeDoc("docs.transformers.ml.application.links.0.label"),
+        href: "#operator-ARITHMETIC_ADDITION",
+      },
+      {
+        label: localizeDoc("docs.transformers.ml.application.links.1.label"),
+        href: "#operator-OPERATOR_APPLY",
+      },
+    ],
+  },
+  {
+    heading: localizeDoc("docs.transformers.ml.lambdas.heading"),
+    summary: localizeDoc("docs.transformers.ml.lambdas.summary"),
+    syntax: [
+      {
+        spans: localizeDoc("docs.transformers.ml.lambdas.syntax.0.spans"),
+        note: localizeDoc("docs.transformers.ml.lambdas.syntax.0.note"),
+      },
+      {
+        spans: localizeDoc("docs.transformers.ml.lambdas.syntax.1.spans"),
+        note: localizeDoc("docs.transformers.ml.lambdas.syntax.1.note"),
+      },
+      {
+        spans: localizeDoc("docs.transformers.ml.lambdas.syntax.2.spans"),
+        note: localizeDoc("docs.transformers.ml.lambdas.syntax.2.note"),
+      },
+    ],
+    examples: [
+      {
+        kind: "concrete",
+        text: "let twice = fun x -> + x x;",
+        caption: localizeDoc("docs.transformers.ml.lambdas.examples.0.caption"),
+      },
+      {
+        kind: "concrete",
+        text: "let x = let y = 1 in + y 2;",
+        caption: localizeDoc("docs.transformers.ml.lambdas.examples.1.caption"),
+      },
+      {
+        kind: "concrete",
+        text: "let mapped = map (fun x -> + x 1) [1,2,3];",
+        caption: localizeDoc("docs.transformers.ml.lambdas.examples.2.caption"),
+      },
+      {
+        kind: "concrete",
+        text: "let modifyList list num =\n    let mappedList = map (fun x -> + x num) list in\n    concat (append [] num) (append mappedList num)\n;",
+        caption: localizeDoc("docs.transformers.ml.lambdas.examples.3.caption"),
+      },
+    ],
+  },
+  {
+    heading: localizeDoc("docs.transformers.ml.values.heading"),
+    summary: localizeDoc("docs.transformers.ml.values.summary"),
+    syntax: [
+      {
+        spans: localizeDoc("docs.transformers.ml.values.syntax.0.spans"),
+        note: localizeDoc("docs.transformers.ml.values.syntax.0.note"),
+      },
+      {
+        spans: localizeDoc("docs.transformers.ml.values.syntax.1.spans"),
+        note: localizeDoc("docs.transformers.ml.values.syntax.1.note"),
+      },
+    ],
+    examples: [
+      {
+        kind: "concrete",
+        text: "let x = 5;",
+        caption: localizeDoc("docs.transformers.ml.values.examples.0.caption"),
+      },
+      {
+        kind: "concrete",
+        text: 'let x = "hello";',
+        caption: localizeDoc("docs.transformers.ml.values.examples.1.caption"),
+      },
+      {
+        kind: "concrete",
+        text: "let x = [1,2,3];",
+        caption: localizeDoc("docs.transformers.ml.values.examples.2.caption"),
+      },
+    ],
+  },
+  {
+    heading: localizeDoc("docs.transformers.ml.reserved.heading"),
+    summary: localizeDoc("docs.transformers.ml.reserved.summary"),
+    examples: [
+      {
+        kind: "concrete",
+        text: "let f K = + K 1;",
+        caption: localizeDoc(
+          "docs.transformers.ml.reserved.examples.0.caption"
+        ),
+      },
+      {
+        kind: "concrete",
+        text: "let twice = apply id 5;",
+        caption: localizeDoc(
+          "docs.transformers.ml.reserved.examples.1.caption"
+        ),
+      },
+    ],
+  },
+  {
+    heading: localizeDoc("docs.transformers.ml.comments.heading"),
+    summary: localizeDoc("docs.transformers.ml.comments.summary"),
+    examples: [
+      {
+        kind: "concrete",
+        text: "# note\nlet x = 1;",
+        caption: localizeDoc(
+          "docs.transformers.ml.comments.examples.0.caption"
+        ),
+      },
+      {
+        kind: "concrete",
+        text: "let x = 1; # note",
+        caption: localizeDoc(
+          "docs.transformers.ml.comments.examples.1.caption"
+        ),
+      },
+      {
+        kind: "concrete",
+        text: "// note\nlet x = 1;",
+        caption: localizeDoc(
+          "docs.transformers.ml.comments.examples.2.caption"
+        ),
+      },
+    ],
+  },
+];
+
 const snbtSections: InputDocSection[] = [
   {
     heading: localizeDoc("docs.transformers.snbt.what-you-paste.heading"),
@@ -2136,6 +2345,11 @@ export const INPUT_DOC_TABS: InputDocTab[] = [
     id: "condensed",
     label: localize("docs.transformers.condensed.label"),
     sections: condensedSections,
+  },
+  {
+    id: "ml",
+    label: localize("docs.transformers.ml.label"),
+    sections: mlSections,
   },
   {
     id: "snbt",

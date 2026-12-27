@@ -232,7 +232,7 @@ export const ASTToCodeLine = (
             )
           );
         }
-        if (node.promise === true) {
+        if (node.promise === true || node.opaque === true) {
           result = refName;
           break;
         }

@@ -5,7 +5,11 @@ export type TransformerFormatKey =
   | "expanded"
   | "codeline"
   | "compressed"
-  | "snbt";
+  | "snbt"
+  | "ml";
+
+const ML_MARKER_REGEX =
+  /^(?:#(?!\d)|let(?=$|[\s(;=#])|fun(?=$|[\s(;=#])|\/\/|\/\*)/;
 
 const DATA_GET_REGEX =
   /has the following (block data|entity data|contents):\s*\{[\s\S]*\}$/;
@@ -235,6 +239,7 @@ export const detectInputFormat = (value: string): TransformerFormatKey => {
   value = value.trim();
   const code = stripComments(value);
 
+  if (ML_MARKER_REGEX.test(value)) return "ml";
   if (detectSnbtInput(value)) return "snbt";
 
   if (value.includes("\n")) {

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import FitText from "./FitText.vue";
+import PanelVisual from "./PanelVisual.vue";
+import type { PanelVisual as PanelVisualModel } from "lib/registry/valueVisual";
 
 const props = defineProps<{
   text: string;
@@ -7,6 +9,7 @@ const props = defineProps<{
   align?: "left" | "center" | "top";
   typeName?: string;
   isFullscreen?: boolean;
+  visual?: PanelVisualModel | null;
 }>();
 
 const emit = defineEmits<{
@@ -139,8 +142,10 @@ function getPixelColor(index: number): string {
         :style="{ background: getPixelColor(i) }"
       ></div>
     </div>
-    <div class="display-panel-screen">
+    <div class="display-panel-screen" :class="{ 'has-visual': !!props.visual }">
+      <PanelVisual v-if="props.visual" :visual="props.visual" />
       <FitText
+        v-else
         :text="props.text"
         :color="props.textColor"
         :align="props.align ?? 'center'"
@@ -190,6 +195,10 @@ function getPixelColor(index: number): string {
   font-size: 32px;
   overflow: hidden;
   background: #0a0c0e;
+}
+
+.display-panel-screen.has-visual {
+  padding: 0;
 }
 
 .display-panel-screen :deep(.fit-text) {

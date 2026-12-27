@@ -5,6 +5,7 @@ import { ASTToCondensed, CondensedToAST } from "lib/transformers/Condensed";
 import { abstractDynamicParts } from "lib/transformers/lambdaAbstraction";
 import { inputToGiveCommands } from "lib/transformers/giveCommands";
 import { snbtInputToAST } from "lib/transformers/snbtFormat";
+import { MLToAST } from "lib/transformers/mlLowering";
 import { isConvenienceName } from "lib/transformers/convenienceOperators";
 import {
   INPUT_DOC_FORMAT_TAB_IDS,
@@ -29,6 +30,7 @@ describe("TestInputDocs", () => {
       "expanded",
       "codeline",
       "condensed",
+      "ml",
       "snbt",
       "visual",
     ]);
@@ -256,6 +258,38 @@ describe("TestInputDocs", () => {
     }
   });
 
+  it("testMlConcreteExamplesDetectAndParse", () => {
+    const examples = inputDocTab("ml").sections.flatMap(
+      (section) =>
+        section.examples?.filter((example) => example.kind === "concrete") ?? []
+    );
+    expect(examples.length).toBeGreaterThan(0);
+
+    for (const example of examples) {
+      expect(detectInputFormat(example.text)).toBe("ml");
+      expect(() => MLToAST(example.text)).not.toThrow();
+      expect(MLToAST(example.text)).toBeTruthy();
+
+      const loadedInput = inputDocExampleInput(example);
+      expect(detectInputFormat(loadedInput)).toBe("ml");
+      expect(() => MLToAST(loadedInput)).not.toThrow();
+    }
+  });
+
+  it("testMlTabDocumentsDefinitionsLambdasValuesReservedNamesAndComments", () => {
+    const headings = inputDocTab("ml").sections.map((section) =>
+      docText(section.heading)
+    );
+    expect(headings).toEqual([
+      "Definitions",
+      "Application",
+      "Lambdas",
+      "Values",
+      "Reserved names",
+      "Comments",
+    ]);
+  });
+
   it("testEverySnbtExampleIsDetectedAndParses", () => {
     const examples = inputDocTab("snbt").sections.flatMap(
       (section) =>
@@ -295,5 +329,12 @@ describe("TestInputDocs", () => {
         caption: [{ text: "a definition" }],
       })
     ).toBe("-- a definition\nx = 5");
+    expect(
+      inputDocExampleInput({
+        kind: "concrete",
+        text: "let x = 1;",
+        caption: [{ text: "an ML definition" }],
+      })
+    ).toBe("# an ML definition\nlet x = 1;");
   });
 });

@@ -98,7 +98,11 @@ export const collectPromiseRefs = (
   found: string[] = [],
   seen: Set<TypeAST.AST> = new Set()
 ): string[] => {
-  if (node.type === "Variable" && node.promise === true) {
+  if (
+    node.type === "Variable" &&
+    node.opaque !== true &&
+    node.promise === true
+  ) {
     if (node.label !== undefined && !found.includes(node.label)) {
       found.push(node.label);
     }
