@@ -464,7 +464,9 @@ const buildInputStateSection = (
 ): InputStateSection | null => {
   if (!rawInput.trim()) return null;
   if (sourceFormat === "compressed") return null;
-  if (sourceFormat === "ml") return null;
+  if (sourceFormat === "ml") {
+    return { format: "ml", mode: "raw", rawText: rawInput };
+  }
 
   const canonicalInput = canonicalFormatters[sourceFormat].fromAST(
     stripAutoCurryVarNames(CompressedToAST(ASTToCompressed(ast)))

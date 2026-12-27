@@ -294,6 +294,21 @@ describe("TestInputStateSection", () => {
       }
     });
 
+    it("mlRawInputRoundTripsThroughTheExtendedFormatVersion", () => {
+      const raw = "let x = 1;\nlet y = + x 2;\n";
+      const ast: TypeAST.AST = { type: "Integer", value: "1" };
+      const section: InputStateSection = {
+        format: "ml",
+        mode: "raw",
+        rawText: raw,
+      };
+      const code = compressWithInputState(ast, "condensed", section);
+      expect(decodeInputStateFromCompressed(code, "condensed")).toEqual(
+        section
+      );
+      expect(CompressedToAST(code)).toEqual(ast);
+    });
+
     it("clusteredStringCodecFallsBackToLegacyEncodingForNonAscii", () => {
       const raws = ["héllo wörld", "名前に日本語", "emoji 🎉 in string"];
       for (const raw of raws) {
