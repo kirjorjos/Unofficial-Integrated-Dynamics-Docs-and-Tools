@@ -389,6 +389,21 @@ function rebuildBranch(input: RebuildInput): void {
       cwd: worktree,
     });
 
+    const assetsDir = process.env["REGISTRY_ASSETS_DIR"];
+    if (assetsDir && fs.existsSync(assetsDir)) {
+      const registryDir = path.join(worktree, "public", "registry");
+      fs.mkdirSync(registryDir, { recursive: true });
+      for (const name of ["icons", "textures"]) {
+        const src = path.join(assetsDir, name);
+        if (fs.existsSync(src)) {
+          fs.cpSync(src, path.join(registryDir, name), {
+            recursive: true,
+            force: true,
+          });
+        }
+      }
+    }
+
     fs.rmSync(storeDir, { recursive: true, force: true });
     run(
       "npx",

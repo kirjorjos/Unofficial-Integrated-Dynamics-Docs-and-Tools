@@ -43,6 +43,13 @@ import {
   staticRouteSegments,
   type RouteSegments,
 } from "./lib/siteRoutes";
+import {
+  refreshUploadedRegistryLocale,
+  registryError,
+  registrySource,
+  resetRegistryContent,
+  uploadRegistryZip,
+} from "./lib/registry/registryContent";
 import { getAspectStrings } from "./lib/i18n/aspects";
 import {
   operatorFallbackLabel,
@@ -809,16 +816,85 @@ const switchLocale = (event: Event): void => {
   window.location.assign(url.toString());
 };
 
+const registryFileInput = ref<HTMLInputElement | null>(null);
+const registrySourceInfo = computed(() => registrySource.value);
+const registryErrorMessage = computed(() => registryError.value);
+const isDraggingRegistry = ref(false);
+let registryDragDepth = 0;
+
+const openRegistryUpload = (): void => {
+  registryFileInput.value?.click();
+};
+
+const applyRegistryFile = async (file: File): Promise<void> => {
+  try {
+    await uploadRegistryZip(file, getActiveLocale());
+  } catch (error) {
+    registryError.value =
+      error instanceof Error ? error.message : String(error);
+  }
+};
+
+const onRegistryFileChange = (event: Event): void => {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = "";
+  if (file) void applyRegistryFile(file);
+};
+
+const hasDraggedFiles = (event: DragEvent): boolean =>
+  Array.from(event.dataTransfer?.types ?? []).includes("Files");
+
+const onRegistryDragEnter = (event: DragEvent): void => {
+  if (!hasDraggedFiles(event)) return;
+  event.preventDefault();
+  registryDragDepth++;
+  isDraggingRegistry.value = true;
+};
+
+const onRegistryDragOver = (event: DragEvent): void => {
+  if (!hasDraggedFiles(event)) return;
+  event.preventDefault();
+  if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+};
+
+const onRegistryDragLeave = (event: DragEvent): void => {
+  if (!hasDraggedFiles(event)) return;
+  registryDragDepth = Math.max(0, registryDragDepth - 1);
+  if (registryDragDepth === 0) isDraggingRegistry.value = false;
+};
+
+const onRegistryDrop = (event: DragEvent): void => {
+  if (!hasDraggedFiles(event)) return;
+  event.preventDefault();
+  registryDragDepth = 0;
+  isDraggingRegistry.value = false;
+  const file = event.dataTransfer?.files?.[0];
+  if (file) void applyRegistryFile(file);
+};
+
+watch(activeLocale, (code) => {
+  void refreshUploadedRegistryLocale(code);
+});
+
 onMounted(() => {
   syncFromLocation();
 
   window.addEventListener("hashchange", syncFromLocation);
   window.addEventListener("popstate", syncFromLocation);
+  window.addEventListener("dragenter", onRegistryDragEnter);
+  window.addEventListener("dragover", onRegistryDragOver);
+  window.addEventListener("dragleave", onRegistryDragLeave);
+  window.addEventListener("drop", onRegistryDrop);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener("hashchange", syncFromLocation);
   window.removeEventListener("popstate", syncFromLocation);
+  window.removeEventListener("dragenter", onRegistryDragEnter);
+  window.removeEventListener("dragover", onRegistryDragOver);
+  window.removeEventListener("dragleave", onRegistryDragLeave);
+  window.removeEventListener("drop", onRegistryDrop);
 });
 </script>
 
@@ -828,6 +904,48 @@ onBeforeUnmount(() => {
       <div class="sidebar-header">
         <h1>{{ localize("ui.app.brand") }}</h1>
         <p>{{ localize("ui.app.tagline") }}</p>
+      </div>
+
+      <div class="sidebar-registry">
+        <button
+          type="button"
+          class="registry-upload-button"
+          :aria-label="localize('ui.registry.uploadAria')"
+          @click="openRegistryUpload"
+        >
+          {{ localize("ui.registry.upload") }}
+        </button>
+        <input
+          ref="registryFileInput"
+          class="registry-file-input"
+          type="file"
+          accept=".zip,application/zip,application/x-zip-compressed"
+          @change="onRegistryFileChange"
+        />
+        <div
+          v-if="registrySourceInfo.kind === 'uploaded'"
+          class="registry-source"
+        >
+          <span
+            class="registry-source-name"
+            :title="registrySourceInfo.fileName"
+          >
+            {{ registrySourceInfo.fileName }}
+          </span>
+          <button
+            type="button"
+            class="registry-reset-button"
+            @click="resetRegistryContent"
+          >
+            {{ localize("ui.registry.reset") }}
+          </button>
+        </div>
+        <p v-else class="registry-source registry-source-builtin">
+          {{ localize("ui.registry.builtin") }}
+        </p>
+        <p v-if="registryErrorMessage" class="registry-error">
+          {{ registryErrorMessage }}
+        </p>
       </div>
 
       <label v-if="localeOptions.length > 1" class="sidebar-language">
@@ -953,5 +1071,11 @@ onBeforeUnmount(() => {
         <h2>{{ localize("ui.common.selectPage") }}</h2>
       </section>
     </main>
+
+    <div v-if="isDraggingRegistry" class="registry-drop-overlay">
+      <div class="registry-drop-message">
+        {{ localize("ui.registry.dropHint") }}
+      </div>
+    </div>
   </div>
 </template>

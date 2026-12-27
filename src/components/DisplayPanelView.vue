@@ -2,6 +2,7 @@
 import { computed, ref, onMounted, onUnmounted } from "vue";
 import DisplayPanel from "./DisplayPanel.vue";
 import HoverMinecraftTooltip from "./HoverMinecraftTooltip.vue";
+import type { PanelVisual } from "lib/registry/valueVisual";
 import { getTypeColor } from "pages-lib/visualTransformer";
 import {
   buildInternalBugIssueUrl,
@@ -17,6 +18,7 @@ const props = defineProps<{
   typeError?: string;
   /** URL of the transformers page with this input's compressed state. */
   reproUrl?: string;
+  visual?: PanelVisual | null;
 }>();
 
 const textColor = computed(() => {
@@ -91,6 +93,7 @@ onUnmounted(() => {
           :text-color="textColor"
           :align="align"
           :type-name="props.typeName"
+          :visual="props.typeError ? null : props.visual"
         />
         <div v-if="props.typeError" class="display-panel-error-overlay">
           <HoverMinecraftTooltip
@@ -116,6 +119,7 @@ onUnmounted(() => {
             :align="align"
             :type-name="props.typeName"
             :is-fullscreen="true"
+            :visual="props.typeError ? null : props.visual"
           />
           <div v-if="props.typeError" class="display-panel-error-overlay">
             <HoverMinecraftTooltip

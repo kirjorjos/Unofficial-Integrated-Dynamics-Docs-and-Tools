@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { localize } from "lib/i18n";
 import FitText from "./FitText.vue";
+import RegistryIcon from "./RegistryIcon.vue";
 import HoverMinecraftTooltip from "./HoverMinecraftTooltip.vue";
 import {
   getVisibleListEntries,
@@ -9,11 +10,10 @@ import {
   getPatternBox,
   getInputSlotTooltip,
   getOutputSlotTooltip,
-  isItemStackBackedValueType,
-  getItemStackPlaceholder,
   getOutputTextureName,
 } from "pages-lib/visualTransformerLogic";
 import { getOperatorValueSignatureLines } from "pages-lib/visualTransformer";
+import { getPanelVisualFromAst } from "lib/registry/valueVisual";
 import type { OperatorSignatureLine } from "pages-lib/visualTransformer";
 import { publicAsset } from "pages-lib/visualTransformerHelpers";
 import type { LogicProgrammerRenderPatternKey } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
@@ -93,6 +93,20 @@ const signatureLines = computed((): OperatorSignatureLine[] => {
 const outputTextureName = computed(() => getOutputTextureName(props.step));
 
 const outputTooltip = computed(() => getOutputSlotTooltip(props.step));
+
+const getRegistryIconForNode = (
+  node: globalThis.TypeAST.AST | null | undefined
+): { kind: "item" | "block" | "fluid"; id: string } | null => {
+  const visual = getPanelVisualFromAst(node);
+  if (!visual) return null;
+  if (visual.kind === "item") {
+    return { kind: visual.isBlock ? "block" : "item", id: visual.id };
+  }
+  if (visual.kind === "fluid") {
+    return { kind: "fluid", id: visual.id };
+  }
+  return null;
+};
 </script>
 
 <template>
@@ -260,24 +274,6 @@ const outputTooltip = computed(() => getOutputSlotTooltip(props.step));
             height: `${patternBox.canvas.height}px`,
           }"
         />
-        <template v-if="isItemStackBackedValueType(step.sourceType)">
-          <div
-            class="logic-item-placeholder-label"
-            :style="{
-              left: `${patternBox.canvas!.left - 64}px`,
-              top: `${patternBox.canvas!.top + 3}px`,
-            }"
-          >
-            {{ getItemStackPlaceholder(step.sourceType) }}
-          </div>
-          <div
-            class="logic-item-placeholder-arrow"
-            :style="{
-              left: `${patternBox.canvas!.left - 15}px`,
-              top: `${patternBox.canvas!.top + 6}px`,
-            }"
-          />
-        </template>
         <div
           v-for="(slot, inputIndex) in patternBox.slots"
           :key="`${step.id}-slot-${inputIndex}`"
@@ -303,6 +299,14 @@ const outputTooltip = computed(() => getOutputSlotTooltip(props.step));
               }"
             />
           </HoverMinecraftTooltip>
+          <RegistryIcon
+            v-else-if="getRegistryIconForNode(step.node)"
+            class="logic-slot-registry-icon"
+            :kind="getRegistryIconForNode(step.node)!.kind"
+            :id="getRegistryIconForNode(step.node)!.id"
+            :alt="step.title"
+            :bright="getRegistryIconForNode(step.node)!.kind === 'item'"
+          />
         </div>
         <div
           v-if="patternBox.symbol"

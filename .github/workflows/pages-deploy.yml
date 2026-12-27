@@ -22,8 +22,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 120
     permissions:
       contents: write # force-push the one-commit metadata store
+      packages: read
     env:
       PAGES_BASE: /Unofficial-Integrated-Dynamics-Docs-and-Tools/
       PAGES_SITE_URL: https://kirjorjos.github.io
@@ -46,9 +48,17 @@ jobs:
       - name: Check translations
         run: npm run i18n:check
 
+      - name: Extract registry assets
+        id: registry_assets
+        uses: ./.github/actions/extract-registry-assets
+        with:
+          token: ${{ github.token }}
+          stage: "false"
+
       - name: Plan, build and push the build store
         env:
           PAGES_PUSH_TOKEN: ${{ github.token }}
+          REGISTRY_ASSETS_DIR: ${{ steps.registry_assets.outputs.assets_dir }}
         run: |
           set -euo pipefail
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then

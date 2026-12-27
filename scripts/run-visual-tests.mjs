@@ -3,6 +3,15 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+const ensureAssets = spawnSync(
+  process.execPath,
+  ["scripts/ensure-registry-assets.mjs"],
+  { stdio: "inherit" }
+);
+if (ensureAssets.status !== 0) {
+  process.exit(ensureAssets.status ?? 1);
+}
+
 const args = process.argv.slice(2);
 const outputDirArg = args.find((a) => a.startsWith("--outputDir="));
 const forwarded = args.filter(

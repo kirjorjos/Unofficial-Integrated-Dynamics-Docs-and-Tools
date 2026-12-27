@@ -74,7 +74,6 @@ export {
   getOperatorDisplay,
   getVirtualOperatorDisplay,
   isItemStackBackedValueType,
-  getItemStackPlaceholder,
   getOutputTextureName,
   getOperatorClass,
   getDisplayPanelAlignment,

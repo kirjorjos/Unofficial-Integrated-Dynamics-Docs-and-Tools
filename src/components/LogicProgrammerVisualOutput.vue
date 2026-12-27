@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, watch } from "vue";
 import FitText from "./FitText.vue";
+import RegistryIcon from "./RegistryIcon.vue";
 import HoverMinecraftTooltip from "./HoverMinecraftTooltip.vue";
 import VisualTransformerStep from "./VisualTransformerStep.vue";
 import LabellerGuiView from "./LabellerGuiView.vue";
@@ -69,6 +70,10 @@ import { iError } from "lib/IntegratedDynamicsClasses/typeWrappers/iError";
 import tooltipInfo from "lib/generated/integratedDynamicsTooltipInfo.json";
 import { LOGIC_PROGRAMMER_RENDER_PATTERNS } from "./logicProgrammerRenderPatterns";
 import { toInfoLines } from "pages-lib/tooltipWidth";
+import {
+  getDisplayPanelVisual,
+  getPanelVisualFromAst,
+} from "lib/registry/valueVisual";
 import {
   buildAspectCardTooltip,
   getDisplayPanelSourceStep,
@@ -815,7 +820,19 @@ const getValueTypeTextureName = (type: string): string => {
 const isItemStackBackedValueType = (type: TypeAST.AST["type"]) =>
   type === "Item" || type === "Block" || type === "Fluid";
 
-const getItemStackPlaceholder = (type: TypeAST.AST["type"]) => `${type} here`;
+const getRegistryIconForNode = (
+  node: TypeAST.AST | null | undefined
+): { kind: "item" | "block" | "fluid"; id: string } | null => {
+  const visual = getPanelVisualFromAst(node);
+  if (!visual) return null;
+  if (visual.kind === "item") {
+    return { kind: visual.isBlock ? "block" : "item", id: visual.id };
+  }
+  if (visual.kind === "fluid") {
+    return { kind: "fluid", id: visual.id };
+  }
+  return null;
+};
 
 const hexToRgb = (hex: string) => {
   const normalized = hex.replace("#", "");
@@ -2974,6 +2991,7 @@ defineExpose({ steps, displaySteps });
       :display-panel-color="getDisplayPanelColor(panelSourceStep(step))"
       :display-panel-align="getDisplayPanelAlign(panelSourceStep(step))"
       :display-panel-type-name="panelSourceStep(step).sourceType"
+      :display-panel-visual="getDisplayPanelVisual(panelSourceStep(step))"
       :display-panel-error="getStepDisplayError(step)"
       :repro-url="props.reproUrl"
     >
@@ -3122,14 +3140,10 @@ defineExpose({ steps, displaySteps });
                 </div>
               </template>
 
-              <!-- Item/Block/Fluid: show slot + placeholder -->
+              <!-- Item/Block/Fluid: show the value's icon in its slot -->
               <template
                 v-else-if="isItemStackBackedValueType(step.inputs[0]!.type)"
               >
-                <div class="logic-list-editor-item-label">
-                  {{ getItemStackPlaceholder(step.inputs[0]!.type) }}
-                </div>
-                <div class="logic-list-editor-item-arrow" />
                 <div
                   class="logic-slot-overlay"
                   :style="{
@@ -3137,7 +3151,19 @@ defineExpose({ steps, displaySteps });
                     top: `${50}px`,
                   }"
                 >
+                  <RegistryIcon
+                    v-if="getRegistryIconForNode(step.inputs[0]?.node)"
+                    class="logic-slot-registry-icon"
+                    :kind="getRegistryIconForNode(step.inputs[0]?.node)!.kind"
+                    :id="getRegistryIconForNode(step.inputs[0]?.node)!.id"
+                    :alt="step.inputs[0]?.name ?? ''"
+                    :bright="
+                      getRegistryIconForNode(step.inputs[0]?.node)!.kind ===
+                      'item'
+                    "
+                  />
                   <div
+                    v-else
                     class="logic-slot-card-composite"
                     :style="{
                       backgroundImage: `url('${publicAsset(`valuetype/${getValueTypeTextureName(step.inputs[0]!.type)}.png`)}'), url('${publicAsset('item/variable.png')}')`,
@@ -3298,24 +3324,6 @@ defineExpose({ steps, displaySteps });
                 height: `${getCanvasBox(step).height}px`,
               }"
             />
-            <template v-if="isItemStackBackedValueType(step.sourceType)">
-              <div
-                class="logic-item-placeholder-label"
-                :style="{
-                  left: `${getCanvasBox(step).left - 64}px`,
-                  top: `${getCanvasBox(step).top + 3}px`,
-                }"
-              >
-                {{ getItemStackPlaceholder(step.sourceType) }}
-              </div>
-              <div
-                class="logic-item-placeholder-arrow"
-                :style="{
-                  left: `${getCanvasBox(step).left - 15}px`,
-                  top: `${getCanvasBox(step).top + 6}px`,
-                }"
-              />
-            </template>
             <div
               v-for="(slot, inputIndex) in getPatternBox(step).slots"
               :key="`${step.id}-slot-${inputIndex}`"
@@ -3341,6 +3349,14 @@ defineExpose({ steps, displaySteps });
                   }"
                 />
               </HoverMinecraftTooltip>
+              <RegistryIcon
+                v-else-if="getRegistryIconForNode(step.node)"
+                class="logic-slot-registry-icon"
+                :kind="getRegistryIconForNode(step.node)!.kind"
+                :id="getRegistryIconForNode(step.node)!.id"
+                :alt="step.title"
+                :bright="getRegistryIconForNode(step.node)!.kind === 'item'"
+              />
             </div>
             <div
               v-if="getPatternBox(step).symbol"

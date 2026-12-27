@@ -5,6 +5,7 @@ on: [pull_request]
 permissions:
   contents: read
   actions: read
+  packages: read
 
 jobs:
   test:
@@ -162,6 +163,12 @@ jobs:
       - name: Translations, Jest and typecheck
         if: steps.target.outputs.kind == 'normal'
         run: npm run i18n:check && npx jest && npm run typecheck
+
+      - name: Extract registry assets for visual tests
+        if: steps.target.outputs.kind == 'normal'
+        uses: ./.github/actions/extract-registry-assets
+        with:
+          token: ${{ github.token }}
 
       - name: Check out the base branch's baselines
         id: base

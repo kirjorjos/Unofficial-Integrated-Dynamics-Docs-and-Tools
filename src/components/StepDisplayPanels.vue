@@ -9,6 +9,7 @@ import {
   type VisualStep,
 } from "pages-lib/visualTransformerLogic";
 import { getDisplayPanelColor } from "pages-lib/visualTransformer";
+import { getDisplayPanelVisual } from "lib/registry/valueVisual";
 
 const props = defineProps<{
   steps: VisualStep[];
@@ -25,6 +26,8 @@ const panelColor = (step: VisualStep): string =>
   getDisplayPanelColor(panelStep(step));
 const panelAlign = (step: VisualStep): string =>
   getDisplayPanelAlignment(panelStep(step).sourceType);
+const panelVisual = (step: VisualStep) =>
+  getDisplayPanelVisual(panelStep(step));
 const panelError = (step: VisualStep): string | undefined =>
   getCumulativeStepError(props.steps, step.variableId);
 </script>
@@ -39,6 +42,7 @@ const panelError = (step: VisualStep): string | undefined =>
         :type-name="panelStep(step).sourceType"
         :type-error="panelError(step)"
         :repro-url="props.reproUrl"
+        :visual="panelVisual(step)"
       />
       <DisplayPanelView
         :text="panelHardenedText(step)"
@@ -47,6 +51,7 @@ const panelError = (step: VisualStep): string | undefined =>
         :type-name="panelStep(step).sourceType"
         :type-error="panelError(step)"
         :repro-url="props.reproUrl"
+        :visual="panelVisual(step)"
       />
     </DisplayPanelViewHolder>
   </div>
