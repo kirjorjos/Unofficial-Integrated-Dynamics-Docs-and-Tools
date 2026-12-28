@@ -9,7 +9,7 @@ export class OPERATOR_INGREDIENTS_FLUIDS extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:ingredients_fluids" as const;
-  static override numericID = 149;
+  static override numericID = 215;
   static override symbol = "Ingr.fluids";
   static override interactName = "ingredientsFluids";
   static override operatorName = "fluids" as const;

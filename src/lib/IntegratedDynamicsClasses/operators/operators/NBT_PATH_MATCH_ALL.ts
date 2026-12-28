@@ -16,7 +16,7 @@ export class OPERATOR_NBT_PATH_MATCH_ALL extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_path_match_all" as const;
-  static override numericID = 238;
+  static override numericID = 297;
   static override symbol = "NBT.path_match_all";
   static override interactName = "stringNbtPathMatchAll";
   static override operatorName = "path_match_all" as const;

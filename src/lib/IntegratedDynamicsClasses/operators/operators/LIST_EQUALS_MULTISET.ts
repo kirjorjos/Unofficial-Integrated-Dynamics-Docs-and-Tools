@@ -13,7 +13,7 @@ export class OPERATOR_LIST_EQUALS_MULTISET extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:list_equals_multiset" as const;
-  static override numericID = 301;
+  static override numericID = 322;
   static override symbol = "=multiset=";
   static override interactName = "listEquals_multiset";
   static override operatorName = "equals_multiset" as const;

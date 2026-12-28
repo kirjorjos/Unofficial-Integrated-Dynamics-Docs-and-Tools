@@ -5,7 +5,7 @@ import { Long } from "lib/JavaNumberClasses/Long";
 
 export class OPERATOR_NBT_FROM_LONG extends BaseOperator<Long, LongTag> {
   static override internalName = "integrateddynamics:nbt_from_long" as const;
-  static override numericID = 261;
+  static override numericID = 288;
   static override symbol = "NBT.from_long";
   static override interactName = "longAsNbt";
   static override operatorName = "from_long" as const;

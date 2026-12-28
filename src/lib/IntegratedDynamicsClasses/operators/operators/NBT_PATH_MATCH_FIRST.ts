@@ -15,7 +15,7 @@ export class OPERATOR_NBT_PATH_MATCH_FIRST extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_path_match_first" as const;
-  static override numericID = 239;
+  static override numericID = 296;
   static override symbol = "NBT.path_match_first";
   static override interactName = "stringNbtPathMatchFirst";
   static override operatorName = "path_match_first" as const;

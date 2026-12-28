@@ -5,7 +5,7 @@ import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 export class OPERATOR_ENTITY_HASGUIOPEN extends BaseOperator<Entity, iBoolean> {
   static override internalName =
     "integrateddynamics:entity_hasguiopen" as const;
-  static override numericID = 186;
+  static override numericID = 144;
   static override symbol = "has_gui_open";
   static override interactName = "entityHasGuiOpen";
   static override operatorName = "hasguiopen" as const;

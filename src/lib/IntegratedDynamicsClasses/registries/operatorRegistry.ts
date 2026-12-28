@@ -19,8 +19,9 @@ import { OPERATOR_BINARY_RSHIFT } from "lib/IntegratedDynamicsClasses/operators/
 import { OPERATOR_BINARY_XOR } from "lib/IntegratedDynamicsClasses/operators/operators/BINARY_XOR";
 import { OPERATOR_DOUBLE_POW } from "lib/IntegratedDynamicsClasses/operators/operators/DOUBLE_POW";
 import { OPERATOR_DOUBLE_SQRT } from "lib/IntegratedDynamicsClasses/operators/operators/DOUBLE_SQRT";
-import { OPERATOR_DOUBLE_TO_INTEGER } from "lib/IntegratedDynamicsClasses/operators/operators/DOUBLE_TO_INTEGER";
-import { OPERATOR_DOUBLE_TO_LONG } from "lib/IntegratedDynamicsClasses/operators/operators/DOUBLE_TO_LONG";
+import { OPERATOR_CAST_DOUBLE } from "lib/IntegratedDynamicsClasses/operators/operators/CAST_DOUBLE";
+import { OPERATOR_CAST_INTEGER } from "lib/IntegratedDynamicsClasses/operators/operators/CAST_INTEGER";
+import { OPERATOR_CAST_LONG } from "lib/IntegratedDynamicsClasses/operators/operators/CAST_LONG";
 import { OPERATOR_ENTITY_ARMORINVENTORY } from "lib/IntegratedDynamicsClasses/operators/operators/ENTITY_ARMORINVENTORY";
 import { OPERATOR_ENTITY_HASGUIOPEN } from "lib/IntegratedDynamicsClasses/operators/operators/ENTITY_HASGUIOPEN";
 import { OPERATOR_ENTITY_HEALTH } from "lib/IntegratedDynamicsClasses/operators/operators/ENTITY_HEALTH";
@@ -40,8 +41,6 @@ import { OPERATOR_INGREDIENTS_WITH_FLUID } from "lib/IntegratedDynamicsClasses/o
 import { OPERATOR_INGREDIENTS_WITH_FLUIDS } from "lib/IntegratedDynamicsClasses/operators/operators/INGREDIENTS_WITH_FLUIDS";
 import { OPERATOR_INGREDIENTS_WITH_ITEM } from "lib/IntegratedDynamicsClasses/operators/operators/INGREDIENTS_WITH_ITEM";
 import { OPERATOR_INGREDIENTS_WITH_ITEMS } from "lib/IntegratedDynamicsClasses/operators/operators/INGREDIENTS_WITH_ITEMS";
-import { OPERATOR_INTEGER_TO_DOUBLE } from "lib/IntegratedDynamicsClasses/operators/operators/INTEGER_TO_DOUBLE";
-import { OPERATOR_INTEGER_TO_LONG } from "lib/IntegratedDynamicsClasses/operators/operators/INTEGER_TO_LONG";
 import { OPERATOR_ITEMSTACK_CANBURN } from "lib/IntegratedDynamicsClasses/operators/operators/ITEMSTACK_CANBURN";
 import { OPERATOR_ITEMSTACK_DATAVALUE } from "lib/IntegratedDynamicsClasses/operators/operators/ITEMSTACK_DATAVALUE";
 import { OPERATOR_ITEMSTACK_ISFECONTAINER } from "lib/IntegratedDynamicsClasses/operators/operators/ITEMSTACK_ISFECONTAINER";
@@ -74,8 +73,6 @@ import { OPERATOR_LOGICAL_NAND } from "lib/IntegratedDynamicsClasses/operators/o
 import { OPERATOR_LOGICAL_NOR } from "lib/IntegratedDynamicsClasses/operators/operators/LOGICAL_NOR";
 import { OPERATOR_LOGICAL_NOT } from "lib/IntegratedDynamicsClasses/operators/operators/LOGICAL_NOT";
 import { OPERATOR_LOGICAL_OR } from "lib/IntegratedDynamicsClasses/operators/operators/LOGICAL_OR";
-import { OPERATOR_LONG_TO_DOUBLE } from "lib/IntegratedDynamicsClasses/operators/operators/LONG_TO_DOUBLE";
-import { OPERATOR_LONG_TO_INTEGER } from "lib/IntegratedDynamicsClasses/operators/operators/LONG_TO_INTEGER";
 import { OPERATOR_NAMED_NAME } from "lib/IntegratedDynamicsClasses/operators/operators/NAMED_NAME";
 import { OPERATOR_NBT_AS_BOOLEAN } from "lib/IntegratedDynamicsClasses/operators/operators/NBT_AS_BOOLEAN";
 import { OPERATOR_NBT_AS_BYTE } from "lib/IntegratedDynamicsClasses/operators/operators/NBT_AS_BYTE";
@@ -736,12 +733,9 @@ const operatorRegistryClass = class operatorRegistryClass {
   GENERAL_CHOICE = OPERATOR_GENERAL_CHOICE;
   GENERAL_IDENTITY = OPERATOR_GENERAL_IDENTITY;
   GENERAL_CONSTANT = OPERATOR_GENERAL_CONSTANT;
-  INTEGER_TO_DOUBLE = OPERATOR_INTEGER_TO_DOUBLE;
-  INTEGER_TO_LONG = OPERATOR_INTEGER_TO_LONG;
-  DOUBLE_TO_INTEGER = OPERATOR_DOUBLE_TO_INTEGER;
-  DOUBLE_TO_LONG = OPERATOR_DOUBLE_TO_LONG;
-  LONG_TO_INTEGER = OPERATOR_LONG_TO_INTEGER;
-  LONG_TO_DOUBLE = OPERATOR_LONG_TO_DOUBLE;
+  CAST_INTEGER = OPERATOR_CAST_INTEGER;
+  CAST_LONG = OPERATOR_CAST_LONG;
+  CAST_DOUBLE = OPERATOR_CAST_DOUBLE;
 };
 
 const operatorRegistry = new operatorRegistryClass();

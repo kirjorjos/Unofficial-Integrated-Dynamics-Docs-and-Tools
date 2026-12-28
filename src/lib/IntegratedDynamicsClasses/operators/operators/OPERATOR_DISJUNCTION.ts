@@ -12,7 +12,7 @@ export class OPERATOR_OPERATOR_DISJUNCTION extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:operator_disjunction" as const;
-  static override numericID = 98;
+  static override numericID = 107;
   static override symbol = ".||.";
   static override interactName = "operatorDisjunction";
   static override operatorName = "disjunction" as const;

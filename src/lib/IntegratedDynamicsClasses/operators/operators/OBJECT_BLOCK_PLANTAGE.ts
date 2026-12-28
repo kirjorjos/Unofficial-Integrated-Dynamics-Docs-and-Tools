@@ -8,7 +8,7 @@ export class OPERATOR_OBJECT_BLOCK_PLANTAGE extends BaseOperator<
   Integer
 > {
   static override internalName = "integrateddynamics:block_plantage" as const;
-  static override numericID = 122;
+  static override numericID = 128;
   static override symbol = "plant_age";
   static override interactName = "blockPlantAge";
   static override operatorName = "plantage" as const;

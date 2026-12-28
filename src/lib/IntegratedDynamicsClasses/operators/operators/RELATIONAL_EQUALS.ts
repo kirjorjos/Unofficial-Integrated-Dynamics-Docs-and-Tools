@@ -9,7 +9,7 @@ export class OPERATOR_RELATIONAL_EQUALS extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:relational_equals" as const;
-  static override numericID = 72;
+  static override numericID = 86;
   static override symbol = "==";
 
   static override interactName = "anyEquals";

@@ -8,7 +8,7 @@ export class OPERATOR_OBJECT_ENTITY_ISINLOVE extends BaseOperator<
   iBoolean
 > {
   static override internalName = "integrateddynamics:entity_isinlove" as const;
-  static override numericID = 130;
+  static override numericID = 148;
   static override symbol = "is_in_love";
   static override interactName = "entityIsInLove";
   static override operatorName = "isinlove" as const;

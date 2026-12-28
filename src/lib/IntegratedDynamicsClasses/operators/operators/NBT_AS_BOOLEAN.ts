@@ -6,7 +6,7 @@ import { Tag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftClasses
 
 export class OPERATOR_NBT_AS_BOOLEAN extends BaseOperator<ByteTag, iBoolean> {
   static override internalName = "integrateddynamics:nbt_as_iBoolean" as const;
-  static override numericID = 246;
+  static override numericID = 272;
   static override symbol = "NBT.as_iBoolean";
   static override interactName = "nbtAsBoolean";
   static override operatorName = "as_boolean" as const;

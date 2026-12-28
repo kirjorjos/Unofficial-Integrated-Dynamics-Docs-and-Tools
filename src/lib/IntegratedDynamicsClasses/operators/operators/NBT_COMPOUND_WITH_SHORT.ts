@@ -12,7 +12,7 @@ export class OPERATOR_NBT_COMPOUND_WITH_SHORT extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_with_short" as const;
-  static override numericID = 234;
+  static override numericID = 257;
   static override symbol = "NBT{}.with_short";
   static override interactName = "nbtWithShort";
   static override operatorName = "compound_with_short" as const;

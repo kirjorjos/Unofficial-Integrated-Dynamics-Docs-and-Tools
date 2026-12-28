@@ -7,7 +7,7 @@ export class OPERATOR_GENERAL_CONSTANT extends BaseOperator<
   Operator<IntegratedValue, IntegratedValue>
 > {
   static override internalName = "integrateddynamics:general_constant" as const;
-  static override numericID = 178;
+  static override numericID = 233;
   static override symbol = "K";
   static override interactName = "anyConstant";
   static override operatorName = "constant" as const;

@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_MAXDAMAGE extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_maxdamage" as const;
-  static override numericID = 58;
+  static override numericID = 69;
   static override symbol = "max_damage";
   static override interactName = "itemstackMaxDamage";
   static override operatorName = "maxdamage" as const;

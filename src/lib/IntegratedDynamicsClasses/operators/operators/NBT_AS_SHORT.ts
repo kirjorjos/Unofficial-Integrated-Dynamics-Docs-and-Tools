@@ -7,7 +7,7 @@ import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 
 export class OPERATOR_NBT_AS_SHORT extends BaseOperator<ShortTag, Integer> {
   static override internalName = "integrateddynamics:nbt_as_short" as const;
-  static override numericID = 251;
+  static override numericID = 274;
   static override symbol = "NBT.as_short";
   static override interactName = "nbtAsShort";
   static override operatorName = "as_short" as const;

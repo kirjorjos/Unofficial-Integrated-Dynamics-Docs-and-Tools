@@ -9,7 +9,7 @@ export class OPERATOR_NBT_COMPOUND_INTERSECTION extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_intersection" as const;
-  static override numericID = 208;
+  static override numericID = 270;
   static override symbol = "NBT{}.∩";
   static override interactName = "nbtIntersection";
   static override operatorName = "compound_intersection" as const;

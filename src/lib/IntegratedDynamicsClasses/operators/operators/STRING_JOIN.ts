@@ -11,7 +11,7 @@ export class OPERATOR_STRING_JOIN extends BaseOperator<
   Operator<iArray<iString>, iString>
 > {
   static override internalName = "integrateddynamics:string_join" as const;
-  static override numericID = 198;
+  static override numericID = 168;
   static override symbol = "join";
   static override interactName = "stringJoin";
   static override operatorName = "join" as const;

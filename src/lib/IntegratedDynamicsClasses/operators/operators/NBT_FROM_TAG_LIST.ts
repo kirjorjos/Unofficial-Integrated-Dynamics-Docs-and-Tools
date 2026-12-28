@@ -10,7 +10,7 @@ export class OPERATOR_NBT_FROM_TAG_LIST extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_from_tag_list" as const;
-  static override numericID = 265;
+  static override numericID = 292;
   static override symbol = "NBT.from_tag_list";
   static override interactName = "tagListAsNbt";
   static override operatorName = "from_tag_list" as const;

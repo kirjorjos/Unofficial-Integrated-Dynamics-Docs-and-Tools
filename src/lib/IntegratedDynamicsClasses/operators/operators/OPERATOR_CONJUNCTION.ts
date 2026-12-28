@@ -12,7 +12,7 @@ export class OPERATOR_OPERATOR_CONJUNCTION extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:operator_conjunction" as const;
-  static override numericID = 97;
+  static override numericID = 106;
   static override symbol = ".&&.";
   static override interactName = "operatorConjunction";
   static override operatorName = "conjunction" as const;

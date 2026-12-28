@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_FLUIDSTACK_IS_LIGHTER_THAN_AIR extends BaseOperator
 > {
   static override internalName =
     "integrateddynamics:fluidstack_lighter_than_air" as const;
-  static override numericID = 272;
+  static override numericID = 311;
   static override symbol = "lighter_than_air";
   static override interactName = "fluidstackIsLighterThanAir";
   static override operatorName = "lighter_than_air" as const;

@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_HASNBT extends BaseOperator<
   iBoolean
 > {
   static override internalName = "integrateddynamics:itemstack_hasnbt" as const;
-  static override numericID = 197;
+  static override numericID = 172;
   static override symbol = "has_nbt";
   static override interactName = "itemStackHasNBT";
   static override operatorName = "hasnbt" as const;

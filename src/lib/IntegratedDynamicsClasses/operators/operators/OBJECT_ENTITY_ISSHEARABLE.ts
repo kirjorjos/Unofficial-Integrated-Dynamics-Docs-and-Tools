@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ENTITY_ISSHEARABLE extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:entity_isshearable" as const;
-  static override numericID = 132;
+  static override numericID = 150;
   static override symbol = "is_shearable";
   static override interactName = "entityIsShearable";
   static override operatorName = "isshearable" as const;

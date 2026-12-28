@@ -10,7 +10,7 @@ export class OPERATOR_ITEMSTACK_ITEMLISTCOUNT extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_itemlistcount" as const;
-  static override numericID = 190;
+  static override numericID = 143;
   static override symbol = "item_list_count";
   static override interactName = "listItemListCount";
   static override operatorName = "itemlistcount" as const;

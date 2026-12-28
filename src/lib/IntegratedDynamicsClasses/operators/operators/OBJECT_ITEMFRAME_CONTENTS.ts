@@ -11,7 +11,7 @@ export class OPERATOR_OBJECT_ITEMFRAME_CONTENTS extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:entity_itemframecontents" as const;
-  static override numericID = 31;
+  static override numericID = 36;
   static override symbol = "itemframe_contents";
   static override interactName = "entityItemFrameContents";
   static override operatorName = "itemframecontents" as const;

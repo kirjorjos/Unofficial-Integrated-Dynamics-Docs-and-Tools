@@ -8,7 +8,7 @@ import { iError } from "lib/IntegratedDynamicsClasses/typeWrappers/iError";
 export class OPERATOR_PARSE_DOUBLE extends BaseOperator<iString, Double> {
   static override internalName =
     "integrateddynamics:operator.integrateddynamics.parse.valuetype.integrateddynamics.double" as const;
-  static override numericID = 192;
+  static override numericID = 229;
   static override symbol = "parse_double";
   static override interactName = "stringParseAsDouble";
   static override operatorName = "parse_double" as const;

@@ -10,7 +10,7 @@ export class OPERATOR_NBT_COMPOUND_WITHOUT extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_without" as const;
-  static override numericID = 237;
+  static override numericID = 255;
   static override symbol = "NBT{}.without";
   static override interactName = "nbtWithout";
   static override operatorName = "compound_without" as const;

@@ -12,7 +12,7 @@ export class OPERATOR_STRING_MATCHES_REGEX extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:string_matches_regex" as const;
-  static override numericID = 172;
+  static override numericID = 155;
   static override symbol = "matches_regex";
   static override interactName = "stringMatchesRegex";
   static override operatorName = "matches_regex" as const;

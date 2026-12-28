@@ -11,7 +11,7 @@ export class OPERATOR_OPERATOR_BY_NAME extends BaseOperator<
   Operator<IntegratedValue, IntegratedValue>
 > {
   static override internalName = "integrateddynamics:operator_by_name" as const;
-  static override numericID = 146;
+  static override numericID = 183;
   static override symbol = "op_by_name";
   static override interactName = "stringOperatorByName";
   static override operatorName = "by_name" as const;

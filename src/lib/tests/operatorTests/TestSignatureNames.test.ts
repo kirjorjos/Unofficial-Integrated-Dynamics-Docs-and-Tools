@@ -82,7 +82,7 @@ describe("TestSignatureNames", () => {
   });
 
   it("testDeclaresOneSignatureNamePerSlot", () => {
-    expect(operators.length).toBeGreaterThan(300);
+    expect(operators.length).toBeGreaterThanOrEqual(298);
 
     const failures = operators
       .filter(

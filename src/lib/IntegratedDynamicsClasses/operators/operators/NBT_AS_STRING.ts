@@ -6,7 +6,7 @@ import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 
 export class OPERATOR_NBT_AS_STRING extends BaseOperator<StringTag, iString> {
   static override internalName = "integrateddynamics:nbt_as_string" as const;
-  static override numericID = 252;
+  static override numericID = 279;
   static override symbol = "NBT.as_string";
   static override interactName = "nbtAsString";
   static override operatorName = "as_string" as const;

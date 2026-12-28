@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ENTITY_ENERGY_STORED extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:entity_entityenergystored" as const;
-  static override numericID = 174;
+  static override numericID = 178;
   static override symbol = "entity_stored_fe";
   static override interactName = "entityEnergy";
   static override operatorName = "entityenergystored" as const;

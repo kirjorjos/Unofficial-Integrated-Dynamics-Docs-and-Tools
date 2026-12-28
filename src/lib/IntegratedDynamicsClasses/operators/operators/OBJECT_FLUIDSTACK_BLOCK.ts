@@ -8,7 +8,7 @@ export class OPERATOR_OBJECT_FLUIDSTACK_BLOCK extends BaseOperator<
   Block
 > {
   static override internalName = "integrateddynamics:fluidstack_block" as const;
-  static override numericID = 38;
+  static override numericID = 44;
   static override symbol = "block";
   static override interactName = "fluidstackBlock";
   static override operatorName = "block" as const;

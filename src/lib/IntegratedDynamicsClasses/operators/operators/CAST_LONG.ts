@@ -1,14 +1,13 @@
-import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
+import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
+import { Long } from "lib/JavaNumberClasses/Long";
 
-export class OPERATOR_INTEGER_TO_LONG extends BaseOperator<Integer, Long> {
-  static override internalName =
-    "integrateddynamics:operator.integrateddynamics.castintegrateddynamics_integer__integrateddynamics_long" as const;
-  static override numericID = 87;
+export class OPERATOR_CAST_LONG extends BaseOperator<TypeNumber, Long> {
+  static override internalName = "integrateddynamics:cast_long" as const;
+  static override numericID = 319;
   static override symbol = "()";
-  static override interactName = "integerIntegerToLong";
+  static override interactName = "castLong";
   static override operatorName = "cast_long" as const;
-  static override stringsKey = "cast_long__integer_to_long" as const;
 
   static override kind = "number" as const;
   static override renderPattern = "PREFIX_1" as const;
@@ -18,7 +17,7 @@ export class OPERATOR_INTEGER_TO_LONG extends BaseOperator<Integer, Long> {
         {
           type: "Function",
           from: {
-            type: "Integer",
+            type: "Number",
           },
           to: {
             type: "Long",
@@ -26,8 +25,8 @@ export class OPERATOR_INTEGER_TO_LONG extends BaseOperator<Integer, Long> {
         },
         normalizeSignature
       ),
-      function: (int: Integer): Long => {
-        return int.toLong();
+      function: (num: TypeNumber): Long => {
+        return num.toLong();
       },
     });
   }

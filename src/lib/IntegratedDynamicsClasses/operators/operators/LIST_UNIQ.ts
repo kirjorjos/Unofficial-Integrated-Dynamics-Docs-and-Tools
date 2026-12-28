@@ -8,7 +8,7 @@ export class OPERATOR_LIST_UNIQ extends BaseOperator<
   Operator<IntegratedValue, iArray<IntegratedValue>>
 > {
   static override internalName = "integrateddynamics:list_uniq" as const;
-  static override numericID = 136;
+  static override numericID = 122;
   static override symbol = "uniq";
   static override interactName = "listUnique";
   static override operatorName = "uniq" as const;
