@@ -6,6 +6,7 @@ import {
   getReaderClassByTypeName,
 } from "lib/IntegratedDynamicsClasses/readers/readerRegistry";
 import { getReaderPartType } from "lib/transformers/aspectNames";
+import { parseRecipeHandlerOperatorOpName } from "lib/IntegratedDynamicsClasses/readers/machineRecipeHandlers";
 import {
   isResolvedReaderSimulatedValueError,
   resolveReaderSimulatedValue,
@@ -587,6 +588,13 @@ export const getCompactValueTextForAst = (ast: TypeAST.AST): string => {
       return JSON.stringify(ast.value);
     case "List":
       return `[${ast.value.map(getCompactValueTextForAst).join(", ")}]`;
+    case "Operator": {
+      const parsed = parseRecipeHandlerOperatorOpName(ast.opName);
+      if (parsed) {
+        return getAspectStrings("machine", parsed.aspect).fullDisplayName;
+      }
+      return JSON.stringify(ast);
+    }
     case "Block":
     case "Item":
     case "Fluid":
@@ -947,6 +955,23 @@ export const getDisplayPanelText = (
   if (step.node) {
     if (step.node.type === "Reader") {
       const readerClass = getReaderClassByTypeName(step.node.value.reader);
+      if (readerClass && step.node.value.simulatedOutput) {
+        const resolved = resolveReaderSimulatedValue(
+          readerClass,
+          step.node.value.aspect,
+          step.node.value.simulatedOutput
+        );
+        if (resolved.ok && resolved.value.type === "Operator") {
+          const compact = getCompactValueTextForAst(resolved.value);
+          return (
+            getReaderAspectOperatorDisplayText(
+              readerClass,
+              step.node.value.aspect,
+              compact
+            ) ?? compact
+          );
+        }
+      }
       if (readerClass) {
         const operatorText = getReaderAspectOperatorDisplayText(
           readerClass,

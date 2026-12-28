@@ -36,6 +36,16 @@ describe("getCompactValueTextForAst", () => {
     expect(getCompactValueTextForAst(unknownAspect)).toBe("");
   });
 
+  it("testRendersSimulatedReaderRecipeOperatorTargetWithoutTheBlock", () => {
+    expect(
+      getCompactValueTextForAst(
+        CondensedToAST(
+          'MachineReader(Block("minecraft:crafting_table")).recipeByInput'
+        )
+      )
+    ).toBe("Recipe By Input");
+  });
+
   it("testRendersAProxiedCardAsItsCompactValueText", () => {
     expect(getCompactValueTextForAst(CondensedToAST("Proxy(5)"))).toBe("5");
     expect(getCompactValueTextForAst(CondensedToAST("Proxy()"))).toBe("");
@@ -135,6 +145,37 @@ describe("getDisplayPanelText", () => {
       node: makeAst.readerVarById(),
     });
     expect(text).toBe("Variable Value By ID ::\nInteger\n\u00A0-> Any");
+  });
+
+  it("testRendersRecipeHandlerOperatorReaderWithTargetAsOperatorDisplay", () => {
+    const text = getDisplayPanelText({
+      output: "x",
+      node: {
+        type: "Reader",
+        value: {
+          reader: "MachineReader",
+          aspect: "OPERATOR_GETRECIPEBYINPUT",
+          simulatedOutput: CondensedToAST('Block("minecraft:crafting_table")'),
+        },
+      },
+    });
+    expect(text).toBe("Recipe By Input ::\nIngredients\n\u00A0-> Recipe");
+  });
+
+  it("testRendersRecipeHandlerOperatorReaderWithoutTargetAsOperatorDisplay", () => {
+    const text = getDisplayPanelText({
+      output: "x",
+      node: {
+        type: "Reader",
+        value: {
+          reader: "MachineReader",
+          aspect: "OPERATOR_GETRECIPEOUTPUT",
+        },
+      },
+    });
+    expect(text).toBe(
+      "Recipe Output By Input ::\nIngredients\n\u00A0-> Ingredients"
+    );
   });
 
   it("testResolvesPipeSignatureOverApplyBasedCurry", () => {

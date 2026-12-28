@@ -1,5 +1,5 @@
 name: Extract registry assets
-description: Run RegistryExtractor v0.4.0 for the 1.19.2 vanilla & integrated suite assets.
+description: Run RegistryExtractor v0.5.0 for the 1.19.2 vanilla & integrated suite assets.
 
 inputs:
   token:
@@ -42,8 +42,15 @@ runs:
       uses: actions/checkout@v5
       with:
         repository: kirjorjos/RegistryExtractor
-        ref: v0.4.0
+        ref: v0.5.0
         path: registry-extractor
+
+    - name: Patch extraction script for the Minecheck client API
+      shell: bash
+      run: |
+        set -euo pipefail
+        sed -i 's/minecheck\.client\./minecheck./g' \
+          registry-extractor/tests/minecheck/scripts/extract-registry.lua
 
     - name: Fetch the mod set
       shell: bash
@@ -62,6 +69,7 @@ runs:
         OUTPUT_FILE: registry-snapshot.zip
         REPORT_DIR: build/extraction/run
         LOCALES: ""
+        GITHUB_TOKEN: ${{ inputs.token }}
       run: |
         set -euo pipefail
         cd registry-extractor

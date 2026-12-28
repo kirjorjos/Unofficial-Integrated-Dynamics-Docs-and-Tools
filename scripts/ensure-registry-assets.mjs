@@ -267,7 +267,7 @@ try {
   const token = resolveToken();
 
   console.log(
-    "[registry-assets] icons/ or textures/ missing — extracting RegistryExtractor v0.4.0 assets (first run only)."
+    "[registry-assets] icons/ or textures/ missing — extracting RegistryExtractor v0.5.0 assets (first run only)."
   );
   tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "registry-assets-"));
   const platformEnv = fs.existsSync("/etc/NIXOS")
@@ -283,10 +283,20 @@ try {
     "--depth",
     "1",
     "--branch",
-    "v0.4.0",
+    "v0.5.0",
     "https://github.com/kirjorjos/RegistryExtractor.git",
     extractorDir,
   ]);
+
+  run(
+    "sed",
+    [
+      "-i",
+      "s/minecheck\\.client\\./minecheck./g",
+      "tests/minecheck/scripts/extract-registry.lua",
+    ],
+    { cwd: extractorDir }
+  );
 
   run(
     "bash",
