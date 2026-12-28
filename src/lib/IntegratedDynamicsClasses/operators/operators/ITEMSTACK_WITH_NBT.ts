@@ -8,9 +8,8 @@ export class OPERATOR_ITEMSTACK_WITH_NBT extends BaseOperator<
   Item,
   CompoundTag
 > {
-  static override internalName =
-    "integrateddynamics:itemstack_withnbt" as const;
-  static override numericID = 293;
+  static override internalName = "integrateddynamics:itemwithtag" as const;
+  static override numericID = 325;
   static override symbol = "with_nbt";
   static override interactName = "itemstackWithNBT";
   static override operatorName = "itemwithtag" as const;

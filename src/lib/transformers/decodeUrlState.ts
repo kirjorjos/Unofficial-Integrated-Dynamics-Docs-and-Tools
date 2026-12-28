@@ -42,6 +42,8 @@ const canonicalInputForFormat = (
       return ASTToExpandedWithSignatureOptions(ast, "Condensed", null, true);
     case "snbt":
       return ASTToSnbt(ast);
+    case "ml":
+      return ASTToCondensed(ast, true, initialVariableId);
   }
 };
 

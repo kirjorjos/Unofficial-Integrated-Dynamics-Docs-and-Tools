@@ -9,7 +9,7 @@ export class OPERATOR_ITEMSTACK_TOOLTIP extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_tooltip" as const;
-  static override numericID = 292;
+  static override numericID = 326;
   static override symbol = "tooltip";
   static override interactName = "itemstackTooltip";
   static override operatorName = "tooltip" as const;

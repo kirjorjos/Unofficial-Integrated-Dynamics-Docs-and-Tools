@@ -12,7 +12,7 @@ export class OPERATOR_OPERATOR_PIPE extends BaseOperator<
   >
 > {
   static override internalName = "integrateddynamics:operator_pipe" as const;
-  static override numericID = 101;
+  static override numericID = 109;
   static override symbol = ".";
   static override interactName = "operatorPipe";
   static override operatorName = "pipe" as const;

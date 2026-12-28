@@ -10,7 +10,7 @@ export class OPERATOR_LIST_ELEMENT_DEFAULT extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:list_get_or_default" as const;
-  static override numericID = 143;
+  static override numericID = 170;
   static override symbol = "get_or_default";
   static override interactName = "listGetOrDefault";
   static override operatorName = "get_or_default" as const;

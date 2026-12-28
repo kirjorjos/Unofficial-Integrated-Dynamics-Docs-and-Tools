@@ -8,7 +8,7 @@ export class OPERATOR_ARITHMETIC_DECREMENT extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:arithmetic_decrement" as const;
-  static override numericID = 82;
+  static override numericID = 304;
   static override symbol = "--";
   static override interactName = "numberDecrement";
   static override operatorName = "decrement" as const;

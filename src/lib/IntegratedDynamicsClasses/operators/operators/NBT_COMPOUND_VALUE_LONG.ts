@@ -18,7 +18,7 @@ export class OPERATOR_NBT_COMPOUND_VALUE_LONG extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_value_long" as const;
-  static override numericID = 222;
+  static override numericID = 247;
   static override symbol = "NBT{}.get_long";
   static override interactName = "nbtGetLong";
   static override operatorName = "compound_value_long" as const;

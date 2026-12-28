@@ -5,7 +5,7 @@ import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 export class OPERATOR_ITEMSTACK_CANBURN extends BaseOperator<Item, iBoolean> {
   static override internalName =
     "integrateddynamics:itemstack_canburn" as const;
-  static override numericID = 112;
+  static override numericID = 130;
   static override symbol = "can_burn";
   static override interactName = "itemstackCanBurn";
   static override operatorName = "canburn" as const;

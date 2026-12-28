@@ -6,7 +6,7 @@ import { iError } from "lib/IntegratedDynamicsClasses/typeWrappers/iError";
 
 export class OPERATOR_OPERATOR_PIPE2 extends BaseOperator<any, any> {
   static override internalName = "integrateddynamics:operator_pipe2" as const;
-  static override numericID = 177;
+  static override numericID = 181;
   static override symbol = ".2";
   static override interactName = "operatorPipe2";
   static override operatorName = "pipe2" as const;

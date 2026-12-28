@@ -5,7 +5,7 @@ import { Double } from "lib/JavaNumberClasses/Double";
 
 export class OPERATOR_NBT_FROM_DOUBLE extends BaseOperator<Double, DoubleTag> {
   static override internalName = "integrateddynamics:nbt_from_double" as const;
-  static override numericID = 256;
+  static override numericID = 289;
   static override symbol = "NBT.from_double";
   static override interactName = "doubleAsNbt";
   static override operatorName = "from_double" as const;

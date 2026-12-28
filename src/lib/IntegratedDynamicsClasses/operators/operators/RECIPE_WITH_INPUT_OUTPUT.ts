@@ -10,7 +10,7 @@ export class OPERATOR_RECIPE_WITH_INPUT_OUTPUT extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:recipe_with_input_output" as const;
-  static override numericID = 183;
+  static override numericID = 227;
   static override symbol = "Recipe.with_io";
   static override interactName = "ingredientsWithInputOutput";
   static override operatorName = "with_input_output" as const;

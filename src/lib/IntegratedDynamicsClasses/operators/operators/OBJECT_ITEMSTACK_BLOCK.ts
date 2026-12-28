@@ -6,7 +6,7 @@ import { Properties } from "lib/IntegratedDynamicsClasses/Properties";
 
 export class OPERATOR_OBJECT_ITEMSTACK_BLOCK extends BaseOperator<Item, Block> {
   static override internalName = "integrateddynamics:itemstack_block" as const;
-  static override numericID = 48;
+  static override numericID = 58;
   static override symbol = "block";
   static override interactName = "itemstackBlock";
   static override operatorName = "block" as const;

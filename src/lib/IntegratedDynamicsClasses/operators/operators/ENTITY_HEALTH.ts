@@ -3,7 +3,7 @@ import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperat
 
 export class OPERATOR_ENTITY_HEALTH extends BaseOperator<Entity, Double> {
   static override internalName = "integrateddynamics:entity_health" as const;
-  static override numericID = 91;
+  static override numericID = 23;
   static override symbol = "health";
   static override interactName = "entityHealth";
   static override operatorName = "health" as const;

@@ -2394,7 +2394,12 @@ const generateVisualStepsUncached = (
         });
       }
       case "List": {
-        const elementCards = ast.value.map((a) => visit(a));
+        const embedsElementValues =
+          ast.value.length > 0 &&
+          ast.value.every((a) => isItemStackBackedValueType(a.type));
+        const elementCards = embedsElementValues
+          ? []
+          : ast.value.map((a) => visit(a));
         return register({
           title: "List",
           searchLabel: "List",

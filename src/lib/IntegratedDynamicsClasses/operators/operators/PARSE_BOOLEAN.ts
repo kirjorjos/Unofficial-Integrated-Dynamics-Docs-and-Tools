@@ -7,7 +7,7 @@ import { RE2 } from "re2-wasm";
 export class OPERATOR_PARSE_BOOLEAN extends BaseOperator<iString, iBoolean> {
   static override internalName =
     "integrateddynamics:operator.integrateddynamics.parse.valuetype.integrateddynamics.boolean" as const;
-  static override numericID = 193;
+  static override numericID = 228;
   static override symbol = "parse_iBoolean";
   static override interactName = "stringParseAsBoolean";
   static override operatorName = "parse_boolean" as const;

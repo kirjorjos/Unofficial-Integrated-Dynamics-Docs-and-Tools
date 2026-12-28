@@ -12,7 +12,7 @@ export class OPERATOR_LIST_SLICE extends BaseOperator<
   Operator<Integer, Operator<Integer, iArrayEager<IntegratedValue>>>
 > {
   static override internalName = "integrateddynamics:list_slice" as const;
-  static override numericID = 138;
+  static override numericID = 123;
   static override symbol = "slice";
   static override interactName = "listSlice";
   static override operatorName = "slice" as const;

@@ -9,7 +9,7 @@ export class OPERATOR_OPERATOR_NEGATION extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:operator_negation" as const;
-  static override numericID = 100;
+  static override numericID = 108;
   static override symbol = "!.";
   static override interactName = "operatorNegation";
   static override operatorName = "negation" as const;

@@ -12,7 +12,7 @@ export class OPERATOR_STRING_INDEX_OF_REGEX extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:string_index_of_regex" as const;
-  static override numericID = 165;
+  static override numericID = 157;
   static override symbol = "index_of_regex";
   static override interactName = "stringIndexOfRegex";
   static override operatorName = "index_of_regex" as const;

@@ -14,7 +14,7 @@ export class OPERATOR_STRING_REGEX_GROUP extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:string_regex_group" as const;
-  static override numericID = 159;
+  static override numericID = 163;
   static override symbol = "regex_group";
   static override interactName = "stringRegexGroup";
   static override operatorName = "regex_group" as const;

@@ -10,7 +10,7 @@ export class OPERATOR_STRING_STARTS_WITH extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:string_starts_with" as const;
-  static override numericID = 162;
+  static override numericID = 158;
   static override symbol = "starts_with";
   static override interactName = "stringStartsWith";
   static override operatorName = "starts_with" as const;

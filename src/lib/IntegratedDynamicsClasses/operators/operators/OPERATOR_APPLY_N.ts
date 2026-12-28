@@ -10,7 +10,7 @@ export class OPERATOR_OPERATOR_APPLY_N extends BaseOperator<
   Operator<iArray<IntegratedValue>, IntegratedValue>
 > {
   static override internalName = "integrateddynamics:operator_apply_n" as const;
-  static override numericID = 280;
+  static override numericID = 332;
   static override symbol = "apply_n";
   static override interactName = "operatorApply_n";
   static override operatorName = "apply_n" as const;

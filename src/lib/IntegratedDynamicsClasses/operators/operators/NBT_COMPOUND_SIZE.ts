@@ -9,7 +9,7 @@ export class OPERATOR_NBT_COMPOUND_SIZE extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_size" as const;
-  static override numericID = 211;
+  static override numericID = 240;
   static override symbol = "NBT{}.size";
   static override interactName = "nbtSize";
   static override operatorName = "compound_size" as const;

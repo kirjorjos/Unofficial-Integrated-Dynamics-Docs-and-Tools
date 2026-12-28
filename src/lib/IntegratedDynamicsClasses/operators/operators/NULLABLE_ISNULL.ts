@@ -8,7 +8,7 @@ export class OPERATOR_NULLABLE_ISNULL extends BaseOperator<
   iBoolean
 > {
   static override internalName = "integrateddynamics:general_isnull" as const;
-  static override numericID = 47;
+  static override numericID = 53;
   static override symbol = "o";
   static override interactName = "anyIsNull";
   static override operatorName = "isnull" as const;

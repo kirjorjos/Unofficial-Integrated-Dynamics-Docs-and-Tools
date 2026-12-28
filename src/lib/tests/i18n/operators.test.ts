@@ -20,7 +20,7 @@ const describeValue = (value: unknown): string => JSON.stringify(value);
 
 describe("OperatorLocaleStrings", () => {
   it("testKeepsOneUniqueLocaleNodePerMigratedOperator", () => {
-    expect(operators).toHaveLength(301);
+    expect(operators).toHaveLength(298);
 
     const keys = new Set(
       operators.map(([, entry]) => `${entry.kind}/${entry.stringsKey}`)

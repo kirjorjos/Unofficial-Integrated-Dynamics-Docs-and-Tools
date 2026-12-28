@@ -152,7 +152,7 @@ describe("TestCondensedTransformer", () => {
     });
     expect(CondensedToAST('Operator("Number Cast Long to Double")')).toEqual({
       type: "Operator",
-      opName: "LONG_TO_DOUBLE",
+      opName: "CAST_DOUBLE",
     });
     expect(CondensedToAST('Operator("Block Plant")')).toEqual({
       type: "Operator",
@@ -162,9 +162,10 @@ describe("TestCondensedTransformer", () => {
       type: "Operator",
       opName: "OBJECT_ITEMFRAME_CONTENTS",
     });
-    expect(() => CondensedToAST('Operator("Cast Number to Double")')).toThrow(
-      "Unknown operator: Cast Number to Double"
-    );
+    expect(CondensedToAST('Operator("Cast Number to Double")')).toEqual({
+      type: "Operator",
+      opName: "CAST_DOUBLE",
+    });
   });
 
   it("testOperatorPseudoConstructorUnknownThrows", () => {

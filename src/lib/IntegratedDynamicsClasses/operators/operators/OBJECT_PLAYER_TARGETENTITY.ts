@@ -8,7 +8,7 @@ export class OPERATOR_OBJECT_PLAYER_TARGETENTITY extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:entity_targetentity" as const;
-  static override numericID = 36;
+  static override numericID = 41;
   static override symbol = "target_entity";
   static override interactName = "entityTargetEntity";
   static override operatorName = "targetentity" as const;

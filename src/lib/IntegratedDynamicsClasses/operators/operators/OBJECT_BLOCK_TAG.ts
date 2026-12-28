@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_BLOCK_TAG extends BaseOperator<
   iArray<iString>
 > {
   static override internalName = "integrateddynamics:block_tag" as const;
-  static override numericID = 296;
+  static override numericID = 323;
   static override symbol = "block_tag_names";
   static override interactName = "blockTags";
   static override operatorName = "tag" as const;

@@ -11,7 +11,7 @@ export class OPERATOR_OBJECT_ENTITY_CANBREEDWITH extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:entity_canbreedwith" as const;
-  static override numericID = 128;
+  static override numericID = 149;
   static override symbol = "can_breed_with";
   static override interactName = "entityCanBreedWith";
   static override operatorName = "canbreedwith" as const;

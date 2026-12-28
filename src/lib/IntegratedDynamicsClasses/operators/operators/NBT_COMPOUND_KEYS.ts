@@ -10,7 +10,7 @@ export class OPERATOR_NBT_COMPOUND_KEYS extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_keys" as const;
-  static override numericID = 209;
+  static override numericID = 241;
   static override symbol = "NBT{}.keys";
   static override interactName = "nbtKeys";
   static override operatorName = "compound_keys" as const;

@@ -9,7 +9,7 @@ export class OPERATOR_NBT_COMPOUND_MINUS extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_minus" as const;
-  static override numericID = 210;
+  static override numericID = 271;
   static override symbol = "NBT{}.∖";
   static override interactName = "nbtMinus";
   static override operatorName = "compound_minus" as const;

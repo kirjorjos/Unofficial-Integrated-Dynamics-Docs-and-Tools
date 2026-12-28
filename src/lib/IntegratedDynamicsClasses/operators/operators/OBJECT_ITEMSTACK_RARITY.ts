@@ -8,7 +8,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_RARITY extends BaseOperator<
   iString
 > {
   static override internalName = "integrateddynamics:itemstack_rarity" as const;
-  static override numericID = 61;
+  static override numericID = 72;
   static override symbol = "rarity";
   static override interactName = "itemstackRarity";
   static override operatorName = "rarity" as const;

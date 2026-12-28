@@ -8,7 +8,7 @@ export class OPERATOR_OBJECT_ENTITY_NBT extends BaseOperator<
   CompoundTag
 > {
   static override internalName = "integrateddynamics:entity_nbt" as const;
-  static override numericID = 144;
+  static override numericID = 174;
   static override symbol = "NBT()";
   static override interactName = "entityNbt";
   static override operatorName = "nbt" as const;

@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_FLUIDSTACK_TEMPERATURE extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:fluidstack_temperature" as const;
-  static override numericID = 276;
+  static override numericID = 310;
   static override symbol = "temperature";
   static override interactName = "fluidstackTemperature";
   static override operatorName = "temperature" as const;

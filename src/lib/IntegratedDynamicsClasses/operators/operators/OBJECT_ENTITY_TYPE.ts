@@ -6,7 +6,7 @@ import { Entity } from "lib/IntegratedDynamicsClasses/Entity";
 export class OPERATOR_OBJECT_ENTITY_TYPE extends BaseOperator<Entity, iString> {
   static override internalName =
     "integrateddynamics:entity_entitytype" as const;
-  static override numericID = 170;
+  static override numericID = 175;
   static override symbol = "entity_type";
   static override interactName = "entityType";
   static override operatorName = "entitytype" as const;

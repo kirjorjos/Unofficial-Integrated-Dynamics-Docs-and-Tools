@@ -7,7 +7,7 @@ export class OPERATOR_LIST_LENGTH extends BaseOperator<
   Integer
 > {
   static override internalName = "integrateddynamics:list_length" as const;
-  static override numericID = 67;
+  static override numericID = 78;
   static override symbol = "| |";
   static override interactName = "listLength";
   static override operatorName = "length" as const;
