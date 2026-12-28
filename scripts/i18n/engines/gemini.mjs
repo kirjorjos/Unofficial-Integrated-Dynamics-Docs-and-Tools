@@ -140,22 +140,27 @@ const ask = async (texts, locale, model, ctx) => {
     lastMessage = `Gemini ${response.status} (${model}): ${detail}`;
 
     if (response.status === 429) {
-      let quotaId = "";
       let retrySeconds = 0;
+      let dailyQuota = /PerDay|per day|per_day/i.test(body);
 
       try {
         const parsed = JSON.parse(body);
         for (const item of parsed.error?.details ?? []) {
-          if (typeof item.quotaId === "string") quotaId = item.quotaId;
           const delay = /^(\d+(?:\.\d+)?)s$/.exec(item.retryDelay ?? "");
           if (delay !== null) retrySeconds = Number(delay[1]);
+
+          const quotaIds = [
+            ...(typeof item.quotaId === "string" ? [item.quotaId] : []),
+            ...(item.violations ?? [])
+              .map((violation) => violation?.quotaId)
+              .filter((id) => typeof id === "string"),
+          ];
+
+          if (quotaIds.some((id) => /PerDay/i.test(id))) dailyQuota = true;
         }
       } catch {}
 
-      if (
-        /PerDay/i.test(quotaId) ||
-        (quotaId === "" && /per day/i.test(detail))
-      ) {
+      if (dailyQuota) {
         ctx.state.skip(model);
         ctx.log.warn(`  ${model}: daily quota reached, switching model`);
         throw spentModel(`${model}: daily quota reached`);
