@@ -1130,6 +1130,11 @@ const isDirectListStep = (step: VisualStep): boolean => {
   return elements.every((element) => element.type === firstType);
 };
 
+const getDirectListElements = (step: VisualStep): TypeAST.AST[] => {
+  const node = step.node;
+  return node?.type === "List" ? (node as TypeAST.List).value : [];
+};
+
 const parseOpaqueListLiteral = (
   node: TypeAST.Variable
 ): TypeAST.List | undefined => {
@@ -2380,7 +2385,12 @@ const steps = computed<VisualStep[]>(() =>
             });
           }
           case "List": {
-            const elementCards = ast.value.map((a) => visit(a));
+            const embedsElementValues =
+              ast.value.length > 0 &&
+              ast.value.every((a) => isItemStackBackedValueType(a.type));
+            const elementCards = embedsElementValues
+              ? []
+              : ast.value.map((a) => visit(a));
             return register({
               title: "List",
               searchLabel: "List",
@@ -3082,29 +3092,34 @@ defineExpose({ steps, displaySteps });
             <div class="logic-list-nav-btn logic-list-nav-prev">◀</div>
             <div class="logic-list-search">
               <FitText
-                :text="step.inputs.length > 0 ? step.inputs[0]!.type : 'Any'"
+                :text="getDirectListElements(step)[0]?.type ?? 'Any'"
                 align="left"
               />
             </div>
             <div class="logic-list-nav-btn logic-list-nav-next">▶</div>
             <div class="logic-list-add-btn">+</div>
 
-            <div v-if="step.inputs.length > 0" class="logic-list-editor">
+            <div
+              v-if="getDirectListElements(step).length > 0"
+              class="logic-list-editor"
+            >
               <div
                 class="logic-list-editor-prev"
                 :class="{
-                  'logic-list-editor-btn-disabled': step.inputs.length <= 1,
+                  'logic-list-editor-btn-disabled':
+                    getDirectListElements(step).length <= 1,
                 }"
               >
                 ◀
               </div>
               <div class="logic-list-editor-pos">
-                1 / {{ step.inputs.length }}
+                1 / {{ getDirectListElements(step).length }}
               </div>
               <div
                 class="logic-list-editor-next"
                 :class="{
-                  'logic-list-editor-btn-disabled': step.inputs.length <= 1,
+                  'logic-list-editor-btn-disabled':
+                    getDirectListElements(step).length <= 1,
                 }"
               >
                 ▶
@@ -3142,7 +3157,11 @@ defineExpose({ steps, displaySteps });
 
               <!-- Item/Block/Fluid: show the value's icon in its slot -->
               <template
-                v-else-if="isItemStackBackedValueType(step.inputs[0]!.type)"
+                v-else-if="
+                  isItemStackBackedValueType(
+                    getDirectListElements(step)[0]!.type
+                  )
+                "
               >
                 <div
                   class="logic-slot-overlay"
@@ -3152,21 +3171,29 @@ defineExpose({ steps, displaySteps });
                   }"
                 >
                   <RegistryIcon
-                    v-if="getRegistryIconForNode(step.inputs[0]?.node)"
+                    v-if="
+                      getRegistryIconForNode(getDirectListElements(step)[0]!)
+                    "
                     class="logic-slot-registry-icon"
-                    :kind="getRegistryIconForNode(step.inputs[0]?.node)!.kind"
-                    :id="getRegistryIconForNode(step.inputs[0]?.node)!.id"
-                    :alt="step.inputs[0]?.name ?? ''"
+                    :kind="
+                      getRegistryIconForNode(getDirectListElements(step)[0]!)!
+                        .kind
+                    "
+                    :id="
+                      getRegistryIconForNode(getDirectListElements(step)[0]!)!
+                        .id
+                    "
+                    :alt="getCardName(getDirectListElements(step)[0]!)"
                     :bright="
-                      getRegistryIconForNode(step.inputs[0]?.node)!.kind ===
-                      'item'
+                      getRegistryIconForNode(getDirectListElements(step)[0]!)!
+                        .kind === 'item'
                     "
                   />
                   <div
                     v-else
                     class="logic-slot-card-composite"
                     :style="{
-                      backgroundImage: `url('${publicAsset(`valuetype/${getValueTypeTextureName(step.inputs[0]!.type)}.png`)}'), url('${publicAsset('item/variable.png')}')`,
+                      backgroundImage: `url('${publicAsset(`valuetype/${getValueTypeTextureName(getDirectListElements(step)[0]!.type)}.png`)}'), url('${publicAsset('item/variable.png')}')`,
                     }"
                   />
                 </div>

@@ -140,6 +140,22 @@ describe("generateVisualSteps", () => {
     expect(result[3]!.inputs.map((i) => i.variableId)).toEqual([0, 1, 2]);
   });
 
+  it("testItemListEmbedsElementWithoutItemStep", () => {
+    const result = steps(CodeLineToAST('[Item("minecraft:cobblestone")]'));
+    expect(result).toHaveLength(1);
+    expect(result[0]!.sourceType).toBe("List");
+    expect(result[0]!.variableId).toBe(0);
+    expect(result[0]!.inputs).toEqual([]);
+  });
+
+  it("testFluidListEmbedsElementWithoutFluidStep", () => {
+    const result = steps(CodeLineToAST('[Fluid("minecraft:water")]'));
+    expect(result).toHaveLength(1);
+    expect(result[0]!.sourceType).toBe("List");
+    expect(result[0]!.variableId).toBe(0);
+    expect(result[0]!.inputs).toEqual([]);
+  });
+
   it("testNumberLiteralsDoNotFlagNumberIntegerMismatch", () => {
     const result = steps(makeAst.divzero());
     expect(result).toHaveLength(3);
