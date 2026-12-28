@@ -10,7 +10,7 @@ export class OPERATOR_OBJECT_FLUIDSTACK_TAG extends BaseOperator<
   iArray<iString>
 > {
   static override internalName = "integrateddynamics:fluidstack_tag" as const;
-  static override numericID = 297;
+  static override numericID = 328;
   static override symbol = "fluid_tag_names";
   static override interactName = "fluidstackTags";
   static override operatorName = "tag" as const;

@@ -8,7 +8,7 @@ export class OPERATOR_STRING_CONCAT extends BaseOperator<
   Operator<iString, iString>
 > {
   static override internalName = "integrateddynamics:string_concat" as const;
-  static override numericID = 78;
+  static override numericID = 93;
   static override symbol = "+";
   static override interactName = "stringConcat";
   static override operatorName = "concat" as const;

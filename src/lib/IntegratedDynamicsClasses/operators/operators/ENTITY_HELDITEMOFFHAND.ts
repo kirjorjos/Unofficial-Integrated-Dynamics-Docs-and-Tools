@@ -7,7 +7,7 @@ export class OPERATOR_ENTITY_HELDITEMOFFHAND extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:entity_helditemoffhand" as const;
-  static override numericID = 107;
+  static override numericID = 102;
   static override symbol = "held_item_2";
   static override interactName = "entityHeldItemOffHand";
   static override operatorName = "helditemoffhand" as const;

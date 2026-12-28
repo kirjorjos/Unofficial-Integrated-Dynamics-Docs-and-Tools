@@ -8,7 +8,7 @@ export class OPERATOR_ITEMSTACK_ISFECONTAINER extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_isfecontainer" as const;
-  static override numericID = 109;
+  static override numericID = 133;
   static override symbol = "is_fe_container";
   static override interactName = "itemstackIsFeContainer";
   static override operatorName = "isfecontainer" as const;

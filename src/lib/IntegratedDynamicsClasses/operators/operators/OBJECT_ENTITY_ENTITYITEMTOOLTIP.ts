@@ -12,7 +12,7 @@ export class OPERATOR_OBJECT_ENTITY_ENTITYITEMTOOLTIP extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:entity_entityitemtooltip" as const;
-  static override numericID = 291;
+  static override numericID = 327;
   static override symbol = "entity_item_tooltip";
   static override interactName = "entityEntityItemTooltip";
   static override operatorName = "entityitemtooltip" as const;

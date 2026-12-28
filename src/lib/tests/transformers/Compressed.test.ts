@@ -1,4 +1,8 @@
-import { ASTToCompressed, CompressedToAST } from "lib/transformers/Compressed";
+import {
+  ASTToCompressed,
+  BitWriter,
+  CompressedToAST,
+} from "lib/transformers/Compressed";
 import { getNicknameRegex } from "lib/transformers/helpers";
 import { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
 import { AudioReader } from "lib/IntegratedDynamicsClasses/readers/AudioReader/AudioReader";
@@ -33,15 +37,15 @@ describe("TestCompressedTransformer", () => {
       const numericID = getNumericID(opClass as OperatorStatic);
       expect(Number.isInteger(numericID)).toBe(true);
       expect(numericID).toBeGreaterThanOrEqual(0);
-      expect(numericID).toBeLessThanOrEqual(511);
+      expect(numericID).toBeLessThanOrEqual(1023);
       expect(ids.has(numericID)).toBe(false);
       ids.set(numericID, key);
     }
 
     expect(getNumericID(operatorRegistry.ARITHMETIC_ADDITION)).toBe(0);
     expect(getNumericID(operatorRegistry.BINARY_AND)).toBe(6);
-    expect(getNumericID(operatorRegistry.ITEMSTACK_WITHDATA)).toBe(289);
-    expect(getNumericID(operatorRegistry.OBJECT_FLUIDSTACK_BY_NAME)).toBe(303);
+    expect(getNumericID(operatorRegistry.ITEMSTACK_WITHDATA)).toBe(343);
+    expect(getNumericID(operatorRegistry.OBJECT_FLUIDSTACK_BY_NAME)).toBe(331);
   });
 
   it("testPrimitiveRoundTrip", () => {
@@ -358,6 +362,17 @@ describe("TestCompressedTransformer", () => {
 
   it("testRejectUnknownOperatorID", () => {
     expect(() => CompressedToAST("f-A")).toThrow();
+  });
+
+  it("testRejectsPreviousCompressedVersions", () => {
+    for (const version of [1, 2, 3, 4]) {
+      const writer = new BitWriter();
+      writer.writeBits(0x1d2a, 16);
+      writer.writeBits(version, 4);
+      expect(() => CompressedToAST(writer.toBase64URL())).toThrow(
+        /Unsupported compressed code version/
+      );
+    }
   });
 
   it("testRejectTruncatedNumericPayload", () => {

@@ -8,7 +8,7 @@ export class OPERATOR_LOGICAL_OR extends BaseOperator<
   Operator<iBoolean, iBoolean>
 > {
   static override internalName = "integrateddynamics:logical_or" as const;
-  static override numericID = 70;
+  static override numericID = 81;
   static override symbol = "||";
 
   static override interactName = "booleanOr";

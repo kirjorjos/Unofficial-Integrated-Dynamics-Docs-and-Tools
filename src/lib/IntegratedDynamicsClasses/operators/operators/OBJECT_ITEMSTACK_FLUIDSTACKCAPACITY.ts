@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_FLUIDSTACKCAPACITY extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_fluidstackcapacity" as const;
-  static override numericID = 55;
+  static override numericID = 66;
   static override symbol = "fluidstack_capacity";
   static override interactName = "itemstackFluidCapacity";
   static override operatorName = "fluidstackcapacity" as const;

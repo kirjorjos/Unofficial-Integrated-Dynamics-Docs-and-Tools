@@ -9,7 +9,7 @@ import { CompoundTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/Minecraf
 export class OPERATOR_ITEMSTACK_DATAVALUE extends BaseOperator<Item, iBoolean> {
   static override internalName =
     "integrateddynamics:itemstack_datavalue" as const;
-  static override numericID = 288;
+  static override numericID = 342;
   static override symbol = "data_value";
   static override interactName = "itemstackDataValue";
   static override operatorName = "itemstack_datavalue" as const;

@@ -10,7 +10,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_ISDATAEQUAL extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_isnbtequal" as const;
-  static override numericID = 283;
+  static override numericID = 334;
   static override symbol = "=NBT=";
   static override interactName = "itemstackIsNbtEqual";
   static override operatorName = "isnbtequal" as const;

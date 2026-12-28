@@ -9,7 +9,7 @@ export class OPERATOR_LIST_CONTAINS extends BaseOperator<
   Operator<IntegratedValue, iBoolean>
 > {
   static override internalName = "integrateddynamics:list_contains" as const;
-  static override numericID = 102;
+  static override numericID = 98;
   static override symbol = "contains";
   static override interactName = "listContains";
   static override operatorName = "contains" as const;

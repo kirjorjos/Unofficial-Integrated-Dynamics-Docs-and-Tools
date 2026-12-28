@@ -11,7 +11,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_WITHSIZE extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_withsize" as const;
-  static override numericID = 108;
+  static override numericID = 132;
   static override symbol = "with_size";
   static override interactName = "itemstackWithSize";
   static override operatorName = "withsize" as const;

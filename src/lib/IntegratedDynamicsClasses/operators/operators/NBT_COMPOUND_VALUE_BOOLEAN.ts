@@ -15,7 +15,7 @@ export class OPERATOR_NBT_COMPOUND_VALUE_BOOLEAN extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_value_iBoolean" as const;
-  static override numericID = 217;
+  static override numericID = 245;
   static override symbol = "NBT{}.get_iBoolean";
   static override interactName = "nbtGetBoolean";
   static override operatorName = "compound_value_boolean" as const;

@@ -17,7 +17,7 @@ export class OPERATOR_NBT_COMPOUND_VALUE_INTEGER extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_value_integer" as const;
-  static override numericID = 218;
+  static override numericID = 246;
   static override symbol = "NBT{}.get_integer";
   static override interactName = "nbtGetInteger";
   static override operatorName = "compound_value_integer" as const;

@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ENTITY_ISCROUCHING extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:entity_iscrouching" as const;
-  static override numericID = 203;
+  static override numericID = 239;
   static override symbol = "is_crouching";
   static override interactName = "entityIsCrouching";
   static override operatorName = "iscrouching" as const;

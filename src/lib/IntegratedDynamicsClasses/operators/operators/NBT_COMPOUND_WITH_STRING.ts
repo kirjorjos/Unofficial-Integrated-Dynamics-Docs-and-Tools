@@ -11,7 +11,7 @@ export class OPERATOR_NBT_COMPOUND_WITH_STRING extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_with_string" as const;
-  static override numericID = 235;
+  static override numericID = 262;
   static override symbol = "NBT{}.with_string";
   static override interactName = "nbtWithString";
   static override operatorName = "compound_with_string" as const;

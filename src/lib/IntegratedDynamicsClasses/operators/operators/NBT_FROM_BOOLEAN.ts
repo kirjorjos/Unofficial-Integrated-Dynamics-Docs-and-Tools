@@ -7,7 +7,7 @@ import { Integer } from "lib/JavaNumberClasses/Integer";
 export class OPERATOR_NBT_FROM_BOOLEAN extends BaseOperator<iBoolean, ByteTag> {
   static override internalName =
     "integrateddynamics:nbt_from_iBoolean" as const;
-  static override numericID = 258;
+  static override numericID = 284;
   static override symbol = "NBT.from_iBoolean";
   static override interactName = "booleanAsNbt";
   static override operatorName = "from_boolean" as const;

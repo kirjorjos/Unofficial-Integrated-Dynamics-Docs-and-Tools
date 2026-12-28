@@ -10,7 +10,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_ISRAWITEMEQUAL extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_israwitemequal" as const;
-  static override numericID = 57;
+  static override numericID = 68;
   static override symbol = "=Raw=";
   static override interactName = "itemstackIsEqualRaw";
   static override operatorName = "israwitemequal" as const;

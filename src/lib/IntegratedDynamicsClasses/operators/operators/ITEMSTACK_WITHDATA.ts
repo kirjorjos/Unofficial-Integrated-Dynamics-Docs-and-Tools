@@ -13,7 +13,7 @@ export class OPERATOR_ITEMSTACK_WITHDATA extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_withdata" as const;
-  static override numericID = 289;
+  static override numericID = 343;
   static override symbol = "with_data";
   static override interactName = "itemstackWithData";
   static override operatorName = "itemstack_withdata" as const;

@@ -11,7 +11,7 @@ export class OPERATOR_OBJECT_ITEMFRAME_ROTATION extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:entity_itemframerotation" as const;
-  static override numericID = 32;
+  static override numericID = 37;
   static override symbol = "itemframe_rotation";
   static override interactName = "entityItemFrameRotation";
   static override operatorName = "itemframerotation" as const;

@@ -5,7 +5,7 @@ import { Integer } from "lib/JavaNumberClasses/Integer";
 
 export class OPERATOR_NBT_FROM_INT extends BaseOperator<Integer, IntTag> {
   static override internalName = "integrateddynamics:nbt_from_int" as const;
-  static override numericID = 259;
+  static override numericID = 287;
   static override symbol = "NBT.from_int";
   static override interactName = "integerAsNbt";
   static override operatorName = "from_int" as const;

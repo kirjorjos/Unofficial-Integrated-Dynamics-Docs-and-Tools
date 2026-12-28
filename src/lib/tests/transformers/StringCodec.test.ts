@@ -41,22 +41,22 @@ describe("CompressedStringCodec", () => {
     expect(CompressedToAST(ASTToCompressed(ast))).toEqual(ast);
   });
 
-  it("testDefaultEnUsEncodingUsesLegacyV1Payload", () => {
+  it("testDefaultEnUsEncodingUsesV5Payload", () => {
     const ast: TypeAST.AST = { type: "String", value: "hello" };
     const code = ASTToCompressed(ast);
     const reader = new BitReader(code);
 
     expect(reader.readNumber(16)).toBe(0x1d2a);
-    expect(reader.readNumber(4)).toBe(1);
-    expect(CompressedToAST(code, LATIN_STRING_CODEC)).toEqual(ast);
+    expect(reader.readNumber(4)).toBe(5);
+    expect(CompressedToAST(code)).toEqual(ast);
   });
 
-  it("testNonDefaultCodecUsesFramedV3Payload", () => {
+  it("testNonDefaultCodecUsesFramedV5Payload", () => {
     const ast: TypeAST.AST = { type: "String", value: "hello" };
     const reader = new BitReader(ASTToCompressed(ast, LATIN_STRING_CODEC));
 
     expect(reader.readNumber(16)).toBe(0x1d2a);
-    expect(reader.readNumber(4)).toBe(3);
+    expect(reader.readNumber(4)).toBe(5);
   });
 
   it("testRoundTripsLatinInputStateText", () => {

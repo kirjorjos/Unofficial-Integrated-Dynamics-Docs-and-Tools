@@ -5,7 +5,7 @@ import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperat
 export class OPERATOR_ENTITY_ISMINECART extends BaseOperator<Entity, iBoolean> {
   static override internalName =
     "integrateddynamics:entity_isminecart" as const;
-  static override numericID = 171;
+  static override numericID = 173;
   static override symbol = "is_minecart";
   static override interactName = "entityIsMinecart";
   static override operatorName = "isminecart" as const;

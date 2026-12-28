@@ -16,7 +16,7 @@ export class OPERATOR_STRING_REPLACE_REGEX extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:string_replace_regex" as const;
-  static override numericID = 169;
+  static override numericID = 167;
   static override symbol = "replace_regex";
   static override interactName = "stringReplaceRegex";
   static override operatorName = "replace_regex" as const;

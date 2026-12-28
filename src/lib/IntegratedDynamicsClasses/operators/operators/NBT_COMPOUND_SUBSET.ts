@@ -10,7 +10,7 @@ export class OPERATOR_NBT_COMPOUND_SUBSET extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_subset" as const;
-  static override numericID = 212;
+  static override numericID = 268;
   static override symbol = "NBT{}.⊆";
   static override interactName = "nbtIsSubset";
   static override operatorName = "compound_subset" as const;

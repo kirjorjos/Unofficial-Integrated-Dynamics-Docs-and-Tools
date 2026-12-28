@@ -5,7 +5,7 @@ import { iString } from "lib/IntegratedDynamicsClasses/typeWrappers/iString";
 
 export class OPERATOR_NBT_FROM_STRING extends BaseOperator<iString, StringTag> {
   static override internalName = "integrateddynamics:nbt_from_string" as const;
-  static override numericID = 264;
+  static override numericID = 291;
   static override symbol = "NBT.from_string";
   static override interactName = "stringAsNbt";
   static override operatorName = "from_string" as const;

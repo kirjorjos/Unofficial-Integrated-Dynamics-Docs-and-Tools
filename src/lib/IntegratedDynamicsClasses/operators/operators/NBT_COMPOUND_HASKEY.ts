@@ -11,7 +11,7 @@ export class OPERATOR_NBT_COMPOUND_HASKEY extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:nbt_compound_haskey" as const;
-  static override numericID = 207;
+  static override numericID = 242;
   static override symbol = "NBT{}.has_key";
   static override interactName = "nbtHasKey";
   static override operatorName = "compound_haskey" as const;

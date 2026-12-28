@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_PLANTTYPE extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_plant_type" as const;
-  static override numericID = 125;
+  static override numericID = 139;
   static override symbol = "plant_type";
   static override interactName = "plantType";
   static override operatorName = "planttype" as const;

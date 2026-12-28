@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_FUELBURNTIME extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_burntime" as const;
-  static override numericID = 49;
+  static override numericID = 59;
   static override symbol = "burn_time";
   static override interactName = "itemstackBurnTime";
   static override operatorName = "burntime" as const;

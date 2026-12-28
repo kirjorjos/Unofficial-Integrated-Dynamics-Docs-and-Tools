@@ -5,7 +5,7 @@ import { ByteTag } from "lib/IntegratedDynamicsClasses/NBTFunctions/MinecraftCla
 
 export class OPERATOR_NBT_FROM_BYTE extends BaseOperator<Integer, ByteTag> {
   static override internalName = "integrateddynamics:nbt_from_byte" as const;
-  static override numericID = 254;
+  static override numericID = 286;
   static override symbol = "NBT.from_byte";
   static override interactName = "byteAsNbt";
   static override operatorName = "from_byte" as const;

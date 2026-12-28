@@ -9,7 +9,7 @@ export class OPERATOR_RELATIONAL_NOTEQUALS extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:relational_notequals" as const;
-  static override numericID = 77;
+  static override numericID = 91;
   static override symbol = "!=";
   static override interactName = "anyNotEquals";
   static override operatorName = "notequals" as const;

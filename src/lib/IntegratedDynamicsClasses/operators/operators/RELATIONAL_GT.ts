@@ -8,7 +8,7 @@ export class OPERATOR_RELATIONAL_GT extends BaseOperator<
   Operator<TypeNumber, iBoolean>
 > {
   static override internalName = "integrateddynamics:relational_gt" as const;
-  static override numericID = 74;
+  static override numericID = 88;
   static override symbol = ">";
   static override interactName = "numberGreaterThan";
   static override operatorName = "gt" as const;

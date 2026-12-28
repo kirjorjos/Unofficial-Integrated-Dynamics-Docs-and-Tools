@@ -1,14 +1,13 @@
 import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperator";
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
+import { Double } from "lib/JavaNumberClasses/Double";
 
-export class OPERATOR_INTEGER_TO_DOUBLE extends BaseOperator<Integer, Double> {
-  static override internalName =
-    "integrateddynamics:operator.integrateddynamics.castintegrateddynamics_integer__integrateddynamics_double" as const;
-  static override numericID = 85;
+export class OPERATOR_CAST_DOUBLE extends BaseOperator<TypeNumber, Double> {
+  static override internalName = "integrateddynamics:cast_double" as const;
+  static override numericID = 318;
   static override symbol = "()";
-  static override interactName = "integerIntegerToDouble";
+  static override interactName = "castDouble";
   static override operatorName = "cast_double" as const;
-  static override stringsKey = "cast_double__integer_to_double" as const;
 
   static override kind = "number" as const;
   static override renderPattern = "PREFIX_1" as const;
@@ -18,7 +17,7 @@ export class OPERATOR_INTEGER_TO_DOUBLE extends BaseOperator<Integer, Double> {
         {
           type: "Function",
           from: {
-            type: "Integer",
+            type: "Number",
           },
           to: {
             type: "Double",
@@ -26,8 +25,8 @@ export class OPERATOR_INTEGER_TO_DOUBLE extends BaseOperator<Integer, Double> {
         },
         normalizeSignature
       ),
-      function: (int: Integer): Double => {
-        return int.toDouble();
+      function: (num: TypeNumber): Double => {
+        return num.toDouble();
       },
     });
   }

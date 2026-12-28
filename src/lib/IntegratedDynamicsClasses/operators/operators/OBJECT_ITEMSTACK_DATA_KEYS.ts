@@ -12,7 +12,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_DATA_KEYS extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_datakeys" as const;
-  static override numericID = 287;
+  static override numericID = 341;
   static override symbol = "data_keys";
   static override interactName = "itemStackDataKeys";
   static override operatorName = "itemstack_datakeys" as const;
