@@ -84,6 +84,9 @@ jobs:
           # `.env` is gitignored by the `.*` rule; never print its contents.
           printf '%s\n' "$MT_CREDENTIALS" > .env
 
+      - name: Add new English keys to every locale skeleton
+        run: node scripts/i18n-skeleton.mjs --all
+
       - name: Translate the remaining null leaves
         env:
           MT_LOG: ${{ runner.temp }}/i18n-mt.log
@@ -91,6 +94,7 @@ jobs:
 
       - name: Commit translated strings and the spent-unit state
         id: commit
+        if: always()
         env:
           PUSH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
