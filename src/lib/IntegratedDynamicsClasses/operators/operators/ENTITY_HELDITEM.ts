@@ -3,7 +3,7 @@ import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperat
 
 export class OPERATOR_ENTITY_HELDITEM extends BaseOperator<Entity, Item> {
   static override internalName = "integrateddynamics:entity_helditem" as const;
-  static override numericID = 93;
+  static override numericID = 25;
   static override symbol = "held_item_1";
   static override interactName = "entityHeldItem";
   static override operatorName = "helditem" as const;

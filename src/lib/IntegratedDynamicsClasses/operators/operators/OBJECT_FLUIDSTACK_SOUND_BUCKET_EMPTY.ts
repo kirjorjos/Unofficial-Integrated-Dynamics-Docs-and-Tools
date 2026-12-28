@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_FLUIDSTACK_SOUND_BUCKET_EMPTY extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:fluidstack_sound_bucket_empty" as const;
-  static override numericID = 273;
+  static override numericID = 312;
   static override symbol = "sound_bucket_empty";
   static override interactName = "fluidstackBucketEmptySound";
   static override operatorName = "sound_bucket_empty" as const;

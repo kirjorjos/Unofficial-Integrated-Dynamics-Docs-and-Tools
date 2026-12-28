@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_REPAIRCOST extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_repaircost" as const;
-  static override numericID = 62;
+  static override numericID = 73;
   static override symbol = "repair_cost";
   static override interactName = "itemstackRepairCost";
   static override operatorName = "repaircost" as const;

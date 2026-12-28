@@ -10,7 +10,7 @@ export class OPERATOR_STRING_ERROR extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:string_string_error" as const;
-  static override numericID = 290;
+  static override numericID = 306;
   static override symbol = "error";
   static override interactName = "stringStringError";
   static override operatorName = "string_error" as const;

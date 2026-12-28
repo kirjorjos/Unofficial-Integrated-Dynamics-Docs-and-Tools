@@ -8,9 +8,8 @@ export class OPERATOR_OBJECT_FLUIDSTACK_WITH_NBT extends BaseOperator<
   Fluid,
   CompoundTag
 > {
-  static override internalName =
-    "integrateddynamics:fluidstack_withnbt" as const;
-  static override numericID = 300;
+  static override internalName = "integrateddynamics:fluidwithtag" as const;
+  static override numericID = 330;
   static override symbol = "with_nbt";
   static override interactName = "fluidstackWithNBT";
   static override operatorName = "fluidwithtag" as const;

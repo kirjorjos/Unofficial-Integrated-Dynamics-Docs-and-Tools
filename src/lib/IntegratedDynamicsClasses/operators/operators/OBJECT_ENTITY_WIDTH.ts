@@ -6,7 +6,7 @@ import { Entity } from "lib/IntegratedDynamicsClasses/Entity";
 export class OPERATOR_OBJECT_ENTITY_WIDTH extends BaseOperator<Entity, Double> {
   static override internalName =
     "integrateddynamics:object_entity_width" as const;
-  static override numericID = 71;
+  static override numericID = 84;
   static override symbol = "width";
   static override interactName = "entityWidth";
   static override operatorName = "width" as const;

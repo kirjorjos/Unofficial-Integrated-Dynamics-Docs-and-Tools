@@ -8,7 +8,7 @@ export class OPERATOR_OBJECT_ENTITY_MODNAME extends BaseOperator<
   iString
 > {
   static override internalName = "integrateddynamics:entity_mod" as const;
-  static override numericID = 33;
+  static override numericID = 38;
   static override symbol = "entity_mod";
   static override interactName = "entityMod";
   static override operatorName = "mod" as const;

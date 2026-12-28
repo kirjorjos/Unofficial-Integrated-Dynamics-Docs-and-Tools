@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ENTITY_MOUNTED extends BaseOperator<
   iArray<Entity>
 > {
   static override internalName = "integrateddynamics:entity_mounted" as const;
-  static override numericID = 34;
+  static override numericID = 39;
   static override symbol = "mounted";
   static override interactName = "entityMounted";
   static override operatorName = "mounted" as const;

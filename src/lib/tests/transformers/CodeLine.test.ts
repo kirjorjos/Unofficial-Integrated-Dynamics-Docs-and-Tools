@@ -162,7 +162,7 @@ describe("TestCodeLineTransformer", () => {
     });
     expect(CodeLineToAST('Operator("Number Cast Long to Double")')).toEqual({
       type: "Operator",
-      opName: "LONG_TO_DOUBLE",
+      opName: "CAST_DOUBLE",
     });
     expect(CodeLineToAST('Operator("Block Plant")')).toEqual({
       type: "Operator",
@@ -172,9 +172,10 @@ describe("TestCodeLineTransformer", () => {
       type: "Operator",
       opName: "OBJECT_ITEMFRAME_CONTENTS",
     });
-    expect(() => CodeLineToAST('Operator("Cast Number to Double")')).toThrow(
-      "Unknown operator: Cast Number to Double"
-    );
+    expect(CodeLineToAST('Operator("Cast Number to Double")')).toEqual({
+      type: "Operator",
+      opName: "CAST_DOUBLE",
+    });
   });
 
   it("testOperatorPseudoConstructorUnknownThrows", () => {

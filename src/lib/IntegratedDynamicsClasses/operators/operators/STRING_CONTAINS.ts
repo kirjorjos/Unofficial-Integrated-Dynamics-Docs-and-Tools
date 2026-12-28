@@ -9,7 +9,7 @@ export class OPERATOR_STRING_CONTAINS extends BaseOperator<
   Operator<iString, iBoolean>
 > {
   static override internalName = "integrateddynamics:string_contains" as const;
-  static override numericID = 156;
+  static override numericID = 153;
   static override symbol = "contains";
   static override interactName = "stringContains";
   static override operatorName = "contains" as const;

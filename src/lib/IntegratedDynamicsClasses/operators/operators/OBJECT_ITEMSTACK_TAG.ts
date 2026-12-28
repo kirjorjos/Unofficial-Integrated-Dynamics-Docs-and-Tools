@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_TAG extends BaseOperator<
   iArray<iString>
 > {
   static override internalName = "integrateddynamics:itemstack_tags" as const;
-  static override numericID = 201;
+  static override numericID = 234;
   static override symbol = "item_tag_names";
   static override interactName = "itemstackTags";
   static override operatorName = "tag" as const;

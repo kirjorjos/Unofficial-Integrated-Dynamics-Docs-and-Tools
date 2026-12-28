@@ -9,7 +9,7 @@ export class OPERATOR_STRING_ENDS_WITH extends BaseOperator<
   Operator<iString, iBoolean>
 > {
   static override internalName = "integrateddynamics:string_ends_with" as const;
-  static override numericID = 158;
+  static override numericID = 159;
   static override symbol = "ends_with";
   static override interactName = "stringEndsWith";
   static override operatorName = "ends_with" as const;

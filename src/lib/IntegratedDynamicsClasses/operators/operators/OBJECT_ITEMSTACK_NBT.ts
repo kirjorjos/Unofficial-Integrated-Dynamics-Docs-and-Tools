@@ -8,7 +8,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_NBT extends BaseOperator<
   Tag<IntegratedValue>
 > {
   static override internalName = "integrateddynamics:itemstack_nbt" as const;
-  static override numericID = 145;
+  static override numericID = 171;
   static override symbol = "nbt";
   static override interactName = "itemStackNBT";
   static override operatorName = "nbt" as const;

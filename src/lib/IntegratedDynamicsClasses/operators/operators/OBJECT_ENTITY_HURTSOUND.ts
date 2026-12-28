@@ -8,7 +8,7 @@ export class OPERATOR_OBJECT_ENTITY_HURTSOUND extends BaseOperator<
   iString
 > {
   static override internalName = "integrateddynamics:entity_hurtsound" as const;
-  static override numericID = 21;
+  static override numericID = 26;
   static override symbol = "hurtsound";
   static override interactName = "entityHurtSound";
   static override operatorName = "hurtsound" as const;

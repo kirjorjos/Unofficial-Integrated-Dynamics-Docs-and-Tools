@@ -10,7 +10,7 @@ export class OPERATOR_INGREDIENTS_WITH_ENERGIES extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:ingredients_with_energies" as const;
-  static override numericID = 153;
+  static override numericID = 222;
   static override symbol = "Ingr.with_energies";
   static override interactName = "ingredientsWithEnergies";
   static override operatorName = "with_energies" as const;

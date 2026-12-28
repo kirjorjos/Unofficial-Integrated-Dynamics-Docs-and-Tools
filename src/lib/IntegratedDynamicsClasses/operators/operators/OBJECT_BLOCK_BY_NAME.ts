@@ -11,7 +11,7 @@ export class OPERATOR_OBJECT_BLOCK_BY_NAME extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:block_blockbyname" as const;
-  static override numericID = 142;
+  static override numericID = 129;
   static override symbol = "block_by_name";
   static override interactName = "stringBlockByName";
   static override operatorName = "blockbyname" as const;

@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ENTITY_INVENTORY extends BaseOperator<
   iArray<Item>
 > {
   static override internalName = "integrateddynamics:entity_inventory" as const;
-  static override numericID = 22;
+  static override numericID = 27;
   static override symbol = "entity_inventory";
   static override interactName = "entityInventory";
   static override operatorName = "inventory" as const;

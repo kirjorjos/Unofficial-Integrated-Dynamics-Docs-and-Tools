@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_INVENTORYSIZE extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_inventorysize" as const;
-  static override numericID = 135;
+  static override numericID = 138;
   static override symbol = "inventory_size";
   static override interactName = "itemstackInventorySize";
   static override operatorName = "inventorysize" as const;

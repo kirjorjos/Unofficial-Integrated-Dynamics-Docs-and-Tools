@@ -8,7 +8,7 @@ export class OPERATOR_OBJECT_ENTITY_ISCHILD extends BaseOperator<
   iBoolean
 > {
   static override internalName = "integrateddynamics:entity_ischild" as const;
-  static override numericID = 129;
+  static override numericID = 146;
   static override symbol = "is_child";
   static override interactName = "entityIsChild";
   static override operatorName = "ischild" as const;

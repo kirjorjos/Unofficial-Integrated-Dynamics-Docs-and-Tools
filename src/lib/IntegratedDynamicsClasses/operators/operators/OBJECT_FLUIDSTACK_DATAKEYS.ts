@@ -12,7 +12,7 @@ export class OPERATOR_OBJECT_FLUIDSTACK_DATAKEYS extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:fluidstack_datakeys" as const;
-  static override numericID = 284;
+  static override numericID = 345;
   static override symbol = "data_keys";
   static override interactName = "fluidstackDataKeys";
   static override operatorName = "fluidstack_datakeys" as const;

@@ -9,7 +9,7 @@ import { Properties } from "lib/IntegratedDynamicsClasses/Properties";
 export class OPERATOR_ITEMSTACK_ITEMBYNAME extends BaseOperator<iString, Item> {
   static override internalName =
     "integrateddynamics:itemstack_itembyname" as const;
-  static override numericID = 189;
+  static override numericID = 142;
   static override symbol = "item_by_name";
   static override interactName = "stringItemByName";
   static override operatorName = "itembyname" as const;

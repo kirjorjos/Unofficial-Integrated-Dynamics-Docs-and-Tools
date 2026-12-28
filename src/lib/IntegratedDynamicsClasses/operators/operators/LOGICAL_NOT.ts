@@ -4,7 +4,7 @@ import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 
 export class OPERATOR_LOGICAL_NOT extends BaseOperator<iBoolean, iBoolean> {
   static override internalName = "integrateddynamics:logical_not" as const;
-  static override numericID = 69;
+  static override numericID = 80;
   static override symbol = "!";
   static override interactName = "booleanNot";
   static override operatorName = "not" as const;

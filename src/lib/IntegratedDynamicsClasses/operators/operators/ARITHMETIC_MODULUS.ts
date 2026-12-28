@@ -10,7 +10,7 @@ export class OPERATOR_ARITHMETIC_MODULUS extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:arithmetic_modulus" as const;
-  static override numericID = 81;
+  static override numericID = 305;
   static override symbol = "%";
   static override interactName = "numberModulus";
   static override operatorName = "modulus" as const;

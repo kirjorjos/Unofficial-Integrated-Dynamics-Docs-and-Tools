@@ -5,7 +5,7 @@ import { Ingredients } from "lib/IntegratedDynamicsClasses/Ingredients";
 
 export class OPERATOR_RECIPE_INPUT extends BaseOperator<Recipe, Ingredients> {
   static override internalName = "integrateddynamics:recipe_input" as const;
-  static override numericID = 151;
+  static override numericID = 223;
   static override symbol = "recipe_in";
   static override interactName = "recipeInput";
   static override operatorName = "input" as const;

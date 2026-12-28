@@ -8,7 +8,7 @@ import { iError } from "lib/IntegratedDynamicsClasses/typeWrappers/iError";
 export class OPERATOR_PARSE_LONG extends BaseOperator<iString, Long> {
   static override internalName =
     "integrateddynamics:operator.integrateddynamics.parse.valuetype.integrateddynamics.long" as const;
-  static override numericID = 195;
+  static override numericID = 231;
   static override symbol = "parse_long";
   static override interactName = "stringParseAsLong";
   static override operatorName = "parse_long" as const;

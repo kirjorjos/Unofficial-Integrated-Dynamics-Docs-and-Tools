@@ -11,7 +11,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_CANHARVESTBLOCK extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_canharvest" as const;
-  static override numericID = 187;
+  static override numericID = 60;
   static override symbol = "can_harvest";
   static override interactName = "itemstackCanHarvest";
   static override operatorName = "canharvest" as const;

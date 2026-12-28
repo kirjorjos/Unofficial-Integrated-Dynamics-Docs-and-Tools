@@ -315,6 +315,94 @@
     "stringDisplayNames": ["xor", "binary xor"],
     "signatureNames": ["Integer1", "Integer2", "Differs"]
   },
+  "OPERATOR_CAST_DOUBLE": {
+    "internalName": "integrateddynamics:cast_double",
+    "kind": "number",
+    "operatorName": "cast_double",
+    "stringsKey": "cast_double",
+    "displayName": "Cast Number to Double",
+    "fullDisplayName": "Number Cast Number to Double",
+    "tooltipInfo": null,
+    "nicknames": [
+      "integerIntegerToDouble",
+      "integerToDouble",
+      "intToDouble",
+      "int_to_double",
+      "integer_integer_to_double",
+      "integer_to_double",
+      "longDouble",
+      "longLongToDouble",
+      "longToDouble",
+      "long_double",
+      "long_long_to_double",
+      "long_to_double"
+    ],
+    "stringDisplayNames": [
+      "number cast integer to double",
+      "number cast long to double"
+    ],
+    "signatureNames": ["Number", "Double"]
+  },
+  "OPERATOR_CAST_INTEGER": {
+    "internalName": "integrateddynamics:cast_integer",
+    "kind": "number",
+    "operatorName": "cast_integer",
+    "stringsKey": "cast_integer",
+    "displayName": "Cast Number to Integer",
+    "fullDisplayName": "Number Cast Number to Integer",
+    "tooltipInfo": null,
+    "nicknames": [
+      "longInteger",
+      "longLongToInteger",
+      "longToInt",
+      "longToInteger",
+      "long_integer",
+      "long_long_to_integer",
+      "long_to_int",
+      "long_to_integer",
+      "doubleDoubleToInteger",
+      "doubleInteger",
+      "doubleToInt",
+      "doubleToInteger",
+      "double_double_to_integer",
+      "double_integer",
+      "double_to_int",
+      "double_to_integer"
+    ],
+    "stringDisplayNames": [
+      "number cast long to integer",
+      "number cast double to integer"
+    ],
+    "signatureNames": ["Number", "Integer"]
+  },
+  "OPERATOR_CAST_LONG": {
+    "internalName": "integrateddynamics:cast_long",
+    "kind": "number",
+    "operatorName": "cast_long",
+    "stringsKey": "cast_long",
+    "displayName": "Cast Number to Long",
+    "fullDisplayName": "Number Cast Number to Long",
+    "tooltipInfo": null,
+    "nicknames": [
+      "integerIntegerToLong",
+      "integerLong",
+      "intToLong",
+      "integerToLong",
+      "int_to_long",
+      "integer_integer_to_long",
+      "integer_long",
+      "integer_to_long",
+      "doubleDoubleToLong",
+      "doubleToLong",
+      "double_double_to_long",
+      "double_to_long"
+    ],
+    "stringDisplayNames": [
+      "number cast integer to long",
+      "number cast double to long"
+    ],
+    "signatureNames": ["Number", "Long"]
+  },
   "OPERATOR_DOUBLE_POW": {
     "internalName": "integrateddynamics:double_pow",
     "kind": "double",
@@ -345,44 +433,6 @@
     ],
     "stringDisplayNames": ["square root", "double square root"],
     "signatureNames": ["Radicand", "Root"]
-  },
-  "OPERATOR_DOUBLE_TO_INTEGER": {
-    "internalName": "integrateddynamics:operator.integrateddynamics.castintegrateddynamics_double__integrateddynamics_integer",
-    "kind": "number",
-    "operatorName": "cast_integer",
-    "stringsKey": "cast_integer__double_to_integer",
-    "displayName": "Cast Number to Integer",
-    "fullDisplayName": "Number Cast Number to Integer",
-    "tooltipInfo": null,
-    "nicknames": [
-      "doubleDoubleToInteger",
-      "doubleInteger",
-      "doubleToInt",
-      "doubleToInteger",
-      "double_double_to_integer",
-      "double_integer",
-      "double_to_int",
-      "double_to_integer"
-    ],
-    "stringDisplayNames": ["number cast double to integer"],
-    "signatureNames": ["Double", "Integer"]
-  },
-  "OPERATOR_DOUBLE_TO_LONG": {
-    "internalName": "integrateddynamics:operator.integrateddynamics.castintegrateddynamics_double__integrateddynamics_long",
-    "kind": "number",
-    "operatorName": "cast_long",
-    "stringsKey": "cast_long__double_to_long",
-    "displayName": "Cast Number to Long",
-    "fullDisplayName": "Number Cast Number to Long",
-    "tooltipInfo": null,
-    "nicknames": [
-      "doubleDoubleToLong",
-      "doubleToLong",
-      "double_double_to_long",
-      "double_to_long"
-    ],
-    "stringDisplayNames": ["number cast double to long"],
-    "signatureNames": ["Double", "Long"]
   },
   "OPERATOR_ENTITY_ARMORINVENTORY": {
     "internalName": "integrateddynamics:entity_armorinventory",
@@ -814,46 +864,6 @@
     ],
     "signatureNames": ["Ingredients", "Items", "Result"]
   },
-  "OPERATOR_INTEGER_TO_DOUBLE": {
-    "internalName": "integrateddynamics:operator.integrateddynamics.castintegrateddynamics_integer__integrateddynamics_double",
-    "kind": "number",
-    "operatorName": "cast_double",
-    "stringsKey": "cast_double__integer_to_double",
-    "displayName": "Cast Number to Double",
-    "fullDisplayName": "Number Cast Number to Double",
-    "tooltipInfo": null,
-    "nicknames": [
-      "integerIntegerToDouble",
-      "integerToDouble",
-      "intToDouble",
-      "int_to_double",
-      "integer_integer_to_double",
-      "integer_to_double"
-    ],
-    "stringDisplayNames": ["number cast integer to double"],
-    "signatureNames": ["Integer", "Double"]
-  },
-  "OPERATOR_INTEGER_TO_LONG": {
-    "internalName": "integrateddynamics:operator.integrateddynamics.castintegrateddynamics_integer__integrateddynamics_long",
-    "kind": "number",
-    "operatorName": "cast_long",
-    "stringsKey": "cast_long__integer_to_long",
-    "displayName": "Cast Number to Long",
-    "fullDisplayName": "Number Cast Number to Long",
-    "tooltipInfo": null,
-    "nicknames": [
-      "integerIntegerToLong",
-      "integerLong",
-      "intToLong",
-      "integerToLong",
-      "int_to_long",
-      "integer_integer_to_long",
-      "integer_long",
-      "integer_to_long"
-    ],
-    "stringDisplayNames": ["number cast integer to long"],
-    "signatureNames": ["Integer", "Long"]
-  },
   "OPERATOR_ITEMSTACK_CANBURN": {
     "internalName": "integrateddynamics:itemstack_canburn",
     "kind": "itemstack",
@@ -1022,37 +1032,6 @@
     "stringDisplayNames": ["item tooltip", "itemstack tooltip", "tooltip"],
     "signatureNames": ["Item", "Tooltip"]
   },
-  "OPERATOR_ITEMSTACK_WITH_NBT": {
-    "internalName": "integrateddynamics:itemstack_withnbt",
-    "kind": "itemstack",
-    "operatorName": "itemwithtag",
-    "stringsKey": "itemwithtag",
-    "displayName": "Item With Tag",
-    "fullDisplayName": "Item Item With Tag",
-    "tooltipInfo": null,
-    "nicknames": [
-      "itemstackItemwithtag",
-      "itemstackWithNBT",
-      "itemStackWithNbt",
-      "itemStackWithNBT",
-      "itemWithNBT",
-      "itemwithtag",
-      "item_stack_with_n_b_t",
-      "item_stack_with_nbt",
-      "item_with_n_b_t",
-      "itemstack_itemwithtag",
-      "itemstack_with_n_b_t"
-    ],
-    "stringDisplayNames": [
-      "item item with tag",
-      "item itemstack with tag",
-      "itemstack item with tag",
-      "itemstack itemstack with tag",
-      "item with tag",
-      "itemstack with tag"
-    ],
-    "signatureNames": ["Item", "NBT", "Result"]
-  },
   "OPERATOR_ITEMSTACK_WITHDATA": {
     "internalName": "integrateddynamics:itemstack_withdata",
     "kind": "itemstack",
@@ -1081,6 +1060,37 @@
       "itemstack with data"
     ],
     "signatureNames": ["Item", "Key", "NBT", "Result"]
+  },
+  "OPERATOR_ITEMSTACK_WITH_NBT": {
+    "internalName": "integrateddynamics:itemwithtag",
+    "kind": "itemstack",
+    "operatorName": "itemwithtag",
+    "stringsKey": "itemwithtag",
+    "displayName": "Item With Tag",
+    "fullDisplayName": "Item Item With Tag",
+    "tooltipInfo": null,
+    "nicknames": [
+      "itemstackItemwithtag",
+      "itemstackWithNBT",
+      "itemStackWithNbt",
+      "itemStackWithNBT",
+      "itemWithNBT",
+      "itemwithtag",
+      "item_stack_with_n_b_t",
+      "item_stack_with_nbt",
+      "item_with_n_b_t",
+      "itemstack_itemwithtag",
+      "itemstack_with_n_b_t"
+    ],
+    "stringDisplayNames": [
+      "item item with tag",
+      "item itemstack with tag",
+      "itemstack item with tag",
+      "itemstack itemstack with tag",
+      "item with tag",
+      "itemstack with tag"
+    ],
+    "signatureNames": ["Item", "NBT", "Result"]
   },
   "OPERATOR_LIST_APPEND": {
     "internalName": "integrateddynamics:list_append",
@@ -1486,46 +1496,6 @@
     "nicknames": ["||", "booleanOr", "logicalOr", "boolean_or", "logical_or"],
     "stringDisplayNames": ["logical or"],
     "signatureNames": ["Boolean1", "Boolean2", "Result"]
-  },
-  "OPERATOR_LONG_TO_DOUBLE": {
-    "internalName": "integrateddynamics:operator.integrateddynamics.castintegrateddynamics_long__integrateddynamics_double",
-    "kind": "number",
-    "operatorName": "cast_double",
-    "stringsKey": "cast_double__long_to_double",
-    "displayName": "Cast Number to Double",
-    "fullDisplayName": "Number Cast Number to Double",
-    "tooltipInfo": null,
-    "nicknames": [
-      "longDouble",
-      "longLongToDouble",
-      "longToDouble",
-      "long_double",
-      "long_long_to_double",
-      "long_to_double"
-    ],
-    "stringDisplayNames": ["number cast long to double"],
-    "signatureNames": ["Long", "Double"]
-  },
-  "OPERATOR_LONG_TO_INTEGER": {
-    "internalName": "integrateddynamics:operator.integrateddynamics.castintegrateddynamics_long__integrateddynamics_integer",
-    "kind": "number",
-    "operatorName": "cast_integer",
-    "stringsKey": "cast_integer__long_to_integer",
-    "displayName": "Cast Number to Integer",
-    "fullDisplayName": "Number Cast Number to Integer",
-    "tooltipInfo": null,
-    "nicknames": [
-      "longInteger",
-      "longLongToInteger",
-      "longToInt",
-      "longToInteger",
-      "long_integer",
-      "long_long_to_integer",
-      "long_to_int",
-      "long_to_integer"
-    ],
-    "stringDisplayNames": ["number cast long to integer"],
-    "signatureNames": ["Long", "Integer"]
   },
   "OPERATOR_NAMED_NAME": {
     "internalName": "integrateddynamics:string_name",
@@ -2142,6 +2112,26 @@
     ],
     "signatureNames": ["Compound", "Key", "Type"]
   },
+  "OPERATOR_NBT_COMPOUND_WITHOUT": {
+    "internalName": "integrateddynamics:nbt_compound_without",
+    "kind": "nbt",
+    "operatorName": "compound_without",
+    "stringsKey": "compound_without",
+    "displayName": "NBT Compound Without",
+    "fullDisplayName": "NBT NBT Compound Without",
+    "tooltipInfo": "Get a copy of the given NBT compound tag without the given key",
+    "nicknames": [
+      "compoundWithout",
+      "nbtCompoundWithout",
+      "nbtWithout",
+      "NBTWithout",
+      "compound_without",
+      "nbt_compound_without",
+      "nbt_without"
+    ],
+    "stringDisplayNames": ["nbt compound without", "nbt nbt compound without"],
+    "signatureNames": ["Compound", "Key", "Result"]
+  },
   "OPERATOR_NBT_COMPOUND_WITH_BOOLEAN": {
     "internalName": "integrateddynamics:nbt_compound_with_iBoolean",
     "kind": "nbt",
@@ -2430,26 +2420,6 @@
       "nbt nbt compound with string"
     ],
     "signatureNames": ["Compound", "Key", "String", "Result"]
-  },
-  "OPERATOR_NBT_COMPOUND_WITHOUT": {
-    "internalName": "integrateddynamics:nbt_compound_without",
-    "kind": "nbt",
-    "operatorName": "compound_without",
-    "stringsKey": "compound_without",
-    "displayName": "NBT Compound Without",
-    "fullDisplayName": "NBT NBT Compound Without",
-    "tooltipInfo": "Get a copy of the given NBT compound tag without the given key",
-    "nicknames": [
-      "compoundWithout",
-      "nbtCompoundWithout",
-      "nbtWithout",
-      "NBTWithout",
-      "compound_without",
-      "nbt_compound_without",
-      "nbt_without"
-    ],
-    "stringDisplayNames": ["nbt compound without", "nbt nbt compound without"],
-    "signatureNames": ["Compound", "Key", "Result"]
   },
   "OPERATOR_NBT_FROM_BOOLEAN": {
     "internalName": "integrateddynamics:nbt_from_iBoolean",
@@ -3857,44 +3827,6 @@
     ],
     "signatureNames": ["Fluid", "NBT"]
   },
-  "OPERATOR_OBJECT_FLUIDSTACK_DATA_VALUE": {
-    "internalName": "integrateddynamics:fluidstack_datavalue",
-    "kind": "fluidstack",
-    "operatorName": "fluidstack_datavalue",
-    "stringsKey": "fluidstack_datavalue",
-    "displayName": "Fluid Data Value",
-    "fullDisplayName": "Fluid Fluid Data Value",
-    "tooltipInfo": null,
-    "nicknames": [
-      "fluidDataValue",
-      "fluidNBTValue",
-      "fluidstackDatavalue",
-      "fluidstackDataValue",
-      "fluidStackDataValue",
-      "FluidstackDataValue",
-      "fluidstackFluidstackDatavalue",
-      "fluidStackNBTValue",
-      "fluid_data_value",
-      "fluid_n_b_t_value",
-      "fluid_NBT_value",
-      "fluid_stack_data_value",
-      "fluid_stack_n_b_t_value",
-      "fluid_stack_NBT_value",
-      "fluidstack_data_value",
-      "fluidstack_datavalue",
-      "fluidstack_NBT_value",
-      "fluidstackFluidstack_datavalue"
-    ],
-    "stringDisplayNames": [
-      "fluid fluid data value",
-      "fluid fluidstack data value",
-      "fluidstack fluid data value",
-      "fluidstack fluidstack data value",
-      "fluid data value",
-      "fluidstack data value"
-    ],
-    "signatureNames": ["Fluid", "Key", "NBT"]
-  },
   "OPERATOR_OBJECT_FLUIDSTACK_DATAKEYS": {
     "internalName": "integrateddynamics:fluidstack_datakeys",
     "kind": "fluidstack",
@@ -3935,6 +3867,44 @@
     ],
     "signatureNames": ["Fluid", "Keys"]
   },
+  "OPERATOR_OBJECT_FLUIDSTACK_DATA_VALUE": {
+    "internalName": "integrateddynamics:fluidstack_datavalue",
+    "kind": "fluidstack",
+    "operatorName": "fluidstack_datavalue",
+    "stringsKey": "fluidstack_datavalue",
+    "displayName": "Fluid Data Value",
+    "fullDisplayName": "Fluid Fluid Data Value",
+    "tooltipInfo": null,
+    "nicknames": [
+      "fluidDataValue",
+      "fluidNBTValue",
+      "fluidstackDatavalue",
+      "fluidstackDataValue",
+      "fluidStackDataValue",
+      "FluidstackDataValue",
+      "fluidstackFluidstackDatavalue",
+      "fluidStackNBTValue",
+      "fluid_data_value",
+      "fluid_n_b_t_value",
+      "fluid_NBT_value",
+      "fluid_stack_data_value",
+      "fluid_stack_n_b_t_value",
+      "fluid_stack_NBT_value",
+      "fluidstack_data_value",
+      "fluidstack_datavalue",
+      "fluidstack_NBT_value",
+      "fluidstackFluidstack_datavalue"
+    ],
+    "stringDisplayNames": [
+      "fluid fluid data value",
+      "fluid fluidstack data value",
+      "fluidstack fluid data value",
+      "fluidstack fluidstack data value",
+      "fluid data value",
+      "fluidstack data value"
+    ],
+    "signatureNames": ["Fluid", "Key", "NBT"]
+  },
   "OPERATOR_OBJECT_FLUIDSTACK_DENSITY": {
     "internalName": "integrateddynamics:fluidstack_density",
     "kind": "fluidstack",
@@ -3955,36 +3925,6 @@
     ],
     "stringDisplayNames": ["fluid density", "fluidstack density", "density"],
     "signatureNames": ["Fluid", "Density"]
-  },
-  "OPERATOR_OBJECT_FLUIDSTACK_IS_LIGHTER_THAN_AIR": {
-    "internalName": "integrateddynamics:fluidstack_lighter_than_air",
-    "kind": "fluidstack",
-    "operatorName": "lighter_than_air",
-    "stringsKey": "lighter_than_air",
-    "displayName": "Is Lighter Than Air",
-    "fullDisplayName": "Fluid Is Lighter Than Air",
-    "tooltipInfo": null,
-    "nicknames": [
-      "fluidIsLighterThanAir",
-      "fluidstackIsLighterThanAir",
-      "fluidStackIsLighterThanAir",
-      "FluidstackIsLighterThanAir",
-      "fluidstackLighterThanAir",
-      "isLighterThanAir",
-      "lighterThanAir",
-      "fluid_is_lighter_than_air",
-      "fluid_stack_is_lighter_than_air",
-      "fluidstack_is_lighter_than_air",
-      "fluidstackLighter_than_air",
-      "is_lighter_than_air",
-      "lighter_than_air"
-    ],
-    "stringDisplayNames": [
-      "fluid is lighter than air",
-      "fluidstack is lighter than air",
-      "is lighter than air"
-    ],
-    "signatureNames": ["Fluid", "Lighter"]
   },
   "OPERATOR_OBJECT_FLUIDSTACK_ISRAWFLUIDEQUAL": {
     "internalName": "integrateddynamics:fluidstack_israwfluidequal",
@@ -4019,6 +3959,36 @@
       "raw fluidstack equals"
     ],
     "signatureNames": ["Fluid1", "Fluid2", "Equal"]
+  },
+  "OPERATOR_OBJECT_FLUIDSTACK_IS_LIGHTER_THAN_AIR": {
+    "internalName": "integrateddynamics:fluidstack_lighter_than_air",
+    "kind": "fluidstack",
+    "operatorName": "lighter_than_air",
+    "stringsKey": "lighter_than_air",
+    "displayName": "Is Lighter Than Air",
+    "fullDisplayName": "Fluid Is Lighter Than Air",
+    "tooltipInfo": null,
+    "nicknames": [
+      "fluidIsLighterThanAir",
+      "fluidstackIsLighterThanAir",
+      "fluidStackIsLighterThanAir",
+      "FluidstackIsLighterThanAir",
+      "fluidstackLighterThanAir",
+      "isLighterThanAir",
+      "lighterThanAir",
+      "fluid_is_lighter_than_air",
+      "fluid_stack_is_lighter_than_air",
+      "fluidstack_is_lighter_than_air",
+      "fluidstackLighter_than_air",
+      "is_lighter_than_air",
+      "lighter_than_air"
+    ],
+    "stringDisplayNames": [
+      "fluid is lighter than air",
+      "fluidstack is lighter than air",
+      "is lighter than air"
+    ],
+    "signatureNames": ["Fluid", "Lighter"]
   },
   "OPERATOR_OBJECT_FLUIDSTACK_LIGHT_LEVEL": {
     "internalName": "integrateddynamics:fluidstack_light_level",
@@ -4343,7 +4313,7 @@
     "signatureNames": ["Fluid", "Key", "NBT", "Result"]
   },
   "OPERATOR_OBJECT_FLUIDSTACK_WITH_NBT": {
-    "internalName": "integrateddynamics:fluidstack_withnbt",
+    "internalName": "integrateddynamics:fluidwithtag",
     "kind": "fluidstack",
     "operatorName": "fluidwithtag",
     "stringsKey": "fluidwithtag",

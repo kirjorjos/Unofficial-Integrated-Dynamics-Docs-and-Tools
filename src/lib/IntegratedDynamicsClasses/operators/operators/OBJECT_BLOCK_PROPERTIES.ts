@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_BLOCK_PROPERTIES extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:block_blockproperties" as const;
-  static override numericID = 269;
+  static override numericID = 299;
   static override symbol = "block_props";
   static override interactName = "blockProperties";
   static override operatorName = "blockproperties" as const;

@@ -11,7 +11,7 @@ export class OPERATOR_OBJECT_FLUIDSTACK_WITH_AMOUNT extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:fluidstack_with_amount" as const;
-  static override numericID = 266;
+  static override numericID = 302;
   static override symbol = "with_amount";
   static override interactName = "fluidstackWithAmount";
   static override operatorName = "with_amount" as const;

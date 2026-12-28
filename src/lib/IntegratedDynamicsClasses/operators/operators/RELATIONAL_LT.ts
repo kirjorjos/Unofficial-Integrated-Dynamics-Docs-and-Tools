@@ -8,7 +8,7 @@ export class OPERATOR_RELATIONAL_LT extends BaseOperator<
   Operator<TypeNumber, iBoolean>
 > {
   static override internalName = "integrateddynamics:relational_lt" as const;
-  static override numericID = 76;
+  static override numericID = 90;
   static override symbol = "<";
 
   static override interactName = "numberLessThan";

@@ -9,7 +9,7 @@ export class OPERATOR_OBJECT_ITEMSTACK_ISDAMAGEABLE extends BaseOperator<
 > {
   static override internalName =
     "integrateddynamics:itemstack_damageable" as const;
-  static override numericID = 51;
+  static override numericID = 62;
   static override symbol = "damageable";
   static override interactName = "itemstackIsDamageable";
   static override operatorName = "damageable" as const;

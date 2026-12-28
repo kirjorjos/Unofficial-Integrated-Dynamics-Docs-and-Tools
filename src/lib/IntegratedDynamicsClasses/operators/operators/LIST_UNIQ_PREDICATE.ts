@@ -13,7 +13,7 @@ export class OPERATOR_LIST_UNIQ_PREDICATE extends BaseOperator<
   >
 > {
   static override internalName = "integrateddynamics:list_uniq_p" as const;
-  static override numericID = 137;
+  static override numericID = 121;
   static override symbol = "uniq_p";
   static override interactName = "listUniquePredicate";
   static override operatorName = "uniq_p" as const;

@@ -7,7 +7,7 @@ export class OPERATOR_OPERATOR_FLIP extends BaseOperator<
   Operator<IntegratedValue, Operator<IntegratedValue, IntegratedValue>>
 > {
   static override internalName = "integrateddynamics:operator_flip" as const;
-  static override numericID = 96;
+  static override numericID = 110;
   static override symbol = "flip";
   static override interactName = "operatorFlip";
   static override operatorName = "flip" as const;

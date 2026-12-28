@@ -12,7 +12,7 @@ export class OPERATOR_LIST_EQUALS_SET extends BaseOperator<
   Operator<iArray<IntegratedValue>, iBoolean>
 > {
   static override internalName = "integrateddynamics:list_equals_set" as const;
-  static override numericID = 302;
+  static override numericID = 321;
   static override symbol = "=set=";
   static override interactName = "listEquals_set";
   static override operatorName = "equals_set" as const;
