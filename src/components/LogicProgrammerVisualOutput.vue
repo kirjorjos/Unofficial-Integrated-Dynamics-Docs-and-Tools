@@ -22,7 +22,11 @@ import {
   getReaderAspectOperatorDisplayText,
   getReaderClassByTypeName,
 } from "lib/IntegratedDynamicsClasses/readers/readerRegistry";
-import { resolveReaderSimulatedValue } from "lib/IntegratedDynamicsClasses/readers/readerSimulatedValueResolver";
+import {
+  isResolvedReaderSimulatedValueError,
+  resolveReaderSimulatedValue,
+} from "lib/IntegratedDynamicsClasses/readers/readerSimulatedValueResolver";
+import { parseRecipeHandlerOperatorOpName } from "lib/IntegratedDynamicsClasses/readers/machineRecipeHandlers";
 import type { ReaderStatic } from "lib/IntegratedDynamicsClasses/readers/ReaderBase";
 import {
   ASTToCondensed,
@@ -626,6 +630,13 @@ const getCompactValueTextForAst = (ast: TypeAST.AST): string => {
       return JSON.stringify(ast.value);
     case "List":
       return `[${ast.value.map(getCompactValueTextForAst).join(", ")}]`;
+    case "Operator": {
+      const parsed = parseRecipeHandlerOperatorOpName(ast.opName);
+      if (parsed) {
+        return getAspectStrings("machine", parsed.aspect).fullDisplayName;
+      }
+      return ASTToCondensed(cloneAstWithoutVarNames(ast));
+    }
     case "Block":
     case "Item":
     case "Fluid":
@@ -1200,6 +1211,23 @@ const getDisplayPanelText = (
 
     if (nodeType === "Reader") {
       const readerClass = getReaderClassByTypeName(step.node.value.reader);
+      if (readerClass && step.node.value.simulatedOutput) {
+        const resolved = resolveReaderSimulatedValue(
+          readerClass,
+          step.node.value.aspect,
+          step.node.value.simulatedOutput
+        );
+        if (resolved.ok && resolved.value.type === "Operator") {
+          const compact = getCompactValueTextForAst(resolved.value);
+          return (
+            getReaderAspectOperatorDisplayText(
+              readerClass,
+              step.node.value.aspect,
+              compact
+            ) ?? compact
+          );
+        }
+      }
       if (readerClass) {
         const operatorText = getReaderAspectOperatorDisplayText(
           readerClass,
@@ -2483,20 +2511,14 @@ const steps = computed<VisualStep[]>(() =>
           case "Reader": {
             const readerClass = getReaderClassByTypeName(ast.value.reader);
             let typeError: string | undefined;
-            if (ast.value.simulatedOutput) {
-              const aspect = readerClass?.aspects[ast.value.aspect];
-              if (aspect?.signature && aspect.signature.length > 0) {
-                const aspectName = readerClass
-                  ? getAspectStrings(readerClass.shortName, ast.value.aspect)
-                      .fullDisplayName
-                  : ast.value.aspect;
-                typeError = `${aspectName} does not support an overridden simulatedValue.`;
-              } else {
-                const expected = aspect?.outputType ?? "Any";
-                const actual = ast.value.simulatedOutput.type;
-                if (!isTypeAssignable(actual, expected)) {
-                  typeError = `Expected output type ${expected}, got simulatedOutput type ${actual}`;
-                }
+            if (ast.value.simulatedOutput && readerClass) {
+              const resolved = resolveReaderSimulatedValue(
+                readerClass,
+                ast.value.aspect,
+                ast.value.simulatedOutput
+              );
+              if (isResolvedReaderSimulatedValueError(resolved)) {
+                typeError = resolved.error;
               }
             }
             return register({

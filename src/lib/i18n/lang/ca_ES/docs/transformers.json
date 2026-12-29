@@ -76,7 +76,11 @@
               "tokens": {},
               "method": "machine"
             },
-            "5": null
+            "5": {
+              "rawString": "<code>ML</code> és només d'entrada: les definicions s'escriuen <code>let nom = valor;</code> o <code>let f x = valor;</code>, i les vinculacions locals <code>let nom = valor in cos</code>. Els àtoms es mantenen tal com s'escriuen, i els noms definits anteriorment es copien a les definicions posteriors.",
+              "tokens": {},
+              "method": "machine"
+            }
           }
         },
         "delay": {
@@ -3085,185 +3089,421 @@
         }
       },
       "ml": {
-        "label": null,
+        "label": {
+          "rawString": "ML",
+          "tokens": {},
+          "method": "machine"
+        },
         "definitions": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Definicions",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Un programa en ML és una llista de definicions, cadascuna de les quals comença amb <code>let</code> i acaba amb un punt i coma. Una definició de valor és <code>let nom = expressió;</code>, i una definició de funció afegeix un o més noms de paràmetre simples després del nom, com a <code>let addOne n = + n 1;</code>. Un nom definit anteriorment es copia a les definicions posteriors on s'hagi escrit, de manera que redefinir-lo més endavant no canvia les còpies anteriors, mentre que una referència cap endavant que encara no s'hagi definit roman com a àtom. Una definició posterior amb el mateix nom substitueix l'anterior, i ML és només d'entrada: es transforma a qualsevol format de sortida, però ML en si no és una sortida.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> = <required>{expression}</required>;",
+                "tokens": {
+                  "name": "name",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "definició de valor, acabada en un punt i coma",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> <required>{param}</required>... = <required>{expression}</required>;",
+                "tokens": {
+                  "name": "name",
+                  "param": "param",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "definició de funció; els paràmetres són noms simples sense parèntesis ni tipus",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "una única definició de valor",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "una definició de funció",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "referir-se a una definició anterior pel nom",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "application": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Aplicació",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Escriu primer la funció i després els seus arguments separats per espais: <code>+ 1 2</code> aplica <code>+</code> a <code>1</code> i <code>2</code>. L'aplicació s'agrupa a l'esquerra, de manera que <code>f x y</code> significa <code>(f x) y</code>, i els parèntesis anul·len aquest agrupament. Els noms d'operadors, àlies i símbols es resolen quan és possible, i qualsevol altra cosa es manté com a àtom. Els àtoms no resolts romanen a l'AST i s'informen quan la sortida visual renderitza la targeta.",
+            "tokens": {},
+            "method": "machine"
+          },
           "bullets": {
-            "0": null
+            "0": {
+              "rawString": "Un <code>let</code> local també es pot escriure directament com a argument sense parèntesis, com a <code>f let y = 1 in y</code>.",
+              "tokens": {},
+              "method": "machine"
+            }
           },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>{function}</required> <required>{argument}</required>...",
+                "tokens": {
+                  "function": "function",
+                  "argument": "argument"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "separat per espais i associatiu a l'esquerra",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "(<required>{expression}</required>)",
+                "tokens": {
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "agrupar una subexpressió",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "aplicar l'operador de suma",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "aplicació niada amb parèntesis",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "utilitzant el <code>apply</code> integrat",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "links": {
             "0": {
-              "label": null
+              "label": {
+                "rawString": "sumar / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              }
             },
             "1": {
-              "label": null
+              "label": {
+                "rawString": "aplicar",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "lambdas": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Lambdes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Les funcions anònimes s'escriuen <code>fun x y -&gt; cos</code>, i una vinculació local s'escriu <code>let nom = valor in cos</code>. Una vinculació local també pot prendre paràmetres, com a <code>let f x = valor in cos</code>. Els paràmetres i les vinculacions locals poden ocultar noms externs i els combinadors integrats. Una definició amb paràmetres es redueix de la mateixa manera que el <code>fun</code> equivalent, i les lambdes es redueixen als combinadors integrats que utilitzen les altres formes.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>fun</required> <required>{param}</required>... <required>-&gt;</required> <required>{expression}</required>",
+                "tokens": {
+                  "param": "param",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "funció anònima",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> = <required>{value}</required> in <required>{body}</required>",
+                "tokens": {
+                  "name": "name",
+                  "value": "value",
+                  "body": "body"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "vinculació local",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> <required>{param}</required>... = <required>{value}</required> in <required>{body}</required>",
+                "tokens": {
+                  "name": "name",
+                  "param": "param",
+                  "value": "value",
+                  "body": "body"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "vinculació de funció local",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "una lambda",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "una vinculació local",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "una lambda passada a un operador",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "3": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "una funció amb un <code>let</code> local",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "values": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Valors",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Els nombres, el text entre cometes i els literals de llista no són tipus de token especials en ML: són àtoms, mantinguts exactament tal com s'escriuen com els noms d'operador. Un literal com ara <code>5</code>, <code>-3</code>, <code>1.5</code>, <code>3L</code>, <code>\"text\"</code>, <code>[1,2,3]</code> o <code>[]</code> es preserva a l'AST, i la sortida visual el converteix en la targeta de valor o de llista corresponent quan pot. Les cometes i els claudàtors no protegeixen els espais en blanc, de manera que <code>\"hello world\"</code> són dos àtoms aplicats junts i <code>[ 1 , 2 ]</code> es divideix a cada espai, igual que el lexer d'ML llegat. Un àtom desconegut es manté tal com s'escriu i s'informa com a error intern quan la sortida visual no el pot resoldre.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>{atom}</required>",
+                "tokens": {
+                  "atom": "atom"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "mantingut tal com s'escriu: noms d'operador, nombres, text entre cometes o literals de llista",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>[1,2,3]</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "un literal de llista sense espais es manté com un sol àtom i es renderitza com una targeta de llista",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "un àtom d'enter",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "un àtom entre cometes",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "un àtom de llista",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "reserved": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Noms reservats",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Els combinadors <code>id</code>, <code>K</code>, <code>apply</code>, <code>apply_2</code>, <code>apply_3</code>, <code>pipe</code>, <code>pipe_2</code> i <code>flip</code> estan predefinits i no es poden redefinir al nivell superior; intentar-ho mostra un error. Els paràmetres i les vinculacions locals <code>let</code> encara els poden ombrajar. Les paraules clau contextuals com ara <code>let</code>, <code>fun</code> i <code>in</code> encara es poden utilitzar com a noms ordinaris on l'analitzador antic ho permeti.",
+            "tokens": {},
+            "method": "machine"
+          },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "un paràmetre ombraja <code>K</code>",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "els combinadors integrats no necessiten definició",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "comments": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Comentaris",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "<code>#</code> inicia un comentari que arriba fins al final de la línia. Els comentaris d'extensió <code>//</code> i <code>/* ... */</code> s'accepten com a alternativa quan l'anàlisi antiga falla, de manera que un programa que els utilitza encara es transforma. El marcador antic no té en compte les cometes, de manera que <code>\"a#b\"</code> inicia un comentari a <code>#</code> i no s'analitza com un sol àtom.",
+            "tokens": {},
+            "method": "machine"
+          },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "línia pròpia",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "al final",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "alternativa de comentari d'extensió",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         }

@@ -1,4 +1,5 @@
 import { CodeLineToAST } from "lib/transformers/CodeLine";
+import { CondensedToAST } from "lib/transformers/Condensed";
 import {
   getOperatorDisplay,
   getVirtualOperatorDisplay,
@@ -229,6 +230,17 @@ describe("generateVisualSteps", () => {
     expect(result).toHaveLength(1);
     expect(result[0]!.sourceType).toBe("Reader");
     expect(getOutputTextureName(result[0]!)).toBe("Boolean");
+    expect(result[0]!.typeError).toBeUndefined();
+  });
+
+  it("testRecipeReaderWithBlockParamHasNoTypeError", () => {
+    const result = steps(
+      CondensedToAST(
+        'MachineReader(Block("minecraft:crafting_table")).recipeByInput'
+      )
+    );
+    expect(result).toHaveLength(1);
+    expect(result[0]!.sourceType).toBe("Reader");
     expect(result[0]!.typeError).toBeUndefined();
   });
 

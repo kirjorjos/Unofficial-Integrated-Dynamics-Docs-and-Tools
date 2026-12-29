@@ -73,7 +73,11 @@
               "tokens": {},
               "method": "machine"
             },
-            "5": null
+            "5": {
+              "rawString": "<code>ML</code> للإدخال فقط: تُكتب التعريفات بالشكل <code>let name = value;</code> أو <code>let f x = value;</code>، والربط المحلي بالشكل <code>let name = value in body</code>. يُحتفظ بالذرات كما كُتبت، وتُنْسَخ الأسماء المعرَّفة سابقًا إلى التعريفات اللاحقة.",
+              "tokens": {},
+              "method": "machine"
+            }
           }
         },
         "delay": {
@@ -3065,185 +3069,421 @@
         }
       },
       "ml": {
-        "label": null,
+        "label": {
+          "rawString": "ML",
+          "tokens": {},
+          "method": "machine"
+        },
         "definitions": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "التعريفات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "برنامج ML عبارة عن قائمة من التعريفات، يبدأ كل منها بـ <code>let</code> وينتهي بفاصلة منقوطة. تعريف القيمة يكون بالشكل <code>let name = expression;</code>، بينما يضيف تعريف الدالة اسم معامِل مجرد واحد أو أكثر بعد الاسم، كما في <code>let addOne n = + n 1;</code>. يُنسَخ الاسم المعرَّف سابقًا إلى التعريفات اللاحقة حيثما كُتب، لذا فإن إعادة تعريفه لاحقًا لا تغير النسخ السابقة، بينما يظل المرجع الأمامي غير المعرَّف بعد كذرة (atom). يحل التعريف اللاحق الذي يحمل الاسم نفسه محل التعريف السابق، و ML للإدخال فقط: فهو يتحول إلى أي صيغة إخراج، لكن ML نفسه ليس مخرجًا.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> = <required>{expression}</required>;",
+                "tokens": {
+                  "name": "name",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "تعريف قيمة، ينتهي بفاصلة منقوطة",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> <required>{param}</required>... = <required>{expression}</required>;",
+                "tokens": {
+                  "name": "name",
+                  "param": "param",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "تعريف دالة؛ المعاملات أسماء مجردة بدون أقواس أو أنواع",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "تعريف قيمة واحدة",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "تعريف دالة",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "الإشارة إلى تعريف سابق بالاسم",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "application": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "التطبيق",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "اكتب الدالة أولاً، ثم وسائطها تفصل بينها مسافات: يُطبق <code>+ 1 2</code> المعامل <code>+</code> على <code>1</code> و <code>2</code>. يُجمَّع التطبيق إلى اليسار، بحيث تعني <code>f x y</code> التركيب <code>(f x) y</code>، وتتجاوز الأقواس هذا التجميع. يتم حل أسماء المعاملات والأسماء المستعارة والرموز عندما يكون ذلك ممكنًا، ويُحتفظ بأي شيء آخر كذرة (atom). تبقى الذرات غير المحلولة في شجرة البناء النحوي (AST) ويتم الإبلاغ عنها عندما يعرض الإخراج المرئي البطاقة.",
+            "tokens": {},
+            "method": "machine"
+          },
           "bullets": {
-            "0": null
+            "0": {
+              "rawString": "يمكن أيضًا كتابة <code>let</code> المحلية مباشرة كوسيط بدون أقواس، كما في <code>f let y = 1 in y</code>.",
+              "tokens": {},
+              "method": "machine"
+            }
           },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>{function}</required> <required>{argument}</required>...",
+                "tokens": {
+                  "function": "function",
+                  "argument": "argument"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "مفصولة بمسافات وتجميعية إلى اليسار",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "(<required>{expression}</required>)",
+                "tokens": {
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "تجميع تعبير فرعي",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "تطبيق معامل الجمع",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "تطبيق متداخل باستخدام الأقواس",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "استخدام <code>apply</code> المدمج",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "links": {
             "0": {
-              "label": null
+              "label": {
+                "rawString": "جمع / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              }
             },
             "1": {
-              "label": null
+              "label": {
+                "rawString": "تطبيق",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "lambdas": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "دوال لامبدا",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "تُكتب الدوال المجهولة بالشكل <code>fun x y -&gt; body</code>، ويُكتب الربط المحلي بالشكل <code>let name = value in body</code>. قد يأخذ الربط المحلي معاملات أيضًا، كما في <code>let f x = value in body</code>. قد تحجب المعاملات والروابط المحلية الأسماء الخارجية والمجمعات (combinators) المدمجة. يتم تخفيض التعريف ذي المعاملات بنفس طريقة <code>fun</code> المكافئة، وتُخفض دوال لامبدا إلى المجمعات المدمجة التي تستخدمها الأشكال الأخرى.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>fun</required> <required>{param}</required>... <required>-&gt;</required> <required>{expression}</required>",
+                "tokens": {
+                  "param": "param",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "دالة مجهولة",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> = <required>{value}</required> in <required>{body}</required>",
+                "tokens": {
+                  "name": "name",
+                  "value": "value",
+                  "body": "body"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ربط محلي",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> <required>{param}</required>... = <required>{value}</required> in <required>{body}</required>",
+                "tokens": {
+                  "name": "name",
+                  "param": "param",
+                  "value": "value",
+                  "body": "body"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "ربط دالة محلي",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "دالة لامبدا",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "ربط محلي",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "دالة لامبدا ممررة إلى معامل",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "3": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "دالة مع <code>let</code> محلي",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "values": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "القيم",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "الأرقام، والنصوص المقتبسة، وثوابت القوائم ليست أنواع رموز خاصة في ML: بل هي ذرات (atoms)، يُحتفظ بها تمامًا كما كُتبت مثل أسماء المعاملات. يتم الحفاظ على الثوابت مثل <code>5</code> أو <code>-3</code> أو <code>1.5</code> أو <code>3L</code> أو <code>\"text\"</code> أو <code>[1,2,3]</code> أو <code>[]</code> في شجرة البناء النحوي (AST)، ويحولها الإخراج المرئي إلى بطاقة القيمة أو القائمة المطابقة عندما يستطيع ذلك. الأقواس وعلامات الاقتباس لا تحمي المسافات البيضاء، لذا فإن <code>\"hello world\"</code> هما ذرتان مطبقتان معًا، وينفصل <code>[ 1 , 2 ]</code> عند كل مسافة، مما يطابق المحلل اللغوي القديم لـ ML. يُحتفظ بالذرة المجهولة كما كُتبت ويتم الإبلاغ عنها كخطأ داخلي عندما لا يستطيع الإخراج المرئي حلها.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>{atom}</required>",
+                "tokens": {
+                  "atom": "atom"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "يُحتفظ بها كما كُتبت: أسماء المعاملات، الأرقام، النصوص المقتبسة، أو ثوابت القوائم",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>[1,2,3]</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "يبقى التعبير الحرفي للقائمة الذي لا يحتوي على مسافات ذرة واحدة ويُعرض كبطاقة قائمة",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "ذرة عدد صحيح",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "ذرة مقتبسة",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "ذرة قائمة",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "reserved": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "الأسماء المحجوزة",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "المدمِجات <code>id</code> و<code>K</code> و<code>apply</code> و<code>apply_2</code> و<code>apply_3</code> و<code>pipe</code> و<code>pipe_2</code> و<code>flip</code> معرفة مسبقًا ولا يمكن إعادة تعريفها على المستوى الأعلى؛ ومحاولة ذلك تظهر خطأً. قد تظل المعاملات ورابطات <code>let</code> المحلية تحجبها. ولا يزال بإمكانك استخدام الكلمات المفتاحية السياقية مثل <code>let</code> و<code>fun</code> و<code>in</code> كأسماء عادية حيث يسمح المحلل اللغوي القديم بذلك.",
+            "tokens": {},
+            "method": "machine"
+          },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "معامل يحجب <code>K</code>",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "لا تحتاج المدمِجات المدمجة إلى تعريف",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "comments": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "التعليقات",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "يبدأ <code>#</code> تعليقًا يمتد حتى نهاية السطر. تُقبل تعليقات التوسعة <code>//</code> و<code>/* ... */</code> كخيار احتياطي عندما يفشل التحليل اللغوي القديم، لذا فإن البرنامج الذي يستخدمها يستمر في التحول. علامة الإسناد القديمة لا تدرك علامات التنصيص، لذا <code>\"a#b\"</code> تبدأ تعليقًا عند <code>#</code> ولا تُحلل كذرة واحدة.",
+            "tokens": {},
+            "method": "machine"
+          },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "سطر مستقل",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "ذيلي",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "خيار احتياطي لتعليق التوسعة",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         }

@@ -101,6 +101,25 @@ describe("getPanelVisualFromAst", () => {
     });
   });
 
+  it("testReturnsNullVisualForRecipeHandlerOperatorReaderTarget", () => {
+    const reader: TypeAST.Reader = {
+      type: "Reader",
+      value: {
+        reader: "MachineReader",
+        aspect: "OPERATOR_GETRECIPEOUTPUT",
+        simulatedOutput: CodeLineToAST('Block("minecraft:crafting_table")'),
+      },
+    };
+    expect(getPanelVisualFromAst(reader)).toBeNull();
+    expect(
+      getDisplayPanelVisual({
+        output: "machineRecipeOutputByInput",
+        sourceType: "Reader",
+        node: reader,
+      })
+    ).toBeNull();
+  });
+
   it("testReturnsNullForNonVisualValues", () => {
     expect(getPanelVisualFromAst(CodeLineToAST("42"))).toBeNull();
     expect(

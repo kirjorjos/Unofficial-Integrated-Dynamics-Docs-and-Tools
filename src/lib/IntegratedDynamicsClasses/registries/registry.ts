@@ -1,3 +1,5 @@
+import recipeHandlersData from "lib/generated/registry/recipeHandlers.json";
+
 export const gameData = {
   blocks: {
     integratedcrafting: {
@@ -71378,10 +71380,11 @@ export const gameData = {
       },
     },
   },
+  recipeHandlers: recipeHandlersData,
   metadata: {
     description:
-      "Generated game registries for WIP Integrated Dynamics project",
+      "Generated game registries for Unofficial Integrated Dynamics Docs and Tools",
     gameVersion: "1.19.2",
-    schemaVersion: "1",
+    schemaVersion: "3",
   },
 } as const;

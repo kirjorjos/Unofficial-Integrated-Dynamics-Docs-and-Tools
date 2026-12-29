@@ -12,6 +12,15 @@ import { FlipOperator } from "lib/IntegratedDynamicsClasses/operators/FlipOperat
 import { Operator } from "lib/IntegratedDynamicsClasses/operators/Operator";
 import { Pipe2Operator } from "lib/IntegratedDynamicsClasses/operators/Pipe2Operator";
 import { PipeOperator } from "lib/IntegratedDynamicsClasses/operators/PipeOperator";
+import {
+  RecipeHandlerOperator,
+  recipeHandlerOperatorFromOpName,
+} from "lib/IntegratedDynamicsClasses/operators/RecipeHandlerOperator";
+import {
+  isMachineRecipeOperatorAspect,
+  isMachineReaderRecipeAspect,
+} from "lib/IntegratedDynamicsClasses/readers/machineRecipeHandlers";
+import { resolveReaderSimulatedValue } from "lib/IntegratedDynamicsClasses/readers/readerSimulatedValueResolver";
 import { Properties } from "lib/IntegratedDynamicsClasses/Properties";
 import { Recipe } from "lib/IntegratedDynamicsClasses/Recipe";
 import { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
@@ -114,14 +123,29 @@ export const ASTtoOperator = (
 
     case "Block":
       return new Block(new Properties(ast.value));
-    case "Item":
-      return new Item(new Properties(ast.value));
+    case "Item": {
+      const props = new Properties(ast.value);
+      const size = ast.value["size"];
+      if (size !== undefined) {
+        const parsed = Number.parseInt(String(size), 10);
+        props.set("size", new Integer(Number.isFinite(parsed) ? parsed : 1));
+      }
+      const tag = ast.value["tag"] ?? ast.value["NBT"] ?? ast.value["nbt"];
+      if (tag !== undefined && !props.has("NBT")) {
+        props.set("NBT", new CompoundTag(tag as Record<string, any>));
+      }
+      return new Item(props);
+    }
     case "Fluid": {
       const props = new Properties(ast.value);
       const amount = ast.value["amount"];
       if (amount !== undefined) {
         const parsed = Number.parseInt(String(amount), 10);
         props.set("amount", new Integer(Number.isFinite(parsed) ? parsed : 0));
+      }
+      const tag = ast.value["tag"] ?? ast.value["nbt"];
+      if (tag !== undefined && !props.has("nbt")) {
+        props.set("nbt", new CompoundTag(tag as Record<string, any>));
       }
       return new Fluid(props);
     }
@@ -151,6 +175,10 @@ export const ASTtoOperator = (
     }
 
     case "Operator": {
+      const internalRecipeOperator = recipeHandlerOperatorFromOpName(
+        ast.opName
+      );
+      if (internalRecipeOperator) return internalRecipeOperator;
       const op = operatorRegistry[ast.opName];
       if (!op)
         throw new Error(
@@ -165,7 +193,10 @@ export const ASTtoOperator = (
         a.type === "Curry" ||
         a.type === "Flip" ||
         a.type === "Pipe" ||
-        a.type === "Pipe2";
+        a.type === "Pipe2" ||
+        (a.type === "Reader" &&
+          a.value.reader === "MachineReader" &&
+          isMachineRecipeOperatorAspect(a.value.aspect));
       const isApplyFamilyBase =
         ast.base.type === "Operator" &&
         (ast.base.opName === "OPERATOR_APPLY" ||
@@ -264,10 +295,28 @@ export const ASTtoOperator = (
       );
 
     case "Reader": {
+      const readerClass = getReaderClassByTypeName(ast.value.reader);
       if (ast.value.simulatedOutput) {
+        if (
+          readerClass &&
+          readerClass.typeName === "MachineReader" &&
+          isMachineReaderRecipeAspect(ast.value.aspect)
+        ) {
+          const resolved = resolveReaderSimulatedValue(
+            readerClass,
+            ast.value.aspect,
+            ast.value.simulatedOutput
+          );
+          if (resolved.ok) return recurse(resolved.value);
+        }
         return recurse(ast.value.simulatedOutput);
       }
-      const readerClass = getReaderClassByTypeName(ast.value.reader);
+      if (
+        readerClass?.typeName === "MachineReader" &&
+        isMachineRecipeOperatorAspect(ast.value.aspect)
+      ) {
+        return new RecipeHandlerOperator(ast.value.aspect, "");
+      }
       switch (readerClass?.aspects[ast.value.aspect]?.outputType) {
         case "Boolean":
           return new iBoolean(false);
@@ -380,6 +429,19 @@ export const OperatortoAST = (val: IntegratedValue): TypeAST.AST => {
     return {
       type: "Flip",
       arg: OperatortoAST(val.op) as TypeAST.Operator,
+    };
+  }
+
+  if (val instanceof RecipeHandlerOperator) {
+    return {
+      type: "Reader",
+      value: {
+        reader: "MachineReader",
+        aspect: val.aspect,
+        ...(val.blockId
+          ? { simulatedOutput: { type: "Block", value: { id: val.blockId } } }
+          : {}),
+      },
     };
   }
 

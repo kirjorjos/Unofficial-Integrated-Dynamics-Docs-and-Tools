@@ -44,6 +44,12 @@ import {
   parseDelayArgument,
 } from "lib/transformers/delaySyntax";
 import { normalizeSegments } from "lib/transformers/MixedLists";
+import {
+  coerceReaderBlockArg,
+  mergeReaderBlockAndSimulatedOutput,
+  parseReaderConstructorArgs,
+  parseReaderFunctionalArgs,
+} from "lib/transformers/readerSyntax";
 import { foldDelayDependent } from "lib/transformers/tickFold";
 import { calculationValueRefNode } from "lib/transformers/delayPromises";
 import {
@@ -1207,8 +1213,7 @@ export const CondensedToAST = (
         );
       }
       const readerNameArg = args[0]!;
-      const aspectArg = args[1]!;
-      if (readerNameArg.type !== "String" || aspectArg.type !== "String") {
+      if (readerNameArg.type !== "String") {
         throw new InvalidArityParseError(
           localize(
             "message.error.condensed.reader-expects-reader-name-and-aspect-as-strings"
@@ -1224,6 +1229,31 @@ export const CondensedToAST = (
           )
         );
       }
+      let blockArg: InternalAST | undefined;
+      let aspectArg = args[1]!;
+      let extraStart = 2;
+      const coercedBlockArg = args[1]
+        ? coerceReaderBlockArg(args[1])
+        : undefined;
+      if (coercedBlockArg) {
+        if (args.length < 3) {
+          throw new InvalidArityParseError(
+            localize(
+              "message.error.condensed.reader-requires-a-reader-name-and-an-aspect"
+            )
+          );
+        }
+        blockArg = coercedBlockArg;
+        aspectArg = args[2]!;
+        extraStart = 3;
+      }
+      if (aspectArg.type !== "String") {
+        throw new InvalidArityParseError(
+          localize(
+            "message.error.condensed.reader-expects-reader-name-and-aspect-as-strings"
+          )
+        );
+      }
       const aspectKey = getReaderAspectKey(readerClass, aspectArg.value);
       if (!aspectKey) {
         throw new UnknownIdentifierParseError(
@@ -1234,14 +1264,19 @@ export const CondensedToAST = (
           )
         );
       }
-      const { settings, simulatedOutput } = parseReaderExtraArgs(args.slice(2));
+      const extras = parseReaderExtraArgs(args.slice(extraStart));
+      const simulatedOutput = mergeReaderBlockAndSimulatedOutput(
+        blockArg,
+        extras.simulatedOutput,
+        "condensed"
+      );
       assertReaderSimulatedOutputType(readerClass, aspectKey, simulatedOutput);
       return {
         type: "Reader",
         value: {
           reader: readerClass.typeName,
           aspect: aspectKey,
-          settings,
+          settings: extras.settings,
           simulatedOutput: simulatedOutput as TypeAST.AST,
         },
       };
@@ -1295,38 +1330,7 @@ export const CondensedToAST = (
       pos++; // consume )
 
       if (peekDotAspectName() !== undefined) {
-        if (args.length > 1) {
-          throw new InvalidArityParseError(
-            localize(
-              "message.error.condensed.reader-constructor-takes-at-most-one-part-id"
-            )
-          );
-        }
-        let partId: string | undefined;
-        if (args.length === 1) {
-          const a = args[0]!;
-          if (
-            a.type !== "Integer" &&
-            a.type !== "Long" &&
-            a.type !== "Double" &&
-            a.type !== "String"
-          ) {
-            throw new InvalidArityParseError(
-              localize(
-                "message.error.condensed.reader-part-id-must-be-a-literal-value"
-              )
-            );
-          }
-          partId = (a as { value: string }).value;
-          if (!/^\d+$/.test(partId)) {
-            throw new StructuralParseError(
-              localize(
-                "message.error.condensed.reader-part-id-must-be-a-non-negative-integer-got-s",
-                partId
-              )
-            );
-          }
-        }
+        const { partId, block } = parseReaderConstructorArgs(args, "condensed");
         const aspectName = consumeDotAspectName();
         const aspectKey = getReaderAspectKey(readerClass, aspectName);
         if (!aspectKey) {
@@ -1338,7 +1342,12 @@ export const CondensedToAST = (
             )
           );
         }
-        const { settings, simulatedOutput } = parseReaderCallArgs(scope);
+        const extras = parseReaderCallArgs(scope);
+        const simulatedOutput = mergeReaderBlockAndSimulatedOutput(
+          block,
+          extras.simulatedOutput,
+          "condensed"
+        );
         assertReaderSimulatedOutputType(
           readerClass,
           aspectKey,
@@ -1350,20 +1359,16 @@ export const CondensedToAST = (
             reader: readerClass.typeName,
             partId,
             aspect: aspectKey,
-            settings,
+            settings: extras.settings,
             simulatedOutput: simulatedOutput as TypeAST.AST,
           },
         };
       }
 
-      if (args.length < 1) {
-        throw new InvalidArityParseError(
-          localize(
-            "message.error.condensed.reader-constructor-requires-an-aspect"
-          )
-        );
-      }
-      const aspectArg = args[0]!;
+      const { block, aspectArg, extraArgs } = parseReaderFunctionalArgs(
+        args,
+        "condensed"
+      );
       if (aspectArg.type !== "String") {
         throw new InvalidArityParseError(
           localize("message.error.condensed.reader-aspect-must-be-a-string")
@@ -1379,14 +1384,19 @@ export const CondensedToAST = (
           )
         );
       }
-      const { settings, simulatedOutput } = parseReaderExtraArgs(args.slice(1));
+      const extras = parseReaderExtraArgs(extraArgs);
+      const simulatedOutput = mergeReaderBlockAndSimulatedOutput(
+        block,
+        extras.simulatedOutput,
+        "condensed"
+      );
       assertReaderSimulatedOutputType(readerClass, aspectKey, simulatedOutput);
       return {
         type: "Reader",
         value: {
           reader: readerClass.typeName,
           aspect: aspectKey,
-          settings,
+          settings: extras.settings,
           simulatedOutput: simulatedOutput as TypeAST.AST,
         },
       };
@@ -2027,12 +2037,21 @@ export const ASTToCondensed = (
               ? val.partId
               : JSON.stringify(val.partId)
             : "";
-        const constructor = `${val.reader}${partIdStr ? `(${partIdStr})` : ""}`;
+        const blockArg =
+          val.simulatedOutput?.type === "Block"
+            ? stringify(val.simulatedOutput, false)
+            : undefined;
+        const constructorArgs: string[] = [];
+        if (partIdStr) constructorArgs.push(partIdStr);
+        if (blockArg !== undefined) constructorArgs.push(blockArg);
+        const constructor = `${val.reader}${
+          constructorArgs.length > 0 ? `(${constructorArgs.join(", ")})` : ""
+        }`;
         const args: string[] = [];
         if (val.settings !== undefined) {
           args.push(JSON.stringify(val.settings));
         }
-        if (val.simulatedOutput !== undefined) {
+        if (val.simulatedOutput !== undefined && blockArg === undefined) {
           args.push(stringify(val.simulatedOutput, false));
         }
         const readerClass = getReaderClassByTypeName(val.reader);

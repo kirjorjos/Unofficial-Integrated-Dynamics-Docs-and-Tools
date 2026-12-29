@@ -76,7 +76,11 @@
               "tokens": {},
               "method": "machine"
             },
-            "5": null
+            "5": {
+              "rawString": "<code>ML</code> is slegs inset: definisies word geskryf as <code>let name = value;</code> of <code>let f x = value;</code>, en plaaslike bindings as <code>let name = value in body</code>. Atome word behou soos geskryf, en name wat vroeër gedefinieer is, word in latere definisies ingekopieer.",
+              "tokens": {},
+              "method": "machine"
+            }
           }
         },
         "delay": {
@@ -3075,185 +3079,421 @@
         }
       },
       "ml": {
-        "label": null,
+        "label": {
+          "rawString": "ML",
+          "tokens": {},
+          "method": "machine"
+        },
         "definitions": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Definisies",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "'n ML-program is 'n lys van definisies, wat elk begin met <code>let</code> en eindig met 'n kommapunt. 'n Waardedefinisie is <code>let name = expression;</code>, en 'n funksiedefinisie voeg een of meer bloot-parametername na die naam by, soos in <code>let addOne n = + n 1;</code>. 'n Naam wat vroeër gedefinieer is, word in latere definisies ingekopieer waar dit geskryf word, so die herdefinering daarvan later verander nie vroeëre kopieë nie, terwyl 'n vorentoe-verwysing wat nog nie gedefinieer is nie, 'n atoom bly. 'n Latere definisie met dieselfde naam vervang die vroeëre een, en ML is slegs inset: dit transformeer na enige uitsetformaat, maar ML self is nie 'n uitset nie.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> = <required>{expression}</required>;",
+                "tokens": {
+                  "name": "name",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "waardedefinisie, beëindig deur 'n kommapunt",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> <required>{param}</required>... = <required>{expression}</required>;",
+                "tokens": {
+                  "name": "name",
+                  "param": "param",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "funksiedefinisie; parameters is bloot-name sonder hakies of tipes",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "'n enkelwaardedefinisie",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "'n funksiedefinisie",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "verwys na 'n vroeëre definisie volgens naam",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "application": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Toepassing",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Skryf die funksie eerste, dan die argumente geskei deur spasies: <code>+ 1 2</code> pas <code>+</code> toe op <code>1</code> en <code>2</code>. Toepassing groepeer na links, so <code>f x y</code> beteken <code>(f x) y</code>, en hakies hef daardie groepering op. Operateursname, byname en simbole word opgelos wanneer moontlik, en enigiets anders word as 'n atoom behou. Onopgeloste atome bly in die AST en word gerapporteer wanneer die visuele uitset die kaart weergee.",
+            "tokens": {},
+            "method": "machine"
+          },
           "bullets": {
-            "0": null
+            "0": {
+              "rawString": "'n Plaaslike <code>let</code> kan ook direk as 'n argument sonder hakies geskryf word, soos in <code>f let y = 1 in y</code>.",
+              "tokens": {},
+              "method": "machine"
+            }
           },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>{function}</required> <required>{argument}</required>...",
+                "tokens": {
+                  "function": "function",
+                  "argument": "argument"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "spasies-geskei en links-assosiatief",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "(<required>{expression}</required>)",
+                "tokens": {
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "groepeer 'n subuitdrukking",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "pas die optellingsoperateur toe",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "nes-toepassing met hakies",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "met behulp van die ingeboude <code>apply</code>",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "links": {
             "0": {
-              "label": null
+              "label": {
+                "rawString": "optel / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              }
             },
             "1": {
-              "label": null
+              "label": {
+                "rawString": "pas toe",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "lambdas": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Lambdas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Anonieme funksies word geskryf as <code>fun x y -> body</code>, en 'n plaaslike binding word geskryf as <code>let name = value in body</code>. 'n Plaaslike binding kan ook parameters neem, soos in <code>let f x = value in body</code>. Parameters en plaaslike bindings kan buitenste name en die ingeboude kombinatore verskadu. 'n Definisie met parameters word op dieselfde manier verlaag as die gelykstaande <code>fun</code>, en lambdas word verlaag na die ingeboude kombinatore wat die ander vorms gebruik.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>fun</required> <required>{param}</required>... <required>-&gt;</required> <required>{expression}</required>",
+                "tokens": {
+                  "param": "param",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "anonieme funksie",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> = <required>{value}</required> in <required>{body}</required>",
+                "tokens": {
+                  "name": "name",
+                  "value": "value",
+                  "body": "body"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "plaaslike binding",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> <required>{param}</required>... = <required>{value}</required> in <required>{body}</required>",
+                "tokens": {
+                  "name": "name",
+                  "param": "param",
+                  "value": "value",
+                  "body": "body"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "plaaslike funksie-binding",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "'n lambda",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "'n plaaslike binding",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "'n lambda wat na 'n operateur deurgegee word",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "3": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "'n funksie met 'n plaaslike <code>let</code>",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "values": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Waardes",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Getalle, aangehaalde teks en lys-literale is nie spesiale teken-tipes in ML nie: dit is atome, presies behou soos geskryf net soos operateursname. 'n Literaal soos <code>5</code>, <code>-3</code>, <code>1.5</code>, <code>3L</code>, <code>\"text\"</code>, <code>[1,2,3]</code> of <code>[]</code> word in die AST bewaar, en die visuele uitset verander dit in die ooreenstemmende waarde- of lyskaart wanneer dit kan. Aanhalingstekens en hakies beskerm nie witspasie nie, dus is <code>\"hello world\"</code> twee atome wat saam toegepas word en <code>[ 1 , 2 ]</code> verdeel by elke spasie, wat ooreenstem met die erfenis ML-leksikale ontleder. 'n Onbekende atoom word behou soos geskryf en as 'n interne fout gerapporteer wanneer die visuele uitset dit nie kan oplos nie.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>{atom}</required>",
+                "tokens": {
+                  "atom": "atom"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "behou soos geskryf: operateursname, getalle, aangehaalde teks of lys-literale",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>[1,2,3]</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "'n lys-literal sonder spasies bly een atoom en vertoon as 'n lyskaart",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "'n heelgetal-atoom",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "'n aangehaalde atoom",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "'n lys-atoom",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "reserved": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Gereserveerde name",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Die kombinatators <code>id</code>, <code>K</code>, <code>apply</code>, <code>apply_2</code>, <code>apply_3</code>, <code>pipe</code>, <code>pipe_2</code> en <code>flip</code> is vooraf gedefinieer en kan nie op die boonste vlak hergedefinieer word nie; om dit te probeer meld 'n fout aan. Parameters en plaaslike <code>let</code>-bindings kan hulle steeds verskadu. Kontekstuele sleutelwoorde soos <code>let</code>, <code>fun</code> en <code>in</code> kan steeds as gewone name gebruik word waar die erfenis-ontleder dit toelaat.",
+            "tokens": {},
+            "method": "machine"
+          },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "'n parameter verskadu <code>K</code>",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "ingeboude kombinatators het geen definisie nodig nie",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "comments": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Kommentaar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "<code>#</code> begin 'n kommentaar wat tot aan die einde van die reël strek. Die uitbreidingskommentare <code>//</code> en <code>/* ... */</code> word as 'n terugvalopsie aanvaar wanneer die erfenis-ontleding misluk, sodat 'n program wat dit gebruik steeds transformeer. Die erfenismerker is nie bewust van aanhalingstekens nie, dus begin <code>\"a#b\"</code> 'n kommentaar by die <code>#</code> en ontleed dit nie as een atoom nie.",
+            "tokens": {},
+            "method": "machine"
+          },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "eie reël",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "agteraan",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "terugval vir uitbreidingskommentaar",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         }

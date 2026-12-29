@@ -4,6 +4,13 @@ import { BaseOperator } from "lib/IntegratedDynamicsClasses/operators/BaseOperat
 import { Operator } from "lib/IntegratedDynamicsClasses/operators/Operator";
 import { getReaderClassByTypeName } from "lib/IntegratedDynamicsClasses/readers/readerRegistry";
 import { operatorRegistry } from "lib/IntegratedDynamicsClasses/registries/operatorRegistry";
+import {
+  isMachineRecipeOperatorAspect,
+  isMachineReaderRecipeAspect,
+  makeRecipeHandlerOperatorOpName,
+  parseRecipeHandlerOperatorOpName,
+} from "lib/IntegratedDynamicsClasses/readers/machineRecipeHandlers";
+import { resolveReaderSimulatedValue } from "lib/IntegratedDynamicsClasses/readers/readerSimulatedValueResolver";
 import { iError } from "lib/IntegratedDynamicsClasses/typeWrappers/iError";
 import { ASTtoOperator, OperatortoAST } from "lib/transformers/Operator";
 import { visitAst } from "lib/transformers/astTraversal";
@@ -158,7 +165,7 @@ export const flattenAnonymousBaseOperatorApplication = (
   if (node.type !== "Curry") return null;
 
   const args = [...node.args];
-  let currentBase = node.base;
+  let currentBase: TypeAST.AST = node.base;
 
   while (
     currentBase.type === "Curry" &&
@@ -169,12 +176,43 @@ export const flattenAnonymousBaseOperatorApplication = (
     currentBase = currentBase.base;
   }
 
-  if (currentBase.type !== "Operator") return null;
+  const finalBase = currentBase as TypeAST.AST;
+  if (
+    finalBase.type === "Reader" &&
+    finalBase.value.reader === "MachineReader" &&
+    isMachineRecipeOperatorAspect(finalBase.value.aspect)
+  ) {
+    const simulatedOutput = finalBase.value.simulatedOutput;
+    const target =
+      simulatedOutput === undefined
+        ? ""
+        : extractBlockIdFromAst(simulatedOutput);
+    if (target !== undefined) {
+      const operator: TypeAST.Operator = {
+        type: "Operator",
+        opName: makeRecipeHandlerOperatorOpName(
+          finalBase.value.aspect,
+          target
+        ) as TypeOperatorKey,
+      };
+      return {
+        operator,
+        args,
+        fullyApplied: args.length === 1,
+      };
+    }
+  }
 
+  if (finalBase.type !== "Operator") return null;
+  currentBase = finalBase;
+
+  const isInternalRecipeOperator =
+    parseRecipeHandlerOperatorOpName(currentBase.opName) !== undefined;
   const opClass = operatorRegistry[currentBase.opName];
   if (
-    typeof opClass !== "function" ||
-    !(opClass.prototype instanceof BaseOperator)
+    !isInternalRecipeOperator &&
+    (typeof opClass !== "function" ||
+      !(opClass.prototype instanceof BaseOperator))
   ) {
     return null;
   }
@@ -250,6 +288,20 @@ export const evaluateFullyAppliedCurry = (
   }
 };
 
+const extractBlockIdFromAst = (ast: TypeAST.AST): string | undefined => {
+  if (ast.type === "Block") {
+    const value = ast.value as { id?: unknown };
+    if (typeof value.id === "string" && value.id.trim() !== "") {
+      return value.id.trim().toLowerCase();
+    }
+  }
+  if (ast.type === "Curry") {
+    const base = ast.base as TypeAST.AST;
+    if (base.type === "Block") return extractBlockIdFromAst(base);
+  }
+  return undefined;
+};
+
 const isStaticallyEvaluable = (node: TypeAST.AST): boolean => {
   switch (node.type) {
     case "Materialize":
@@ -274,11 +326,16 @@ const isStaticallyEvaluable = (node: TypeAST.AST): boolean => {
     case "Exporter":
     case "Importer":
       return false;
-    case "Reader":
+    case "Reader": {
+      if (node.value.simulatedOutput !== undefined) {
+        return isStaticallyEvaluable(node.value.simulatedOutput);
+      }
+      const readerClass = getReaderClassByTypeName(node.value.reader);
       return (
-        node.value.simulatedOutput !== undefined &&
-        isStaticallyEvaluable(node.value.simulatedOutput)
+        readerClass?.typeName === "MachineReader" &&
+        isMachineRecipeOperatorAspect(node.value.aspect)
       );
+    }
     case "Curry":
       return (
         isStaticallyEvaluable(node.base) &&
@@ -315,8 +372,37 @@ export const evaluateStaticValue = (
     break;
   }
   if (current.type === "Reader") {
-    if (current.value.simulatedOutput === undefined) return undefined;
-    current = current.value.simulatedOutput;
+    const readerClass = getReaderClassByTypeName(current.value.reader);
+    if (current.value.simulatedOutput === undefined) {
+      if (
+        readerClass?.typeName === "MachineReader" &&
+        isMachineRecipeOperatorAspect(current.value.aspect)
+      ) {
+        current = {
+          type: "Operator",
+          opName: makeRecipeHandlerOperatorOpName(
+            current.value.aspect,
+            ""
+          ) as TypeOperatorKey,
+        };
+      } else {
+        return undefined;
+      }
+    } else if (
+      readerClass &&
+      readerClass.typeName === "MachineReader" &&
+      isMachineReaderRecipeAspect(current.value.aspect)
+    ) {
+      const resolved = resolveReaderSimulatedValue(
+        readerClass,
+        current.value.aspect,
+        current.value.simulatedOutput
+      );
+      if (!resolved.ok) return undefined;
+      current = resolved.value;
+    } else {
+      current = current.value.simulatedOutput;
+    }
   }
 
   const evaluated = evaluateFullyAppliedCurry(current);
@@ -352,7 +438,10 @@ export const isVariableValueByIdReader = (ast: TypeAST.AST): boolean => {
   const aspect = getReaderClassByTypeName(ast.value.reader)?.aspects[
     ast.value.aspect
   ];
-  return (aspect?.signature?.length ?? 0) > 0;
+  return (
+    (aspect?.signature?.length ?? 0) > 0 &&
+    ast.value.aspect === "OPERATOR_GETVARIABLEBYID"
+  );
 };
 
 export const astContainsVariableValueByIdReader = (
@@ -633,6 +722,7 @@ const isOperatorNode = (n: TypeAST.AST): n is TypeAST.Operator => {
 
 export const getArity = (node: TypeAST.Operator): number => {
   if (node.type === "Operator") {
+    if (parseRecipeHandlerOperatorOpName(node.opName) !== undefined) return 1;
     const opClass = operatorRegistry[node.opName];
     let op: BaseOperator<IntegratedValue, IntegratedValue> | void = undefined;
     if (opClass) {

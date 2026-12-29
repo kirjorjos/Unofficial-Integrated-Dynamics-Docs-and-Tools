@@ -991,7 +991,7 @@
             "tokens": {}
           },
           "summary": {
-            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "rawString": "A reader call names a reader, an optional part id, an optional target block, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. A target block may be given on the reader itself, such as InventoryReader(0, Block(\"minecraft:chest\")).slotItem, and combines with the part id in either order; the reader forms below also accept the block before the aspect. The simulated result is the cached value that Materialize can bake into the card.",
             "tokens": {
               "InventoryReader": "InventoryReader",
               "slotItem": "slotItem"
@@ -1000,7 +1000,7 @@
           "syntax": {
             "0": {
               "spans": {
-                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "rawString": "<required>{ReaderName}</required><optional>({partID}, Block(...))</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
                 "tokens": {
                   "ReaderName": "ReaderName",
                   "partID": "partID",
@@ -1009,26 +1009,26 @@
                 }
               },
               "note": {
-                "rawString": "dotted form; () is the same as leaving the part id out, and a part id may be a quoted string",
+                "rawString": "dotted form; the reader takes an optional part id and target block in either order, () is the same as leaving them out, and a part id may be a quoted string",
                 "tokens": {}
               }
             },
             "1": {
               "spans": {
-                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "rawString": "<required>{shortNameReader}</required>(<optional>Block(...), </optional><required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
                 "tokens": {
                   "shortNameReader": "shortNameReader",
                   "simulatedOutput": "simulatedOutput"
                 }
               },
               "note": {
-                "rawString": "the reader's short name with a Reader suffix",
+                "rawString": "the reader's short name with a Reader suffix; a target block may be placed before the aspect",
                 "tokens": {}
               }
             },
             "2": {
               "spans": {
-                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <optional>Block(...), </optional><required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
                 "tokens": {
                   "simulatedOutput": "simulatedOutput"
                 }
@@ -1036,7 +1036,7 @@
             },
             "3": {
               "spans": {
-                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "rawString": "<required>readers</required>.<required>{shortName}</required><optional>(Block(...))</optional>.<required>aspect</required>",
                 "tokens": {
                   "shortName": "shortName"
                 }
@@ -1054,11 +1054,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "slotOne = InventoryReader(0).slotItem({\"slot\":1})"
+                  "literal": "slotOne = InventoryReader(0, Block(\"minecraft:chest\")).slotItem({\"slot\":1})"
                 }
               },
               "caption": {
-                "rawString": "part id 0, aspect settings",
+                "rawString": "part id 0, chest block, aspect settings",
                 "tokens": {}
               }
             },
@@ -1072,11 +1072,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "slotByDisplayName = inventoryReader(\"Slot Item\")"
+                  "literal": "slotByDisplayName = inventoryReader(Block(\"minecraft:chest\"), \"Slot Item\")"
                 }
               },
               "caption": {
-                "rawString": "short name and aspect display name",
+                "rawString": "short name, chest block and aspect display name",
                 "tokens": {}
               }
             },
@@ -1090,11 +1090,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "slotGeneric = reader(\"inventory\", \"slot_item\")"
+                  "literal": "slotGeneric = reader(\"inventory\", Block(\"minecraft:chest\"), \"slot_item\")"
                 }
               },
               "caption": {
-                "rawString": "generic form",
+                "rawString": "generic form with chest block before aspect",
                 "tokens": {}
               }
             },
@@ -1108,11 +1108,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "slotShort = readers.inventory.slotItem"
+                  "literal": "slotShort = readers.inventory(Block(\"minecraft:chest\")).slotItem"
                 }
               },
               "caption": {
-                "rawString": "readers.&lt;{shortName}&gt; form",
+                "rawString": "readers.&lt;{shortName}&gt;(block) form",
                 "tokens": {
                   "shortName": "shortName"
                 }
@@ -2268,7 +2268,7 @@
             "tokens": {}
           },
           "summary": {
-            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "rawString": "A reader call names a reader, an optional part id, an optional target block, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. A target block may be given on the reader itself, such as InventoryReader(0, Block(\"minecraft:chest\")).slotItem, and combines with the part id in either order; the reader forms below also accept the block before the aspect. The simulated result is the cached value that Materialize can bake into the card.",
             "tokens": {
               "InventoryReader": "InventoryReader",
               "slotItem": "slotItem"
@@ -2277,7 +2277,7 @@
           "syntax": {
             "0": {
               "spans": {
-                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "rawString": "<required>{ReaderName}</required><optional>({partID}, Block(...))</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
                 "tokens": {
                   "ReaderName": "ReaderName",
                   "partID": "partID",
@@ -2286,26 +2286,26 @@
                 }
               },
               "note": {
-                "rawString": "dotted form; () is the same as leaving the part id out, and a part id may be a quoted string",
+                "rawString": "dotted form; the reader takes an optional part id and target block in either order, () is the same as leaving them out, and a part id may be a quoted string",
                 "tokens": {}
               }
             },
             "1": {
               "spans": {
-                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "rawString": "<required>{shortNameReader}</required>(<optional>Block(...), </optional><required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
                 "tokens": {
                   "shortNameReader": "shortNameReader",
                   "simulatedOutput": "simulatedOutput"
                 }
               },
               "note": {
-                "rawString": "the reader's short name with a Reader suffix",
+                "rawString": "the reader's short name with a Reader suffix; a target block may be placed before the aspect",
                 "tokens": {}
               }
             },
             "2": {
               "spans": {
-                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <optional>Block(...), </optional><required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
                 "tokens": {
                   "simulatedOutput": "simulatedOutput"
                 }
@@ -2313,7 +2313,7 @@
             },
             "3": {
               "spans": {
-                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "rawString": "<required>readers</required>.<required>{shortName}</required><optional>(Block(...))</optional>.<required>aspect</required>",
                 "tokens": {
                   "shortName": "shortName"
                 }
@@ -2331,11 +2331,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "itemNBT InventoryReader(0).slotItem"
+                  "literal": "itemNBT InventoryReader(0, Block(\"minecraft:chest\")).slotItem"
                 }
               },
               "caption": {
-                "rawString": "dotted form, part id 0",
+                "rawString": "dotted form, part id 0, chest block",
                 "tokens": {}
               }
             },
@@ -2349,11 +2349,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "itemNBT inventoryReader(\"Slot Item\")"
+                  "literal": "itemNBT inventoryReader(Block(\"minecraft:chest\"), \"Slot Item\")"
                 }
               },
               "caption": {
-                "rawString": "short name and aspect display name",
+                "rawString": "short name, chest block and aspect display name",
                 "tokens": {}
               }
             },
@@ -2367,11 +2367,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "itemNBT reader(\"inventory\", \"slot_item\")"
+                  "literal": "itemNBT reader(\"inventory\", Block(\"minecraft:chest\"), \"slot_item\")"
                 }
               },
               "caption": {
-                "rawString": "generic form",
+                "rawString": "generic form with chest block before aspect",
                 "tokens": {}
               }
             },
@@ -2385,11 +2385,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "itemNBT readers.inventory.slotItem"
+                  "literal": "itemNBT readers.inventory(Block(\"minecraft:chest\")).slotItem"
                 }
               },
               "caption": {
-                "rawString": "readers.&lt;{shortName}&gt; form",
+                "rawString": "readers.&lt;{shortName}&gt;(block) form",
                 "tokens": {
                   "shortName": "shortName"
                 }
@@ -3447,7 +3447,7 @@
             "tokens": {}
           },
           "summary": {
-            "rawString": "A reader call names a reader, an optional part id, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. The simulated result is the cached value that Materialize can bake into the card.",
+            "rawString": "A reader call names a reader, an optional part id, an optional target block, an aspect, optional aspect settings and an optional simulated result. Reader names are case-insensitive and the aspect may be written as its enum key or its display name. A part id is a non-negative integer, and may also be written as a quoted string, such as {InventoryReader}(\"0\").{slotItem}. A target block may be given on the reader itself, such as InventoryReader(0, Block(\"minecraft:chest\")).slotItem, and combines with the part id in either order; the reader forms below also accept the block before the aspect. The simulated result is the cached value that Materialize can bake into the card.",
             "tokens": {
               "InventoryReader": "InventoryReader",
               "slotItem": "slotItem"
@@ -3456,7 +3456,7 @@
           "syntax": {
             "0": {
               "spans": {
-                "rawString": "<required>{ReaderName}</required><optional>({partID})</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
+                "rawString": "<required>{ReaderName}</required><optional>({partID}, Block(...))</optional>.<required>{aspectName}</required>(<optional>{settings}, {simulatedOutput}</optional>)",
                 "tokens": {
                   "ReaderName": "ReaderName",
                   "partID": "partID",
@@ -3467,20 +3467,20 @@
             },
             "1": {
               "spans": {
-                "rawString": "<required>{shortNameReader}</required>(<required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "rawString": "<required>{shortNameReader}</required>(<optional>Block(...), </optional><required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
                 "tokens": {
                   "shortNameReader": "shortNameReader",
                   "simulatedOutput": "simulatedOutput"
                 }
               },
               "note": {
-                "rawString": "the reader's short name with a Reader suffix",
+                "rawString": "the reader's short name with a Reader suffix; a target block may be placed before the aspect",
                 "tokens": {}
               }
             },
             "2": {
               "spans": {
-                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
+                "rawString": "<required>reader</required>(<required>\"reader\"</required>, <optional>Block(...), </optional><required>\"aspect\"</required><optional>, {settings}, {simulatedOutput}</optional>)",
                 "tokens": {
                   "simulatedOutput": "simulatedOutput"
                 }
@@ -3488,7 +3488,7 @@
             },
             "3": {
               "spans": {
-                "rawString": "<required>readers</required>.<required>{shortName}</required>.<required>aspect</required>",
+                "rawString": "<required>readers</required>.<required>{shortName}</required><optional>(Block(...))</optional>.<required>aspect</required>",
                 "tokens": {
                   "shortName": "shortName"
                 }
@@ -3506,11 +3506,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "InventoryReader(0).slotItem({\"slot\":1})"
+                  "literal": "InventoryReader(0, Block(\"minecraft:chest\")).slotItem({\"slot\":1})"
                 }
               },
               "caption": {
-                "rawString": "part id 0, aspect settings",
+                "rawString": "part id 0, chest block, aspect settings",
                 "tokens": {}
               }
             },
@@ -3524,11 +3524,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "inventoryReader(\"Slot Item\", {\"slot\":0})"
+                  "literal": "inventoryReader(Block(\"minecraft:chest\"), \"Slot Item\", {\"slot\":0})"
                 }
               },
               "caption": {
-                "rawString": "short name and aspect display name",
+                "rawString": "short name, chest block and aspect display name",
                 "tokens": {}
               }
             },
@@ -3542,11 +3542,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "reader(\"inventory\", \"slot_item\")"
+                  "literal": "reader(\"inventory\", Block(\"minecraft:chest\"), \"slot_item\")"
                 }
               },
               "caption": {
-                "rawString": "generic form",
+                "rawString": "generic form with chest block before aspect",
                 "tokens": {}
               }
             },
@@ -3560,11 +3560,11 @@
               "text": {
                 "rawString": "{literal}",
                 "tokens": {
-                  "literal": "itemNBT(readers.inventory.slotItem)"
+                  "literal": "itemNBT(readers.inventory(Block(\"minecraft:chest\")).slotItem)"
                 }
               },
               "caption": {
-                "rawString": "readers.&lt;{shortName}&gt; form",
+                "rawString": "readers.&lt;{shortName}&gt;(block) form",
                 "tokens": {
                   "shortName": "shortName"
                 }

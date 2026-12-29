@@ -501,14 +501,52 @@
           },
           "method": "machine"
         },
-        "ml-parse-error": null,
-        "ml-expected-program": null,
-        "ml-expected-term": null,
-        "ml-expected-name": null,
-        "ml-expected-name-let-fun": null,
-        "ml-expected-name-let-fun-in": null,
-        "ml-expected-eoi-or-let": null,
-        "ml-redefine": null
+        "ml-parse-error": {
+          "rawString": "ML-ontleedfout op reël {format_s#1}, kolom {format_s#2}: {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "ml-expected-program": {
+          "rawString": "program verwag",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-expected-term": {
+          "rawString": "term verwag",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-expected-name": {
+          "rawString": "naam verwag",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-expected-name-let-fun": {
+          "rawString": "naam, let of fun verwag",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-expected-name-let-fun-in": {
+          "rawString": "naam, let, fun of in verwag",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-expected-eoi-or-let": {
+          "rawString": "EOI of let verwag",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-redefine": {
+          "rawString": "Moenie {format_s} herdefinieer nie",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        }
       }
     }
   }
