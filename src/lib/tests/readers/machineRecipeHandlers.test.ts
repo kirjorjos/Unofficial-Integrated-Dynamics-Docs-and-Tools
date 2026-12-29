@@ -1,6 +1,13 @@
 import { MachineReader } from "lib/IntegratedDynamicsClasses/readers/MachineReader/MachineReader";
 import type { MachineRecipeOperatorAspect } from "lib/IntegratedDynamicsClasses/readers/machineRecipeHandlers";
 import {
+  evaluateRecipeHandlerOperator,
+  rawIngredientsToAst,
+  rawIngredientsToDomain,
+  recipeHandlerOperatorLabel,
+  parseRecipeHandlerOperatorOpName,
+} from "lib/IntegratedDynamicsClasses/readers/machineRecipeHandlers";
+import {
   configureUploadedRecipeHandlersProvider,
   getRecipeHandlerForBlock,
   getRecipeSetForBlock,
@@ -677,5 +684,269 @@ describe("built-in recipe handlers", () => {
         },
       ],
     });
+  });
+});
+
+describe("machineRecipeHandlers coverage extras", () => {
+  beforeEach(() => {
+    configureUploadedRecipeHandlersProvider(
+      () =>
+        ({
+          "demo:handler": {
+            blocks: ["minecraft:stone"],
+            recipes: [
+              {
+                id: 0,
+                inputs: {
+                  items: [
+                    {
+                      id: "minecraft:stone",
+                      count: 1,
+                      tag: { arr: [1, 2] },
+                      alternatives: [{ id: "minecraft:cobblestone", count: 1 }],
+                      condition: "x",
+                      keys: ["k"],
+                      quantity: 2,
+                    },
+                  ],
+                  fluids: [
+                    {
+                      id: "minecraft:water",
+                      amount: 5,
+                      tag: { arr: [1, 2] },
+                      alternatives: [{ id: "minecraft:lava", amount: 1 }],
+                      condition: "y",
+                      keys: ["f"],
+                      quantity: 3,
+                    },
+                  ],
+                  energies: [{ value: 7 }],
+                },
+                outputs: {
+                  items: [{ id: "minecraft:stone_button", count: 1 }],
+                  fluids: [],
+                  energies: [],
+                },
+                inputReuseable: { items: [], fluids: [], energies: [] },
+              },
+            ],
+          },
+        }) as any
+    );
+  });
+
+  afterEach(() => {
+    configureUploadedRecipeHandlersProvider(() => null);
+  });
+
+  it("covers ast and domain conversion extras", () => {
+    const ast = rawIngredientsToAst({
+      items: [
+        {
+          id: "minecraft:stone",
+          count: 2,
+          nbt: { arr: [1, 2] },
+          alternatives: [{ id: "minecraft:cobblestone", count: 1 }],
+          condition: "c",
+          keys: ["k"],
+          quantity: 4,
+        },
+      ],
+      fluids: [
+        {
+          id: "minecraft:water",
+          amount: 3,
+          nbt: { arr: [1, 2] },
+          alternatives: [{ id: "minecraft:lava", amount: 1 }],
+          condition: "d",
+          keys: ["f"],
+          quantity: 5,
+        },
+      ],
+      energies: [{ value: 9 }],
+    } as any);
+    expect(ast.type).toBe("Ingredients");
+
+    const domain = rawIngredientsToDomain({
+      items: [
+        {
+          id: "minecraft:stone",
+          count: 2,
+          tag: { arr: [1, 2] },
+          alternatives: [{ id: "minecraft:cobblestone", count: 1 }],
+          condition: "c",
+          keys: ["k"],
+          quantity: 4,
+        },
+      ],
+      fluids: [
+        {
+          id: "minecraft:water",
+          amount: 3,
+          tag: { arr: [1, 2] },
+          alternatives: [{ id: "minecraft:lava", amount: 1 }],
+          condition: "d",
+          keys: ["f"],
+          quantity: 5,
+        },
+      ],
+      energies: [{ value: 9 }],
+    } as any);
+    expect(domain.getItems().size().toJSNumber()).toBe(1);
+
+    const label = recipeHandlerOperatorLabel(
+      "OPERATOR_GETRECIPEOUTPUT",
+      "minecraft:stone"
+    );
+    expect(label).toContain("minecraft:stone");
+
+    expect(parseRecipeHandlerOperatorOpName(label)).toBeUndefined();
+  });
+
+  it("covers evaluate branches including no-handler and array tags", () => {
+    const given = ingredients(
+      'Ingredients([Item("minecraft:stone", 1, {"arr":[1,2]})])'
+    );
+    const result = evaluateRecipeHandlerOperator(
+      "OPERATOR_GETRECIPEOUTPUT",
+      "minecraft:stone",
+      given
+    );
+    expect(result).toBeInstanceOf(Ingredients);
+
+    const byInput = evaluateRecipeHandlerOperator(
+      "OPERATOR_GETRECIPESBYINPUT",
+      "minecraft:stone",
+      given
+    );
+    expect(byInput).toBeDefined();
+
+    const byOutput = evaluateRecipeHandlerOperator(
+      "OPERATOR_GETRECIPESBYOUTPUT",
+      "minecraft:stone",
+      ingredients('Ingredients([Item("minecraft:stone_button")])')
+    );
+    expect(byOutput).toBeDefined();
+
+    const inputs = evaluateRecipeHandlerOperator(
+      "OPERATOR_GETRECIPEINPUTS",
+      "minecraft:stone",
+      ingredients('Ingredients([Item("minecraft:stone_button")])')
+    );
+    expect(inputs).toBeDefined();
+
+    for (const aspect of [
+      "OPERATOR_GETRECIPEINPUTS",
+      "OPERATOR_GETRECIPESBYINPUT",
+      "OPERATOR_GETRECIPESBYOUTPUT",
+      "OPERATOR_GETRECIPEBYINPUT",
+      "OPERATOR_GETRECIPEBYOUTPUT",
+    ] as any) {
+      const miss = evaluateRecipeHandlerOperator(
+        aspect,
+        "minecraft:nope",
+        given
+      );
+      expect(miss).toBeDefined();
+    }
+  });
+
+  it("covers recipeHandlerOperatorLabel and parse", () => {
+    expect(recipeHandlerOperatorLabel("OPERATOR_GETRECIPEBYINPUT", "X")).toBe(
+      "recipeByInput (X)"
+    );
+  });
+});
+
+describe("recipeHandlers malformed extras", () => {
+  it("covers remaining validation branches", () => {
+    const expectThrow = (doc: unknown) =>
+      expect(() => parseRecipeHandlers(doc)).toThrow();
+
+    expectThrow({
+      "demo:handler": {
+        blocks: [1],
+        recipes: [],
+      },
+    });
+    expectThrow({
+      "demo:handler": {
+        blocks: [],
+        recipes: "bad",
+      },
+    });
+    expectThrow({
+      "demo:handler": {
+        blocks: [],
+        recipes: [
+          {
+            id: 0,
+            inputs: { items: "bad", fluids: [], energies: [] },
+            outputs: { items: [], fluids: [], energies: [] },
+            inputReuseable: { items: [], fluids: [], energies: [] },
+          },
+        ],
+      },
+    });
+    expectThrow({
+      "demo:handler": {
+        blocks: [],
+        recipes: [
+          {
+            id: 0,
+            inputs: { items: [], fluids: [], energies: [{ value: Infinity }] },
+            outputs: { items: [], fluids: [], energies: [] },
+            inputReuseable: { items: [], fluids: [], energies: [] },
+          },
+        ],
+      },
+    });
+    expectThrow({
+      "demo:handler": {
+        blocks: [],
+        recipes: [
+          {
+            id: 0,
+            inputs: {
+              items: [
+                { id: 1, count: "x", quantity: Infinity, alternatives: "bad" },
+              ],
+              fluids: [],
+              energies: [],
+            },
+            outputs: { items: [], fluids: [], energies: [] },
+            inputReuseable: { items: [], fluids: [], energies: [] },
+          },
+        ],
+      },
+    });
+    expectThrow({
+      "demo:handler": {
+        blocks: [],
+        recipes: [
+          {
+            id: 0,
+            inputs: { items: [], fluids: [], energies: [] },
+            outputs: { items: [], fluids: [], energies: [] },
+            inputReuseable: "bad",
+          },
+        ],
+      },
+    });
+    expectThrow({
+      "demo:handler": {
+        blocks: [],
+        recipes: [
+          {
+            id: 0,
+            inputs: { items: [], fluids: [], energies: [] },
+            outputs: { items: [], fluids: [], energies: [] },
+            inputReuseable: { items: [-1], fluids: [], energies: [] },
+          },
+        ],
+      },
+    });
+    expectThrow("bad");
+    expectThrow({ "bad handler": { blocks: [], recipes: [] } });
   });
 });
