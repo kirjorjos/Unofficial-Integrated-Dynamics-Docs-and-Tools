@@ -121,7 +121,8 @@ export const getReaderAspectSignature = (
 
 export const getReaderAspectOperatorDisplayText = (
   readerClass: Pick<ReaderClass, "aspects" | "shortName">,
-  aspectKey: string
+  aspectKey: string,
+  operatorName?: string
 ): string | undefined => {
   const aspect = readerClass.aspects[aspectKey];
   const signature = aspect?.signature;
@@ -130,7 +131,10 @@ export const getReaderAspectOperatorDisplayText = (
   const sigLines = signature
     .map((type, i) => (i === 0 ? type : `${indent}-> ${type}`))
     .join("\n");
-  return `${getAspectStrings(readerClass.shortName, aspectKey).fullDisplayName} ::\n${sigLines}`;
+  const name =
+    operatorName ??
+    getAspectStrings(readerClass.shortName, aspectKey).fullDisplayName;
+  return `${name} ::\n${sigLines}`;
 };
 
 export const getReaderAspectDefaultValue = (

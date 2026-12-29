@@ -3,6 +3,11 @@ import builtinMappingData from "lib/generated/registry/mapping.json";
 import { AssetLeaseCache } from "./lru";
 import { referencedMappingPaths, validateMapping } from "./mapping";
 import { resolveBlockItemId } from "./registryLookup";
+import {
+  configureUploadedRecipeHandlersProvider,
+  parseRecipeHandlers,
+  type RecipeHandlersDocument,
+} from "./recipeHandlers";
 import { tintFluidTexture } from "./fluidTint";
 import { ZipArchive } from "./zip";
 import type {
@@ -25,6 +30,7 @@ export const registryAssetCache = new AssetLeaseCache(192);
 
 let uploadedZip: ZipArchive | null = null;
 let uploadedLocaleDoc: Record<string, unknown> | null = null;
+let uploadedRecipeHandlers: RecipeHandlersDocument | null = null;
 let sourceVersion = 0;
 
 let registryBaseUrl = "/";
@@ -53,10 +59,15 @@ export const selectRegistryMemberName = (
   return null;
 };
 
+interface ParsedRegistryDocument {
+  document: Record<string, unknown>;
+  recipeHandlers: RecipeHandlersDocument | null;
+}
+
 const parseRegistryDocument = async (
   zip: ZipArchive,
   member: string
-): Promise<Record<string, unknown>> => {
+): Promise<ParsedRegistryDocument> => {
   let parsed: unknown;
   try {
     parsed = JSON.parse(await zip.readText(member));
@@ -75,7 +86,30 @@ const parseRegistryDocument = async (
       throw new Error(`${member} is missing the ${key} root`);
     }
   }
-  return parsed;
+  const metadata = parsed["metadata"] as Record<string, unknown>;
+  const schemaVersion =
+    metadata["schemaVersion"] === undefined
+      ? undefined
+      : String(metadata["schemaVersion"]);
+  const rawRecipeHandlers = parsed["recipeHandlers"];
+  if (rawRecipeHandlers === undefined) {
+    if (schemaVersion === "3") {
+      throw new Error(`${member} is missing the recipeHandlers root`);
+    }
+    return { document: parsed, recipeHandlers: null };
+  }
+  try {
+    return {
+      document: parsed,
+      recipeHandlers: parseRecipeHandlers(rawRecipeHandlers),
+    };
+  } catch (error) {
+    throw new Error(
+      `${member}: invalid recipeHandlers: ${
+        error instanceof Error ? error.message : String(error)
+      }`
+    );
+  }
 };
 
 export const uploadRegistryZip = async (
@@ -113,10 +147,11 @@ export const uploadRegistryZip = async (
     throw new Error("zip carries no registry.json or registry-<locale>.json");
   }
   const member = selectRegistryMemberName(names, locale) ?? registryMembers[0]!;
-  const document = await parseRegistryDocument(zip, member);
+  const parsed = await parseRegistryDocument(zip, member);
 
   uploadedZip = zip;
-  uploadedLocaleDoc = document;
+  uploadedLocaleDoc = parsed.document;
+  uploadedRecipeHandlers = parsed.recipeHandlers;
   sourceVersion++;
   registryAssetCache.reset();
   registryMapping.value = mapping;
@@ -132,8 +167,9 @@ export const refreshUploadedRegistryLocale = async (
   const member = selectRegistryMemberName(uploadedZip.names(), locale);
   if (!member) return;
   try {
-    const document = await parseRegistryDocument(uploadedZip, member);
-    uploadedLocaleDoc = document;
+    const parsed = await parseRegistryDocument(uploadedZip, member);
+    uploadedLocaleDoc = parsed.document;
+    uploadedRecipeHandlers = parsed.recipeHandlers;
     registryRevision.value++;
   } catch (error) {
     registryError.value =
@@ -144,6 +180,7 @@ export const refreshUploadedRegistryLocale = async (
 export const resetRegistryContent = (): void => {
   uploadedZip = null;
   uploadedLocaleDoc = null;
+  uploadedRecipeHandlers = null;
   sourceVersion++;
   registryAssetCache.reset();
   registryMapping.value = BUILTIN_MAPPING;
@@ -202,6 +239,13 @@ export const getUploadedRegistryTooltip = (
   );
   return lines.length > 0 ? lines : undefined;
 };
+
+export const getUploadedRecipeHandlers = (): RecipeHandlersDocument | null => {
+  void registryRevision.value;
+  return uploadedRecipeHandlers;
+};
+
+configureUploadedRecipeHandlersProvider(getUploadedRecipeHandlers);
 
 export interface RegistryAssetLease {
   url: string;

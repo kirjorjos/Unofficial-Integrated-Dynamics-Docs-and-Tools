@@ -571,28 +571,28 @@ const expandedSections: InputDocSection[] = [
     examples: [
       {
         kind: "concrete",
-        text: 'slotOne = InventoryReader(0).slotItem({"slot":1})',
+        text: 'slotOne = InventoryReader(0, Block("minecraft:chest")).slotItem({"slot":1})',
         caption: localizeDoc(
           "docs.transformers.expanded.readers.examples.0.caption"
         ),
       },
       {
         kind: "concrete",
-        text: 'slotByDisplayName = inventoryReader("Slot Item")',
+        text: 'slotByDisplayName = inventoryReader(Block("minecraft:chest"), "Slot Item")',
         caption: localizeDoc(
           "docs.transformers.expanded.readers.examples.1.caption"
         ),
       },
       {
         kind: "concrete",
-        text: 'slotGeneric = reader("inventory", "slot_item")',
+        text: 'slotGeneric = reader("inventory", Block("minecraft:chest"), "slot_item")',
         caption: localizeDoc(
           "docs.transformers.expanded.readers.examples.2.caption"
         ),
       },
       {
         kind: "concrete",
-        text: "slotShort = readers.inventory.slotItem",
+        text: 'slotShort = readers.inventory(Block("minecraft:chest")).slotItem',
         caption: localizeDoc(
           "docs.transformers.expanded.readers.examples.3.caption"
         ),
@@ -1153,28 +1153,28 @@ const codelineSections: InputDocSection[] = [
     examples: [
       {
         kind: "concrete",
-        text: "itemNBT InventoryReader(0).slotItem",
+        text: 'itemNBT InventoryReader(0, Block("minecraft:chest")).slotItem',
         caption: localizeDoc(
           "docs.transformers.codeline.readers.examples.0.caption"
         ),
       },
       {
         kind: "concrete",
-        text: 'itemNBT inventoryReader("Slot Item")',
+        text: 'itemNBT inventoryReader(Block("minecraft:chest"), "Slot Item")',
         caption: localizeDoc(
           "docs.transformers.codeline.readers.examples.1.caption"
         ),
       },
       {
         kind: "concrete",
-        text: 'itemNBT reader("inventory", "slot_item")',
+        text: 'itemNBT reader("inventory", Block("minecraft:chest"), "slot_item")',
         caption: localizeDoc(
           "docs.transformers.codeline.readers.examples.2.caption"
         ),
       },
       {
         kind: "concrete",
-        text: "itemNBT readers.inventory.slotItem",
+        text: 'itemNBT readers.inventory(Block("minecraft:chest")).slotItem',
         caption: localizeDoc(
           "docs.transformers.codeline.readers.examples.3.caption"
         ),
@@ -1671,28 +1671,28 @@ const condensedSections: InputDocSection[] = [
     examples: [
       {
         kind: "concrete",
-        text: 'InventoryReader(0).slotItem({"slot":1})',
+        text: 'InventoryReader(0, Block("minecraft:chest")).slotItem({"slot":1})',
         caption: localizeDoc(
           "docs.transformers.condensed.readers.examples.0.caption"
         ),
       },
       {
         kind: "concrete",
-        text: 'inventoryReader("Slot Item", {"slot":0})',
+        text: 'inventoryReader(Block("minecraft:chest"), "Slot Item", {"slot":0})',
         caption: localizeDoc(
           "docs.transformers.condensed.readers.examples.1.caption"
         ),
       },
       {
         kind: "concrete",
-        text: 'reader("inventory", "slot_item")',
+        text: 'reader("inventory", Block("minecraft:chest"), "slot_item")',
         caption: localizeDoc(
           "docs.transformers.condensed.readers.examples.2.caption"
         ),
       },
       {
         kind: "concrete",
-        text: "itemNBT(readers.inventory.slotItem)",
+        text: 'itemNBT(readers.inventory(Block("minecraft:chest")).slotItem)',
         caption: localizeDoc(
           "docs.transformers.condensed.readers.examples.3.caption"
         ),

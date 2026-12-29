@@ -12,12 +12,14 @@ import type { ReaderClass } from "lib/IntegratedDynamicsClasses/readers/readerRe
 import { localize } from "lib/i18n";
 import { getAspectStrings } from "lib/i18n/aspects";
 import { resolveReaderSimulatedValue } from "lib/IntegratedDynamicsClasses/readers/readerSimulatedValueResolver";
+import { isMachineRecipeOperatorAspect } from "lib/IntegratedDynamicsClasses/readers/machineRecipeHandlers";
 import { getPanelVisualFromAst } from "lib/registry/valueVisual";
 import {
   getAspectSettingsEntries,
   getReaderAspect,
   getReaderAspectDefaultValue,
   getReaderAspectKey,
+  getReaderAspectOperatorDisplayText,
   getReaderClassByName,
   isSimulatedValueParseError,
   parseSimulatedValueText,
@@ -85,6 +87,17 @@ const isOperatorAspect = computed(
   () => !!aspect.value?.signature && aspect.value.signature.length > 0
 );
 
+const allowsTargetSimulation = computed(
+  () =>
+    readerClass.value?.typeName === "MachineReader" &&
+    !!resolvedAspectKey.value &&
+    isMachineRecipeOperatorAspect(resolvedAspectKey.value)
+);
+
+const isFixedOperatorAspect = computed(
+  () => isOperatorAspect.value && !allowsTargetSimulation.value
+);
+
 const operatorSignature = computed(() =>
   isOperatorAspect.value ? aspect.value!.signature!.join(" -> ") : ""
 );
@@ -125,10 +138,14 @@ const idFields = computed(() => [
   },
 ]);
 
+const usesTargetBlockInput = computed(
+  () => isOperatorAspect.value && allowsTargetSimulation.value
+);
+
 watch(
   [readerClass, resolvedAspectKey],
   () => {
-    valueText.value = defaultText.value;
+    valueText.value = usesTargetBlockInput.value ? "" : defaultText.value;
   },
   { immediate: true }
 );
@@ -136,7 +153,11 @@ watch(
 const parseResult = computed(() => parseSimulatedValueText(valueText.value));
 
 const typeError = computed<string | undefined>(() => {
-  if (isOperatorAspect.value || !readerClass.value || !resolvedAspectKey.value)
+  if (
+    isFixedOperatorAspect.value ||
+    !readerClass.value ||
+    !resolvedAspectKey.value
+  )
     return undefined;
   const parse = parseResult.value;
   if (isSimulatedValueParseError(parse)) return parse.message;
@@ -150,7 +171,11 @@ const typeError = computed<string | undefined>(() => {
 });
 
 const resolvedValueAst = computed<TypeAST.AST | undefined>(() => {
-  if (isOperatorAspect.value || !readerClass.value || !resolvedAspectKey.value)
+  if (
+    isFixedOperatorAspect.value ||
+    !readerClass.value ||
+    !resolvedAspectKey.value
+  )
     return undefined;
   const parse = parseResult.value;
   if (!parse.ok || !parse.ast) return undefined;
@@ -169,12 +194,31 @@ const effectiveText = computed(() => {
   return valueText.value.trim() || defaultText.value;
 });
 
+const displayPanelText = computed(() => {
+  if (
+    usesTargetBlockInput.value &&
+    readerClass.value &&
+    resolvedAspectKey.value
+  ) {
+    const operatorName = resolvedValueAst.value
+      ? getCompactValueTextForAst(resolvedValueAst.value)
+      : undefined;
+    const operatorText = getReaderAspectOperatorDisplayText(
+      readerClass.value,
+      resolvedAspectKey.value,
+      operatorName
+    );
+    if (operatorText) return operatorText;
+  }
+  return effectiveText.value;
+});
+
 const panelVisual = computed(() =>
   getPanelVisualFromAst(resolvedValueAst.value)
 );
 
 const readerValues = computed<Record<string, string> | undefined>(() => {
-  if (isOperatorAspect.value || !resolvedAspectKey.value) return undefined;
+  if (isFixedOperatorAspect.value || !resolvedAspectKey.value) return undefined;
   return { [resolvedAspectKey.value]: effectiveText.value };
 });
 
@@ -274,13 +318,33 @@ const hasSettings = computed(() => settingsEntries.value.length > 0);
               <div class="reader-aspect-operator-signature">
                 {{ operatorSignature }}
               </div>
-              <div class="reader-aspect-operator-blob">
+              <div
+                v-if="!allowsTargetSimulation"
+                class="reader-aspect-operator-blob"
+              >
                 {{
                   localize(
                     "ui.aspect.noOverriddenValue",
                     aspectStrings?.fullDisplayName
                   )
                 }}
+              </div>
+              <div v-else class="reader-aspect-value-field">
+                <div
+                  class="reader-aspect-input-type"
+                  :style="{ color: typeColor }"
+                >
+                  {{ localize("ui.aspect.simulatedValue") }}
+                </div>
+                <input
+                  v-model="valueText"
+                  class="reader-aspect-value-input"
+                  type="text"
+                  :aria-label="
+                    localize('ui.aspect.simulatedValueAria', outputType)
+                  "
+                  :placeholder="defaultText"
+                />
               </div>
             </div>
             <div v-else class="reader-aspect-value-field">
@@ -338,7 +402,7 @@ const hasSettings = computed(() => settingsEntries.value.length > 0);
         <section class="reader-aspect-display-panel">
           <DisplayPanelViewHolder>
             <DisplayPanelView
-              :text="effectiveText"
+              :text="displayPanelText"
               :type-name="outputType"
               :type-error="typeError"
               :visual="panelVisual"
