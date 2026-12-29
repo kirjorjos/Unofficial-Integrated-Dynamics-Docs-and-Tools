@@ -1,7 +1,12 @@
 import { deflateRawSync } from "node:zlib";
 import {
+  getBuiltinRecipeHandlers,
+  getRecipeHandlerForBlock,
+} from "lib/registry/recipeHandlers";
+import {
   acquireRegistryAsset,
   configureRegistryBaseUrl,
+  getUploadedRecipeHandlers,
   getUploadedRegistryField,
   getUploadedRegistryTooltip,
   missingRegistryUrl,
@@ -82,6 +87,28 @@ const buildZip = (entries: Entry[]): File => {
   const copy = new Uint8Array(merged.length);
   copy.set(merged);
   return new File([copy.buffer], "test.zip", { type: "application/zip" });
+};
+
+const recipeHandlerFixture = {
+  "commoncapabilities:crafting_table": {
+    blocks: ["minecraft:crafting_table"],
+    recipes: [
+      {
+        id: 0,
+        inputs: {
+          items: [{ id: "minecraft:oak_planks", count: 1 }],
+          fluids: [],
+          energies: [],
+        },
+        outputs: {
+          items: [{ id: "minecraft:oak_planks", count: 4 }],
+          fluids: [],
+          energies: [],
+        },
+        inputReuseable: { items: [], fluids: [], energies: [] },
+      },
+    ],
+  },
 };
 
 const registryDocument = (name: string) =>
@@ -400,6 +427,78 @@ describe("uploadRegistryZip", () => {
     expect(
       getUploadedRegistryField("item", "minecraft:apple", "name")
     ).toBeUndefined();
+  });
+
+  it("testUploadsV3RecipeHandlersAndResetsThem", async () => {
+    const zip = buildZip([
+      {
+        name: "mapping.json",
+        data: JSON.stringify({ schemaVersion: 2, items: {}, fluids: {} }),
+      },
+      {
+        name: "registry.json",
+        data: JSON.stringify({
+          metadata: { schemaVersion: "3" },
+          items: {},
+          blocks: {},
+          fluids: {},
+          entities: {},
+          recipeHandlers: recipeHandlerFixture,
+        }),
+      },
+    ]);
+    await uploadRegistryZip(zip, "en_US");
+    expect(getUploadedRecipeHandlers()).toEqual(recipeHandlerFixture);
+    expect(getRecipeHandlerForBlock("minecraft:crafting_table")).toEqual(
+      recipeHandlerFixture["commoncapabilities:crafting_table"]
+    );
+    resetRegistryContent();
+    expect(getUploadedRecipeHandlers()).toBeNull();
+    expect(getRecipeHandlerForBlock("minecraft:crafting_table")).toEqual(
+      getBuiltinRecipeHandlers()["minecraft:crafting"]
+    );
+  });
+
+  it("testRejectsMalformedOrMissingV3RecipeHandlers", async () => {
+    const mapping = {
+      name: "mapping.json",
+      data: JSON.stringify({ schemaVersion: 2, items: {}, fluids: {} }),
+    };
+    await expect(
+      uploadRegistryZip(
+        buildZip([
+          mapping,
+          {
+            name: "registry.json",
+            data: JSON.stringify({
+              metadata: { schemaVersion: "3" },
+              items: {},
+              blocks: {},
+              fluids: {},
+              entities: {},
+            }),
+          },
+        ])
+      )
+    ).rejects.toThrow(/missing the recipeHandlers root/);
+    await expect(
+      uploadRegistryZip(
+        buildZip([
+          mapping,
+          {
+            name: "registry.json",
+            data: JSON.stringify({
+              metadata: { schemaVersion: "3" },
+              items: {},
+              blocks: {},
+              fluids: {},
+              entities: {},
+              recipeHandlers: { "bad id": { blocks: [], recipes: [] } },
+            }),
+          },
+        ])
+      )
+    ).rejects.toThrow(/invalid recipeHandlers/);
   });
 });
 

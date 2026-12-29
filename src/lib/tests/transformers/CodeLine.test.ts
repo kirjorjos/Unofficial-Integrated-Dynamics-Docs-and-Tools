@@ -22,6 +22,90 @@ describe("TestCodeLineTransformer", () => {
     );
   });
 
+  it("testReaderBlockParamForms", () => {
+    const cases: Array<
+      [input: string, partId: string | undefined, canonical: string]
+    > = [
+      [
+        'InventoryReader(0, Block("minecraft:chest")).slotItem({"slot":1})',
+        "0",
+        'InventoryReader(0, Block("minecraft:chest")).slotItem({"slot":1})',
+      ],
+      [
+        'InventoryReader(Block("minecraft:chest"), 0).slotItem({"slot":1})',
+        "0",
+        'InventoryReader(0, Block("minecraft:chest")).slotItem({"slot":1})',
+      ],
+      [
+        'InventoryReader(Block("minecraft:chest")).slotItem',
+        undefined,
+        'InventoryReader(Block("minecraft:chest")).slotItem',
+      ],
+      [
+        'inventoryReader(Block("minecraft:chest"), "Slot Item", {"slot":0})',
+        undefined,
+        'InventoryReader(Block("minecraft:chest")).slotItem({"slot":0})',
+      ],
+      [
+        'reader("inventory", Block("minecraft:chest"), "slot_item")',
+        undefined,
+        'InventoryReader(Block("minecraft:chest")).slotItem',
+      ],
+      [
+        'readers.inventory(Block("minecraft:chest")).slotItem',
+        undefined,
+        'InventoryReader(Block("minecraft:chest")).slotItem',
+      ],
+      [
+        'InventoryReader(0, "minecraft:chest").slotItem({"slot":1})',
+        "0",
+        'InventoryReader(0, Block("minecraft:chest")).slotItem({"slot":1})',
+      ],
+      [
+        'inventoryReader("minecraft:chest", "Slot Item", {"slot":0})',
+        undefined,
+        'InventoryReader(Block("minecraft:chest")).slotItem({"slot":0})',
+      ],
+      [
+        'reader("inventory", "minecraft:chest", "slot_item")',
+        undefined,
+        'InventoryReader(Block("minecraft:chest")).slotItem',
+      ],
+      [
+        'readers.inventory("minecraft:chest").slotItem',
+        undefined,
+        'InventoryReader(Block("minecraft:chest")).slotItem',
+      ],
+    ];
+    for (const [input, partId, canonical] of cases) {
+      const ast = CodeLineToAST(input) as TypeAST.Reader;
+      expect(ast.value.reader).toBe("InventoryReader");
+      expect(ast.value.partId).toBe(partId);
+      expect(ast.value.aspect).toBe("OBJECT_ITEM_STACK_SLOT");
+      expect(ast.value.simulatedOutput).toEqual({
+        type: "Block",
+        value: { id: "minecraft:chest" },
+      });
+      expect(ASTToCodeLine(ast)).toBe(canonical);
+      expect(ASTToCodeLine(CodeLineToAST(canonical))).toBe(canonical);
+    }
+  });
+
+  it("testReaderStringBlockParamForRecipeOperator", () => {
+    const ast = CodeLineToAST(
+      'MachineReader("minecraft:crafting_table").recipeOutputByInput'
+    ) as TypeAST.Reader;
+    expect(ast.value.reader).toBe("MachineReader");
+    expect(ast.value.aspect).toBe("OPERATOR_GETRECIPEOUTPUT");
+    expect(ast.value.simulatedOutput).toEqual({
+      type: "Block",
+      value: { id: "minecraft:crafting_table" },
+    });
+    expect(ASTToCodeLine(ast)).toBe(
+      'MachineReader(Block("minecraft:crafting_table")).recipeOutputByInput'
+    );
+  });
+
   it("testReaderPartIdMustBeANonNegativeInteger", () => {
     for (const input of [
       "InventoryReader(1.5).slotItem",

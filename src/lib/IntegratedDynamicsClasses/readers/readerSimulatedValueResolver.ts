@@ -4,6 +4,13 @@ import { entityRegistry } from "lib/IntegratedDynamicsClasses/registries/entityR
 import { ParsedSignature } from "lib/HelperClasses/ParsedSignature";
 import type { AspectStatic } from "lib/IntegratedDynamicsClasses/readers/AspectBase";
 import { getAspectStrings } from "lib/i18n/aspects";
+import {
+  isMachineRecipeOperatorAspect,
+  makeRecipeHandlerOperatorOpName,
+  rawRecipeListToAst,
+  type MachineRecipeOperatorAspect,
+} from "lib/IntegratedDynamicsClasses/readers/machineRecipeHandlers";
+import { getRecipeHandlerForBlock } from "lib/registry/recipeHandlers";
 
 type TargetNodeType = "Block" | "Entity" | "Fluid" | "Item";
 
@@ -18,6 +25,7 @@ const READER_TARGET_TYPES: Record<string, TargetNodeType[]> = {
   EntityReader: ["Entity"],
   FluidReader: ["Block"],
   InventoryReader: ["Block"],
+  MachineReader: ["Block"],
 };
 
 export const getReaderTargetTypes = (readerClass: {
@@ -168,6 +176,18 @@ export const resolveReaderSimulatedValue = (
 ): ResolvedReaderSimulatedValue => {
   const aspect = readerClass.aspects[aspectKey];
   if (aspect?.signature && aspect.signature.length > 0) {
+    if (
+      readerClass.typeName === "MachineReader" &&
+      isMachineRecipeOperatorAspect(aspectKey)
+    ) {
+      const target = extractTargetDescriptor(simulatedOutput);
+      if (!target) {
+        return error(
+          `Expected output type Operator, got simulatedOutput type ${simulatedOutput.type}`
+        );
+      }
+      return deriveMachineReaderAspect(aspectKey, target);
+    }
     return error(
       `${getAspectStrings(readerClass.shortName, aspectKey).fullDisplayName} does not support an overridden simulatedValue.`
     );
@@ -229,6 +249,8 @@ const deriveReaderTargetValue = (
       return deriveFluidReaderAspect(readerClass, aspectKey, target);
     case "InventoryReader":
       return deriveInventoryReaderAspect(readerClass, aspectKey, target);
+    case "MachineReader":
+      return deriveMachineReaderAspect(aspectKey, target);
     default:
       return error(
         `Cannot resolve ${target.type} for ${readerClass.typeName}.`
@@ -445,6 +467,35 @@ const deriveFluidReaderAspect = (
   }
 };
 
+/* ------------------------------ MachineReader ----------------------------- */
+
+const deriveMachineReaderAspect = (
+  aspectKey: string,
+  target: TargetDescriptor
+): ResolvedReaderSimulatedValue => {
+  if (target.type !== "Block") {
+    return error(`Cannot resolve ${aspectKey} from a ${target.type}.`);
+  }
+  const blockId = target.id.trim().toLowerCase();
+  if (aspectKey === "BOOLEAN_ISRECIPEHANDLER") {
+    return ok(boolAst(getRecipeHandlerForBlock(blockId) !== undefined));
+  }
+  if (aspectKey === "LIST_GETRECIPES") {
+    const entry = getRecipeHandlerForBlock(blockId);
+    return ok(rawRecipeListToAst(entry?.recipes ?? []));
+  }
+  if (isMachineRecipeOperatorAspect(aspectKey)) {
+    return ok({
+      type: "Operator",
+      opName: makeRecipeHandlerOperatorOpName(
+        aspectKey as MachineRecipeOperatorAspect,
+        blockId
+      ) as TypeOperatorKey,
+    });
+  }
+  return error(`Cannot resolve ${aspectKey} from a Block.`);
+};
+
 /* ----------------------------- InventoryReader --------------------------- */
 
 type Slot = { id: string; size: number };
@@ -538,6 +589,13 @@ export const assertReaderSimulatedOutputType = (
   if (!simulatedOutput) return;
   const aspect = readerClass.aspects[aspectKey];
   if (aspect?.signature && aspect.signature.length > 0) {
+    if (
+      readerClass.typeName === "MachineReader" &&
+      isMachineRecipeOperatorAspect(aspectKey)
+    ) {
+      const target = extractTargetDescriptor(simulatedOutput as TypeAST.AST);
+      if (target?.type === "Block") return;
+    }
     throw new Error(
       localize(
         "message.error.values.s-does-not-support-an-overridden-simulatedvalue",

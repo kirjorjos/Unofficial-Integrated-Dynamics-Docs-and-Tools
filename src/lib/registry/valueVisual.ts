@@ -1,3 +1,6 @@
+import { isMachineRecipeOperatorAspect } from "lib/IntegratedDynamicsClasses/readers/machineRecipeHandlers";
+import { evaluateStaticAst } from "lib/transformers/helpers";
+
 export type ValueCell =
   | { kind: "item"; id: string; count: number; isBlock: boolean }
   | { kind: "fluid"; id: string; amount: number }
@@ -30,17 +33,53 @@ type StepLike = {
   output?: string;
 };
 
-const asRecord = (value: unknown): Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : {};
+const asRecord = (value: unknown): Record<string, unknown> => {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return {};
+  }
+  const record = value as Record<string, unknown>;
+  const data = record["data"];
+  if (
+    typeof data === "object" &&
+    data !== null &&
+    !Array.isArray(data) &&
+    !("id" in record) &&
+    !("itemName" in record) &&
+    !("blockName" in record) &&
+    !("FluidName" in record) &&
+    !("fluid" in record)
+  ) {
+    return data as Record<string, unknown>;
+  }
+  return record;
+};
+
+const unwrapScalar = (value: unknown): unknown => {
+  if (typeof value === "string" || typeof value === "number") return value;
+  if (typeof value !== "object" || value === null) return undefined;
+  const wrapped = value as {
+    toJSNumber?: () => number;
+    valueOf?: () => unknown;
+  };
+  try {
+    if (typeof wrapped.toJSNumber === "function") {
+      const number = wrapped.toJSNumber();
+      if (typeof number === "number" && Number.isFinite(number)) return number;
+    }
+    if (typeof wrapped.valueOf === "function") {
+      const raw = wrapped.valueOf();
+      if (typeof raw === "string" || typeof raw === "number") return raw;
+    }
+  } catch {}
+  return undefined;
+};
 
 const readString = (
   record: Record<string, unknown>,
   keys: readonly string[]
 ): string | undefined => {
   for (const key of keys) {
-    const value = record[key];
+    const value = unwrapScalar(record[key]);
     if (typeof value === "string" && value.trim() !== "") return value.trim();
   }
   return undefined;
@@ -52,7 +91,7 @@ const readNumber = (
   fallback: number
 ): number => {
   for (const key of keys) {
-    const value = record[key];
+    const value = unwrapScalar(record[key]);
     if (typeof value === "number" && Number.isFinite(value)) return value;
     if (typeof value === "string" && value.trim() !== "") {
       const parsed = Number(value);
@@ -73,9 +112,13 @@ const unwrapAst = (ast: TypeAST.AST): TypeAST.AST => {
     case "Proxy":
       return ast.value ? unwrapAst(ast.value) : ast;
     case "Reader":
-      return ast.value.simulatedOutput
-        ? unwrapAst(ast.value.simulatedOutput)
-        : ast;
+      if (
+        ast.value.simulatedOutput &&
+        !isMachineRecipeOperatorAspect(ast.value.aspect)
+      ) {
+        return unwrapAst(ast.value.simulatedOutput);
+      }
+      return ast;
     default:
       return ast;
   }
@@ -165,6 +208,10 @@ export const getPanelVisualFromAst = (
 ): PanelVisual | null => {
   if (!ast) return null;
   const node = unwrapAst(ast);
+  if (node.type === "Curry") {
+    const evaluated = evaluateStaticAst(node);
+    return evaluated ? getPanelVisualFromAst(evaluated) : null;
+  }
   switch (node.type) {
     case "Item":
       return itemVisual(node.value);
