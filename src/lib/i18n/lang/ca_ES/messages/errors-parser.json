@@ -497,14 +497,52 @@
           },
           "method": "machine"
         },
-        "ml-parse-error": null,
-        "ml-expected-program": null,
-        "ml-expected-term": null,
-        "ml-expected-name": null,
-        "ml-expected-name-let-fun": null,
-        "ml-expected-name-let-fun-in": null,
-        "ml-expected-eoi-or-let": null,
-        "ml-redefine": null
+        "ml-parse-error": {
+          "rawString": "Error d'anàlisi de ML a la línia {format_s#1}, columna {format_s#2}: {format_s#3}",
+          "tokens": {
+            "format_s#1": "%s",
+            "format_s#2": "%s",
+            "format_s#3": "%s"
+          },
+          "method": "machine"
+        },
+        "ml-expected-program": {
+          "rawString": "s'esperava un programa",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-expected-term": {
+          "rawString": "s'esperava un terme",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-expected-name": {
+          "rawString": "s'esperava un nom",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-expected-name-let-fun": {
+          "rawString": "s'esperava un nom, let o fun",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-expected-name-let-fun-in": {
+          "rawString": "s'esperava un nom, let, fun o in",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-expected-eoi-or-let": {
+          "rawString": "s'esperava EOI o let",
+          "tokens": {},
+          "method": "machine"
+        },
+        "ml-redefine": {
+          "rawString": "No redefiniu {format_s}",
+          "tokens": {
+            "format_s": "%s"
+          },
+          "method": "machine"
+        }
       }
     }
   }
