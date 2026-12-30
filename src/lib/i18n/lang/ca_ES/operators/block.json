@@ -3,14 +3,32 @@
     "integrateddynamics": {
       "categories": {
         "block": {
-          "name": null,
-          "basename": null
+          "name": {
+            "rawString": "Bloc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Bloc {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
         }
       },
       "block": {
         "blockbyname": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Bloc per nom",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Obté el bloc corresponent al nom únic donat; afegeix un espai i un número per indicar les metadades.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockBlockbyname",
@@ -23,34 +41,112 @@
               "string_block_by_name"
             ],
             "entries": {
-              "blockBlockbyname": null,
-              "blockbyname": null,
-              "blockByName": null,
-              "BlockByName": null,
-              "stringBlockByName": null,
-              "block_blockbyname": null,
-              "block_by_name": null,
-              "string_block_by_name": null
+              "blockBlockbyname": {
+                "rawString": "{blockBlockbyname}",
+                "tokens": {
+                  "blockBlockbyname": "blockBlockbyname"
+                },
+                "method": "machine"
+              },
+              "blockbyname": {
+                "rawString": "blockbyname",
+                "tokens": {},
+                "method": "machine"
+              },
+              "blockByName": {
+                "rawString": "{blockByName}",
+                "tokens": {
+                  "blockByName": "blockByName"
+                },
+                "method": "machine"
+              },
+              "BlockByName": {
+                "rawString": "{BlockByName}",
+                "tokens": {
+                  "BlockByName": "BlockByName"
+                },
+                "method": "machine"
+              },
+              "stringBlockByName": {
+                "rawString": "{stringBlockByName}",
+                "tokens": {
+                  "stringBlockByName": "stringBlockByName"
+                },
+                "method": "machine"
+              },
+              "block_blockbyname": {
+                "rawString": "{block_blockbyname}",
+                "tokens": {
+                  "block_blockbyname": "block_blockbyname"
+                },
+                "method": "machine"
+              },
+              "block_by_name": {
+                "rawString": "{block_by_name}",
+                "tokens": {
+                  "block_by_name": "block_by_name"
+                },
+                "method": "machine"
+              },
+              "string_block_by_name": {
+                "rawString": "{string_block_by_name}",
+                "tokens": {
+                  "string_block_by_name": "string_block_by_name"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["block block by name", "block by name"],
+            "order": [
+              "block block by name",
+              "block by name"
+            ],
             "entries": {
-              "block block by name": null,
-              "block by name": null
+              "block block by name": {
+                "rawString": "bloc bloc per nom",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block by name": {
+                "rawString": "bloc per nom",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block ID", "Block"],
+            "order": [
+              "Block ID",
+              "Block"
+            ],
             "entries": {
-              "Block ID": null,
-              "Block": null
+              "Block ID": {
+                "rawString": "{ID} de bloc",
+                "tokens": {
+                  "ID": "ID"
+                },
+                "method": "machine"
+              },
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "blockfromproperties": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Propietats del bloc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Obté el bloc donat aplicat amb les propietats donades.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockBlockfromproperties",
@@ -61,32 +157,98 @@
               "block_with_properties"
             ],
             "entries": {
-              "blockBlockfromproperties": null,
-              "blockfromproperties": null,
-              "blockWithProperties": null,
-              "BlockWithProperties": null,
-              "block_blockfromproperties": null,
-              "block_with_properties": null
+              "blockBlockfromproperties": {
+                "rawString": "{blockBlockfromproperties}",
+                "tokens": {
+                  "blockBlockfromproperties": "blockBlockfromproperties"
+                },
+                "method": "machine"
+              },
+              "blockfromproperties": {
+                "rawString": "blockfromproperties",
+                "tokens": {},
+                "method": "machine"
+              },
+              "blockWithProperties": {
+                "rawString": "{blockWithProperties}",
+                "tokens": {
+                  "blockWithProperties": "blockWithProperties"
+                },
+                "method": "machine"
+              },
+              "BlockWithProperties": {
+                "rawString": "{BlockWithProperties}",
+                "tokens": {
+                  "BlockWithProperties": "BlockWithProperties"
+                },
+                "method": "machine"
+              },
+              "block_blockfromproperties": {
+                "rawString": "{block_blockfromproperties}",
+                "tokens": {
+                  "block_blockfromproperties": "block_blockfromproperties"
+                },
+                "method": "machine"
+              },
+              "block_with_properties": {
+                "rawString": "{block_with_properties}",
+                "tokens": {
+                  "block_with_properties": "block_with_properties"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["block block with properties"],
+            "order": [
+              "block block with properties"
+            ],
             "entries": {
-              "block block with properties": null
+              "block block with properties": {
+                "rawString": "bloc bloc amb propietats",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Properties", "Result"],
+            "order": [
+              "Block",
+              "Properties",
+              "Result"
+            ],
             "entries": {
-              "Block": null,
-              "Properties": null,
-              "Result": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Properties": {
+                "rawString": "Propietats",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Resultat",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "blockpossibleproperties": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Propietats del bloc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Obté totes les propietats de bloc possibles com a etiqueta composta {NBT} amb valors de llista.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockBlockpossibleproperties",
@@ -97,31 +259,92 @@
               "block_possible_properties"
             ],
             "entries": {
-              "blockBlockpossibleproperties": null,
-              "blockpossibleproperties": null,
-              "blockPossibleProperties": null,
-              "BlockPossibleProperties": null,
-              "block_blockpossibleproperties": null,
-              "block_possible_properties": null
+              "blockBlockpossibleproperties": {
+                "rawString": "{blockBlockpossibleproperties}",
+                "tokens": {
+                  "blockBlockpossibleproperties": "blockBlockpossibleproperties"
+                },
+                "method": "machine"
+              },
+              "blockpossibleproperties": {
+                "rawString": "blockpossibleproperties",
+                "tokens": {},
+                "method": "machine"
+              },
+              "blockPossibleProperties": {
+                "rawString": "{blockPossibleProperties}",
+                "tokens": {
+                  "blockPossibleProperties": "blockPossibleProperties"
+                },
+                "method": "machine"
+              },
+              "BlockPossibleProperties": {
+                "rawString": "{BlockPossibleProperties}",
+                "tokens": {
+                  "BlockPossibleProperties": "BlockPossibleProperties"
+                },
+                "method": "machine"
+              },
+              "block_blockpossibleproperties": {
+                "rawString": "{block_blockpossibleproperties}",
+                "tokens": {
+                  "block_blockpossibleproperties": "block_blockpossibleproperties"
+                },
+                "method": "machine"
+              },
+              "block_possible_properties": {
+                "rawString": "{block_possible_properties}",
+                "tokens": {
+                  "block_possible_properties": "block_possible_properties"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["block block possible properties"],
+            "order": [
+              "block block possible properties"
+            ],
             "entries": {
-              "block block possible properties": null
+              "block block possible properties": {
+                "rawString": "bloc bloc propietats possibles",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Props"],
+            "order": [
+              "Block",
+              "Props"
+            ],
             "entries": {
-              "Block": null,
-              "Props": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Props": {
+                "rawString": "Propietats",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "blockproperties": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Propietats del bloc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Obté les propietats del bloc com a etiqueta composta {NBT}.",
+            "tokens": {
+              "NBT": "NBT"
+            },
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockBlockproperties",
@@ -132,32 +355,96 @@
               "block_properties"
             ],
             "entries": {
-              "blockBlockproperties": null,
-              "blockproperties": null,
-              "blockProperties": null,
-              "BlockProperties": null,
-              "block_blockproperties": null,
-              "block_properties": null
+              "blockBlockproperties": {
+                "rawString": "{blockBlockproperties}",
+                "tokens": {
+                  "blockBlockproperties": "blockBlockproperties"
+                },
+                "method": "machine"
+              },
+              "blockproperties": {
+                "rawString": "blockproperties",
+                "tokens": {},
+                "method": "machine"
+              },
+              "blockProperties": {
+                "rawString": "{blockProperties}",
+                "tokens": {
+                  "blockProperties": "blockProperties"
+                },
+                "method": "machine"
+              },
+              "BlockProperties": {
+                "rawString": "{BlockProperties}",
+                "tokens": {
+                  "BlockProperties": "BlockProperties"
+                },
+                "method": "machine"
+              },
+              "block_blockproperties": {
+                "rawString": "{block_blockproperties}",
+                "tokens": {
+                  "block_blockproperties": "block_blockproperties"
+                },
+                "method": "machine"
+              },
+              "block_properties": {
+                "rawString": "{block_properties}",
+                "tokens": {
+                  "block_properties": "block_properties"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["block block properties", "block properties"],
+            "order": [
+              "block block properties",
+              "block properties"
+            ],
             "entries": {
-              "block block properties": null,
-              "block properties": null
+              "block block properties": {
+                "rawString": "bloc bloc propietats",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block properties": {
+                "rawString": "bloc propietats",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Properties"],
+            "order": [
+              "Block",
+              "Properties"
+            ],
             "entries": {
-              "Block": null,
-              "Properties": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Properties": {
+                "rawString": "Propietats",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "breaksound": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "So de trencament de bloc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "El so de trencament del bloc donat",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockBreaksound",
@@ -170,59 +457,168 @@
               "break_sound"
             ],
             "entries": {
-              "blockBreaksound": null,
-              "blockBreakSound": null,
-              "BlockBreaksound": null,
-              "breaksound": null,
-              "breakSound": null,
-              "block_break_sound": null,
-              "block_breaksound": null,
-              "break_sound": null
+              "blockBreaksound": {
+                "rawString": "{blockBreaksound}",
+                "tokens": {
+                  "blockBreaksound": "blockBreaksound"
+                },
+                "method": "machine"
+              },
+              "blockBreakSound": {
+                "rawString": "{blockBreakSound}",
+                "tokens": {
+                  "blockBreakSound": "blockBreakSound"
+                },
+                "method": "machine"
+              },
+              "BlockBreaksound": {
+                "rawString": "{BlockBreaksound}",
+                "tokens": {
+                  "BlockBreaksound": "BlockBreaksound"
+                },
+                "method": "machine"
+              },
+              "breaksound": {
+                "rawString": "breaksound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "breakSound": {
+                "rawString": "{breakSound}",
+                "tokens": {
+                  "breakSound": "breakSound"
+                },
+                "method": "machine"
+              },
+              "block_break_sound": {
+                "rawString": "{block_break_sound}",
+                "tokens": {
+                  "block_break_sound": "block_break_sound"
+                },
+                "method": "machine"
+              },
+              "block_breaksound": {
+                "rawString": "{block_breaksound}",
+                "tokens": {
+                  "block_breaksound": "block_breaksound"
+                },
+                "method": "machine"
+              },
+              "break_sound": {
+                "rawString": "{break_sound}",
+                "tokens": {
+                  "break_sound": "break_sound"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["block block break sound", "block break sound"],
+            "order": [
+              "block block break sound",
+              "block break sound"
+            ],
             "entries": {
-              "block block break sound": null,
-              "block break sound": null
+              "block block break sound": {
+                "rawString": "bloc bloc so de trencament",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block break sound": {
+                "rawString": "bloc so de trencament",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Sound"],
+            "order": [
+              "Block",
+              "Sound"
+            ],
             "entries": {
-              "Block": null,
-              "Sound": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sound": {
+                "rawString": "So",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "isplantable": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "El bloc és una planta",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Si el bloc donat és una planta",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["blockIsPlantable", "block_is_plantable"],
+            "order": [
+              "blockIsPlantable",
+              "block_is_plantable"
+            ],
             "entries": {
               "blockIsPlantable": null,
               "block_is_plantable": null
             }
           },
           "stringDisplayNames": {
-            "order": ["block block is plant", "block is plant"],
+            "order": [
+              "block block is plant",
+              "block is plant"
+            ],
             "entries": {
-              "block block is plant": null,
-              "block is plant": null
+              "block block is plant": {
+                "rawString": "block block is plant",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block is plant": {
+                "rawString": "block is plant",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Plantable"],
+            "order": [
+              "Block",
+              "Plantable"
+            ],
             "entries": {
-              "Block": null,
-              "Plantable": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Plantable": {
+                "rawString": "Plantable",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "isshearable": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "El bloc es pot esquilar",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Si el bloc donat es pot esquilar",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockIsshearable",
@@ -238,23 +634,53 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["block block is shearable", "block is shearable"],
+            "order": [
+              "block block is shearable",
+              "block is shearable"
+            ],
             "entries": {
-              "block block is shearable": null,
-              "block is shearable": null
+              "block block is shearable": {
+                "rawString": "block block is shearable",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block is shearable": {
+                "rawString": "block is shearable",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Shearable"],
+            "order": [
+              "Block",
+              "Shearable"
+            ],
             "entries": {
-              "Block": null,
-              "Shearable": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Shearable": {
+                "rawString": "Esquilable",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "itemstack": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Objecte",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "La representació d'objecte del bloc donat",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockItem",
@@ -267,58 +693,168 @@
               "block_itemstack"
             ],
             "entries": {
-              "blockItem": null,
-              "blockItemstack": null,
-              "blockItemStack": null,
-              "BlockItemstack": null,
-              "itemstack": null,
-              "block_item": null,
-              "block_item_stack": null,
-              "block_itemstack": null
+              "blockItem": {
+                "rawString": "{blockItem}",
+                "tokens": {
+                  "blockItem": "blockItem"
+                },
+                "method": "machine"
+              },
+              "blockItemstack": {
+                "rawString": "{blockItemstack}",
+                "tokens": {
+                  "blockItemstack": "blockItemstack"
+                },
+                "method": "machine"
+              },
+              "blockItemStack": {
+                "rawString": "{blockItemStack}",
+                "tokens": {
+                  "blockItemStack": "blockItemStack"
+                },
+                "method": "machine"
+              },
+              "BlockItemstack": {
+                "rawString": "{BlockItemstack}",
+                "tokens": {
+                  "BlockItemstack": "BlockItemstack"
+                },
+                "method": "machine"
+              },
+              "itemstack": {
+                "rawString": "itemstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block_item": {
+                "rawString": "{block_item}",
+                "tokens": {
+                  "block_item": "block_item"
+                },
+                "method": "machine"
+              },
+              "block_item_stack": {
+                "rawString": "{block_item_stack}",
+                "tokens": {
+                  "block_item_stack": "block_item_stack"
+                },
+                "method": "machine"
+              },
+              "block_itemstack": {
+                "rawString": "{block_itemstack}",
+                "tokens": {
+                  "block_itemstack": "block_itemstack"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["block item", "block itemstack"],
+            "order": [
+              "block item",
+              "block itemstack"
+            ],
             "entries": {
-              "block item": null,
-              "block itemstack": null
+              "block item": {
+                "rawString": "bloc objecte",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block itemstack": {
+                "rawString": "bloc itemstack",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Item"],
+            "order": [
+              "Block",
+              "Item"
+            ],
             "entries": {
-              "Block": null,
-              "Item": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Item": {
+                "rawString": "Objecte",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "mod": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Mod",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "El nom del mod al qual pertany el bloc donat",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["blockMod", "block_mod"],
+            "order": [
+              "blockMod",
+              "block_mod"
+            ],
             "entries": {
               "blockMod": null,
               "block_mod": null
             }
           },
           "stringDisplayNames": {
-            "order": ["block mod"],
+            "order": [
+              "block mod",
+              "mod de bloc"
+            ],
             "entries": {
-              "block mod": null
+              "block mod": {
+                "rawString": "block mod",
+                "tokens": {},
+                "method": "machine"
+              },
+              "mod de bloc": {
+                "rawString": "mod de bloc",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Mod Name"],
+            "order": [
+              "Block",
+              "Mod Name"
+            ],
             "entries": {
-              "Block": null,
-              "Mod Name": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Mod Name": {
+                "rawString": "Nom del mod",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "opaque": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Opac",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Si el bloc donat és opac, no transparent",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockIsOpaque",
@@ -326,35 +862,105 @@
               "BlockOpaque",
               "opaque",
               "block_is_opaque",
-              "block_opaque"
+              "block_opaque",
+              "opac"
             ],
             "entries": {
-              "blockIsOpaque": null,
-              "blockOpaque": null,
-              "BlockOpaque": null,
-              "opaque": null,
-              "block_is_opaque": null,
-              "block_opaque": null
+              "blockIsOpaque": {
+                "rawString": "{blockIsOpaque}",
+                "tokens": {
+                  "blockIsOpaque": "blockIsOpaque"
+                },
+                "method": "machine"
+              },
+              "blockOpaque": {
+                "rawString": "{blockOpaque}",
+                "tokens": {
+                  "blockOpaque": "blockOpaque"
+                },
+                "method": "machine"
+              },
+              "BlockOpaque": {
+                "rawString": "{BlockOpaque}",
+                "tokens": {
+                  "BlockOpaque": "BlockOpaque"
+                },
+                "method": "machine"
+              },
+              "opaque": {
+                "rawString": "opaque",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block_is_opaque": {
+                "rawString": "{block_is_opaque}",
+                "tokens": {
+                  "block_is_opaque": "block_is_opaque"
+                },
+                "method": "machine"
+              },
+              "block_opaque": {
+                "rawString": "{block_opaque}",
+                "tokens": {
+                  "block_opaque": "block_opaque"
+                },
+                "method": "machine"
+              },
+              "opac": {
+                "rawString": "opac",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["opaque", "block opaque"],
+            "order": [
+              "opaque",
+              "block opaque"
+            ],
             "entries": {
-              "opaque": null,
-              "block opaque": null
+              "opaque": {
+                "rawString": "opac",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block opaque": {
+                "rawString": "bloc opac",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Opaque"],
+            "order": [
+              "Block",
+              "Opaque"
+            ],
             "entries": {
-              "Block": null,
-              "Opaque": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Opaque": {
+                "rawString": "Opac",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "placesound": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "So de col·locació de bloc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "El so de col·locació del bloc donat",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockPlacesound",
@@ -367,59 +973,168 @@
               "place_sound"
             ],
             "entries": {
-              "blockPlacesound": null,
-              "blockPlaceSound": null,
-              "BlockPlacesound": null,
-              "placesound": null,
-              "placeSound": null,
-              "block_place_sound": null,
-              "block_placesound": null,
-              "place_sound": null
+              "blockPlacesound": {
+                "rawString": "{blockPlacesound}",
+                "tokens": {
+                  "blockPlacesound": "blockPlacesound"
+                },
+                "method": "machine"
+              },
+              "blockPlaceSound": {
+                "rawString": "{blockPlaceSound}",
+                "tokens": {
+                  "blockPlaceSound": "blockPlaceSound"
+                },
+                "method": "machine"
+              },
+              "BlockPlacesound": {
+                "rawString": "{BlockPlacesound}",
+                "tokens": {
+                  "BlockPlacesound": "BlockPlacesound"
+                },
+                "method": "machine"
+              },
+              "placesound": {
+                "rawString": "placesound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "placeSound": {
+                "rawString": "{placeSound}",
+                "tokens": {
+                  "placeSound": "placeSound"
+                },
+                "method": "machine"
+              },
+              "block_place_sound": {
+                "rawString": "{block_place_sound}",
+                "tokens": {
+                  "block_place_sound": "block_place_sound"
+                },
+                "method": "machine"
+              },
+              "block_placesound": {
+                "rawString": "{block_placesound}",
+                "tokens": {
+                  "block_placesound": "block_placesound"
+                },
+                "method": "machine"
+              },
+              "place_sound": {
+                "rawString": "{place_sound}",
+                "tokens": {
+                  "place_sound": "place_sound"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["block block place sound", "block place sound"],
+            "order": [
+              "block block place sound",
+              "block place sound"
+            ],
             "entries": {
-              "block block place sound": null,
-              "block place sound": null
+              "block block place sound": {
+                "rawString": "so de col·locació de bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block place sound": {
+                "rawString": "so de col·locació",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Sound"],
+            "order": [
+              "Block",
+              "Sound"
+            ],
             "entries": {
-              "Block": null,
-              "Sound": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Sound": {
+                "rawString": "So",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "plant": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Planta de bloc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "El bloc resultant quan es planta aquest bloc",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["blockPlant", "block_plant"],
+            "order": [
+              "blockPlant",
+              "block_plant"
+            ],
             "entries": {
               "blockPlant": null,
               "block_plant": null
             }
           },
           "stringDisplayNames": {
-            "order": ["block block plant", "block plant"],
+            "order": [
+              "block block plant",
+              "block plant"
+            ],
             "entries": {
-              "block block plant": null,
-              "block plant": null
+              "block block plant": {
+                "rawString": "planta de bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block plant": {
+                "rawString": "planta bloc",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Plant"],
+            "order": [
+              "Block",
+              "Plant"
+            ],
             "entries": {
-              "Block": null,
-              "Plant": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Plant": {
+                "rawString": "Planta",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "plantage": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Edat de planta de bloc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "L'edat del bloc de planta donat",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockPlantage",
@@ -432,34 +1147,110 @@
               "plant_age"
             ],
             "entries": {
-              "blockPlantage": null,
-              "blockPlantAge": null,
-              "BlockPlantage": null,
-              "plantage": null,
-              "plantAge": null,
-              "block_plant_age": null,
-              "block_plantage": null,
-              "plant_age": null
+              "blockPlantage": {
+                "rawString": "{blockPlantage}",
+                "tokens": {
+                  "blockPlantage": "blockPlantage"
+                },
+                "method": "machine"
+              },
+              "blockPlantAge": {
+                "rawString": "{blockPlantAge}",
+                "tokens": {
+                  "blockPlantAge": "blockPlantAge"
+                },
+                "method": "machine"
+              },
+              "BlockPlantage": {
+                "rawString": "{BlockPlantage}",
+                "tokens": {
+                  "BlockPlantage": "BlockPlantage"
+                },
+                "method": "machine"
+              },
+              "plantage": {
+                "rawString": "plantage",
+                "tokens": {},
+                "method": "machine"
+              },
+              "plantAge": {
+                "rawString": "{plantAge}",
+                "tokens": {
+                  "plantAge": "plantAge"
+                },
+                "method": "machine"
+              },
+              "block_plant_age": {
+                "rawString": "{block_plant_age}",
+                "tokens": {
+                  "block_plant_age": "block_plant_age"
+                },
+                "method": "machine"
+              },
+              "block_plantage": {
+                "rawString": "{block_plantage}",
+                "tokens": {
+                  "block_plantage": "block_plantage"
+                },
+                "method": "machine"
+              },
+              "plant_age": {
+                "rawString": "{plant_age}",
+                "tokens": {
+                  "plant_age": "plant_age"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["block block plant age", "block plant age"],
+            "order": [
+              "block block plant age",
+              "block plant age"
+            ],
             "entries": {
-              "block block plant age": null,
-              "block plant age": null
+              "block block plant age": {
+                "rawString": "edat de planta de bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block plant age": {
+                "rawString": "edat de la planta",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Plant Age"],
+            "order": [
+              "Block",
+              "Plant Age"
+            ],
             "entries": {
-              "Block": null,
-              "Plant Age": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Plant Age": {
+                "rawString": "Edat de la planta",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "planttype": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Tipus de planta de bloc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "El tipus de planta del bloc donat",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockPlanttype",
@@ -475,23 +1266,53 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["block block plant type", "block plant type"],
+            "order": [
+              "block block plant type",
+              "block plant type"
+            ],
             "entries": {
-              "block block plant type": null,
-              "block plant type": null
+              "block block plant type": {
+                "rawString": "tipus de planta de bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block plant type": {
+                "rawString": "tipus de planta",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Plant Type"],
+            "order": [
+              "Block",
+              "Plant Type"
+            ],
             "entries": {
-              "Block": null,
-              "Plant Type": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Plant Type": {
+                "rawString": "Tipus de planta",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "stepsound": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "So de trepitjada de bloc",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "El so de trepitjada del bloc donat",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "blockStepsound",
@@ -504,33 +1325,105 @@
               "step_sound"
             ],
             "entries": {
-              "blockStepsound": null,
-              "blockStepSound": null,
-              "BlockStepsound": null,
-              "stepsound": null,
-              "stepSound": null,
-              "block_step_sound": null,
-              "block_stepsound": null,
-              "step_sound": null
+              "blockStepsound": {
+                "rawString": "{blockStepsound}",
+                "tokens": {
+                  "blockStepsound": "blockStepsound"
+                },
+                "method": "machine"
+              },
+              "blockStepSound": {
+                "rawString": "{blockStepSound}",
+                "tokens": {
+                  "blockStepSound": "blockStepSound"
+                },
+                "method": "machine"
+              },
+              "BlockStepsound": {
+                "rawString": "{BlockStepsound}",
+                "tokens": {
+                  "BlockStepsound": "BlockStepsound"
+                },
+                "method": "machine"
+              },
+              "stepsound": {
+                "rawString": "stepsound",
+                "tokens": {},
+                "method": "machine"
+              },
+              "stepSound": {
+                "rawString": "{stepSound}",
+                "tokens": {
+                  "stepSound": "stepSound"
+                },
+                "method": "machine"
+              },
+              "block_step_sound": {
+                "rawString": "{block_step_sound}",
+                "tokens": {
+                  "block_step_sound": "block_step_sound"
+                },
+                "method": "machine"
+              },
+              "block_stepsound": {
+                "rawString": "{block_stepsound}",
+                "tokens": {
+                  "block_stepsound": "block_stepsound"
+                },
+                "method": "machine"
+              },
+              "step_sound": {
+                "rawString": "{step_sound}",
+                "tokens": {
+                  "step_sound": "step_sound"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["block block step sound", "block step sound"],
+            "order": [
+              "block block step sound",
+              "block step sound"
+            ],
             "entries": {
-              "block block step sound": null,
-              "block step sound": null
+              "block block step sound": {
+                "rawString": "so de trepitjada de bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block step sound": {
+                "rawString": "so de trepitjada",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Step Sound"],
+            "order": [
+              "Block",
+              "Step Sound"
+            ],
             "entries": {
-              "Block": null,
-              "Step Sound": null
+              "Block": {
+                "rawString": "Bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Step Sound": {
+                "rawString": "So de trepitjada",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "tag": {
-          "displayName": null,
+          "displayName": {
+            "rawString": "Noms d'etiquetes de bloc",
+            "tokens": {},
+            "method": "machine"
+          },
           "tooltipInfo": null,
           "nicknames": {
             "order": [
@@ -549,14 +1442,28 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["block block tag names", "block tag names"],
+            "order": [
+              "block block tag names",
+              "block tag names"
+            ],
             "entries": {
-              "block block tag names": null,
-              "block tag names": null
+              "block block tag names": {
+                "rawString": "noms d'etiquetes de bloc",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block tag names": {
+                "rawString": "noms d'etiquetes",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Block", "Tags"],
+            "order": [
+              "Block",
+              "Tags"
+            ],
             "entries": {
               "Block": null,
               "Tags": {

@@ -76,7 +76,11 @@
               "tokens": {},
               "method": "machine"
             },
-            "5": null
+            "5": {
+              "rawString": "<code>ML</code> slouží pouze ke vstupu: definice se píší <code>let name = value;</code> nebo <code>let f x = value;</code> a lokální vazby <code>let name = value in body</code>. Atomy jsou zachovány tak, jak jsou zapsány, a dříve definovaná jména se kopírují do pozdějších definic.",
+              "tokens": {},
+              "method": "machine"
+            }
           }
         },
         "delay": {
@@ -3114,185 +3118,421 @@
         }
       },
       "ml": {
-        "label": null,
+        "label": {
+          "rawString": "ML",
+          "tokens": {},
+          "method": "machine"
+        },
         "definitions": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Definice",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Program v ML je seznam definic, z nichž každá začíná <code>let</code> a končí středníkem. Definice hodnoty má tvar <code>let name = expression;</code> a definice funkce přidává za název jeden nebo více samotných názvů parametrů, jako v <code>let addOne n = + n 1;</code>. Dříve definovaný název se zkopíruje do pozdějších definic tam, kde je zapsán, takže jeho pozdější redefinice nezmění dřívější kopie, zatímco dopředná reference, která ještě není definována, zůstává atomem. Pozdější definice se stejným názvem nahrazuje tu dřívější a ML slouží pouze ke vstupu: převádí se do jakéhokoli výstupního formátu, ale samotný jazyk ML výstupem není.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> = <required>{expression}</required>;",
+                "tokens": {
+                  "name": "name",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "definice hodnoty, ukončená středníkem",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> <required>{param}</required>... = <required>{expression}</required>;",
+                "tokens": {
+                  "name": "name",
+                  "param": "param",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "definice funkce; parametry jsou samotné názvy bez závorek a typů",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "jediná definice hodnoty",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "definice funkce",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "odkaz na dřívější definici podle názvu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "application": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Aplikace",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Napište nejprve funkci a poté její argumenty oddělené mezerami: <code>+ 1 2</code> aplikuje <code>+</code> na <code>1</code> a <code>2</code>. Aplikace se sdružuje zleva, takže <code>f x y</code> znamená <code>(f x) y</code> a závorky toto sdružování přepisují. Názvy operátorů, přezdívky a symboly se vyhodnotí, pokud je to možné, a cokoli jiného zůstane jako atom. Nerozpoznané atomy zůstávají v AST a jsou nahlášeny při vykreslování karty vizuálním výstupem.",
+            "tokens": {},
+            "method": "machine"
+          },
           "bullets": {
-            "0": null
+            "0": {
+              "rawString": "Lokální <code>let</code> lze zapsat také přímo jako argument bez závorek, jako v <code>f let y = 1 in y</code>.",
+              "tokens": {},
+              "method": "machine"
+            }
           },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>{function}</required> <required>{argument}</required>...",
+                "tokens": {
+                  "function": "function",
+                  "argument": "argument"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "oddělené mezerami a levosdružené",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "(<required>{expression}</required>)",
+                "tokens": {
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "seskupit podvýraz",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "aplikovat operátor sčítání",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "vnořená aplikace se závorkami",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "použití vestavěného <code>apply</code>",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "links": {
             "0": {
-              "label": null
+              "label": {
+                "rawString": "sečíst / {numberAdd}",
+                "tokens": {
+                  "numberAdd": "numberAdd"
+                },
+                "method": "machine"
+              }
             },
             "1": {
-              "label": null
+              "label": {
+                "rawString": "aplikovat",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "lambdas": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Lambdy",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Anonymní funkce se píší <code>fun x y -> body</code> a lokální vazba se píše <code>let name = value in body</code>. Lokální vazba může také přijímat parametry, jako v <code>let f x = value in body</code>. Parametry a lokální vazby mohou překrývat vnější názvy a vestavěné kombinátory. Definice s parametry se převádí stejně jako ekvivalentní <code>fun</code> a lambdy se převádějí na vestavěné kombinátory, které používají ostatní formy.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>fun</required> <required>{param}</required>... <required>-&gt;</required> <required>{expression}</required>",
+                "tokens": {
+                  "param": "param",
+                  "expression": "expression"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "anonymní funkce",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> = <required>{value}</required> in <required>{body}</required>",
+                "tokens": {
+                  "name": "name",
+                  "value": "value",
+                  "body": "body"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lokální vazba",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>let</required> <required>{name}</required> <required>{param}</required>... = <required>{value}</required> in <required>{body}</required>",
+                "tokens": {
+                  "name": "name",
+                  "param": "param",
+                  "value": "value",
+                  "body": "body"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "lokální vazba funkce",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "lambda",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "lokální vazba",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "lambda předaná operátoru",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "3": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "funkce s lokálním <code>let</code>",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "values": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Hodnoty",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Čísla, text v uvozovkách a literály seznamů nejsou v ML speciální typy tokenů: jsou to atomy, zachované přesně tak, jak jsou zapsány, stejně jako názvy operátorů. Literál jako <code>5</code>, <code>-3</code>, <code>1.5</code>, <code>3L</code>, <code>\"text\"</code>, <code>[1,2,3]</code> nebo <code>[]</code> je zachován v AST a vizuální výstup jej převede na odpovídající kartu hodnoty nebo seznamu, pokud je to možné. Uvozovky a hranaté závorky nechrání mezery, takže <code>\"hello world\"</code> jsou dva atomy aplikované společně a <code>[ 1 , 2 ]</code> se rozděluje na každé mezeře, což odpovídá původnímu lexeru ML. Neznámý atom je zachován tak, jak je zapsán, a nahlášen jako interní chyba, pokud jej vizuální výstup nedokáže vyhodnotit.",
+            "tokens": {},
+            "method": "machine"
+          },
           "syntax": {
             "0": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>{atom}</required>",
+                "tokens": {
+                  "atom": "atom"
+                },
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "zachováno tak, jak je zapsáno: názvy operátorů, čísla, text v uvozovkách nebo literály seznamů",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
-              "spans": null,
-              "note": null
+              "spans": {
+                "rawString": "<required>[1,2,3]</required>",
+                "tokens": {},
+                "method": "machine"
+              },
+              "note": {
+                "rawString": "seznamový literál bez mezer zůstává jedním atomem a vykresluje se jako karta seznamu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "celočíselný atom",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "atom v uvozovkách",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "seznamový atom",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "reserved": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Vyhrazená jména",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Kombinátory <code>id</code>, <code>K</code>, <code>apply</code>, <code>apply_2</code>, <code>apply_3</code>, <code>pipe</code>, <code>pipe_2</code> a <code>flip</code> jsou předdefinované a nelze je na nejvyšší úrovni předefinovat; pokus o to nahlásí chybu. Parametry a lokální vazby <code>let</code> je mohou stále stínit. Kontextová klíčová slova jako <code>let</code>, <code>fun</code> a <code>in</code> lze stále používat jako běžná jména tam, kde to zastaralý parser umožňuje.",
+            "tokens": {},
+            "method": "machine"
+          },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "parametr stíní <code>K</code>",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "vestavěné kombinátory nepotřebují definici",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "comments": {
-          "heading": null,
-          "summary": null,
+          "heading": {
+            "rawString": "Komentáře",
+            "tokens": {},
+            "method": "machine"
+          },
+          "summary": {
+            "rawString": "Znak <code>#</code> zahajuje komentář, který pokračuje až do konce řádku. Rozšiřující komentáře <code>//</code> a <code>/* ... */</code> jsou přijímány jako záložní varianta, když selže zastaralá analýza, takže program, který je používá, se stále transformuje. Zastaralý značkovač nerozlišuje uvozovky, takže <code>\"a#b\"</code> začíná komentář na znaku <code>#</code> a neparsuje se jako jeden atom.",
+            "tokens": {},
+            "method": "machine"
+          },
           "examples": {
             "0": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "samostatný řádek",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "1": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "koncový",
+                "tokens": {},
+                "method": "machine"
+              }
             },
             "2": {
               "kind": null,
               "text": null,
-              "caption": null
+              "caption": {
+                "rawString": "záložní varianta rozšiřujícího komentáře",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         }
