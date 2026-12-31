@@ -8,30 +8,79 @@
             "tokens": {},
             "method": "upstream"
           },
-          "basename": null
+          "basename": {
+            "rawString": "Seznam {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
         }
       },
       "list": {
         "append": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Připojit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Připojí danou položku k danému seznamu.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["append", "listAppend", "list_append"],
+            "order": [
+              "append",
+              "listAppend",
+              "list_append"
+            ],
             "entries": {
-              "append": null,
-              "listAppend": null,
-              "list_append": null
+              "append": {
+                "rawString": "připojit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listAppend": {
+                "rawString": "{listAppend}",
+                "tokens": {
+                  "listAppend": "listAppend"
+                },
+                "method": "machine"
+              },
+              "list_append": {
+                "rawString": "{list_append}",
+                "tokens": {
+                  "list_append": "list_append"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["append", "list append"],
+            "order": [
+              "append",
+              "list append"
+            ],
             "entries": {
-              "append": null,
-              "list append": null
+              "append": {
+                "rawString": "připojit",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list append": {
+                "rawString": "seznam-připojit",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Element", "Result"],
+            "order": [
+              "List",
+              "Element",
+              "Result"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -44,8 +93,16 @@
           }
         },
         "concat": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Spojit",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Spojí dva seznamy k sobě.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "listConcat",
@@ -61,40 +118,111 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["list concat"],
+            "order": [
+              "list concat"
+            ],
             "entries": {
-              "list concat": null
+              "list concat": {
+                "rawString": "spojit-seznamy",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List1", "List2", "Result"],
+            "order": [
+              "List1",
+              "List2",
+              "Result"
+            ],
             "entries": {
-              "List1": null,
-              "List2": null,
-              "Result": null
+              "List1": {
+                "rawString": "Seznam 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "Seznam 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Výsledek",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "contains": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Obsahuje",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda seznam obsahuje daný prvek.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["lcontains", "listContains", "list_contains"],
+            "order": [
+              "lcontains",
+              "listContains",
+              "list_contains",
+              "list_contains_2"
+            ],
             "entries": {
-              "lcontains": null,
-              "listContains": null,
-              "list_contains": null
+              "lcontains": {
+                "rawString": "obsahuje",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listContains": {
+                "rawString": "lcontains",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_contains": {
+                "rawString": "{listContains}",
+                "tokens": {
+                  "listContains": "listContains"
+                },
+                "method": "machine"
+              },
+              "list_contains_2": {
+                "rawString": "{list_contains}",
+                "tokens": {
+                  "list_contains": "list_contains"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["contains", "list contains"],
+            "order": [
+              "contains",
+              "list contains"
+            ],
             "entries": {
-              "contains": null,
-              "list contains": null
+              "contains": {
+                "rawString": "obsahuje",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list contains": {
+                "rawString": "seznam-obsahuje",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Element", "Contains"],
+            "order": [
+              "List",
+              "Element",
+              "Contains"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -107,8 +235,16 @@
           }
         },
         "contains_p": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Obsahuje predikát",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda alespoň jeden z prvků seznamu vrací true pro daný predikát.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "containsP",
@@ -134,14 +270,29 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["contains predicate", "list contains predicate"],
+            "order": [
+              "contains predicate",
+              "list contains predicate"
+            ],
             "entries": {
-              "contains predicate": null,
-              "list contains predicate": null
+              "contains predicate": {
+                "rawString": "obsahuje-predikát",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list contains predicate": {
+                "rawString": "seznam-obsahuje-predikát",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Predicate", "Contains"],
+            "order": [
+              "List",
+              "Predicate",
+              "Contains"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -154,25 +305,68 @@
           }
         },
         "count": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Počet",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Počet výskytů daného prvku v seznamu.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["count", "listCount", "list_count"],
+            "order": [
+              "count",
+              "listCount",
+              "list_count"
+            ],
             "entries": {
-              "count": null,
-              "listCount": null,
-              "list_count": null
+              "count": {
+                "rawString": "počet",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listCount": {
+                "rawString": "{listCount}",
+                "tokens": {
+                  "listCount": "listCount"
+                },
+                "method": "machine"
+              },
+              "list_count": {
+                "rawString": "{list_count}",
+                "tokens": {
+                  "list_count": "list_count"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["count", "list count"],
+            "order": [
+              "count",
+              "list count"
+            ],
             "entries": {
-              "count": null,
-              "list count": null
+              "count": {
+                "rawString": "počet",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list count": {
+                "rawString": "seznam-počet",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Element", "Count"],
+            "order": [
+              "List",
+              "Element",
+              "Count"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -185,8 +379,16 @@
           }
         },
         "count_p": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Počet predikát",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Počet případů, kdy daný predikát vrací true pro prvky v seznamu.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "countP",
@@ -208,14 +410,29 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["count predicate", "list count predicate"],
+            "order": [
+              "count predicate",
+              "list count predicate"
+            ],
             "entries": {
-              "count predicate": null,
-              "list count predicate": null
+              "count predicate": {
+                "rawString": "počet-predikát",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list count predicate": {
+                "rawString": "seznam-počet-predikát",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Predicate", "Count"],
+            "order": [
+              "List",
+              "Predicate",
+              "Count"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -233,7 +450,11 @@
             "tokens": {},
             "method": "upstream"
           },
-          "tooltipInfo": null,
+          "tooltipInfo": {
+            "rawString": "Zda je seznam prázdný",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "empty",
@@ -245,17 +466,61 @@
               "is_empty"
             ],
             "entries": {
-              "empty": null,
-              "listEmpty": null,
-              "listIsEmpty": null,
-              "isEmpty": null,
-              "list_empty": null,
-              "list_is_empty": null,
-              "is_empty": null
+              "empty": {
+                "rawString": "prázdný",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listEmpty": {
+                "rawString": "{listEmpty}",
+                "tokens": {
+                  "listEmpty": "listEmpty"
+                },
+                "method": "machine"
+              },
+              "listIsEmpty": {
+                "rawString": "{listIsEmpty}",
+                "tokens": {
+                  "listIsEmpty": "listIsEmpty"
+                },
+                "method": "machine"
+              },
+              "isEmpty": {
+                "rawString": "{isEmpty}",
+                "tokens": {
+                  "isEmpty": "isEmpty"
+                },
+                "method": "machine"
+              },
+              "list_empty": {
+                "rawString": "{list_empty}",
+                "tokens": {
+                  "list_empty": "list_empty"
+                },
+                "method": "machine"
+              },
+              "list_is_empty": {
+                "rawString": "{list_is_empty}",
+                "tokens": {
+                  "list_is_empty": "list_is_empty"
+                },
+                "method": "machine"
+              },
+              "is_empty": {
+                "rawString": "{is_empty}",
+                "tokens": {
+                  "is_empty": "is_empty"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["empty", "prázdné", "list empty"],
+            "order": [
+              "empty",
+              "prázdné",
+              "list empty"
+            ],
             "entries": {
               "empty": null,
               "prázdné": {
@@ -267,7 +532,10 @@
             }
           },
           "signatureNames": {
-            "order": ["List", "Empty"],
+            "order": [
+              "List",
+              "Empty"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -283,7 +551,11 @@
           }
         },
         "equals_multiset": {
-          "displayName": null,
+          "displayName": {
+            "rawString": "Rovnost seznamů (multimnožina)",
+            "tokens": {},
+            "method": "machine"
+          },
           "tooltipInfo": null,
           "nicknames": {
             "order": [
@@ -304,23 +576,54 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["list equals (multiset)", "list list equals (multiset)"],
+            "order": [
+              "list equals (multiset)",
+              "list list equals (multiset)"
+            ],
             "entries": {
-              "list equals (multiset)": null,
-              "list list equals (multiset)": null
+              "list equals (multiset)": {
+                "rawString": "rovnost-seznamů-multimnožina",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list list equals (multiset)": {
+                "rawString": "seznam-rovnost-seznamů-multimnožina",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List1", "List2", "Equal"],
+            "order": [
+              "List1",
+              "List2",
+              "Equal"
+            ],
             "entries": {
-              "List1": null,
-              "List2": null,
-              "Equal": null
+              "List1": {
+                "rawString": "Seznam 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "Seznam 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equal": {
+                "rawString": "Rovné",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "equals_set": {
-          "displayName": null,
+          "displayName": {
+            "rawString": "Rovnost seznamů (množina)",
+            "tokens": {},
+            "method": "machine"
+          },
           "tooltipInfo": null,
           "nicknames": {
             "order": [
@@ -341,24 +644,59 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["list equals (set)", "list list equals (set)"],
+            "order": [
+              "list equals (set)",
+              "list list equals (set)"
+            ],
             "entries": {
-              "list equals (set)": null,
-              "list list equals (set)": null
+              "list equals (set)": {
+                "rawString": "rovnost-seznamů-množina",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list list equals (set)": {
+                "rawString": "seznam-rovnost-seznamů-množina",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List1", "List2", "Equal"],
+            "order": [
+              "List1",
+              "List2",
+              "Equal"
+            ],
             "entries": {
-              "List1": null,
-              "List2": null,
-              "Equal": null
+              "List1": {
+                "rawString": "Seznam 1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "Seznam 2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Equal": {
+                "rawString": "Rovné",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "get": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Získat",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získá prvek seznamu na dané pozici; vyhodí chybu, pokud je index mimo rozsah.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "get",
@@ -368,22 +706,65 @@
               "list_get"
             ],
             "entries": {
-              "get": null,
-              "listElement": null,
-              "listGet": null,
-              "list_element": null,
-              "list_get": null
+              "get": {
+                "rawString": "získat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listElement": {
+                "rawString": "{listElement}",
+                "tokens": {
+                  "listElement": "listElement"
+                },
+                "method": "machine"
+              },
+              "listGet": {
+                "rawString": "{listGet}",
+                "tokens": {
+                  "listGet": "listGet"
+                },
+                "method": "machine"
+              },
+              "list_element": {
+                "rawString": "{list_element}",
+                "tokens": {
+                  "list_element": "list_element"
+                },
+                "method": "machine"
+              },
+              "list_get": {
+                "rawString": "{list_get}",
+                "tokens": {
+                  "list_get": "list_get"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["get", "list get"],
+            "order": [
+              "get",
+              "list get"
+            ],
             "entries": {
-              "get": null,
-              "list get": null
+              "get": {
+                "rawString": "získat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list get": {
+                "rawString": "získat-ze-seznamu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Index", "Element"],
+            "order": [
+              "List",
+              "Index",
+              "Element"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -396,8 +777,16 @@
           }
         },
         "get_or_default": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Získat nebo výchozí",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Bezpečně získá prvek seznamu na dané pozici. Pokud tento prvek není k dispozici, vrátí danou výchozí hodnotu.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "getOrDefault",
@@ -419,14 +808,30 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["get or default", "list get or default"],
+            "order": [
+              "get or default",
+              "list get or default"
+            ],
             "entries": {
-              "get or default": null,
-              "list get or default": null
+              "get or default": {
+                "rawString": "získat-nebo-výchozí",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list get or default": {
+                "rawString": "seznam-získat-nebo-výchozí",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Index", "Default", "Result"],
+            "order": [
+              "List",
+              "Index",
+              "Default",
+              "Result"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -444,25 +849,73 @@
           }
         },
         "head": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Hlava",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získá první prvek daného seznamu.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["head", "listHead", "list_head"],
+            "order": [
+              "head",
+              "listHead",
+              "list_head",
+              "list_head_2"
+            ],
             "entries": {
-              "head": null,
-              "listHead": null,
-              "list_head": null
+              "head": {
+                "rawString": "hlava",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listHead": {
+                "rawString": "head",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_head": {
+                "rawString": "{listHead}",
+                "tokens": {
+                  "listHead": "listHead"
+                },
+                "method": "machine"
+              },
+              "list_head_2": {
+                "rawString": "{list_head}",
+                "tokens": {
+                  "list_head": "list_head"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["head", "list head"],
+            "order": [
+              "head",
+              "list head"
+            ],
             "entries": {
-              "head": null,
-              "list head": null
+              "head": {
+                "rawString": "hlava",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list head": {
+                "rawString": "hlavaseznamu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Head"],
+            "order": [
+              "List",
+              "Head"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -474,41 +927,106 @@
           }
         },
         "intersection": {
-          "displayName": null,
+          "displayName": {
+            "rawString": "Průnik",
+            "tokens": {},
+            "method": "machine"
+          },
           "tooltipInfo": null,
           "nicknames": {
             "order": [
               "intersection",
               "listIntersection",
               "list_intersection",
-              "∩"
+              "∩",
+              "∩_2"
             ],
             "entries": {
-              "intersection": null,
-              "listIntersection": null,
-              "list_intersection": null,
-              "∩": null
+              "intersection": {
+                "rawString": "prunik",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listIntersection": {
+                "rawString": "intersection",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_intersection": {
+                "rawString": "{listIntersection}",
+                "tokens": {
+                  "listIntersection": "listIntersection"
+                },
+                "method": "machine"
+              },
+              "∩": {
+                "rawString": "{list_intersection}",
+                "tokens": {
+                  "list_intersection": "list_intersection"
+                },
+                "method": "machine"
+              },
+              "∩_2": {
+                "rawString": "∩",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["intersection", "list intersection"],
+            "order": [
+              "intersection",
+              "list intersection"
+            ],
             "entries": {
-              "intersection": null,
-              "list intersection": null
+              "intersection": {
+                "rawString": "prunik",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list intersection": {
+                "rawString": "prunikseznamu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List1", "List2", "Intersection"],
+            "order": [
+              "List1",
+              "List2",
+              "Intersection"
+            ],
             "entries": {
-              "List1": null,
-              "List2": null,
-              "Intersection": null
+              "List1": {
+                "rawString": "Seznam1",
+                "tokens": {},
+                "method": "machine"
+              },
+              "List2": {
+                "rawString": "Seznam2",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Intersection": {
+                "rawString": "Průnik",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "lazybuilt": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Líný konstruktor seznamu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Vytvoří seznam líně pomocí počáteční hodnoty a operátoru, který se aplikuje na předchozí prvek pro získání následujícího prvku.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "anyLazyBuilt",
@@ -518,22 +1036,65 @@
               "list_lazybuilt"
             ],
             "entries": {
-              "anyLazyBuilt": null,
-              "lazybuilt": null,
-              "listLazybuilt": null,
-              "any_lazy_built": null,
-              "list_lazybuilt": null
+              "anyLazyBuilt": {
+                "rawString": "{anyLazyBuilt}",
+                "tokens": {
+                  "anyLazyBuilt": "anyLazyBuilt"
+                },
+                "method": "machine"
+              },
+              "lazybuilt": {
+                "rawString": "lazybuilt",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listLazybuilt": {
+                "rawString": "{listLazybuilt}",
+                "tokens": {
+                  "listLazybuilt": "listLazybuilt"
+                },
+                "method": "machine"
+              },
+              "any_lazy_built": {
+                "rawString": "{any_lazy_built}",
+                "tokens": {
+                  "any_lazy_built": "any_lazy_built"
+                },
+                "method": "machine"
+              },
+              "list_lazybuilt": {
+                "rawString": "{list_lazybuilt}",
+                "tokens": {
+                  "list_lazybuilt": "list_lazybuilt"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["lazy list builder", "list lazy list builder"],
+            "order": [
+              "lazy list builder",
+              "list lazy list builder"
+            ],
             "entries": {
-              "lazy list builder": null,
-              "list lazy list builder": null
+              "lazy list builder": {
+                "rawString": "linykonstruktorseznamu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list lazy list builder": {
+                "rawString": "konstruktorseznamu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Start", "Generator", "List"],
+            "order": [
+              "Start",
+              "Generator",
+              "List"
+            ],
             "entries": {
               "Start": null,
               "Generator": {
@@ -550,23 +1111,43 @@
           }
         },
         "length": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Délka",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Délka daného seznamu",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["listLength", "list_length"],
+            "order": [
+              "listLength",
+              "list_length"
+            ],
             "entries": {
               "listLength": null,
               "list_length": null
             }
           },
           "stringDisplayNames": {
-            "order": ["list length"],
+            "order": [
+              "list length"
+            ],
             "entries": {
-              "list length": null
+              "list length": {
+                "rawString": "delkaseznamu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Length"],
+            "order": [
+              "List",
+              "Length"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -578,8 +1159,16 @@
           }
         },
         "notempty": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Není prázdný",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda seznam není prázdný",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "listIsNotEmpty",
@@ -597,14 +1186,28 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["not empty", "list not empty"],
+            "order": [
+              "not empty",
+              "list not empty"
+            ],
             "entries": {
-              "not empty": null,
-              "list not empty": null
+              "not empty": {
+                "rawString": "neniprazdny",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list not empty": {
+                "rawString": "seznamneniprazdny",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Not Empty"],
+            "order": [
+              "List",
+              "Not Empty"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -616,25 +1219,75 @@
           }
         },
         "slice": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Výřez",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Vezme podseznam z daného seznamu od daného indexu (včetně) do daného indexu (kromě).",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["listSlice", "slice", "list_slice"],
+            "order": [
+              "listSlice",
+              "slice",
+              "list_slice",
+              "list_slice_2"
+            ],
             "entries": {
-              "listSlice": null,
-              "slice": null,
-              "list_slice": null
+              "listSlice": {
+                "rawString": "vyrez",
+                "tokens": {},
+                "method": "machine"
+              },
+              "slice": {
+                "rawString": "{listSlice}",
+                "tokens": {
+                  "listSlice": "listSlice"
+                },
+                "method": "machine"
+              },
+              "list_slice": {
+                "rawString": "slice",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_slice_2": {
+                "rawString": "{list_slice}",
+                "tokens": {
+                  "list_slice": "list_slice"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["slice", "list slice"],
+            "order": [
+              "slice",
+              "list slice"
+            ],
             "entries": {
-              "slice": null,
-              "list slice": null
+              "slice": {
+                "rawString": "vyrez",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list slice": {
+                "rawString": "vyrezseznamu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Start", "End", "Result"],
+            "order": [
+              "List",
+              "Start",
+              "End",
+              "Result"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -648,25 +1301,73 @@
           }
         },
         "tail": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Ocas",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Odstraní první prvek ze seznamu.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["listTail", "tail", "list_tail"],
+            "order": [
+              "listTail",
+              "tail",
+              "list_tail",
+              "list_tail_2"
+            ],
             "entries": {
-              "listTail": null,
-              "tail": null,
-              "list_tail": null
+              "listTail": {
+                "rawString": "ocas",
+                "tokens": {},
+                "method": "machine"
+              },
+              "tail": {
+                "rawString": "{listTail}",
+                "tokens": {
+                  "listTail": "listTail"
+                },
+                "method": "machine"
+              },
+              "list_tail": {
+                "rawString": "tail",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_tail_2": {
+                "rawString": "{list_tail}",
+                "tokens": {
+                  "list_tail": "list_tail"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["tail", "list tail"],
+            "order": [
+              "tail",
+              "list tail"
+            ],
             "entries": {
-              "tail": null,
-              "list tail": null
+              "tail": {
+                "rawString": "ocas",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list tail": {
+                "rawString": "ocasseznamu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Tail"],
+            "order": [
+              "List",
+              "Tail"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -678,33 +1379,89 @@
           }
         },
         "uniq": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Unikátní",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Odstraní duplicity všech prvků v seznamu.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "listUniq",
               "listUnique",
               "uniq",
               "list_uniq",
-              "list_unique"
+              "list_unique",
+              "list_unique_2"
             ],
             "entries": {
-              "listUniq": null,
-              "listUnique": null,
-              "uniq": null,
-              "list_uniq": null,
-              "list_unique": null
+              "listUniq": {
+                "rawString": "unikatni",
+                "tokens": {},
+                "method": "machine"
+              },
+              "listUnique": {
+                "rawString": "{listUniq}",
+                "tokens": {
+                  "listUniq": "listUniq"
+                },
+                "method": "machine"
+              },
+              "uniq": {
+                "rawString": "{listUnique}",
+                "tokens": {
+                  "listUnique": "listUnique"
+                },
+                "method": "machine"
+              },
+              "list_uniq": {
+                "rawString": "uniq",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list_unique": {
+                "rawString": "{list_uniq}",
+                "tokens": {
+                  "list_uniq": "list_uniq"
+                },
+                "method": "machine"
+              },
+              "list_unique_2": {
+                "rawString": "{list_unique}",
+                "tokens": {
+                  "list_unique": "list_unique"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["uniq", "list uniq"],
+            "order": [
+              "uniq",
+              "list uniq"
+            ],
             "entries": {
-              "uniq": null,
-              "list uniq": null
+              "uniq": {
+                "rawString": "unikatni",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list uniq": {
+                "rawString": "unikatniseznam",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Result"],
+            "order": [
+              "List",
+              "Result"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",
@@ -716,8 +1473,16 @@
           }
         },
         "uniq_p": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Unikátní podle predikátu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Odstraní duplicity všech prvků v seznamu na základě daného srovnávacího predikátu.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "listUniqP",
@@ -743,14 +1508,29 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["unique predicate", "list unique predicate"],
+            "order": [
+              "unique predicate",
+              "list unique predicate"
+            ],
             "entries": {
-              "unique predicate": null,
-              "list unique predicate": null
+              "unique predicate": {
+                "rawString": "unikatnipredikat",
+                "tokens": {},
+                "method": "machine"
+              },
+              "list unique predicate": {
+                "rawString": "predikatunikatnosti",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["List", "Predicate", "Result"],
+            "order": [
+              "List",
+              "Predicate",
+              "Result"
+            ],
             "entries": {
               "List": {
                 "rawString": "Seznam",

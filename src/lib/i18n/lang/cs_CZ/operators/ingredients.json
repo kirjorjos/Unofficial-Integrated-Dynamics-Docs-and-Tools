@@ -3,14 +3,32 @@
     "integrateddynamics": {
       "categories": {
         "ingredients": {
-          "name": null,
-          "basename": null
+          "name": {
+            "rawString": "Ingredience",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Ingredience {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
         }
       },
       "ingredients": {
         "energies": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Energetické prvky ingrediencí",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Seznam energetických prvků",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "energies",
@@ -19,33 +37,78 @@
               "ingredients_energies"
             ],
             "entries": {
-              "energies": null,
-              "Ingr~1energies": null,
-              "ingredientsEnergies": null,
-              "ingredients_energies": null
+              "energies": {
+                "rawString": "energies",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Ingr~1energies": {
+                "rawString": "{Ingr.energies}",
+                "tokens": {
+                  "Ingr.energies": "Ingr.energies"
+                },
+                "method": "machine"
+              },
+              "ingredientsEnergies": {
+                "rawString": "{ingredientsEnergies}",
+                "tokens": {
+                  "ingredientsEnergies": "ingredientsEnergies"
+                },
+                "method": "machine"
+              },
+              "ingredients_energies": {
+                "rawString": "{ingredients_energies}",
+                "tokens": {
+                  "ingredients_energies": "ingredients_energies"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
             "order": [
-              "ingredient energy elements",
-              "ingredients ingredient energy elements"
+              "ingredient energy elements"
             ],
             "entries": {
-              "ingredient energy elements": null,
-              "ingredients ingredient energy elements": null
+              "ingredient energy elements": {
+                "rawString": "{energeticke_prvky_ingredienci}",
+                "tokens": {
+                  "energeticke_prvky_ingredienci": "energeticke_prvky_ingredienci"
+                },
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Ingredients", "Energies"],
+            "order": [
+              "Ingredients",
+              "Energies"
+            ],
             "entries": {
-              "Ingredients": null,
-              "Energies": null
+              "Ingredients": {
+                "rawString": "Ingredience",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Energies": {
+                "rawString": "Energie",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "fluids": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Tekutiny ingrediencí",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Seznam tekutin",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "fluids",
@@ -54,21 +117,53 @@
               "ingredients_fluids"
             ],
             "entries": {
-              "fluids": null,
-              "Ingr~1fluids": null,
-              "ingredientsFluids": null,
-              "ingredients_fluids": null
+              "fluids": {
+                "rawString": "fluids",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Ingr~1fluids": {
+                "rawString": "{Ingr.fluids}",
+                "tokens": {
+                  "Ingr.fluids": "Ingr.fluids"
+                },
+                "method": "machine"
+              },
+              "ingredientsFluids": {
+                "rawString": "{ingredientsFluids}",
+                "tokens": {
+                  "ingredientsFluids": "ingredientsFluids"
+                },
+                "method": "machine"
+              },
+              "ingredients_fluids": {
+                "rawString": "{ingredients_fluids}",
+                "tokens": {
+                  "ingredients_fluids": "ingredients_fluids"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["ingredient fluids", "ingredients ingredient fluids"],
+            "order": [
+              "ingredient fluids"
+            ],
             "entries": {
-              "ingredient fluids": null,
-              "ingredients ingredient fluids": null
+              "ingredient fluids": {
+                "rawString": "{tekutiny_ingredienci}",
+                "tokens": {
+                  "tekutiny_ingredienci": "tekutiny_ingredienci"
+                },
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Ingredients", "Fluids"],
+            "order": [
+              "Ingredients",
+              "Fluids"
+            ],
             "entries": {
               "Ingredients": null,
               "Fluids": {
@@ -80,8 +175,16 @@
           }
         },
         "items": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Předměty ingrediencí",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Seznam předmětů",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "Ingr~1items",
@@ -90,21 +193,53 @@
               "ingredients_items"
             ],
             "entries": {
-              "Ingr~1items": null,
-              "ingredientsItems": null,
-              "items": null,
-              "ingredients_items": null
+              "Ingr~1items": {
+                "rawString": "{Ingr.items}",
+                "tokens": {
+                  "Ingr.items": "Ingr.items"
+                },
+                "method": "machine"
+              },
+              "ingredientsItems": {
+                "rawString": "{ingredientsItems}",
+                "tokens": {
+                  "ingredientsItems": "ingredientsItems"
+                },
+                "method": "machine"
+              },
+              "items": {
+                "rawString": "items",
+                "tokens": {},
+                "method": "machine"
+              },
+              "ingredients_items": {
+                "rawString": "{ingredients_items}",
+                "tokens": {
+                  "ingredients_items": "ingredients_items"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["ingredient items", "ingredients ingredient items"],
+            "order": [
+              "ingredient items"
+            ],
             "entries": {
-              "ingredient items": null,
-              "ingredients ingredient items": null
+              "ingredient items": {
+                "rawString": "{predmety_ingredienci}",
+                "tokens": {
+                  "predmety_ingredienci": "predmety_ingredienci"
+                },
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Ingredients", "Items"],
+            "order": [
+              "Ingredients",
+              "Items"
+            ],
             "entries": {
               "Ingredients": null,
               "Items": {
@@ -116,8 +251,16 @@
           }
         },
         "with_energies": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Ingredience s energetickými prvky",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získat kopii daných ingrediencí s daným seznamem energetických prvků na dané pozici ingredience",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "Ingr~1withEnergies",
@@ -140,26 +283,54 @@
           },
           "stringDisplayNames": {
             "order": [
-              "ingredients with energy elements",
-              "ingredients ingredients with energy elements"
+              "ingredients with energy elements"
             ],
             "entries": {
-              "ingredients with energy elements": null,
-              "ingredients ingredients with energy elements": null
+              "ingredients with energy elements": {
+                "rawString": "{ingredience_s_energetickymi_prvky}",
+                "tokens": {
+                  "ingredience_s_energetickymi_prvky": "ingredience_s_energetickymi_prvky"
+                },
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Ingredients", "Energies", "Result"],
+            "order": [
+              "Ingredients",
+              "Energies",
+              "Result"
+            ],
             "entries": {
-              "Ingredients": null,
-              "Energies": null,
-              "Result": null
+              "Ingredients": {
+                "rawString": "Ingredience",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Energies": {
+                "rawString": "Energie",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Výsledek",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "with_energy": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Ingredience s energií",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získat kopii daných ingrediencí s danou energií na dané pozici ingredience",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "Ingr~1withEnergy",
@@ -182,16 +353,25 @@
           },
           "stringDisplayNames": {
             "order": [
-              "ingredients with energy",
-              "ingredients ingredients with energy"
+              "ingredients with energy"
             ],
             "entries": {
-              "ingredients with energy": null,
-              "ingredients ingredients with energy": null
+              "ingredients with energy": {
+                "rawString": "{ingredience_s_energii}",
+                "tokens": {
+                  "ingredience_s_energii": "ingredience_s_energii"
+                },
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Ingredients", "Index", "Energy", "Result"],
+            "order": [
+              "Ingredients",
+              "Index",
+              "Energy",
+              "Result"
+            ],
             "entries": {
               "Ingredients": null,
               "Index": null,
@@ -205,8 +385,16 @@
           }
         },
         "with_fluid": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Ingredience s tekutinou",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získat kopii daných ingrediencí s danou tekutinou na dané pozici ingredience",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "Ingr~1withFluid",
@@ -230,19 +418,32 @@
           "stringDisplayNames": {
             "order": [
               "ingredients with fluid",
-              "ingredients with fluidstack",
-              "ingredients ingredients with fluid",
-              "ingredients ingredients with fluidstack"
+              "ingredients with fluidstack"
             ],
             "entries": {
-              "ingredients with fluid": null,
-              "ingredients with fluidstack": null,
-              "ingredients ingredients with fluid": null,
-              "ingredients ingredients with fluidstack": null
+              "ingredients with fluid": {
+                "rawString": "{ingredience_s_tekutinou}",
+                "tokens": {
+                  "ingredience_s_tekutinou": "ingredience_s_tekutinou"
+                },
+                "method": "machine"
+              },
+              "ingredients with fluidstack": {
+                "rawString": "{ingredience_s_fluidstack}",
+                "tokens": {
+                  "ingredience_s_fluidstack": "ingredience_s_fluidstack"
+                },
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Ingredients", "Index", "Fluid", "Result"],
+            "order": [
+              "Ingredients",
+              "Index",
+              "Fluid",
+              "Result"
+            ],
             "entries": {
               "Ingredients": null,
               "Index": null,
@@ -256,8 +457,16 @@
           }
         },
         "with_fluids": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Ingredience s tekutinami",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získat kopii daných ingrediencí s daným seznamem tekutin na dané pozici ingredience",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "Ingr~1withFluids",
@@ -280,16 +489,24 @@
           },
           "stringDisplayNames": {
             "order": [
-              "ingredients with fluids",
-              "ingredients ingredients with fluids"
+              "ingredients with fluids"
             ],
             "entries": {
-              "ingredients with fluids": null,
-              "ingredients ingredients with fluids": null
+              "ingredients with fluids": {
+                "rawString": "{ingredience_s_tekutinami}",
+                "tokens": {
+                  "ingredience_s_tekutinami": "ingredience_s_tekutinami"
+                },
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Ingredients", "Fluids", "Result"],
+            "order": [
+              "Ingredients",
+              "Fluids",
+              "Result"
+            ],
             "entries": {
               "Ingredients": null,
               "Fluids": {
@@ -302,8 +519,16 @@
           }
         },
         "with_item": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Ingredience s předmětem",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získat kopii daných ingrediencí s daným předmětem na dané pozici ingredience",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "Ingr~1withItem",
@@ -327,19 +552,32 @@
           "stringDisplayNames": {
             "order": [
               "ingredients with item",
-              "ingredients with itemstack",
-              "ingredients ingredients with item",
-              "ingredients ingredients with itemstack"
+              "ingredients with itemstack"
             ],
             "entries": {
-              "ingredients with item": null,
-              "ingredients with itemstack": null,
-              "ingredients ingredients with item": null,
-              "ingredients ingredients with itemstack": null
+              "ingredients with item": {
+                "rawString": "{ingredience_s_predmetem}",
+                "tokens": {
+                  "ingredience_s_predmetem": "ingredience_s_predmetem"
+                },
+                "method": "machine"
+              },
+              "ingredients with itemstack": {
+                "rawString": "{ingredience_s_itemstack}",
+                "tokens": {
+                  "ingredience_s_itemstack": "ingredience_s_itemstack"
+                },
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Ingredients", "Index", "Item", "Result"],
+            "order": [
+              "Ingredients",
+              "Index",
+              "Item",
+              "Result"
+            ],
             "entries": {
               "Ingredients": null,
               "Index": null,
@@ -353,8 +591,16 @@
           }
         },
         "with_items": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Ingredience s předměty",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získat kopii daných ingrediencí s daným seznamem předmětů na dané pozici ingredience",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "Ingr~1withItems",
@@ -377,16 +623,24 @@
           },
           "stringDisplayNames": {
             "order": [
-              "ingredients with items",
-              "ingredients ingredients with items"
+              "ingredients with items"
             ],
             "entries": {
-              "ingredients with items": null,
-              "ingredients ingredients with items": null
+              "ingredients with items": {
+                "rawString": "{ingredience_s_predmety}",
+                "tokens": {
+                  "ingredience_s_predmety": "ingredience_s_predmety"
+                },
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Ingredients", "Items", "Result"],
+            "order": [
+              "Ingredients",
+              "Items",
+              "Result"
+            ],
             "entries": {
               "Ingredients": null,
               "Items": {
