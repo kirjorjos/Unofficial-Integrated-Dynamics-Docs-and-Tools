@@ -2,7 +2,11 @@
   "aspect": {
     "block": {
       "BLOCK": {
-        "displayName": null,
+        "displayName": {
+          "rawString": "blok",
+          "tokens": {},
+          "method": "machine"
+        },
         "fullDisplayName": {
           "rawString": "Blok",
           "tokens": {},
@@ -10,20 +14,53 @@
         },
         "tooltipInfo": null,
         "nicknames": {
-          "order": ["block", "blockState", "block_state", "state"],
+          "order": [
+            "block",
+            "blockState",
+            "block_state",
+            "state"
+          ],
           "entries": {
-            "block": null,
-            "blockState": null,
-            "block_state": null,
-            "state": null
+            "block": {
+              "rawString": "blok",
+              "tokens": {},
+              "method": "machine"
+            },
+            "blockState": {
+              "rawString": "{blockState}",
+              "tokens": {
+                "blockState": "blockState"
+              },
+              "method": "machine"
+            },
+            "block_state": {
+              "rawString": "{block_state}",
+              "tokens": {
+                "block_state": "block_state"
+              },
+              "method": "machine"
+            },
+            "state": {
+              "rawString": "stav",
+              "tokens": {},
+              "method": "machine"
+            }
           }
         },
         "settings": {}
       },
       "BOOLEAN_BLOCK": {
         "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "fullDisplayName": {
+          "rawString": "Má blok",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Zda je v cílovém prostoru blok",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
           "order": [
             "hasBlock",
@@ -45,13 +82,21 @@
         "settings": {}
       },
       "INTEGER_DIMENSION": {
-        "displayName": null,
+        "displayName": {
+          "rawString": "dimenze",
+          "tokens": {},
+          "method": "machine"
+        },
         "fullDisplayName": {
           "rawString": "Dimenze",
           "tokens": {},
           "method": "upstream"
         },
-        "tooltipInfo": null,
+        "tooltipInfo": {
+          "rawString": "ID dimenze cílového světa",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
           "order": [
             "dimension",
@@ -61,43 +106,131 @@
             "dimension_id"
           ],
           "entries": {
-            "dimension": null,
-            "blockDimension": null,
-            "block_dimension": null,
-            "dimensionId": null,
-            "dimension_id": null
+            "dimension": {
+              "rawString": "dimenze",
+              "tokens": {},
+              "method": "machine"
+            },
+            "blockDimension": {
+              "rawString": "{blockDimension}",
+              "tokens": {
+                "blockDimension": "blockDimension"
+              },
+              "method": "machine"
+            },
+            "block_dimension": {
+              "rawString": "{block_dimension}",
+              "tokens": {
+                "block_dimension": "block_dimension"
+              },
+              "method": "machine"
+            },
+            "dimensionId": {
+              "rawString": "{dimensionId}",
+              "tokens": {
+                "dimensionId": "dimensionId"
+              },
+              "method": "machine"
+            },
+            "dimension_id": {
+              "rawString": "{dimension_id}",
+              "tokens": {
+                "dimension_id": "dimension_id"
+              },
+              "method": "machine"
+            }
           }
         },
         "settings": {}
       },
       "INTEGER_LIGHT": {
         "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "fullDisplayName": {
+          "rawString": "Úroveň světla",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Úroveň světla v cíli",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
           "order": [
             "lightLevel",
             "light_level",
             "blockLight",
             "block_light",
-            "light"
+            "light",
+            "light_2"
           ],
           "entries": {
-            "lightLevel": null,
-            "light_level": null,
-            "blockLight": null,
-            "block_light": null,
-            "light": null
+            "lightLevel": {
+              "rawString": "světlo",
+              "tokens": {},
+              "method": "machine"
+            },
+            "light_level": {
+              "rawString": "{lightLevel}",
+              "tokens": {
+                "lightLevel": "lightLevel"
+              },
+              "method": "machine"
+            },
+            "blockLight": {
+              "rawString": "{light_level}",
+              "tokens": {
+                "light_level": "light_level"
+              },
+              "method": "machine"
+            },
+            "block_light": {
+              "rawString": "{blockLight}",
+              "tokens": {
+                "blockLight": "blockLight"
+              },
+              "method": "machine"
+            },
+            "light": {
+              "rawString": "{block_light}",
+              "tokens": {
+                "block_light": "block_light"
+              },
+              "method": "machine"
+            },
+            "light_2": {
+              "rawString": "light",
+              "tokens": {},
+              "method": "machine"
+            }
           }
         },
         "settings": {}
       },
       "INTEGER_POSX": {
-        "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "displayName": {
+          "rawString": "xCoordinate",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Souřadnice X",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Souřadnice X cíle",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
-          "order": ["xCoordinate", "x_coordinate", "posX", "pos_x", "x"],
+          "order": [
+            "xCoordinate",
+            "x_coordinate",
+            "posX",
+            "pos_x",
+            "x"
+          ],
           "entries": {
             "xCoordinate": null,
             "x_coordinate": null,
@@ -109,11 +242,29 @@
         "settings": {}
       },
       "INTEGER_POSY": {
-        "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "displayName": {
+          "rawString": "yCoordinate",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Souřadnice Y",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Souřadnice Y cíle",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
-          "order": ["yCoordinate", "y_coordinate", "posY", "pos_y", "y"],
+          "order": [
+            "yCoordinate",
+            "y_coordinate",
+            "posY",
+            "pos_y",
+            "y"
+          ],
           "entries": {
             "yCoordinate": null,
             "y_coordinate": null,
@@ -125,11 +276,29 @@
         "settings": {}
       },
       "INTEGER_POSZ": {
-        "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "displayName": {
+          "rawString": "zCoordinate",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Souřadnice Z",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Souřadnice Z cíle",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
-          "order": ["zCoordinate", "z_coordinate", "posZ", "pos_z", "z"],
+          "order": [
+            "zCoordinate",
+            "z_coordinate",
+            "posZ",
+            "pos_z",
+            "z"
+          ],
           "entries": {
             "zCoordinate": null,
             "z_coordinate": null,
@@ -142,8 +311,20 @@
       },
       "NBT": {
         "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "fullDisplayName": {
+          "rawString": "Tile Entity {NBT}",
+          "tokens": {
+            "NBT": "NBT"
+          },
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Cílová Tile Entity jako {NBT}",
+          "tokens": {
+            "NBT": "NBT"
+          },
+          "method": "machine"
+        },
         "nicknames": {
           "order": [
             "tileEntityNbt",
@@ -155,21 +336,73 @@
             "nbt"
           ],
           "entries": {
-            "tileEntityNbt": null,
-            "tile_entity_nbt": null,
-            "tileNBT": null,
-            "tile_nbt": null,
-            "blockNbt": null,
-            "block_nbt": null,
-            "nbt": null
+            "tileEntityNbt": {
+              "rawString": "{tileEntityNbt}",
+              "tokens": {
+                "tileEntityNbt": "tileEntityNbt"
+              },
+              "method": "machine"
+            },
+            "tile_entity_nbt": {
+              "rawString": "{tile_entity_nbt}",
+              "tokens": {
+                "tile_entity_nbt": "tile_entity_nbt"
+              },
+              "method": "machine"
+            },
+            "tileNBT": {
+              "rawString": "{tileNBT}",
+              "tokens": {
+                "tileNBT": "tileNBT"
+              },
+              "method": "machine"
+            },
+            "tile_nbt": {
+              "rawString": "{tile_nbt}",
+              "tokens": {
+                "tile_nbt": "tile_nbt"
+              },
+              "method": "machine"
+            },
+            "blockNbt": {
+              "rawString": "{blockNbt}",
+              "tokens": {
+                "blockNbt": "blockNbt"
+              },
+              "method": "machine"
+            },
+            "block_nbt": {
+              "rawString": "{block_nbt}",
+              "tokens": {
+                "block_nbt": "block_nbt"
+              },
+              "method": "machine"
+            },
+            "nbt": {
+              "rawString": "nbt",
+              "tokens": {},
+              "method": "machine"
+            }
           }
         },
         "settings": {}
       },
       "STRING_BIOME": {
-        "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "displayName": {
+          "rawString": "biom",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Biom",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Název biomu v cíli",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
           "order": [
             "biome",
@@ -179,11 +412,39 @@
             "biome_name"
           ],
           "entries": {
-            "biome": null,
-            "blockBiome": null,
-            "block_biome": null,
-            "biomeName": null,
-            "biome_name": null
+            "biome": {
+              "rawString": "biom",
+              "tokens": {},
+              "method": "machine"
+            },
+            "blockBiome": {
+              "rawString": "{blockBiome}",
+              "tokens": {
+                "blockBiome": "blockBiome"
+              },
+              "method": "machine"
+            },
+            "block_biome": {
+              "rawString": "{block_biome}",
+              "tokens": {
+                "block_biome": "block_biome"
+              },
+              "method": "machine"
+            },
+            "biomeName": {
+              "rawString": "{biomeName}",
+              "tokens": {
+                "biomeName": "biomeName"
+              },
+              "method": "machine"
+            },
+            "biome_name": {
+              "rawString": "{biome_name}",
+              "tokens": {
+                "biome_name": "biome_name"
+              },
+              "method": "machine"
+            }
           }
         },
         "settings": {}

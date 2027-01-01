@@ -2,61 +2,163 @@
   "aspect": {
     "entity": {
       "ENTITY": {
-        "displayName": null,
+        "displayName": {
+          "rawString": "entita",
+          "tokens": {},
+          "method": "machine"
+        },
         "fullDisplayName": {
           "rawString": "Entita",
           "tokens": {},
           "method": "upstream"
         },
-        "tooltipInfo": null,
+        "tooltipInfo": {
+          "rawString": "Vybraná entita v cílovém prostoru",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
           "order": [
             "entity",
             "targetEntity",
             "target_entity",
             "entityAt",
-            "entity_at"
+            "entity_at",
+            "entity_at_2"
           ],
           "entries": {
-            "entity": null,
-            "targetEntity": null,
-            "target_entity": null,
-            "entityAt": null,
-            "entity_at": null
+            "entity": {
+              "rawString": "entita",
+              "tokens": {},
+              "method": "machine"
+            },
+            "targetEntity": {
+              "rawString": "entity",
+              "tokens": {},
+              "method": "machine"
+            },
+            "target_entity": {
+              "rawString": "{targetEntity}",
+              "tokens": {
+                "targetEntity": "targetEntity"
+              },
+              "method": "machine"
+            },
+            "entityAt": {
+              "rawString": "{target_entity}",
+              "tokens": {
+                "target_entity": "target_entity"
+              },
+              "method": "machine"
+            },
+            "entity_at": {
+              "rawString": "{entityAt}",
+              "tokens": {
+                "entityAt": "entityAt"
+              },
+              "method": "machine"
+            },
+            "entity_at_2": {
+              "rawString": "{entity_at}",
+              "tokens": {
+                "entity_at": "entity_at"
+              },
+              "method": "machine"
+            }
           }
         },
         "settings": {
           "listindex": {
-            "displayName": null
+            "displayName": {
+              "rawString": "Prvek seznamu",
+              "tokens": {},
+              "method": "machine"
+            }
           }
         }
       },
       "INTEGER_ITEMFRAMEROTATION": {
         "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "fullDisplayName": {
+          "rawString": "Otočení rámečku na předmět",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Index otočení předmětu v připevněném rámečku na předmět.",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
           "order": [
             "itemFrameRotation",
             "item_frame_rotation",
             "rotation",
             "frameRotation",
-            "frame_rotation"
+            "frame_rotation",
+            "frameRotation_2",
+            "frame_rotation_2"
           ],
           "entries": {
-            "itemFrameRotation": null,
-            "item_frame_rotation": null,
-            "rotation": null,
-            "frameRotation": null,
-            "frame_rotation": null
+            "itemFrameRotation": {
+              "rawString": "otoceni",
+              "tokens": {},
+              "method": "machine"
+            },
+            "item_frame_rotation": {
+              "rawString": "rotace",
+              "tokens": {},
+              "method": "machine"
+            },
+            "rotation": {
+              "rawString": "rotation",
+              "tokens": {},
+              "method": "machine"
+            },
+            "frameRotation": {
+              "rawString": "{itemFrameRotation}",
+              "tokens": {
+                "itemFrameRotation": "itemFrameRotation"
+              },
+              "method": "machine"
+            },
+            "frame_rotation": {
+              "rawString": "{item_frame_rotation}",
+              "tokens": {
+                "item_frame_rotation": "item_frame_rotation"
+              },
+              "method": "machine"
+            },
+            "frameRotation_2": {
+              "rawString": "{frameRotation}",
+              "tokens": {
+                "frameRotation": "frameRotation"
+              },
+              "method": "machine"
+            },
+            "frame_rotation_2": {
+              "rawString": "{frame_rotation}",
+              "tokens": {
+                "frame_rotation": "frame_rotation"
+              },
+              "method": "machine"
+            }
           }
         },
         "settings": {}
       },
       "ITEMSTACK_ITEMFRAMECONTENTS": {
         "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "fullDisplayName": {
+          "rawString": "Rámeček na předmět",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Předmět v rámečku na předmět připevněném ke čtečce",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
           "order": [
             "itemFrame",
@@ -78,31 +180,89 @@
         "settings": {}
       },
       "LIST_ENTITIES": {
-        "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "displayName": {
+          "rawString": "entity",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Entity",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Entity v cílovém prostoru",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
           "order": [
             "entities",
             "entityList",
             "entity_list",
             "listEntities",
-            "list_entities"
+            "list_entities",
+            "list_entities_2"
           ],
           "entries": {
-            "entities": null,
-            "entityList": null,
-            "entity_list": null,
-            "listEntities": null,
-            "list_entities": null
+            "entities": {
+              "rawString": "entity",
+              "tokens": {},
+              "method": "machine"
+            },
+            "entityList": {
+              "rawString": "entities",
+              "tokens": {},
+              "method": "machine"
+            },
+            "entity_list": {
+              "rawString": "{entityList}",
+              "tokens": {
+                "entityList": "entityList"
+              },
+              "method": "machine"
+            },
+            "listEntities": {
+              "rawString": "{entity_list}",
+              "tokens": {
+                "entity_list": "entity_list"
+              },
+              "method": "machine"
+            },
+            "list_entities": {
+              "rawString": "{listEntities}",
+              "tokens": {
+                "listEntities": "listEntities"
+              },
+              "method": "machine"
+            },
+            "list_entities_2": {
+              "rawString": "{list_entities}",
+              "tokens": {
+                "list_entities": "list_entities"
+              },
+              "method": "machine"
+            }
           }
         },
         "settings": {}
       },
       "LIST_PLAYERS": {
-        "displayName": null,
-        "fullDisplayName": null,
-        "tooltipInfo": null,
+        "displayName": {
+          "rawString": "hráči",
+          "tokens": {},
+          "method": "machine"
+        },
+        "fullDisplayName": {
+          "rawString": "Hráči",
+          "tokens": {},
+          "method": "machine"
+        },
+        "tooltipInfo": {
+          "rawString": "Hráči, kteří jsou v tomto světě",
+          "tokens": {},
+          "method": "machine"
+        },
         "nicknames": {
           "order": [
             "players",
