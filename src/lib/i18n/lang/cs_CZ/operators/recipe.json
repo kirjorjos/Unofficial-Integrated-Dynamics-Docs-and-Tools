@@ -3,72 +3,184 @@
     "integrateddynamics": {
       "categories": {
         "recipe": {
-          "name": null,
-          "basename": null
+          "name": {
+            "rawString": "Recept",
+            "tokens": {},
+            "method": "machine"
+          },
+          "basename": {
+            "rawString": "Recept {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
         }
       },
       "recipe": {
         "input": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Vstupní ingredience receptu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Vstupní ingredience daného receptu",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["input", "recipeInput", "recipe_input"],
+            "order": [
+              "input",
+              "recipeInput",
+              "recipe_input",
+              "recipe_input_2"
+            ],
             "entries": {
-              "input": null,
-              "recipeInput": null,
-              "recipe_input": null
+              "input": {
+                "rawString": "input",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipeInput": {
+                "rawString": "vstup",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe_input": {
+                "rawString": "{recipeInput}",
+                "tokens": {
+                  "recipeInput": "recipeInput"
+                },
+                "method": "machine"
+              },
+              "recipe_input_2": {
+                "rawString": "{recipe_input}",
+                "tokens": {
+                  "recipe_input": "recipe_input"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
             "order": [
-              "recipe input ingredients",
-              "recipe recipe input ingredients"
+              "recipe input ingredients"
             ],
             "entries": {
-              "recipe input ingredients": null,
-              "recipe recipe input ingredients": null
+              "recipe input ingredients": {
+                "rawString": "vstupní ingredience receptu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Recipe", "Inputs"],
+            "order": [
+              "Recipe",
+              "Inputs"
+            ],
             "entries": {
-              "Recipe": null,
-              "Inputs": null
+              "Recipe": {
+                "rawString": "Recept",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Inputs": {
+                "rawString": "Vstupy",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "output": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Výstupní ingredience receptu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Výstupní ingredience daného receptu",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["output", "recipeOutput", "recipe_output"],
+            "order": [
+              "output",
+              "recipeOutput",
+              "recipe_output",
+              "recipe_output_2"
+            ],
             "entries": {
-              "output": null,
-              "recipeOutput": null,
-              "recipe_output": null
+              "output": {
+                "rawString": "output",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipeOutput": {
+                "rawString": "výstup",
+                "tokens": {},
+                "method": "machine"
+              },
+              "recipe_output": {
+                "rawString": "{recipeOutput}",
+                "tokens": {
+                  "recipeOutput": "recipeOutput"
+                },
+                "method": "machine"
+              },
+              "recipe_output_2": {
+                "rawString": "{recipe_output}",
+                "tokens": {
+                  "recipe_output": "recipe_output"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
             "order": [
-              "recipe output ingredients",
-              "recipe recipe output ingredients"
+              "recipe output ingredients"
             ],
             "entries": {
-              "recipe output ingredients": null,
-              "recipe recipe output ingredients": null
+              "recipe output ingredients": {
+                "rawString": "výstupní ingredience receptu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Recipe", "Outputs"],
+            "order": [
+              "Recipe",
+              "Outputs"
+            ],
             "entries": {
-              "Recipe": null,
-              "Outputs": null
+              "Recipe": {
+                "rawString": "Recept",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Outputs": {
+                "rawString": "Výstupy",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "with_input": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Recept se vstupními ingrediencemi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získá kopii daného receptu s danými ingrediencemi jako vstupem",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "Recipe~1withIn",
@@ -91,26 +203,52 @@
           },
           "stringDisplayNames": {
             "order": [
-              "recipe with input ingredients",
-              "recipe recipe with input ingredients"
+              "recipe with input ingredients"
             ],
             "entries": {
-              "recipe with input ingredients": null,
-              "recipe recipe with input ingredients": null
+              "recipe with input ingredients": {
+                "rawString": "recept se vstupními ingrediencemi",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Recipe", "Inputs", "Result"],
+            "order": [
+              "Recipe",
+              "Inputs",
+              "Result"
+            ],
             "entries": {
-              "Recipe": null,
-              "Inputs": null,
-              "Result": null
+              "Recipe": {
+                "rawString": "Recept",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Inputs": {
+                "rawString": "Vstupy",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Výsledek",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "with_input_output": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Recept se vstupními a výstupními ingrediencemi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Vytvoří recept s prvními ingrediencemi jako vstupem a druhými ingrediencemi jako výstupem",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "ingredientsWithInputOutput",
@@ -133,26 +271,52 @@
           },
           "stringDisplayNames": {
             "order": [
-              "recipe with input and output ingredients",
-              "recipe recipe with input and output ingredients"
+              "recipe with input and output ingredients"
             ],
             "entries": {
-              "recipe with input and output ingredients": null,
-              "recipe recipe with input and output ingredients": null
+              "recipe with input and output ingredients": {
+                "rawString": "recept se vstupními a výstupními ingrediencemi",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Inputs", "Outputs", "Result"],
+            "order": [
+              "Inputs",
+              "Outputs",
+              "Result"
+            ],
             "entries": {
-              "Inputs": null,
-              "Outputs": null,
-              "Result": null
+              "Inputs": {
+                "rawString": "Vstupy",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Outputs": {
+                "rawString": "Výstupy",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Výsledek",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "with_output": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Recept s výstupními ingrediencemi",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získá kopii daného receptu s danými ingrediencemi jako výstupem",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "recipeWithOutput",
@@ -171,20 +335,38 @@
           },
           "stringDisplayNames": {
             "order": [
-              "recipe with output ingredients",
-              "recipe recipe with output ingredients"
+              "recipe with output ingredients"
             ],
             "entries": {
-              "recipe with output ingredients": null,
-              "recipe recipe with output ingredients": null
+              "recipe with output ingredients": {
+                "rawString": "recept s výstupními ingrediencemi",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Recipe", "Outputs", "Result"],
+            "order": [
+              "Recipe",
+              "Outputs",
+              "Result"
+            ],
             "entries": {
-              "Recipe": null,
-              "Outputs": null,
-              "Result": null
+              "Recipe": {
+                "rawString": "Recept",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Outputs": {
+                "rawString": "Výstupy",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Výsledek",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         }

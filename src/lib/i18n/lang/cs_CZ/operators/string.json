@@ -8,12 +8,22 @@
             "tokens": {},
             "method": "upstream"
           },
-          "basename": null
+          "basename": {
+            "rawString": "Řetězec {format_s}",
+            "tokens": {
+              "format_s": "%s"
+            },
+            "method": "machine"
+          }
         }
       },
       "string": {
         "blocktag": {
-          "displayName": null,
+          "displayName": {
+            "rawString": "Hodnoty tagu bloku",
+            "tokens": {},
+            "method": "machine"
+          },
           "tooltipInfo": null,
           "nicknames": {
             "order": [
@@ -27,25 +37,85 @@
               "string_blocktag"
             ],
             "entries": {
-              "blocktag": null,
-              "blockTagStacks": null,
-              "BlockTagStacks": null,
-              "stringBlocksByTag": null,
-              "stringBlocktag": null,
-              "block_tag_stacks": null,
-              "string_blocks_by_tag": null,
-              "string_blocktag": null
+              "blocktag": {
+                "rawString": "blocktag",
+                "tokens": {},
+                "method": "machine"
+              },
+              "blockTagStacks": {
+                "rawString": "{blockTagStacks}",
+                "tokens": {
+                  "blockTagStacks": "blockTagStacks"
+                },
+                "method": "machine"
+              },
+              "BlockTagStacks": {
+                "rawString": "{BlockTagStacks}",
+                "tokens": {
+                  "BlockTagStacks": "BlockTagStacks"
+                },
+                "method": "machine"
+              },
+              "stringBlocksByTag": {
+                "rawString": "{stringBlocksByTag}",
+                "tokens": {
+                  "stringBlocksByTag": "stringBlocksByTag"
+                },
+                "method": "machine"
+              },
+              "stringBlocktag": {
+                "rawString": "{stringBlocktag}",
+                "tokens": {
+                  "stringBlocktag": "stringBlocktag"
+                },
+                "method": "machine"
+              },
+              "block_tag_stacks": {
+                "rawString": "{block_tag_stacks}",
+                "tokens": {
+                  "block_tag_stacks": "block_tag_stacks"
+                },
+                "method": "machine"
+              },
+              "string_blocks_by_tag": {
+                "rawString": "{string_blocks_by_tag}",
+                "tokens": {
+                  "string_blocks_by_tag": "string_blocks_by_tag"
+                },
+                "method": "machine"
+              },
+              "string_blocktag": {
+                "rawString": "{string_blocktag}",
+                "tokens": {
+                  "string_blocktag": "string_blocktag"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["string block tag values", "block tag values"],
+            "order": [
+              "string block tag values",
+              "block tag values"
+            ],
             "entries": {
-              "string block tag values": null,
-              "block tag values": null
+              "string block tag values": {
+                "rawString": "hodnoty tagu bloku",
+                "tokens": {},
+                "method": "machine"
+              },
+              "block tag values": {
+                "rawString": "hodnoty tagů bloků",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Tag", "Blocks"],
+            "order": [
+              "Tag",
+              "Blocks"
+            ],
             "entries": {
               "Tag": null,
               "Blocks": {
@@ -57,8 +127,16 @@
           }
         },
         "concat": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Spojení",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Spojí dva zadané řetězce do jednoho",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "stringConcat",
@@ -74,50 +152,141 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["string concat"],
+            "order": [
+              "string concat",
+              "konkatenace řetězců"
+            ],
             "entries": {
-              "string concat": null
+              "string concat": {
+                "rawString": "spojení řetězců",
+                "tokens": {},
+                "method": "machine"
+              },
+              "konkatenace řetězců": {
+                "rawString": "konkatenace řetězců",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Prefix", "Suffix", "Combined"],
+            "order": [
+              "Prefix",
+              "Suffix",
+              "Combined"
+            ],
             "entries": {
-              "Prefix": null,
-              "Suffix": null,
-              "Combined": null
+              "Prefix": {
+                "rawString": "Předpona",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Suffix": {
+                "rawString": "Přípona",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Combined": {
+                "rawString": "Spojené",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "contains": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Řetězec obsahuje",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda zadaný podřetězec je obsažen v zadaném řetězci.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["scontains", "stringContains", "string_contains"],
+            "order": [
+              "scontains",
+              "stringContains",
+              "string_contains"
+            ],
             "entries": {
-              "scontains": null,
-              "stringContains": null,
-              "string_contains": null
+              "scontains": {
+                "rawString": "scontains",
+                "tokens": {},
+                "method": "machine"
+              },
+              "stringContains": {
+                "rawString": "{stringContains}",
+                "tokens": {
+                  "stringContains": "stringContains"
+                },
+                "method": "machine"
+              },
+              "string_contains": {
+                "rawString": "{string_contains}",
+                "tokens": {
+                  "string_contains": "string_contains"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["string contains", "string string contains"],
+            "order": [
+              "string contains",
+              "string string contains"
+            ],
             "entries": {
-              "string contains": null,
-              "string string contains": null
+              "string contains": {
+                "rawString": "řetězec obsahuje",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string string contains": {
+                "rawString": "obsahuje řetězec",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Needle", "Haystack", "Result"],
+            "order": [
+              "Needle",
+              "Haystack",
+              "Result"
+            ],
             "entries": {
-              "Needle": null,
-              "Haystack": null,
-              "Result": null
+              "Needle": {
+                "rawString": "Jehla",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Haystack": {
+                "rawString": "Kupka sena",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Result": {
+                "rawString": "Výsledek",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "contains_regex": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Obsahuje regulární výraz",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda zadaný regulární výraz odpovídá jakémukoli podřetězci zadaného řetězce.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "containsRegex",
@@ -135,24 +304,59 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["contains regex", "string contains regex"],
+            "order": [
+              "contains regex",
+              "string contains regex"
+            ],
             "entries": {
-              "contains regex": null,
-              "string contains regex": null
+              "contains regex": {
+                "rawString": "obsahuje regulární výraz",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string contains regex": {
+                "rawString": "řetězec obsahuje regulární výraz",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Pattern", "Haystack", "Matches"],
+            "order": [
+              "Pattern",
+              "Haystack",
+              "Matches"
+            ],
             "entries": {
-              "Pattern": null,
-              "Haystack": null,
-              "Matches": null
+              "Pattern": {
+                "rawString": "Vzor",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Haystack": {
+                "rawString": "Kupka sena",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Matches": {
+                "rawString": "Odpovídá",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "ends_with": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Končí na",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda zadaný řetězec odpovídá konci zadaného řetězce.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "endsWith",
@@ -168,23 +372,54 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["ends with", "string ends with"],
+            "order": [
+              "ends with",
+              "string ends with"
+            ],
             "entries": {
-              "ends with": null,
-              "string ends with": null
+              "ends with": {
+                "rawString": "končí na",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string ends with": {
+                "rawString": "řetězec končí na",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Ending", "Haystack", "Matches"],
+            "order": [
+              "Ending",
+              "Haystack",
+              "Matches"
+            ],
             "entries": {
-              "Ending": null,
-              "Haystack": null,
-              "Matches": null
+              "Ending": {
+                "rawString": "Konec",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Haystack": {
+                "rawString": "Kupka sena",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Matches": {
+                "rawString": "Odpovídá",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "fluidtag": {
-          "displayName": null,
+          "displayName": {
+            "rawString": "Hodnoty tagu tekutiny",
+            "tokens": {},
+            "method": "machine"
+          },
           "tooltipInfo": null,
           "nicknames": {
             "order": [
@@ -214,18 +449,31 @@
             "order": [
               "fluid tag values",
               "fluidstack tag values",
-              "string fluid tag values",
-              "string fluidstack tag values"
+              "string fluid tag values"
             ],
             "entries": {
-              "fluid tag values": null,
-              "fluidstack tag values": null,
-              "string fluid tag values": null,
-              "string fluidstack tag values": null
+              "fluid tag values": {
+                "rawString": "hodnoty tagu tekutiny",
+                "tokens": {},
+                "method": "machine"
+              },
+              "fluidstack tag values": {
+                "rawString": "hodnoty tagu fluidstack",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string fluid tag values": {
+                "rawString": "řetězec hodnoty tagu tekutiny",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Tag", "Fluids"],
+            "order": [
+              "Tag",
+              "Fluids"
+            ],
             "entries": {
               "Tag": null,
               "Fluids": {
@@ -237,8 +485,16 @@
           }
         },
         "index_of": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Index výskytu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získá index prvního výskytu podřetězce odpovídajícího hledanému výrazu v zadaném řetězci.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "indexOf",
@@ -254,24 +510,59 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["index of", "string index of"],
+            "order": [
+              "index of",
+              "string index of"
+            ],
             "entries": {
-              "index of": null,
-              "string index of": null
+              "index of": {
+                "rawString": "index výskytu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string index of": {
+                "rawString": "index řetězce",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Needle", "Haystack", "Index"],
+            "order": [
+              "Needle",
+              "Haystack",
+              "Index"
+            ],
             "entries": {
-              "Needle": null,
-              "Haystack": null,
-              "Index": null
+              "Needle": {
+                "rawString": "Jehla",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Haystack": {
+                "rawString": "Kupka sena",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Index": {
+                "rawString": "Index",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "index_of_regex": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Index regulárního výrazu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získá index prvního výskytu podřetězce odpovídajícího vzoru v zadaném řetězci.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "indexOfRegex",
@@ -287,40 +578,104 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["index of regex", "string index of regex"],
+            "order": [
+              "index of regex",
+              "string index of regex"
+            ],
             "entries": {
-              "index of regex": null,
-              "string index of regex": null
+              "index of regex": {
+                "rawString": "index regulárního výrazu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string index of regex": {
+                "rawString": "řetězec index regulárního výrazu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Pattern", "Haystack", "Index"],
+            "order": [
+              "Pattern",
+              "Haystack",
+              "Index"
+            ],
             "entries": {
-              "Pattern": null,
-              "Haystack": null,
-              "Index": null
+              "Pattern": {
+                "rawString": "Vzor",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Haystack": {
+                "rawString": "Kupka sena",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Index": {
+                "rawString": "Index",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "length": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Délka",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Délka zadaného řetězce",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
-            "order": ["stringLength", "string_length", "strlen"],
+            "order": [
+              "stringLength",
+              "string_length",
+              "strlen"
+            ],
             "entries": {
-              "stringLength": null,
-              "string_length": null,
-              "strlen": null
+              "stringLength": {
+                "rawString": "{stringLength}",
+                "tokens": {
+                  "stringLength": "stringLength"
+                },
+                "method": "machine"
+              },
+              "string_length": {
+                "rawString": "{string_length}",
+                "tokens": {
+                  "string_length": "string_length"
+                },
+                "method": "machine"
+              },
+              "strlen": {
+                "rawString": "strlen",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["string length"],
+            "order": [
+              "string length"
+            ],
             "entries": {
-              "string length": null
+              "string length": {
+                "rawString": "délka řetězce",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["String", "Length"],
+            "order": [
+              "String",
+              "Length"
+            ],
             "entries": {
               "String": {
                 "rawString": "Řetězec",
@@ -332,8 +687,16 @@
           }
         },
         "matches_regex": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Odpovídá regulárnímu výrazu",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Zda zadaný regulární výraz odpovídá zadanému řetězci.",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "matchesRegex",
@@ -351,23 +714,54 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["matches regex", "string matches regex"],
+            "order": [
+              "matches regex",
+              "string matches regex"
+            ],
             "entries": {
-              "matches regex": null,
-              "string matches regex": null
+              "matches regex": {
+                "rawString": "odpovídá regulárnímu výrazu",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string matches regex": {
+                "rawString": "řetězec odpovídá regulárnímu výrazu",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Pattern", "Haystack", "Matches"],
+            "order": [
+              "Pattern",
+              "Haystack",
+              "Matches"
+            ],
             "entries": {
-              "Pattern": null,
-              "Haystack": null,
-              "Matches": null
+              "Pattern": {
+                "rawString": "Vzor",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Haystack": {
+                "rawString": "Kupka sena",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Matches": {
+                "rawString": "Odpovídá",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         },
         "name": {
-          "displayName": null,
+          "displayName": {
+            "rawString": "Na řetězec",
+            "tokens": {},
+            "method": "machine"
+          },
           "tooltipInfo": null,
           "nicknames": {
             "order": [
@@ -390,14 +784,20 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["to string", "string to string"],
+            "order": [
+              "to string",
+              "string to string"
+            ],
             "entries": {
               "to string": null,
               "string to string": null
             }
           },
           "signatureNames": {
-            "order": ["Named", "Name"],
+            "order": [
+              "Named",
+              "Name"
+            ],
             "entries": {
               "Named": null,
               "Name": null
@@ -422,14 +822,22 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["regex group", "string regex group"],
+            "order": [
+              "regex group",
+              "string regex group"
+            ],
             "entries": {
               "regex group": null,
               "string regex group": null
             }
           },
           "signatureNames": {
-            "order": ["Pattern", "Index", "Haystack", "Captured"],
+            "order": [
+              "Pattern",
+              "Index",
+              "Haystack",
+              "Captured"
+            ],
             "entries": {
               "Pattern": null,
               "Index": null,
@@ -456,14 +864,21 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["regex groups", "string regex groups"],
+            "order": [
+              "regex groups",
+              "string regex groups"
+            ],
             "entries": {
               "regex groups": null,
               "string regex groups": null
             }
           },
           "signatureNames": {
-            "order": ["Pattern", "Haystack", "Captures"],
+            "order": [
+              "Pattern",
+              "Haystack",
+              "Captures"
+            ],
             "entries": {
               "Pattern": null,
               "Haystack": null,
@@ -489,14 +904,22 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["regex scan", "string regex scan"],
+            "order": [
+              "regex scan",
+              "string regex scan"
+            ],
             "entries": {
               "regex scan": null,
               "string regex scan": null
             }
           },
           "signatureNames": {
-            "order": ["Pattern", "Index", "Haystack", "Captures"],
+            "order": [
+              "Pattern",
+              "Index",
+              "Haystack",
+              "Captures"
+            ],
             "entries": {
               "Pattern": null,
               "Index": null,
@@ -509,7 +932,11 @@
           "displayName": null,
           "tooltipInfo": null,
           "nicknames": {
-            "order": ["replace", "stringReplace", "string_replace"],
+            "order": [
+              "replace",
+              "stringReplace",
+              "string_replace"
+            ],
             "entries": {
               "replace": null,
               "stringReplace": null,
@@ -517,14 +944,22 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["replace", "string replace"],
+            "order": [
+              "replace",
+              "string replace"
+            ],
             "entries": {
               "replace": null,
               "string replace": null
             }
           },
           "signatureNames": {
-            "order": ["Needle", "Replacement", "Haystack", "Result"],
+            "order": [
+              "Needle",
+              "Replacement",
+              "Haystack",
+              "Result"
+            ],
             "entries": {
               "Needle": null,
               "Replacement": null,
@@ -551,14 +986,22 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["replace regex", "string replace regex"],
+            "order": [
+              "replace regex",
+              "string replace regex"
+            ],
             "entries": {
               "replace regex": null,
               "string replace regex": null
             }
           },
           "signatureNames": {
-            "order": ["Pattern", "Replacement", "Haystack", "Result"],
+            "order": [
+              "Pattern",
+              "Replacement",
+              "Haystack",
+              "Result"
+            ],
             "entries": {
               "Pattern": null,
               "Replacement": null,
@@ -585,14 +1028,21 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["split on", "string split on"],
+            "order": [
+              "split on",
+              "string split on"
+            ],
             "entries": {
               "split on": null,
               "string split on": null
             }
           },
           "signatureNames": {
-            "order": ["Delimiter", "Haystack", "Elements"],
+            "order": [
+              "Delimiter",
+              "Haystack",
+              "Elements"
+            ],
             "entries": {
               "Delimiter": null,
               "Haystack": null,
@@ -618,14 +1068,21 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["split on regex", "string split on regex"],
+            "order": [
+              "split on regex",
+              "string split on regex"
+            ],
             "entries": {
               "split on regex": null,
               "string split on regex": null
             }
           },
           "signatureNames": {
-            "order": ["Pattern", "Haystack", "Parts"],
+            "order": [
+              "Pattern",
+              "Haystack",
+              "Parts"
+            ],
             "entries": {
               "Pattern": null,
               "Haystack": null,
@@ -655,14 +1112,21 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["starts with", "string starts with"],
+            "order": [
+              "starts with",
+              "string starts with"
+            ],
             "entries": {
               "starts with": null,
               "string starts with": null
             }
           },
           "signatureNames": {
-            "order": ["Beginning", "Haystack", "Matches"],
+            "order": [
+              "Beginning",
+              "Haystack",
+              "Matches"
+            ],
             "entries": {
               "Beginning": null,
               "Haystack": null,
@@ -694,7 +1158,11 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["error", "chyba", "string error"],
+            "order": [
+              "error",
+              "chyba",
+              "string error"
+            ],
             "entries": {
               "error": null,
               "chyba": {
@@ -706,7 +1174,10 @@
             }
           },
           "signatureNames": {
-            "order": ["Message", "Error"],
+            "order": [
+              "Message",
+              "Error"
+            ],
             "entries": {
               "Message": null,
               "Error": {
@@ -737,14 +1208,30 @@
             }
           },
           "stringDisplayNames": {
-            "order": ["substring", "string substring"],
+            "order": [
+              "substring",
+              "string substring"
+            ],
             "entries": {
-              "substring": null,
-              "string substring": null
+              "substring": {
+                "rawString": "substring",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string substring": {
+                "rawString": "podřetězec",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Start", "End", "String", "Substring"],
+            "order": [
+              "Start",
+              "End",
+              "String",
+              "Substring"
+            ],
             "entries": {
               "Start": null,
               "End": null,
@@ -758,8 +1245,16 @@
           }
         },
         "tag": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Hodnoty tagu předmětů",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Hodnoty tagu (předměty) daného názvu",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "ItemstackTags",
@@ -783,19 +1278,26 @@
           "stringDisplayNames": {
             "order": [
               "string item tag values",
-              "string itemstack tag values",
-              "item tag values",
-              "itemstack tag values"
+              "string itemstack tag values"
             ],
             "entries": {
-              "string item tag values": null,
-              "string itemstack tag values": null,
-              "item tag values": null,
-              "itemstack tag values": null
+              "string item tag values": {
+                "rawString": "hodnotytagupředmětů",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string itemstack tag values": {
+                "rawString": "hodnotytaguitemstacků",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Tag", "Items"],
+            "order": [
+              "Tag",
+              "Items"
+            ],
             "entries": {
               "Tag": null,
               "Items": {
@@ -807,8 +1309,16 @@
           }
         },
         "unique_name": {
-          "displayName": null,
-          "tooltipInfo": null,
+          "displayName": {
+            "rawString": "Unikátní název",
+            "tokens": {},
+            "method": "machine"
+          },
+          "tooltipInfo": {
+            "rawString": "Získá unikátní název objektu",
+            "tokens": {},
+            "method": "machine"
+          },
           "nicknames": {
             "order": [
               "stringUniqueName",
@@ -821,28 +1331,96 @@
               "uniquely_named_unique_name"
             ],
             "entries": {
-              "stringUniqueName": null,
-              "uname": null,
-              "uniquelynamedUniquename": null,
-              "uniquely_namedUniqueName": null,
-              "uniqueName": null,
-              "string_unique_name": null,
-              "unique_name": null,
-              "uniquely_named_unique_name": null
+              "stringUniqueName": {
+                "rawString": "{stringUniqueName}",
+                "tokens": {
+                  "stringUniqueName": "stringUniqueName"
+                },
+                "method": "machine"
+              },
+              "uname": {
+                "rawString": "uname",
+                "tokens": {},
+                "method": "machine"
+              },
+              "uniquelynamedUniquename": {
+                "rawString": "{uniquelynamedUniquename}",
+                "tokens": {
+                  "uniquelynamedUniquename": "uniquelynamedUniquename"
+                },
+                "method": "machine"
+              },
+              "uniquely_namedUniqueName": {
+                "rawString": "{uniquely_namedUniqueName}",
+                "tokens": {
+                  "uniquely_namedUniqueName": "uniquely_namedUniqueName"
+                },
+                "method": "machine"
+              },
+              "uniqueName": {
+                "rawString": "{uniqueName}",
+                "tokens": {
+                  "uniqueName": "uniqueName"
+                },
+                "method": "machine"
+              },
+              "string_unique_name": {
+                "rawString": "{string_unique_name}",
+                "tokens": {
+                  "string_unique_name": "string_unique_name"
+                },
+                "method": "machine"
+              },
+              "unique_name": {
+                "rawString": "{unique_name}",
+                "tokens": {
+                  "unique_name": "unique_name"
+                },
+                "method": "machine"
+              },
+              "uniquely_named_unique_name": {
+                "rawString": "{uniquely_named_unique_name}",
+                "tokens": {
+                  "uniquely_named_unique_name": "uniquely_named_unique_name"
+                },
+                "method": "machine"
+              }
             }
           },
           "stringDisplayNames": {
-            "order": ["unique name", "string unique name"],
+            "order": [
+              "unique name",
+              "string unique name"
+            ],
             "entries": {
-              "unique name": null,
-              "string unique name": null
+              "unique name": {
+                "rawString": "unikátnínázev",
+                "tokens": {},
+                "method": "machine"
+              },
+              "string unique name": {
+                "rawString": "unikatninazev",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           },
           "signatureNames": {
-            "order": ["Named", "Unique Name"],
+            "order": [
+              "Named",
+              "Unique Name"
+            ],
             "entries": {
-              "Named": null,
-              "Unique Name": null
+              "Named": {
+                "rawString": "Pojmenovaný",
+                "tokens": {},
+                "method": "machine"
+              },
+              "Unique Name": {
+                "rawString": "Unikátní název",
+                "tokens": {},
+                "method": "machine"
+              }
             }
           }
         }
